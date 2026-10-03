@@ -1,27 +1,35 @@
-# TTC Design System
+# TTC-Inspired Design System
 
-A TTC (Toronto Transit Commission)-themed design system — a portfolio
-project demonstrating design system architecture, design tokens,
+A design system inspired by the TTC (Toronto Transit Commission) — a
+portfolio project exploring design system architecture, design tokens,
 theming, and component-driven development. Built and designed solo,
 using Figma for tokens/components and this repo for implementation.
+Not an official TTC product.
 
 ## Status
 
 Pre-implementation. Primitive and semantic (Light mode) color tokens
 are live as Figma variables, currently being validated group-by-group
 in a `UI Test Frame` Figma page built using only semantic tokens
-(Surface and Border groups done; Action/Feedback/Overlay next). No
-application code exists yet — implementation will be in Angular once
-the token foundation is in place.
+(Surface and Border groups done; Action/Feedback/Overlay next). A
+first-draft typography scale is laid out on the Figma `Typography`
+page, not yet tokenized. No application code exists yet —
+implementation will be in Angular once the token foundation is in
+place.
 
 See [`docs/project-spec.md`](docs/project-spec.md) for exactly where
-things stand, including the roadmap and a full decision log of *why*
-each architecture choice was made.
+things stand, including the roadmap, and
+[`docs/decision-log.md`](docs/decision-log.md) for *why* each
+architecture choice was made.
 
 ## Where things live
 
 - [`docs/project-spec.md`](docs/project-spec.md) — living source of
-  truth for architecture and design decisions. Start here.
+  truth for the current architecture and design decisions. Start here.
+- [`docs/decision-log.md`](docs/decision-log.md) — dated record of
+  *why* each decision was made, newest first.
+- [`docs/figma-build-notes.md`](docs/figma-build-notes.md) — how the
+  Figma file was built: Plugin API gotchas and layout fixes.
 - [`CLAUDE.md`](CLAUDE.md) — loaded automatically by Claude Code (and
   read natively by some other AI coding tools) at the start of every
   session; points any agent at the docs below without relying on it to
@@ -49,9 +57,9 @@ commands/repo-layout section is filled in once implementation begins.
 This file is a derived summary of `docs/project-spec.md` — it has no
 ground truth of its own. Update it in the same change whenever:
 
-- A roadmap step in `project-spec.md` §7 flips to done, or the current
+- A roadmap step in `project-spec.md` §8 flips to done, or the current
   focus changes → update **Status** here to match.
-- A framework/stack decision is recorded in the Decision Log → update
+- A framework/stack decision is recorded in `decision-log.md` → update
   **Stack**.
 - A new top-level doc is added (e.g. a docs/Storybook site later) → add
   it under **Where things live**.

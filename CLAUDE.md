@@ -8,9 +8,14 @@ points to.
 ## Start here
 
 - [`docs/project-spec.md`](docs/project-spec.md) — the living source of
-  truth for architecture and design decisions, including the full
-  decision log of *why* each choice was made. Read this before making
-  or suggesting any architecture/token decision.
+  truth for the current architecture and design decisions. Read this
+  before making or suggesting any architecture/token decision.
+- [`docs/decision-log.md`](docs/decision-log.md) — *why* each choice
+  was made, newest first. New decisions get an entry at the top, in
+  the same change that updates `project-spec.md`.
+- [`docs/figma-build-notes.md`](docs/figma-build-notes.md) — Figma
+  Plugin API gotchas and build details; check before editing the Figma
+  file programmatically.
 - [`README.md`](README.md) — current status and orientation, kept in
   sync with `project-spec.md` (see that file's own "Keeping this file
   in sync" section — the same obligation applies here).
@@ -24,7 +29,7 @@ points to.
 ## Commands
 
 None yet — no application code exists. This section gets filled in
-once Angular implementation starts (`project-spec.md` §7, step 10):
+once Angular implementation starts (`project-spec.md` §8, step 10):
 build/test/storybook commands, repo layout, and the token pipeline,
 following the pattern of the sibling `design-system` project's own
 `CLAUDE.md`.

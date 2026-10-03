@@ -1,0 +1,62 @@
+# Figma Build Notes
+
+How the Figma file was actually built: Plugin API gotchas, layout fixes,
+and other implementation details that matter for maintaining the file
+but aren't design decisions. **Newest first.** Design decisions and their
+reasoning live in [`decision-log.md`](decision-log.md); the current state
+lives in [`project-spec.md`](project-spec.md).
+
+---
+
+### 2026-08-30 — Extending `Base Swatch Row` for `neutral-50` / `75`
+
+Context: [decision log, 2026-08-30 — Added `neutral-50` and `neutral-75`
+primitives](decision-log.md).
+
+- The `Base Swatch Row` master component (on the `Base` page) was
+  extended to 11 swatch slots (`100`-`900`, then `50`, `75` appended at
+  the end), default `visible: true` on the two new slots — matching the
+  same default-visible, hide-per-row-that-doesn't-need-them convention
+  a sibling project uses for its own equivalent component, chosen so
+  only the 6 rows that *don't* need the extra steps carry an override,
+  rather than the reverse.
+- **Root-caused a real Plugin-API gotcha in the process:** inserting a
+  newly-cloned child at a non-terminal index (`insertChild(0, clone)`,
+  putting the new slots *before* the existing 9) silently failed to
+  propagate to any instance of the component — not the already-placed
+  rows, and not even a brand-new instance created fresh afterward.
+  *Appending* new children instead (`appendChild`, adding them *after*
+  the existing 9) propagated correctly and immediately, to both
+  existing and new instances, confirmed by cross-checking against a
+  sibling project's own equivalent component (which extends its swatch
+  row the same append-only way and propagates correctly). The two
+  broken front-inserted slots were removed and re-added via append.
+- **Consequence:** the master's own child order is now `100`...`900`,
+  `50`, `75` — not light-to-dark. This doesn't matter for the 6
+  brand-hue rows (their extra 2 slots stay hidden via a per-instance
+  override), but it does for Neutral, which needs `50`/`75` to read
+  *first*, left of `100`. Reordering an instance's children risks the
+  same propagation failure as the original front-insert, so the Neutral
+  row was detached from the component and its 11 swatches rebuilt
+  directly in the correct visual order — the one row that no longer
+  syncs with the master, which is an acceptable, deliberate tradeoff
+  since it's already the one row that diverges from the shared 9-step
+  shape.
+- The row's own container auto-grows to fit its content (it's an
+  auto-layout frame), but its ancestors (`Colour Swatches`,
+  `677:520`'s canvas frame) were fixed-width and needed manually
+  widening (1414px → 1624px) to avoid clipping the now-wider row.
+- The Neutral row's actual Figma label is `Tracks Grey` (see §3) —
+  preserved through the rebuild.
+- **Right-aligned the swatch group so every row's right edge lines up**,
+  regardless of how many swatches it shows. The master's row container
+  changed from hug-width/left-aligned to a fixed width (1504, matching
+  the widest row's real content need) with `SPACE_BETWEEN` alignment —
+  the row label stays pinned left, the swatch group hugs its own
+  visible content but gets pushed flush against the row's right edge.
+  This propagated correctly to the 6 brand-hue instances (a simple
+  property change on an existing node, unlike the child-insertion
+  gotcha above) and now matches the Neutral row's right edge exactly
+  (1484 within each row's local coordinates). Matches the same
+  fixed-width-plus-space-between pattern a sibling project's equivalent
+  component uses.
