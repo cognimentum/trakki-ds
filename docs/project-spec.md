@@ -61,6 +61,18 @@ meaningless "dark-mode radius" onto every geometry token once Dark mode
 typography/spacing tokens are added (§7, step 8). See the 2026-08-30
 decision log entry.
 
+**When to tokenize (the recurring test):** before adding a token or
+promoting a raw value to one, ask whether this value would ever need to
+change independently of its neighbors — across a rebrand, a theme
+switch, or a single-lever redesign like "make every button square." If
+yes, tokenize it, even if only one thing uses it today. If a token would
+be a straight pass-through with no transformation and no plausible
+divergence, it's redundant — collapse it. This is what already justified
+deferring the component token layer and `feedback/*-subtle` above; apply
+it to every semantic-token decision in §4 going forward rather than
+re-deriving the reasoning each time. See the 2026-08-30 decision log
+entry.
+
 ---
 
 ## 3. Color Palette (current)
@@ -73,11 +85,18 @@ Swatch` component per step). Registered here from that source on
 - **Brand hues:** red, yellow, purple, blue, green, orange.
 - Each hue has 4 steps lighter and 4 steps darker than its base, i.e. a
   9-step ramp per hue (`{hue}-100` through `{hue}-900`), light to dark.
-- **Neutral scale:** `neutral-100` through `neutral-900`, plus explicit
-  `white` and `black` tokens.
+- **Neutral scale:** `neutral-50` through `neutral-900` (11 steps —
+  `50`/`75` added 2026-08-30, see decision log), plus explicit `white`
+  and `black` tokens.
 - `neutral-500` is treated as the visual midpoint.
 - Pure black is avoided for text/surfaces in favor of `neutral-900`.
 - Alpha-based tokens are used for overlays and shadows (see §4).
+- **Figma row labels:** each hue row in `Colour Swatches` carries a
+  TTC-themed display name distinct from its token name here — Red,
+  `Yonge Yellow`, `Danforth Green`, `Scarborough Blue`, `Sheppard
+  Purple`, `Eglinton Orange`, and the neutral scale is `Tracks Grey`.
+  Cosmetic only; token names in this doc (`red`, `yellow`, ...,
+  `neutral`) are the ones that matter for code/naming (§6).
 
 **Primitive values:**
 
@@ -96,6 +115,8 @@ Swatch` component per step). Registered here from that source on
 | Neutral scale | Value |
 |---|---|
 | `white` | `#FFFFFF` |
+| `neutral-50` | `#F2F3F4` |
+| `neutral-75` | `#E5E6E8` |
 | `neutral-100` | `#D8DADD` |
 | `neutral-200` | `#B1B5BA` |
 | `neutral-300` | `#8A9097` |
@@ -107,20 +128,25 @@ Swatch` component per step). Registered here from that source on
 | `neutral-900` | `#09090B` |
 | `black` | `#000000` |
 
-**Figma variables:** all 65 values above (63 hue steps + `white` + `black`)
-exist as variables in a single-mode collection named `Primitives`,
+**Figma variables:** all 67 values above (63 hue steps + `neutral-50` +
+`neutral-75` + `white` + `black`) exist as variables in a single-mode
+collection named `Primitives`,
 grouped under `Colour/{hue}/{step}` (e.g. `Colour/red/100`,
 `Colour/neutral/900`), scope `ALL_SCOPES`. Every swatch `Sample` fill
 across all 7 rows in `Colour Swatches` is bound to its matching variable
 rather than a static hex fill — see 2026-08-19 decision log entry. A
-second, currently-empty collection named `Tokens` also exists, earmarked
-for the semantic layer (§4) — not yet built.
+second collection, `Tokens`, holds the semantic layer (§4) — see
+2026-08-30 decision log entry.
 
 ---
 
-## 4. Semantic Token Mapping (current — draft)
+## 4. Semantic Token Mapping (current)
 
-Light mode. Not yet built in Figma; drafted here first.
+Light mode. Built in Figma as of 2026-08-30 — 27 variables in the
+`Tokens` collection's `Light` mode, each aliasing a `Primitives`
+variable (except Overlay/Alpha, which use raw values — see the decision
+log). `feedback/*-subtle` and any component-role tokens are
+deliberately excluded, per §2's recurring test.
 
 **Text**
 
@@ -139,7 +165,7 @@ Light mode. Not yet built in Figma; drafted here first.
 |---|---|---|
 | `surface/page` | `neutral-100` | App background |
 | `surface/default` | `white` | Cards, inputs, base containers |
-| `surface/subtle` | `neutral-200` | Nested/secondary containers |
+| `surface/subtle` | `neutral-75` | Nested/secondary containers, typically inside `surface/default`. Deliberately lighter than `surface/page` — read against white, not the page. See 2026-08-30 decision log entry |
 | `surface/raised` | `white` + shadow token | Modals, popovers |
 | `surface/inverse` | `neutral-900` | Dark panels, tooltips |
 
@@ -149,7 +175,7 @@ Light mode. Not yet built in Figma; drafted here first.
 |---|---|---|
 | `border/default` | `neutral-300` | Standard dividers, input borders |
 | `border/strong` | `neutral-500` | Emphasized borders |
-| `border/focus` | `blue-500` | Reserved only for focus rings |
+| `border/focus` | `neutral-900` | Keyboard focus ring only, never decorative. Deliberately neutral, not a brand hue — see 2026-08-30 decision log entry |
 
 **Action**
 
@@ -161,6 +187,10 @@ Light mode. Not yet built in Figma; drafted here first.
 | `action/secondary` | `neutral-200` | Secondary button fill |
 | `action/secondary-hover` | `neutral-300` | |
 | `action/disabled` | `neutral-300` | |
+
+**No `action/danger` token.** A future destructive button (Delete,
+Remove) reuses `feedback/error`, not a new hue or tier — see 2026-08-30
+decision log entry.
 
 **Feedback**
 
@@ -195,6 +225,12 @@ decision log. None currently outstanding.
 - Semantic tokens: `purpose/subpurpose`, e.g. `text/primary`,
   `surface/page`.
 - Naming should stay consistent and predictable across all layers.
+- When a value is computed rather than chosen directly (e.g. a
+  line-height derived from a font-size × percentage), round it to a
+  clean pixel number rather than checking in the precise decimal — a
+  value like `21.6px` reads as a deliberate choice when it's really an
+  artifact of one specific calculation. See the 2026-08-30 decision log
+  entry.
 
 ---
 
@@ -205,25 +241,357 @@ decision log. None currently outstanding.
    and are planned as their own separate row.
 2. ~~Create the primitive color variable collection (`Primitives`,
    grouped under `Colour/`) and bind the §3 values to it~~ — done
-   2026-08-19. The `Tokens` collection exists for the semantic layer but
-   is still empty (Component tokens later, pending §5).
-3. Define semantic tokens in Figma per §4, Light mode.
-4. Resolve open questions in §5.
+   2026-08-19.
+3. ~~Define semantic tokens in Figma per §4, Light mode~~ — done
+   2026-08-30.
+4. ~~Resolve open questions in §5~~ — done 2026-08-30.
 5. ~~Run contrast checks; revise values where they fail~~ — done
-   2026-08-18, see decision log. `text/on-color` still needs to be
-   modeled as an actual variable/rule once semantic tokens are built (§4).
-6. Build a small UI test frame (buttons, card, text hierarchy, input,
-   alert, tabs, nav item) using only semantic tokens.
+   2026-08-18, see decision log. `text/on-color` is now modeled as a
+   single `Tokens` variable (`white`) with its 3-swatch exception
+   documented rather than automated — done 2026-08-30, see decision log.
+6. **In progress** — a `UI Test Frame` Figma page was started
+   2026-08-30, built incrementally alongside the semantic-token review
+   (§4) rather than as a single later pass. Surface group done (a
+   `surface/page` background containing a `surface/default` card with a
+   nested `surface/subtle` block, a `surface/raised` example with a
+   bound `shadow/default` effect, and a `surface/inverse` panel — all
+   fills/text bound to semantic variables, no hardcoded values). Border
+   group done (three boxes on `surface/default` demonstrating
+   `border/default`, `border/strong`, `border/focus`). Action/Feedback/
+   Overlay groups, plus buttons, text hierarchy, input, alert, tabs, and
+   nav item, get added as each is reviewed.
 7. Add Dark mode by remapping semantic tokens to different primitives.
 8. Typography and spacing tokens — spacing/radius tokens go in a new
    `Sizing` collection (§2), not into `Tokens`.
 9. Component design in Figma.
-10. Implementation in Angular.
+10. Implementation in Angular. Token pipeline: Figma Variables → a
+    `tokens/.figma-raw.json` pull → a sync script transforming it into
+    `tokens/*.json` (mirroring the `Primitives`/`Tokens`/`Sizing`
+    collection split in §2) → [Style Dictionary](https://styledictionary.com/)
+    compiling those into CSS custom properties, consumed by Angular
+    components as `var(--...)` — never a hardcoded value. See the
+    2026-08-30 decision log entry.
 11. Storybook or docs site.
 
 ---
 
+## 8. Design-Decision Workflow (Figma ↔ code)
+
+Once real components exist (§7, step 9+), this project becomes a
+two-way sync between Figma and code, not a one-time export. Which side
+settles a question depends on *what kind of thing* answers it, not on
+which property is changing:
+
+- **Value question — resolve in Figma first, then port into code.**
+  Whenever the answer comes from comparing static values or matching an
+  existing pattern (e.g. "hover should be one step darker than the base
+  color, the same progression the primary action already uses"), Figma's
+  variable system is built for exactly this kind of comparison. This
+  covers most color/spacing/sizing decisions, including hover/active
+  state values.
+- **Code-first question — resolve in code/Storybook, then port the
+  result back into the Figma component's variants.** Only when the
+  answer depends on something Figma's static variants genuinely can't
+  show: real-time behavior under an actual pointer/keyboard (does a
+  focus ring read as intended while tabbing?), transition timing, or
+  anything else that isn't just "which token."
+
+Don't let the two drift — a token or state fixed in one place should be
+mirrored in the other in the same change. See the 2026-08-30 decision
+log entry.
+
+---
+
 ## Decision Log
+
+### 2026-08-30 — Added `neutral-50` and `neutral-75` primitives
+
+**Decided:** Two new steps, `neutral-50` (`#F2F3F4`) and `neutral-75`
+(`#E5E6E8`), added to the neutral scale between `white` and
+`neutral-100`. Values computed by continuing the existing ramp's own
+per-channel delta pattern (each light-half step drops ~37-39 points per
+RGB channel) rather than picked freehand, keeping the same slight
+cool/blue-grey tint already present at every other step.
+
+**Why:** Prompted by reviewing the draft §4 semantic tokens before
+building them in Figma — `surface/subtle` (`neutral-200`,
+`#B1B5BA`) is a fairly dark, saturated grey for something meant to read
+as a subtle nested-container background, and there was no finer step
+available between `white`/`neutral-100` and it. This is the same idea a
+sibling project uses its own `Neutral/50`/`Neutral/75` steps for
+(subtle hover/pressed washes) — adopted generically, not copied
+verbatim. `surface/subtle`'s actual value isn't reassigned yet; that's
+a separate semantic-token decision to make now that a finer option
+exists.
+
+**Figma implementation notes:**
+- The `Base Swatch Row` master component (on the `Base` page) was
+  extended to 11 swatch slots (`100`-`900`, then `50`, `75` appended at
+  the end), default `visible: true` on the two new slots — matching the
+  same default-visible, hide-per-row-that-doesn't-need-them convention
+  a sibling project uses for its own equivalent component, chosen so
+  only the 6 rows that *don't* need the extra steps carry an override,
+  rather than the reverse.
+- **Root-caused a real Plugin-API gotcha in the process:** inserting a
+  newly-cloned child at a non-terminal index (`insertChild(0, clone)`,
+  putting the new slots *before* the existing 9) silently failed to
+  propagate to any instance of the component — not the already-placed
+  rows, and not even a brand-new instance created fresh afterward.
+  *Appending* new children instead (`appendChild`, adding them *after*
+  the existing 9) propagated correctly and immediately, to both
+  existing and new instances, confirmed by cross-checking against a
+  sibling project's own equivalent component (which extends its swatch
+  row the same append-only way and propagates correctly). The two
+  broken front-inserted slots were removed and re-added via append.
+- **Consequence:** the master's own child order is now `100`...`900`,
+  `50`, `75` — not light-to-dark. This doesn't matter for the 6
+  brand-hue rows (their extra 2 slots stay hidden via a per-instance
+  override), but it does for Neutral, which needs `50`/`75` to read
+  *first*, left of `100`. Reordering an instance's children risks the
+  same propagation failure as the original front-insert, so the Neutral
+  row was detached from the component and its 11 swatches rebuilt
+  directly in the correct visual order — the one row that no longer
+  syncs with the master, which is an acceptable, deliberate tradeoff
+  since it's already the one row that diverges from the shared 9-step
+  shape.
+- The row's own container auto-grows to fit its content (it's an
+  auto-layout frame), but its ancestors (`Colour Swatches`,
+  `677:520`'s canvas frame) were fixed-width and needed manually
+  widening (1414px → 1624px) to avoid clipping the now-wider row.
+- The Neutral row's actual Figma label is `Tracks Grey` (see §3) —
+  preserved through the rebuild.
+- **Right-aligned the swatch group so every row's right edge lines up**,
+  regardless of how many swatches it shows. The master's row container
+  changed from hug-width/left-aligned to a fixed width (1504, matching
+  the widest row's real content need) with `SPACE_BETWEEN` alignment —
+  the row label stays pinned left, the swatch group hugs its own
+  visible content but gets pushed flush against the row's right edge.
+  This propagated correctly to the 6 brand-hue instances (a simple
+  property change on an existing node, unlike the child-insertion
+  gotcha above) and now matches the Neutral row's right edge exactly
+  (1484 within each row's local coordinates). Matches the same
+  fixed-width-plus-space-between pattern a sibling project's equivalent
+  component uses.
+
+### 2026-08-30 — Destructive buttons will reuse `feedback/error`, not a new `action/danger` token
+
+**Decided:** When a destructive button (Delete, Remove, etc.) is
+eventually built, its fill reuses `feedback/error` (`red-600`). No new
+`action/danger` semantic token, no new hue, no new primitive.
+
+**Why:** TTC's brand color is red, and `action/primary` (`red-500`) is
+that brand red — which creates a real tension with red's near-universal
+UI convention as "danger." In practice this isn't a problem for most
+red buttons: users disambiguate primary CTAs by label/context, not hue
+alone (Netflix's red "Play" button doesn't read as alarming). The one
+place the tension is real is a genuinely destructive *button*, since
+buttons are the one component type where `action/primary` and a
+danger treatment would compete for the same visual slot — an alert
+banner never has this problem, since it's never confused with a button
+in the first place.
+
+The fix already exists in the system, just not yet applied to buttons:
+`feedback/error` (`red-600`) was already chosen specifically to read
+distinctly from `action/primary` (`red-500`) — see its existing "darker
+than `action/primary` to read distinctly" note in §4. A destructive
+button and an error banner are conceptually the same signal ("pay
+attention, this matters") applied to two different component types, so
+reusing the value rather than inventing a second one is the correct
+move, not a shortcut.
+
+**Mechanism:** implemented as a component-role token
+(`button/danger/background → feedback/error`) once Button is actually
+built (§7, step 9) — not created now, since the component-role tier
+itself is deferred until a real component needs it (see the earlier
+2026-08-30 entry on the component token layer). What's decided here is
+the *value* it will point to, so this doesn't need re-litigating when
+Button design starts.
+
+**Also noted, not tokenized:** real products with this exact problem
+(most red-branded apps) pair destructive actions with a confirmation
+step, not color alone, since color is a weak signal on its own. Worth
+carrying into Button's eventual UX design, not a token decision.
+
+### 2026-08-30 — `border/focus` revised to `neutral-900`, not `blue-500`
+
+**Decided:** `border/focus` now maps to `neutral-900` (`#09090B`),
+replacing `blue-500` (`#1D7FDA`).
+
+**Why:** Found during the Border-group review. `blue-500` isn't a
+generic accent in this palette — per §3's Figma row labels, it's
+specifically `Scarborough Blue`, one of six hues each representing a
+single TTC subway line. A focus ring is universal chrome that shows up
+on every interactive element regardless of context; using one line's
+thematic color for it borrows that line's identity for something that
+has nothing to do with it. A neutral is the more honestly "brand-
+neutral" choice, and `neutral-900` specifically keeps two properties
+`blue-500` had going for it: it stays visually distinct from
+`action/primary`/`feedback/error` (both red, so focus still can't read
+as "something's wrong"), and it's genuinely closer to TTC's actual core
+identity — black is as much a part of TTC branding as red, where blue
+was only ever a secondary, line-specific accent. Uses `neutral-900`
+rather than literal `black`, consistent with §3's existing "avoid pure
+black" rule.
+
+**Known tradeoff, deliberately deferred:** a near-black ring has
+excellent contrast on `surface/page`/`surface/default` (the overwhelming
+majority of cases) but would be close to invisible on `surface/inverse`
+(dark panels). Nothing in the system currently puts a focusable element
+on a dark surface. Per the recurring test (§2), not building a second
+`border/focus-inverse` token now for a need that doesn't exist —
+revisit only if a real dark-background interactive component appears.
+
+### 2026-08-30 — `surface/subtle` revised to `neutral-75`, not `neutral-200`
+
+**Decided:** `surface/subtle` now maps to `neutral-75` (`#E5E6E8`),
+replacing `neutral-200` (`#B1B5BA`).
+
+**Why:** Found during the post-build semantic-token review. "Nested/
+secondary containers" almost always sit *inside* `surface/default`
+(white) — a code block, a disabled-looking input, a table stripe — not
+directly against the page. Measured against white, `neutral-200` was a
+78-point-per-channel jump, reading as a hard, deliberate block rather
+than "subtle." `neutral-75` (added specifically to make this fix
+possible — see the entry above) is a 26-point jump: visible enough to
+register as a distinct region, gentle enough to earn the name. This
+does mean `surface/subtle` is now *lighter* than `surface/page`
+(`neutral-100`) rather than darker, which is correct rather than a
+regression — a subtle nested container is read against white, where
+"slightly less white" is the right metaphor; "darker than the page"
+was describing a different, more sunken/well-like surface that nothing
+currently asks for.
+
+**Considered and rejected:** `neutral-50` (`#F2F3F4`) — only 13 points
+off white, borderline imperceptible on a real screen, and
+`overlay/hover` (`black @ 6%`) already covers "barely-there wash" for
+any surface via alpha. No unclaimed use case yet, so it stays an
+available primitive rather than a surface token, per the recurring
+test (§2).
+
+### 2026-08-30 — Started the `UI Test Frame` Figma page, incrementally
+
+**Decided:** §7 step 6 (a UI test frame using only semantic tokens)
+starts now, built up alongside the semantic-token review instead of as
+one later pass. A new `UI Test Frame` page holds a `Semantic Tokens —
+Surface` frame: an outer `surface/page`-filled container with a
+`surface/default` card (containing a nested `surface/subtle` block), a
+`surface/raised` example with `shadow/default` bound as a real
+`DROP_SHADOW` effect color, and a `surface/inverse` panel. Every fill
+and text color in the frame is bound to a semantic variable — nothing
+hardcoded, per step 6's own requirement.
+
+**Why:** The alternative — a one-off "Surface Patterns" page reviewed
+now, discarded, and a separate real UI test frame built later at step
+6 — is redundant work for no benefit. Building the real thing
+incrementally means each semantic-token group gets validated visually
+as it's decided (this is what caught `surface/subtle` reading as too
+strong at `neutral-200`, since it's easy to misjudge a hex value in
+isolation), and step 6 is simply *done* once every group and component
+has been added, rather than restarted from scratch.
+
+**Status:** Surface group done. Border, Action, Feedback, and Overlay
+groups get added as each is reviewed; buttons, text hierarchy, input,
+alert, tabs, and nav item get added once Component design (§7, step 9)
+starts producing something to test against.
+
+**Correction:** the frame's text was initially built with Inter (a
+guessed default) instead of the project's actual font. A
+`Typography/default` primitive already exists (`Primitives`
+collection, value `Radio Canada`) and is what every other text node in
+the file already uses (swatch labels, the page header). Fixed by
+switching every text node to `Radio Canada` and binding `fontFamily` to
+that variable rather than hardcoding the family name — the same
+"bind to a variable, don't hardcode" rule already applied to every
+color in the frame, just for typography.
+
+### 2026-08-30 — Semantic tokens built in Figma, Light mode
+
+**Decided:** All 27 semantic color tokens from §4 now exist as Figma
+variables in the `Tokens` collection, whose single mode was renamed
+`Mode 1` → `Light` (done ahead of Dark mode, §7 step 7, since Figma mode
+renames preserve IDs and cost nothing to do early). Every value was
+spot-checked against §4 by resolving each variable back to its bound
+primitive; all 27 matched exactly.
+
+**How each group was built:**
+- **Text, Surface, Border, Action, Feedback** (23 tokens): each is a
+  `VARIABLE_ALIAS` pointing at the matching `Primitives` variable —
+  never a duplicated raw hex, so a primitive edit still propagates.
+  Scoped narrowly per the 2026-08-19 entry's own guidance for semantic
+  tokens (`TEXT_FILL` for Text, `FRAME_FILL`+`SHAPE_FILL` for Surface,
+  `STROKE_COLOR` for Border, `ALL_FILLS`+`STROKE_COLOR` for
+  Action/Feedback, since those apply to both fills and borders/outline
+  variants) — not `ALL_SCOPES`.
+- **Overlay/Alpha** (`overlay/scrim`, `overlay/hover`, `shadow/default`,
+  3 tokens): raw RGBA values (black at 40%/6%/12%), not aliases. A
+  Figma `VARIABLE_ALIAS` points at another variable's value as-is — it
+  can't layer additional opacity on top of an aliased opaque color, so
+  there's no way to express "`Colour/black` at 40%" as an alias. Scoped
+  `FRAME_FILL`+`SHAPE_FILL` for the two overlays; `EFFECT_COLOR` for
+  `shadow/default`, since it's meant for a drop-shadow effect, not a
+  fill.
+
+**`text/on-color`'s conditional fallback:** §4 describes this token as
+"white, falls back to `neutral-900`" depending on which swatch it sits
+on (3 of 63 fail AA with white — see 2026-08-18 entry). Figma variables
+hold one static value per mode; there's no conditional-binding
+mechanism to express a per-consumer fallback. Modeled as a single
+`Tokens` variable = `white` (the value that's correct on 60 of 63
+swatches), with the 3 known exceptions (`green-500`, `blue-500`,
+`orange-700`) documented in the variable's own Figma description as a
+manual override, not automated. This matches how production systems
+handle the same problem (e.g. Material's `on-primary` is a single
+token; per-swatch exceptions are a manual call) — not a workaround
+specific to this project's tooling.
+
+**Excluded, per the recurring test (§2):** `feedback/*-subtle` and any
+component-role tokens — still correctly deferred, no real consumer yet.
+
+### 2026-08-30 — Adopted four process/architecture rules from a sibling design-system project
+
+Reviewed a more mature sibling design-system project (same solo
+designer+developer setup, further along — has shipped Angular
+components and a live Figma→code token pipeline) for reusable
+process/architecture knowledge. Four items were ported, each because
+they're actionable at TTC's current stage without requiring anything
+that doesn't exist yet (a component, real code); everything else
+reviewed (their icon strategy, packaging gotchas, component-hygiene
+rules) needs a real consumer to make sense of and was deliberately left
+for later, per the recurring test below.
+
+**1. The recurring test (§2):** an explicit rule for when to tokenize a
+value — multiple current consumers converging on one concept, or a real
+near-term reason to diverge. This is the same reasoning already used
+ad hoc to defer the component token layer and `feedback/*-subtle`
+(below); writing it down means every future semantic-token decision in
+§4 applies it consistently instead of re-deriving it each time.
+
+**2. Figma-first vs. code-first design-decision workflow (§8):** value
+questions get resolved in Figma first, then ported to code; questions
+that depend on real interactive behavior get resolved in code first,
+then ported back to Figma. Directly governs how the upcoming §4
+semantic-token decisions (currently all "value questions") get resolved,
+and sets expectations for later component work.
+
+**3. Prefer rounded pixel values over precise computed decimals (§6):**
+a cheap, general rule that will matter almost immediately once
+typography/line-height tokens are added (§7, step 8).
+
+**4. Token pipeline for implementation (§7, step 10):** Figma Variables
+→ JSON → [Style Dictionary](https://styledictionary.com/) → CSS custom
+properties. A concrete, proven tool choice rather than an unresolved gap
+in "Implementation in Angular" — unlike a token *value*, a pipeline
+tooling choice has no consumer to validate against, so deciding it ahead
+of need doesn't repeat the component-token-layer mistake.
+
+**Why these four and not more:** the sibling's icon strategy (curated
+Phosphor set), component-hygiene rules (icon color matching adjacent
+text, base-class override gotchas), and Angular packaging gotchas
+(ng-packagr asset/exports quirks) are all real, valuable lessons — but
+every one of them only makes sense once a real component or a real
+Angular library exists here. Porting them now would be deciding ahead
+of a consumer, exactly what rule #1 above says not to do. They're worth
+revisiting once §7 reaches steps 9–10.
 
 ### 2026-08-30 — Geometry tokens will live in a separate `Sizing` collection, not `Tokens`
 

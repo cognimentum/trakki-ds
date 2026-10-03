@@ -7,10 +7,12 @@ using Figma for tokens/components and this repo for implementation.
 
 ## Status
 
-Pre-implementation. The color palette and primitive tokens are
-finalized and live as Figma variables; semantic tokens are the current
-focus. No application code exists yet — implementation will be in
-Angular once the token foundation is in place.
+Pre-implementation. Primitive and semantic (Light mode) color tokens
+are live as Figma variables, currently being validated group-by-group
+in a `UI Test Frame` Figma page built using only semantic tokens
+(Surface and Border groups done; Action/Feedback/Overlay next). No
+application code exists yet — implementation will be in Angular once
+the token foundation is in place.
 
 See [`docs/project-spec.md`](docs/project-spec.md) for exactly where
 things stand, including the roadmap and a full decision log of *why*
@@ -34,7 +36,9 @@ Notion, not this repo.
 ## Stack
 
 - **Design tokens:** Figma Variables (primitive → semantic → optional
-  component-role tiers)
+  component-role tiers), compiled to CSS via
+  [Style Dictionary](https://styledictionary.com/) once implementation
+  starts
 - **Implementation:** Angular (not yet started)
 
 `CLAUDE.md` currently only points to the docs below — its own
