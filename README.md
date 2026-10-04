@@ -12,8 +12,8 @@ Pre-implementation. Primitive and semantic (Light mode) color tokens
 are live as Figma variables, currently being validated group-by-group
 in a `UI Test Frame` Figma page built using only semantic tokens
 (Surface and Border groups done; Action/Feedback/Overlay next). A
-first-draft typography scale exists as Figma variables and text
-styles; spacing/radius tokens are next. No application code exists yet —
+first-draft typography scale, spacing and radius tokens exist as
+Figma variables and text styles, each with a specimen page. No application code exists yet —
 implementation will be in Angular once the token foundation is in
 place.
 
@@ -63,7 +63,7 @@ commands/repo-layout section is filled in once implementation begins.
 This file is a derived summary of `docs/project-spec.md` — it has no
 ground truth of its own. Update it in the same change whenever:
 
-- A roadmap step in `project-spec.md` §8 flips to done, or the current
+- A roadmap step in `project-spec.md` §9 flips to done, or the current
   focus changes → update **Status** here to match.
 - A framework/stack decision is recorded in `decision-log.md` → update
   **Stack**.

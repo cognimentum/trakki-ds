@@ -37,7 +37,7 @@ database. Check it when looking for inspiration or prior research.
 ## Commands
 
 None yet — no application code exists. This section gets filled in
-once Angular implementation starts (`project-spec.md` §8, step 10):
+once Angular implementation starts (`project-spec.md` §9, step 10):
 build/test/storybook commands, repo layout, and the token pipeline,
 following the pattern of the sibling `design-system` project's own
 `CLAUDE.md`.

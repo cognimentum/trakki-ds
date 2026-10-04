@@ -8,6 +8,21 @@ lives in [`project-spec.md`](project-spec.md).
 
 ---
 
+### 2026-10-04 — Spacing & Radius tokens and specimen page
+
+- `createVariableAlias(primitive)` as the value makes a `Sizing` token
+  an alias; the specimen reads the alias target back via
+  `Object.values(v.valuesByMode)[0].id` to print `Gap/M → Spacing/16`.
+- Corner radius binds per corner: `topLeftRadius`, `topRightRadius`,
+  `bottomLeftRadius`, `bottomRightRadius` — there's no single
+  `cornerRadius` binding. Padding likewise binds per side.
+- A rectangle's `width` can be bound to a `GAP`-scoped spacing variable
+  through the API even though the scope hides it from the width picker
+  in the UI — used for the spacing-scale bars.
+- Two `Radius/*` groups exist in different collections (`Primitives`:
+  numeric; `Sizing`: families). Look variables up by name *and*
+  collection, or the wrong one is returned.
+
 ### 2026-10-04 — Text styles, cover, and page dividers
 
 - **Text styles accept variable bindings for `fontFamily`, `fontSize`,

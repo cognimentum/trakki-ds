@@ -61,9 +61,9 @@ doesn't turn into speculative tokens.
   six subway-line tracks (one per hue, `{hue}-500`), title in the
   heading family. No TTC logo — this isn't an official TTC product.
 - `::Foundations::` — `Colour` (swatches, §3), `Typography` (type
-  specimen, §5)
-- `::Components::` — empty until component design starts (§8, step 9)
-- `::Playground::` — `UI Test Frame` (semantic-token test frame, §8
+  specimen, §5), `Spacing & Radius` (specimen, §6)
+- `::Components::` — empty until component design starts (§9, step 9)
+- `::Playground::` — `UI Test Frame` (semantic-token test frame, §9
   step 6), plus two working pages, `Single page` and `Colours
   Scratchpad`, that aren't part of the documented system
 - `::Base::` — `Base` (documentation building blocks such as `Header`
@@ -97,9 +97,8 @@ Light/Dark branching), and `Sizing` (geometry role-tokens: radius,
 spacing, padding — kept out of `Tokens` since geometry essentially
 never varies by theme, and bundling it with color would force a
 meaningless "dark-mode radius" onto every geometry token once Dark mode
-(§8, step 7) lands). `Sizing` doesn't exist yet — it's created when
-typography/spacing tokens are added (§8, step 8). See the 2026-08-30
-decision log entry.
+(§9, step 7) lands). `Sizing` was created 2026-10-04 with the spacing
+and radius role tokens (§6). See the 2026-08-30 decision log entry.
 
 **When to tokenize (the recurring test):** before adding a token or
 promoting a raw value to one, ask whether this value would ever need to
@@ -136,7 +135,7 @@ Swatch` component per step). Registered here from that source on
   `Yonge Yellow`, `Danforth Green`, `Scarborough Blue`, `Sheppard
   Purple`, `Eglinton Orange`, and the neutral scale is `Tracks Grey`.
   Cosmetic only; token names in this doc (`red`, `yellow`, ...,
-  `neutral`) are the ones that matter for code/naming (§7).
+  `neutral`) are the ones that matter for code/naming (§8).
 
 **Primitive values:**
 
@@ -190,7 +189,7 @@ deliberately excluded, per §2's recurring test.
 
 The `Tokens` collection also has a `Dark` mode in Figma, but as of
 2026-10-03 every one of its 27 values is identical to `Light` — it's an
-unedited placeholder, not a designed theme. Designing it is §8, step 7.
+unedited placeholder, not a designed theme. Designing it is §9, step 7.
 
 **Text**
 
@@ -276,7 +275,7 @@ heading sizes) that uses its own text styles. See the 2026-10-03 and
 **Weights:** Regular 400, SemiBold 600, Bold 700. Headings use Bold;
 body is shown in all three.
 
-**Scale** (size / line height, px, rounded per §7):
+**Scale** (size / line height, px, rounded per §8):
 
 | Style | Family | Size / LH |
 |---|---|---|
@@ -322,15 +321,64 @@ collection, since `Primitives` is single-mode.
 Body XS may only suit captions/labels, not paragraphs; Heading M and S
 may be too close to need both.
 
+## 6. Spacing & Radius (current)
+
+Built in Figma 2026-10-04 and laid out on the `Spacing & Radius` page
+as a specimen whose gaps, insets and radii are all bound to the tokens
+they document. See the 2026-10-04 decision log entry.
+
+**Primitives** (`Primitives` collection, named by raw value like the
+typography primitives):
+
+- `Spacing/{0,2,4,8,12,16,20,24,32,40,48,64,80}` — 4px base unit, plus
+  `2` for hairline adjustments. Scope `GAP`.
+- `Radius/{0,2,4,8,12,16,Full}` (`Full` = 9999). Scope `CORNER_RADIUS`.
+
+**Role tokens** (`Sizing` collection, single mode `Default`, every one
+aliasing a primitive and carrying a one-line "use for…" description):
+
+| Token | → Primitive | Use for |
+|---|---|---|
+| `Gap/XS` | `Spacing/4` | Tight groups: icon + label |
+| `Gap/S` | `Spacing/8` | Related items in a row, e.g. a button group |
+| `Gap/M` | `Spacing/16` | Stacked related items, e.g. form fields |
+| `Gap/L` | `Spacing/24` | Groups within a section |
+| `Gap/XL` | `Spacing/32` | Between sections in a card or panel |
+| `Gap/2XL` | `Spacing/48` | Between major page sections |
+| `Inset/XS` | `Spacing/4` | Compact chips, tags |
+| `Inset/S` | `Spacing/8` | Small controls |
+| `Inset/M` | `Spacing/16` | Default: inputs, cards |
+| `Inset/L` | `Spacing/24` | Roomy containers: dialogs, panels |
+| `Inset/XL` | `Spacing/32` | Page-level containers |
+| `Radius/Control` | `Radius/4` | **Controls family:** buttons, inputs, selects, checkboxes |
+| `Radius/Container` | `Radius/8` | **Containers family:** cards, tiles, popovers, dialogs |
+| `Radius/Pill` | `Radius/Full` | Badges, tags, line bullets |
+
+**Gap vs. Inset, not "padding":** *gap* is the space between items in
+a container, *inset* the space inside one — mapping directly onto
+Figma auto-layout gap and padding. "Padding" is avoided because it
+implies four independent sides and means different things per platform.
+
+**Radius by family:** a radius token names a *family of components*,
+not a size. Controls and containers both use small values today, but
+each family can change independently — making every control square is
+one edit to `Radius/Control`. Buttons are deliberately in the Controls
+family so they line up with inputs in forms.
+
+**Not tokenized yet:** vertical padding inside controls (the specimen's
+sample input/button use `Spacing/8` directly) — it becomes a Button /
+Input role token when those components are designed, per §2's
+recurring test. Same for border widths.
+
 ---
 
-## 6. Open Questions
+## 7. Open Questions
 
 None blocking. The two typography re-checks in §5 are tracked there.
 
 ---
 
-## 7. Conventions & Naming
+## 8. Conventions & Naming
 
 - Primitive tokens: `category/scale`, e.g. `red/500`, `neutral/900`.
 - Semantic tokens: `purpose/subpurpose`, e.g. `text/primary`,
@@ -345,7 +393,7 @@ None blocking. The two typography re-checks in §5 are tracked there.
 
 ---
 
-## 8. Roadmap / Next Steps
+## 9. Roadmap / Next Steps
 
 1. ~~Build the neutral scale as a `Base Swatch Row` instance~~ — done
    2026-08-17. `white` and `black` were deliberately left out of this row
@@ -355,7 +403,7 @@ None blocking. The two typography re-checks in §5 are tracked there.
    2026-08-19.
 3. ~~Define semantic tokens in Figma per §4, Light mode~~ — done
    2026-08-30.
-4. ~~Resolve open questions in §6~~ — done 2026-08-30.
+4. ~~Resolve open questions in §7~~ — done 2026-08-30.
 5. ~~Run contrast checks; revise values where they fail~~ — done
    2026-08-18, see decision log. `text/on-color` is now modeled as a
    single `Tokens` variable (`white`) with its 3-swatch exception
@@ -374,11 +422,10 @@ None blocking. The two typography re-checks in §5 are tracked there.
 7. Add Dark mode by remapping semantic tokens to different primitives.
    (A placeholder `Dark` mode already exists in Figma, identical to
    `Light` — see §4.)
-8. **In progress** — typography and spacing tokens. Typography done
-   2026-10-04: scale v1 as Figma variables + 21 fully-bound text
-   styles, applied to the `Typography` specimen page (§5). Spacing/
-   radius tokens are next — they go in a new `Sizing` collection (§2),
-   not into `Tokens`.
+8. ~~Typography and spacing tokens~~ — done 2026-10-04. Typography:
+   scale v1 as Figma variables + 21 fully-bound text styles (§5).
+   Spacing and radius: primitives plus Gap/Inset/Radius role tokens in
+   the new `Sizing` collection (§6). Both have specimen pages.
 9. Component design in Figma.
 10. Implementation in Angular. Token pipeline: Figma Variables → a
     `tokens/.figma-raw.json` pull → a sync script transforming it into
@@ -398,9 +445,9 @@ None blocking. The two typography re-checks in §5 are tracked there.
 
 ---
 
-## 9. Design-Decision Workflow (Figma ↔ code)
+## 10. Design-Decision Workflow (Figma ↔ code)
 
-Once real components exist (§8, step 9+), this project becomes a
+Once real components exist (§9, step 9+), this project becomes a
 two-way sync between Figma and code, not a one-time export. Which side
 settles a question depends on *what kind of thing* answers it, not on
 which property is changing:

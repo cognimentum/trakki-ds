@@ -15,6 +15,45 @@ originally logged.
 
 ---
 
+### 2026-10-04 — Spacing and radius tokens: gap/inset naming, radius by family
+
+**Decided:** Spacing and radius primitives in `Primitives`; role
+tokens in the new `Sizing` collection — `Gap/*`, `Inset/*`, and three
+radius families: `Radius/Control` (4), `Radius/Container` (8),
+`Radius/Pill` (full). Every role token aliases a primitive and has a
+one-line "use for…" description. Details in `project-spec.md` §6. A
+`Spacing & Radius` specimen page under Foundations is bound to the
+tokens it documents.
+
+**Why:**
+- *Radius by family* is the project owner's own framing: a card and an
+  input both being 4px is a coincidence of value, not a shared
+  decision. Naming the family (`Control`, `Container`) lets each change
+  independently — the "make every control square" lever from §2's
+  recurring test.
+- *Compared with a size-based scale.* Tractie (NS Dutch Railways)
+  assigns radius by component size (Small/Default/Large/Full). That's
+  simpler but couples unrelated components that happen to share a size.
+  Here, families are the semantic layer and numeric primitives sit
+  underneath, so a size-like progression is still available.
+- *Buttons are in the Controls family*, not their own, so they line up
+  with inputs in a form row. Revisit if Button design wants a different
+  shape.
+- *Gap and Inset instead of Padding*, adopted from Tractie: maps
+  one-to-one onto Figma auto-layout gap/padding and avoids "padding"'s
+  four-independent-sides implication.
+- *Token descriptions*, also from Tractie: every `Sizing` token says
+  what it's for, inside Figma, so the system explains itself.
+- *Numeric primitive names*, consistent with the typography primitives.
+- *Not yet:* control vertical padding and border widths wait for
+  Button/Input design (§2's recurring test).
+
+**Exploration hook (portfolio):** the specimen page is live — change
+`Radius/Control` to `Radius/0` and every sample control squares off
+while cards stay rounded. Worth demonstrating.
+
+**Revisit when:** Button and Input are designed.
+
 ### 2026-10-04 — Spartan NG added as a headless-library candidate
 
 **Decided:** [Spartan NG](https://spartan.ng/) joins Angular Aria (+ CDK)
@@ -53,7 +92,7 @@ headless package.
   role tokens in a multi-mode collection, created when needed.
 - *Fully bound styles.* A style that types in its size instead of
   binding it silently drifts from the variables — and from the code
-  pipeline (§8, step 10), which exports variables, not styles.
+  pipeline (§9, step 10), which exports variables, not styles.
 - *Numeric primitive names* (`Font-Size/16`), because headings and body
   share one scale and a t-shirt name like `M` would be ambiguous.
 - *Size-first style names* (`Body/M/SemiBold`), so a size's three
@@ -86,7 +125,7 @@ each component actually needs:
   styling still hand-built on the tokens.
 
 **Library choice deferred** until the first complex component is built
-(§8, step 10). Candidates:
+(§9, step 10). Candidates:
 
 | Option | What it is | For | Against |
 |---|---|---|---|
@@ -138,10 +177,10 @@ Figma `Typography` page as a specimen — font previews, one row per body
 size with a card per weight, one row per heading size — replacing an
 earlier rough draft on the same page.
 
-**Why:** Typography is the next foundation (§8, step 8), and seeing
+**Why:** Typography is the next foundation (§9, step 8), and seeing
 the scale rendered at real sizes is a faster way to judge it than
 debating numbers. Deliberately a *draft*: values are round pixel
-numbers (§7), line heights step on a 4px rhythm, and nothing is
+numbers (§8), line heights step on a 4px rhythm, and nothing is
 tokenized yet so it stays cheap to change. Radio Canada Big for
 headings matches the existing `Header` component's title.
 
@@ -208,7 +247,7 @@ move, not a shortcut.
 
 **Mechanism:** implemented as a component-role token
 (`button/danger/background → feedback/error`) once Button is actually
-built (§8, step 9) — not created now, since the component-role tier
+built (§9, step 9) — not created now, since the component-role tier
 itself is deferred until a real component needs it (see the earlier
 2026-08-30 entry on the component token layer). What's decided here is
 the *value* it will point to, so this doesn't need re-litigating when
@@ -277,7 +316,7 @@ test (§2).
 
 ### 2026-08-30 — Started the `UI Test Frame` Figma page, incrementally
 
-**Decided:** §8 step 6 (a UI test frame using only semantic tokens)
+**Decided:** §9 step 6 (a UI test frame using only semantic tokens)
 starts now, built up alongside the semantic-token review instead of as
 one later pass. A new `UI Test Frame` page holds a `Semantic Tokens —
 Surface` frame: an outer `surface/page`-filled container with a
@@ -298,7 +337,7 @@ has been added, rather than restarted from scratch.
 
 **Status:** Surface group done. Border, Action, Feedback, and Overlay
 groups get added as each is reviewed; buttons, text hierarchy, input,
-alert, tabs, and nav item get added once Component design (§8, step 9)
+alert, tabs, and nav item get added once Component design (§9, step 9)
 starts producing something to test against.
 
 **Correction:** the frame's text was initially built with Inter (a
@@ -315,7 +354,7 @@ color in the frame, just for typography.
 
 **Decided:** All 27 semantic color tokens from §4 now exist as Figma
 variables in the `Tokens` collection, whose single mode was renamed
-`Mode 1` → `Light` (done ahead of Dark mode, §8 step 7, since Figma mode
+`Mode 1` → `Light` (done ahead of Dark mode, §9 step 7, since Figma mode
 renames preserve IDs and cost nothing to do early). Every value was
 spot-checked against §4 by resolving each variable back to its bound
 primitive; all 27 matched exactly.
@@ -373,18 +412,18 @@ ad hoc to defer the component token layer and `feedback/*-subtle`
 (below); writing it down means every future semantic-token decision in
 §4 applies it consistently instead of re-deriving it each time.
 
-**2. Figma-first vs. code-first design-decision workflow (§9):** value
+**2. Figma-first vs. code-first design-decision workflow (§10):** value
 questions get resolved in Figma first, then ported to code; questions
 that depend on real interactive behavior get resolved in code first,
 then ported back to Figma. Directly governs how the upcoming §4
 semantic-token decisions (currently all "value questions") get resolved,
 and sets expectations for later component work.
 
-**3. Prefer rounded pixel values over precise computed decimals (§7):**
+**3. Prefer rounded pixel values over precise computed decimals (§8):**
 a cheap, general rule that will matter almost immediately once
-typography/line-height tokens are added (§8, step 8).
+typography/line-height tokens are added (§9, step 8).
 
-**4. Token pipeline for implementation (§8, step 10):** Figma Variables
+**4. Token pipeline for implementation (§9, step 10):** Figma Variables
 → JSON → [Style Dictionary](https://styledictionary.com/) → CSS custom
 properties. A concrete, proven tool choice rather than an unresolved gap
 in "Implementation in Angular" — unlike a token *value*, a pipeline
@@ -398,11 +437,11 @@ text, base-class override gotchas), and Angular packaging gotchas
 every one of them only makes sense once a real component or a real
 Angular library exists here. Porting them now would be deciding ahead
 of a consumer, exactly what rule #1 above says not to do. They're worth
-revisiting once §8 reaches steps 9–10.
+revisiting once §9 reaches steps 9–10.
 
 ### 2026-08-30 — Geometry tokens will live in a separate `Sizing` collection, not `Tokens`
 
-**Decided:** When spacing/radius tokens are added (§8, step 8), they go
+**Decided:** When spacing/radius tokens are added (§9, step 8), they go
 into a new `Sizing` Figma variable collection — single mode, never
 theme-branched — not into the `Tokens` collection alongside color
 semantics.
@@ -411,7 +450,7 @@ semantics.
 architecture. Their reasoning: a Figma variable collection is a
 mode-sharing boundary, not a category label — modes are set per
 collection, not per variable. `Tokens` exists specifically because color
-semantics are the type most likely to need Light/Dark modes (§8, step
+semantics are the type most likely to need Light/Dark modes (§9, step
 7). Geometry (radius, spacing, padding) essentially never varies by
 theme, so folding it into `Tokens` now would force every future geometry
 token to carry a meaningless, unused "dark-mode" value once that
@@ -419,11 +458,11 @@ collection actually gains a second mode. Splitting them up front avoids
 a retrofit once Dark mode lands.
 
 **Status:** Decided now, ahead of need — `Sizing` itself isn't created
-until §8 step 8 actually adds geometry tokens.
+until §9 step 8 actually adds geometry tokens.
 
 ### 2026-08-30 — Resolved: component token layer deferred; `feedback/*-subtle` deferred
 
-**Decided:** Two of the three §6 open questions are resolved as "not yet" —
+**Decided:** Two of the three §7 open questions are resolved as "not yet" —
 deliberately deferred rather than decided either way permanently:
 
 - The component token layer (§2) stays documented conceptually only.
@@ -455,7 +494,7 @@ against TTC's actual brand standard; it now is.
 **Decided:** Components will be implemented in Angular, not React.
 
 **Why:** Settles the "React or Angular" option left open since project
-inception, ahead of starting the implementation phase (§8, step 10).
+inception, ahead of starting the implementation phase (§9, step 10).
 
 ### 2026-08-19 — Primitive colors converted to Figma variables
 
@@ -475,11 +514,11 @@ semantic layer (§4): semantic variables in `Tokens` will alias these
 primitive variables rather than duplicating raw hex values.
 
 **Naming:** `Colour/{hue}/{step}`, e.g. `Colour/red/100`,
-`Colour/neutral/900` — matches the `category/scale` convention in §7,
+`Colour/neutral/900` — matches the `category/scale` convention in §8,
 with an added `Colour/` grouping folder since `Primitives` may hold
 other categories (spacing, typography, etc.) later. Collection and
 group names here are what's actually in the file, superseding the
-`Primitives / Color` / `Semantic / Color` naming sketched in §8 before
+`Primitives / Color` / `Semantic / Color` naming sketched in §9 before
 this was built.
 
 **Scopes:** left at `ALL_SCOPES` rather than narrowed per-property.
@@ -532,7 +571,7 @@ swatches across any of the 7 rows.
 
 **Follow-up:** The neutral scale is still a loose, unlabeled reference
 row rather than a `Base Swatch Row` instance; converting it is tracked
-in §8, step 1.
+in §9, step 1.
 
 ### 2026-08-17 — Primitive color values registered
 
@@ -544,7 +583,7 @@ Swatches` page in Figma via the MCP connection.
 **Why:** All six hue ramps are now built the same way — a `Base Swatch
 Row` component instance per hue, each row holding nine `Base Colour
 Swatch` instances with a labeled step and hex value — so the palette is
-internally consistent and ready to convert into Figma variables (§8).
+internally consistent and ready to convert into Figma variables (§9).
 
 ### 2026-08-15 — Token architecture: 3 layers (primitive/semantic/component)
 
@@ -569,6 +608,6 @@ matches what a portfolio reviewer would recognize as correct practice.
 
 **Alternatives considered:**
 - 2-layer (primitive + semantic only, no component layer) — simpler, used
-  by IBM Carbon; considered but left open pending §6.
+  by IBM Carbon; considered but left open pending §7.
 - 4+ layers (e.g. an added "system" tier for multi-brand support) —
   rejected as over-engineering for a single-brand solo project.
