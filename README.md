@@ -47,7 +47,9 @@ Notion, not this repo.
   component-role tiers), compiled to CSS via
   [Style Dictionary](https://styledictionary.com/) once implementation
   starts
-- **Implementation:** Angular (not yet started)
+- **Implementation:** Angular (not yet started). Hand-built styling on
+  the tokens; a headless library (Angular Aria or Angular Primitives,
+  not yet chosen) for complex-interaction components only
 
 `CLAUDE.md` currently only points to the docs below — its own
 commands/repo-layout section is filled in once implementation begins.

@@ -344,7 +344,14 @@ None blocking. The two typography re-checks in §5 are tracked there.
     collection split in §2) → [Style Dictionary](https://styledictionary.com/)
     compiling those into CSS custom properties, consumed by Angular
     components as `var(--...)` — never a hardcoded value. See the
-    2026-08-30 decision log entry.
+    2026-08-30 decision log entry. **Component approach:** all styling is
+    hand-built on the tokens; simple components (Button, Input, Card,
+    Badge, Alert) are built entirely by hand, while complex-interaction
+    components (Menu, Combobox, Tabs, Dialog, Tooltip) use a headless
+    library for keyboard/focus/ARIA behaviour. Library choice is
+    deferred to the first complex component — candidates: Angular Aria
+    (+ Angular CDK) or Angular Primitives. See the 2026-10-04 decision
+    log entry.
 11. Storybook or docs site.
 
 ---

@@ -15,6 +15,46 @@ originally logged.
 
 ---
 
+### 2026-10-04 — Components: hand-built styling, headless library for complex behaviour
+
+**Decided (direction only):** Split component implementation by what
+each component actually needs:
+
+- **Simple components** — Button, Input, Card, Badge, Alert — are built
+  entirely by hand. They're mostly styling and token application, which
+  is the core of what this project demonstrates.
+- **Complex-interaction components** — Menu, Combobox, Tabs, Dialog,
+  Tooltip — use a **headless** (unstyled) library for keyboard
+  navigation, focus management, and ARIA semantics, with all visual
+  styling still hand-built on the tokens.
+
+**Library choice deferred** until the first complex component is built
+(§8, step 10). Candidates:
+
+| Option | What it is | For | Against |
+|---|---|---|---|
+| **Angular Aria** (`@angular/aria`) + **Angular CDK** | First-party headless accessibility directives from the Angular team; CDK for overlay/positioning | Official, likely best long-term support and alignment with Angular releases | Newer; component coverage may be narrower — verify at decision time |
+| **Angular Primitives** ([angularprimitives.com](https://angularprimitives.com/)) | Community headless component library, signals-based | Broad component coverage | Community-maintained; long-term support less certain |
+| **Build by hand** | No library | Full control; demonstrates accessibility knowledge | Weeks of work per complex component; easy to get subtly wrong |
+
+Both libraries move fast; their coverage and stability should be
+re-checked when the choice is actually made, not taken from this table.
+
+**Why:** Headless libraries ship no styling, so every visual decision —
+the part a portfolio reviewer sees — stays with this project's tokens.
+Hand-rolling WAI-ARIA keyboard and focus behaviour for something like a
+combobox is costly and error-prone, and knowing when *not* to build is
+itself worth demonstrating. Deferring the pick costs nothing: nothing
+before the first complex component depends on it, and Button is
+hand-built either way.
+
+**Exploration option (per §1's principle):** build *one* complex
+component (e.g. Tabs) fully by hand and document the accessibility
+work, to show an understanding of what the libraries abstract. Optional;
+decide when components start.
+
+**Revisit when:** the first complex component's design starts.
+
 ### 2026-10-03 — Named "TTC-Inspired Design System"; explore over document
 
 **Decided:** The project is the **TTC-Inspired Design System** (was
