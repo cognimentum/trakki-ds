@@ -13,7 +13,8 @@ are live as Figma variables, currently being validated group-by-group
 in a `UI Test Frame` Figma page built using only semantic tokens
 (Surface and Border groups done; Action/Feedback/Overlay next). A
 first-draft typography scale, spacing and radius tokens exist as
-Figma variables and text styles, each with a specimen page. No application code exists yet —
+Figma variables and text styles, each with a specimen page. The first
+component, Button, is designed in Figma with a documentation page. No application code exists yet —
 implementation will be in Angular once the token foundation is in
 place.
 

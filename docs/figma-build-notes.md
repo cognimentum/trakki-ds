@@ -8,6 +8,22 @@ lives in [`project-spec.md`](project-spec.md).
 
 ---
 
+### 2026-10-04 — Button component set
+
+- Variants were built as 30 `COMPONENT`s then `figma.combineAsVariants`;
+  they stack at (0,0), so each is positioned manually on a 150×72 grid
+  and the set resized to fit.
+- The `Label` text property: `set.addComponentProperty('Label', 'TEXT',
+  'Button')` returns a key like `Label#936:0`; link each variant's text
+  with `text.componentPropertyReferences = { characters: key }`, and set
+  it on instances with `instance.setProperties({ [key]: '…' })`.
+- Focus state = an `OUTSIDE` stroke coloured `border/focus` with
+  `strokeWeight` bound to `Focus-Ring/Width`. Figma strokes can't be
+  offset from the edge, so there's no gap between button and ring.
+- The component set sits inside the documentation frame's `Variant
+  grid` (a plain frame, not auto-layout) so the row/column property
+  labels can be positioned around it.
+
 ### 2026-10-04 — Spacing & Radius tokens and specimen page
 
 - `createVariableAlias(primitive)` as the value makes a `Sizing` token

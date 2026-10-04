@@ -62,7 +62,7 @@ doesn't turn into speculative tokens.
   heading family. No TTC logo — this isn't an official TTC product.
 - `::Foundations::` — `Colour` (swatches, §3), `Typography` (type
   specimen, §5), `Spacing & Radius` (specimen, §6)
-- `::Components::` — empty until component design starts (§9, step 9)
+- `::Components::` — `Button` (component set + documentation page, §9 step 9)
 - `::Playground::` — `UI Test Frame` (semantic-token test frame, §9
   step 6), plus two working pages, `Single page` and `Colours
   Scratchpad`, that aren't part of the documented system
@@ -87,8 +87,10 @@ major production design systems (Material Design 3, Adobe Spectrum,
 Salesforce Lightning), just under different layer names — see the
 2026-08-15 decision log entry for the comparison.
 
-**Status of the component token layer:** deferred, documented
-conceptually only — see the 2026-08-30 decision log entry.
+**Status of the component token layer:** started 2026-10-04 with the
+Button — `button/danger/*` colour tokens in `Tokens`, and `Button/*`
+padding/gap tokens in `Sizing`. Still added only when a real component
+needs them. See the 2026-10-04 Button decision log entry.
 
 **Figma collection structure:** three collections, split by mode-need
 rather than by category — `Primitives` (single mode, every raw value),
@@ -227,8 +229,9 @@ unedited placeholder, not a designed theme. Designing it is §9, step 7.
 | `action/primary` | `red-500` | Primary buttons/links. Confirmed against TTC's official brand red (Pantone 485 C / `#DA251D`) — see 2026-08-30 decision log entry |
 | `action/primary-hover` | `red-600` | |
 | `action/primary-active` | `red-700` | |
-| `action/secondary` | `neutral-200` | Secondary button fill |
-| `action/secondary-hover` | `neutral-300` | |
+| `action/secondary` | `neutral-200` | Secondary button fill. ⚠️ Figma currently has `neutral-100` — unresolved, see 2026-10-04 Button entry |
+| `action/secondary-hover` | `neutral-300` | ⚠️ Figma currently has `neutral-200` |
+| `action/secondary-active` | `neutral-300` | Added 2026-10-04 for the Button; one step past Figma's current hover value |
 | `action/disabled` | `neutral-300` | |
 
 **No `action/danger` token.** A future destructive button (Delete,
@@ -426,7 +429,11 @@ None blocking. The two typography re-checks in §5 are tracked there.
    scale v1 as Figma variables + 21 fully-bound text styles (§5).
    Spacing and radius: primitives plus Gap/Inset/Radius role tokens in
    the new `Sizing` collection (§6). Both have specimen pages.
-9. Component design in Figma.
+9. **In progress** — component design in Figma. Button done
+   2026-10-04: 30 variants (Variant × Size × State) fully bound to
+   tokens, on a documentation page that is the template for every
+   future component (header with track edge and status badges →
+   Variants & states → Ready-made examples → Usage → Specs).
 10. Implementation in Angular. Token pipeline: Figma Variables → a
     `tokens/.figma-raw.json` pull → a sync script transforming it into
     `tokens/*.json` (mirroring the `Primitives`/`Tokens`/`Sizing`

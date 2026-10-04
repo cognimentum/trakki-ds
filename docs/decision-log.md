@@ -15,6 +15,56 @@ originally logged.
 
 ---
 
+### 2026-10-04 — Button v1 and the component page template
+
+**Decided:**
+- **Button** component set: `Variant` (Primary, Secondary, Danger) ×
+  `Size` (Default 40px, Small 28px) × `State` (Default, Hover, Active,
+  Focus, Disabled) = 30 variants, plus a `Label` text property. Every
+  fill, text colour, padding, gap, radius and focus-ring width is bound
+  to a token. No icons yet (no icon set).
+- **New tokens:** `action/secondary-active`; component tokens
+  `button/danger/background` (→ `feedback/error`, as decided
+  2026-08-30) with `-hover` / `-active`; `Sizing` tokens
+  `Button/Padding-X|Y/{Default,Small}`, `Button/Gap`,
+  `Focus-Ring/Width`; primitives `Border-Width/{1,2}`.
+- **Component page template**, combining three references: a dark
+  header with a coloured **track-and-station edge** (the project's
+  signature shape, as Helsinki uses its wave) and **status badges**
+  (`Draft`, `Figma ✓`, `Angular — not started`) that track the
+  design-to-code story; then **Variants & states** with code-style
+  property labels (Atlassian); **Ready-made examples** to copy
+  (Atlassian); **Usage** do/don't cards (Helsinki); **Specs** mapping
+  each part to its token.
+
+**Why:**
+- 30 variants is the practical ceiling for one component set; a
+  Tertiary/ghost variant and icons were left out until there are
+  tokens and an icon set for them (§2's recurring test).
+- The status badges make every component page show where it stands in
+  the Figma → Angular pipeline — the portfolio's core story.
+- The Specs table shows tokens flowing into a component, which is the
+  most direct evidence of the token architecture working.
+
+**Known issues found while building (to resolve in the evaluation):**
+- **Danger ≈ Primary.** `red-600` vs `red-500` is barely
+  distinguishable side by side; the 2026-08-30 assumption that a
+  one-step-darker red "reads distinctly" doesn't hold visually.
+- **Secondary Active = Disabled.** `action/secondary-active` and
+  `action/disabled` are both `neutral-300`.
+- **Disabled is low-contrast and heavy:** `text/disabled`
+  (`neutral-400`) on `action/disabled` (`neutral-300`), and it reads
+  darker than enabled Secondary.
+- **Secondary on `surface/subtle`** (`neutral-100` on `neutral-75`)
+  nearly disappears.
+- **Figma ≠ spec on `action/secondary`** (`neutral-100`/`200` in
+  Figma vs `neutral-200`/`300` in §4) — not changed, needs a decision.
+- **Danger hover/active alias primitives directly** (`red-700`/`800`):
+  a small break in component → semantic layering, since there's no
+  semantic error-hover token.
+- **Focus ring has no offset gap** — a Figma stroke can't sit away
+  from the edge; to revisit in code (§10's code-first category).
+
 ### 2026-10-04 — Spacing and radius tokens: gap/inset naming, radius by family
 
 **Decided:** Spacing and radius primitives in `Primitives`; role
