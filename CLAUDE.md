@@ -26,6 +26,14 @@ points to.
 (fileKey `ZxE90SVOH7BjWXhYCtJLG7`) — needed for every `use_figma` /
 `get_variable_defs` / `get_metadata` call against this project.
 
+## Notion
+
+Research and inspiration live in Notion, readable through the Notion
+MCP connection: [Transit](https://app.notion.com/p/2b2ad8c9fe9f80ab89daff35ee054f8f)
+(project page) and its
+[🔖 Reference Links](https://app.notion.com/p/3b3ad8c9fe9f804cac0ac738eb47939f)
+database. Check it when looking for inspiration or prior research.
+
 ## Commands
 
 None yet — no application code exists. This section gets filled in

@@ -8,6 +8,27 @@ lives in [`project-spec.md`](project-spec.md).
 
 ---
 
+### 2026-10-04 — Text styles, cover, and page dividers
+
+- **Text styles accept variable bindings for `fontFamily`, `fontSize`,
+  `lineHeight` and `fontWeight`** via `style.setBoundVariable(field,
+  variable)` — all four verified on every style. (Some Plugin API
+  guidance claims size/weight/line height aren't bindable; that's wrong
+  for text styles in this file.) Binding `fontWeight` to a FLOAT
+  variable works with Radio Canada because it's a variable font.
+- Applying a style to existing text: `await
+  text.setTextStyleIdAsync(styleId)`, after loading the style's fonts.
+  Fills aren't part of a text style, so the semantic colour bindings on
+  each text node survive.
+- The cover's "Design System" title uses `Heading/XXL` with a local
+  size override (128/136) — a deliberate one-off for the cover, so it
+  isn't bound to a size variable.
+- `figma.setFileThumbnailNodeAsync` isn't supported through the MCP
+  `use_figma` tool. To use the cover as the file thumbnail, set it by
+  hand: right-click the `Cover` frame → *Set as thumbnail*.
+- Divider pages (`::Foundations::` etc.) are ordinary empty pages;
+  ordering is done with `figma.root.insertChild(index, page)`.
+
 ### 2026-08-30 — Extending `Base Swatch Row` for `neutral-50` / `75`
 
 Context: [decision log, 2026-08-30 — Added `neutral-50` and `neutral-75`

@@ -10,7 +10,12 @@ notes (Plugin API gotchas, layout fixes) live in
 decision log entry" references below point into `decision-log.md`.
 
 Research links, inspiration, and general project-management notes stay in
-Notion — this doc covers architecture and design decisions only.
+Notion — this doc covers architecture and design decisions only. Notion:
+[**Transit**](https://app.notion.com/p/2b2ad8c9fe9f80ab89daff35ee054f8f)
+(project page), including the
+[**🔖 Reference Links**](https://app.notion.com/p/3b3ad8c9fe9f804cac0ac738eb47939f)
+database of design systems, Figma libraries and articles used as
+inspiration. These are private to the owner's Notion workspace.
 
 **`README.md` (repo root) is a derived summary of this doc's current
 state** — whenever a change here moves a roadmap step to done, changes
@@ -49,11 +54,20 @@ revisited: pick a path, try it, change it if it doesn't hold up. §2's
 recurring test still applies to token *structure*, so exploration
 doesn't turn into speculative tokens.
 
-**Figma pages:** `Colour` (swatches, §3), `Typography` (type specimen,
-§5), `UI Test Frame` (semantic-token test frame, §8 step 6), `Base`
-(base components such as `Header` and `Base Swatch Row`), plus two
-working pages, `Single page` and `Colours Scratchpad`, that aren't part
-of the documented system.
+**Figma pages,** in order, with `::Name::` pages as section dividers
+(empty pages used only as labels in the page list):
+
+- `Cover` — 1920×1080 file cover: dark `surface/inverse` background,
+  six subway-line tracks (one per hue, `{hue}-500`), title in the
+  heading family. No TTC logo — this isn't an official TTC product.
+- `::Foundations::` — `Colour` (swatches, §3), `Typography` (type
+  specimen, §5)
+- `::Components::` — empty until component design starts (§8, step 9)
+- `::Playground::` — `UI Test Frame` (semantic-token test frame, §8
+  step 6), plus two working pages, `Single page` and `Colours
+  Scratchpad`, that aren't part of the documented system
+- `::Base::` — `Base` (documentation building blocks such as `Header`
+  and `Base Swatch Row`)
 
 ---
 
@@ -247,18 +261,17 @@ component, per §2's recurring test.
 
 ## 5. Typography (current)
 
-Draft scale, v1 — laid out on the Figma `Typography` page as a
-specimen (font previews, body sizes × weights, heading sizes). Not yet
-tokenized: there are no Figma text styles or typography variables
-beyond `Typography/default` yet (§8, step 8). See the 2026-10-03
-decision log entry.
+Scale v1 — tokenized in Figma as of 2026-10-04 and laid out on the
+`Typography` page as a specimen (font previews, body sizes × weights,
+heading sizes) that uses its own text styles. See the 2026-10-03 and
+2026-10-04 decision log entries.
 
 **Families**
 
 | Family | Role | Figma |
 |---|---|---|
-| Radio Canada Big | Headings | Not tokenized yet — set directly on text nodes |
-| Radio Canada | Body, labels, UI text | `Typography/default` (`Primitives`), bound via `fontFamily` |
+| Radio Canada Big | Headings | `Typography/Font-Family/Heading` |
+| Radio Canada | Body, labels, UI text | `Typography/Font-Family/Body` (renamed from `Typography/default`) |
 
 **Weights:** Regular 400, SemiBold 600, Bold 700. Headings use Bold;
 body is shown in all three.
@@ -276,6 +289,34 @@ body is shown in all three.
 | Body M | Radio Canada | 16 / 24 |
 | Body S | Radio Canada | 14 / 20 |
 | Body XS | Radio Canada | 12 / 16 |
+
+**Figma variables** (`Primitives` collection, single mode), named by
+raw value rather than t-shirt size because headings and body share one
+numeric scale:
+
+- `Typography/Font-Family/{Body,Heading}` — scope `FONT_FAMILY`
+- `Typography/Font-Size/{12,14,16,18,20,24,32,48,64}` — scope `FONT_SIZE`
+- `Typography/Line-Height/{16,20,24,28,32,40,56,72}` — scope `LINE_HEIGHT`
+- `Typography/Font-Weight/{Regular,SemiBold,Bold}` (400/600/700) —
+  scope `FONT_WEIGHT`
+
+Unlike the colour primitives (`ALL_SCOPES`, §3), these are scoped
+narrowly: a number variable left at `ALL_SCOPES` would show up in every
+numeric picker (radius, gap, width…).
+
+**Figma text styles** — 21, every one with family, size, line height
+and weight all bound to the variables above (no typed-in values):
+
+- `Heading/{XXL,XL,L,M,S}`
+- `Body/{L,M,S,XS}/{Regular,SemiBold,Bold}` — size first, then weight
+- `Documentation/{Section Title,Label,Caption,Caption Strong}` — for
+  documentation pages only (specimen labels, etc.), deliberately kept
+  out of the product type scale
+
+No role tokens (e.g. `Button/Font-Size`) yet — they wait for the
+component that needs them, per §2's recurring test. A future
+responsive (Mobile) variant would need role tokens in a multi-mode
+collection, since `Primitives` is single-mode.
 
 **Flagged for re-check once real components exist** (not blocking):
 Body XS may only suit captions/labels, not paragraphs; Heading M and S
@@ -333,10 +374,11 @@ None blocking. The two typography re-checks in §5 are tracked there.
 7. Add Dark mode by remapping semantic tokens to different primitives.
    (A placeholder `Dark` mode already exists in Figma, identical to
    `Light` — see §4.)
-8. **In progress** — typography and spacing tokens. Typography scale
-   v1 drafted and laid out on the Figma `Typography` page, 2026-10-03
-   (§5); turning it into text styles/variables is next. Spacing/radius
-   tokens go in a new `Sizing` collection (§2), not into `Tokens`.
+8. **In progress** — typography and spacing tokens. Typography done
+   2026-10-04: scale v1 as Figma variables + 21 fully-bound text
+   styles, applied to the `Typography` specimen page (§5). Spacing/
+   radius tokens are next — they go in a new `Sizing` collection (§2),
+   not into `Tokens`.
 9. Component design in Figma.
 10. Implementation in Angular. Token pipeline: Figma Variables → a
     `tokens/.figma-raw.json` pull → a sync script transforming it into
@@ -350,7 +392,7 @@ None blocking. The two typography re-checks in §5 are tracked there.
     components (Menu, Combobox, Tabs, Dialog, Tooltip) use a headless
     library for keyboard/focus/ARIA behaviour. Library choice is
     deferred to the first complex component — candidates: Angular Aria
-    (+ Angular CDK) or Angular Primitives. See the 2026-10-04 decision
+    (+ Angular CDK), Angular Primitives, or Spartan NG. See the 2026-10-04 decision
     log entry.
 11. Storybook or docs site.
 

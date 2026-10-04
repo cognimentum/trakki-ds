@@ -15,6 +15,63 @@ originally logged.
 
 ---
 
+### 2026-10-04 — Spartan NG added as a headless-library candidate
+
+**Decided:** [Spartan NG](https://spartan.ng/) joins Angular Aria (+ CDK)
+and Angular Primitives as a candidate for complex-interaction
+components (see the earlier 2026-10-04 component-approach entry, which
+stays as written). The choice is still deferred to the first complex
+component.
+
+| Option | What it is | For | Against |
+|---|---|---|---|
+| **Spartan NG** | Community Angular UI primitives — "install the behavior, copy the styles"; signals-based, SSR- and zoneless-ready, MIT | Headless behaviour plus optional copy-in styled layer, a shadcn-style workflow that fits hand-built styling; active community | Community-maintained; dependencies and stability (e.g. whether it builds on Angular CDK, pre-/post-1.0) to verify at decision time |
+
+**Why:** Found in the project's reference-links list. It fits the same
+"borrow behaviour, own the styling" direction, and its copy-the-styles
+model is a distinct third approach worth comparing, not just another
+headless package.
+
+### 2026-10-04 — Typography tokenized: primitives + fully-bound text styles; cover and page dividers
+
+**Decided:**
+- Typography values are **primitive variables in `Primitives`**
+  (font family, size, line height, weight), and **text styles** are the
+  semantic layer on top — 17 product styles (`Heading/*`,
+  `Body/{size}/{weight}`) plus 4 `Documentation/*` styles. Every style
+  binds all four properties to variables. Details in `project-spec.md` §5.
+- `Typography/default` renamed `Typography/Font-Family/Body`; new
+  `Typography/Font-Family/Heading` for Radio Canada Big.
+- The Figma file gets a `Cover` page and `::Foundations::`,
+  `::Components::`, `::Playground::`, `::Base::` divider pages.
+
+**Why:**
+- *Primitives, not a new collection.* An earlier idea was a separate
+  `Typography` collection so a Mobile mode could be added later. Putting
+  raw values in `Primitives` fits the existing three-layer architecture
+  (§2) better; a responsive variant, if it ever happens, belongs in
+  role tokens in a multi-mode collection, created when needed.
+- *Fully bound styles.* A style that types in its size instead of
+  binding it silently drifts from the variables — and from the code
+  pipeline (§8, step 10), which exports variables, not styles.
+- *Numeric primitive names* (`Font-Size/16`), because headings and body
+  share one scale and a t-shirt name like `M` would be ambiguous.
+- *Size-first style names* (`Body/M/SemiBold`), so a size's three
+  weights group together in Figma's style picker — matching how the
+  specimen page is laid out.
+- *Separate `Documentation/` styles* keep documentation-page chrome out
+  of the product scale, so the scale only contains what products use.
+- *No role tokens yet* (`Button/Font-Size` etc.) — per §2's recurring
+  test, they wait for the component.
+- *Cover and dividers:* the file now reads as a navigable, presentable
+  system — a portfolio reviewer opening it lands on a cover, then a
+  clear Foundations → Components structure. The cover uses a
+  subway-line motif built from the six hue primitives rather than any
+  TTC logo, since this is TTC-inspired, not an official product.
+
+**Revisit when:** Button design starts (role tokens), or if responsive
+type is explored.
+
 ### 2026-10-04 — Components: hand-built styling, headless library for complex behaviour
 
 **Decided (direction only):** Split component implementation by what

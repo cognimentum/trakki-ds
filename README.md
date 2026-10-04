@@ -12,8 +12,8 @@ Pre-implementation. Primitive and semantic (Light mode) color tokens
 are live as Figma variables, currently being validated group-by-group
 in a `UI Test Frame` Figma page built using only semantic tokens
 (Surface and Border groups done; Action/Feedback/Overlay next). A
-first-draft typography scale is laid out on the Figma `Typography`
-page, not yet tokenized. No application code exists yet —
+first-draft typography scale exists as Figma variables and text
+styles; spacing/radius tokens are next. No application code exists yet —
 implementation will be in Angular once the token foundation is in
 place.
 
@@ -39,7 +39,11 @@ architecture choice was made.
 - **Figma file:** https://www.figma.com/design/ZxE90SVOH7BjWXhYCtJLG7/TTCDS?node-id=428-20&t=CeC3q7VdPBR7jLkV-1
 
 Research links, inspiration, and project-management notes live in
-Notion, not this repo.
+Notion, not this repo: [**Transit**](https://app.notion.com/p/2b2ad8c9fe9f80ab89daff35ee054f8f)
+(project page), including the
+[**🔖 Reference Links**](https://app.notion.com/p/3b3ad8c9fe9f804cac0ac738eb47939f)
+database of design systems, Figma libraries and articles used as
+inspiration. These are private to the owner's Notion workspace.
 
 ## Stack
 
@@ -48,8 +52,8 @@ Notion, not this repo.
   [Style Dictionary](https://styledictionary.com/) once implementation
   starts
 - **Implementation:** Angular (not yet started). Hand-built styling on
-  the tokens; a headless library (Angular Aria or Angular Primitives,
-  not yet chosen) for complex-interaction components only
+  the tokens; a headless library (Angular Aria, Angular Primitives or
+  Spartan NG, not yet chosen) for complex-interaction components only
 
 `CLAUDE.md` currently only points to the docs below — its own
 commands/repo-layout section is filled in once implementation begins.
