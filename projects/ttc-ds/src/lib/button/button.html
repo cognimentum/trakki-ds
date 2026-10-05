@@ -1,0 +1,8 @@
+<button
+  class="ttc-button"
+  [class]="['ttc-button--' + variant(), 'ttc-button--' + size()]"
+  [type]="type()"
+  [disabled]="disabled()"
+>
+  <ng-content></ng-content>
+</button>

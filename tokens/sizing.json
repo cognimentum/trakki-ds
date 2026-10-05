@@ -1,0 +1,268 @@
+{
+  "button": {
+    "gap": {
+      "$value": "{gap.s}",
+      "$type": "dimension",
+      "$description": "Space between icon and label.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-button-gap"
+          }
+        }
+      }
+    },
+    "padding-x": {
+      "default": {
+        "$value": "{inset.m}",
+        "$type": "dimension",
+        "$description": "Horizontal padding, default-size button.",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-button-padding-x-default"
+            }
+          }
+        }
+      },
+      "small": {
+        "$value": "{spacing.12}",
+        "$type": "dimension",
+        "$description": "Horizontal padding, small button.",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-button-padding-x-small"
+            }
+          }
+        }
+      }
+    },
+    "padding-y": {
+      "default": {
+        "$value": "{spacing.8}",
+        "$type": "dimension",
+        "$description": "Vertical padding, default-size button (40px tall with Body M).",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-button-padding-y-default"
+            }
+          }
+        }
+      },
+      "small": {
+        "$value": "{spacing.4}",
+        "$type": "dimension",
+        "$description": "Vertical padding, small button (28px tall with Body S).",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-button-padding-y-small"
+            }
+          }
+        }
+      }
+    }
+  },
+  "focus-ring": {
+    "gap": {
+      "$value": "{spacing.2}",
+      "$type": "dimension",
+      "$description": "Inner spread of the focus ring: the gap between control and ring, filled with surface/default.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-focus-ring-gap"
+          }
+        }
+      }
+    },
+    "width": {
+      "$value": "{spacing.4}",
+      "$type": "dimension",
+      "$description": "Outer spread of the focus ring shadow (gap + ring). 4 = 2px gap + 2px ring.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-focus-ring-width"
+          }
+        }
+      }
+    }
+  },
+  "gap": {
+    "2xl": {
+      "$value": "{spacing.48}",
+      "$type": "dimension",
+      "$description": "Space between items in a container. Between major page sections.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-space-gap-2xl"
+          }
+        }
+      }
+    },
+    "l": {
+      "$value": "{spacing.24}",
+      "$type": "dimension",
+      "$description": "Space between items in a container. Groups within a section.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-space-gap-l"
+          }
+        }
+      }
+    },
+    "m": {
+      "$value": "{spacing.16}",
+      "$type": "dimension",
+      "$description": "Space between items in a container. Stacked related items, e.g. form fields.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-space-gap-m"
+          }
+        }
+      }
+    },
+    "s": {
+      "$value": "{spacing.8}",
+      "$type": "dimension",
+      "$description": "Space between items in a container. Related items in a row, e.g. buttons in a group.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-space-gap-s"
+          }
+        }
+      }
+    },
+    "xl": {
+      "$value": "{spacing.32}",
+      "$type": "dimension",
+      "$description": "Space between items in a container. Between sections in a card or panel.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-space-gap-xl"
+          }
+        }
+      }
+    },
+    "xs": {
+      "$value": "{spacing.4}",
+      "$type": "dimension",
+      "$description": "Space between items in a container. Tight groups: icon + label.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-space-gap-xs"
+          }
+        }
+      }
+    }
+  },
+  "inset": {
+    "l": {
+      "$value": "{spacing.24}",
+      "$type": "dimension",
+      "$description": "Space inside a container (padding). Roomy containers: dialogs, panels.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-space-inset-l"
+          }
+        }
+      }
+    },
+    "m": {
+      "$value": "{spacing.16}",
+      "$type": "dimension",
+      "$description": "Space inside a container (padding). Default: inputs, cards.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-space-inset-m"
+          }
+        }
+      }
+    },
+    "s": {
+      "$value": "{spacing.8}",
+      "$type": "dimension",
+      "$description": "Space inside a container (padding). Small controls.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-space-inset-s"
+          }
+        }
+      }
+    },
+    "xl": {
+      "$value": "{spacing.32}",
+      "$type": "dimension",
+      "$description": "Space inside a container (padding). Page-level containers.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-space-inset-xl"
+          }
+        }
+      }
+    },
+    "xs": {
+      "$value": "{spacing.4}",
+      "$type": "dimension",
+      "$description": "Space inside a container (padding). Compact chips, tags.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-space-inset-xs"
+          }
+        }
+      }
+    }
+  },
+  "radius": {
+    "container": {
+      "$value": "{radius.8}",
+      "$type": "dimension",
+      "$description": "Surfaces family: cards, tiles, popovers, dialogs.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-radius-container"
+          }
+        }
+      }
+    },
+    "control": {
+      "$value": "{radius.4}",
+      "$type": "dimension",
+      "$description": "Form controls family: buttons, inputs, selects, checkboxes. Change once to reshape every control.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-radius-control"
+          }
+        }
+      }
+    },
+    "pill": {
+      "$value": "{radius.full}",
+      "$type": "dimension",
+      "$description": "Fully rounded: badges, tags, line bullets.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-radius-pill"
+          }
+        }
+      }
+    }
+  }
+}

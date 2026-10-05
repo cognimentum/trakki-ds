@@ -427,6 +427,24 @@ None blocking. The two typography re-checks in §5 are tracked there.
   artifact of one specific calculation. See the 2026-08-30 decision log
   entry.
 
+
+**Writing** (README, docs, Storybook descriptions; to grow into a UI
+content foundation later):
+
+1. **Lead with what and why, then how.** Assume the reader is new to
+   the project.
+2. **Plain words.** Explain jargon the first time it appears, or link
+   to an explanation.
+3. **Scannable.** Short paragraphs, lists and tables, one idea per
+   bullet.
+4. **Friendly and direct.** The README speaks as the author ("I"); how-to
+   guides speak to the reader ("you"). Reference docs (this spec, the
+   decision log) stay neutral.
+5. **Honest about status.** Say what's done and what isn't; no hype.
+6. **Canadian spelling in prose** ("colour", "organised"), **US spelling
+   in code and CSS** (`color`), matching the TTC theme and the code
+   naming rule above.
+
 ---
 
 ## 9. Roadmap / Next Steps
@@ -468,7 +486,11 @@ None blocking. The two typography re-checks in §5 are tracked there.
    future component (`Component Header` — a reusable component on the
    `Base` page with a vertical route track and status badges →
    Variants & states → Ready-made examples → Usage → Specs).
-10. Implementation in Angular. Token pipeline: Figma Variables → a
+10. **In progress** — implementation in Angular. **First slice done
+    2026-10-04:** the token pipeline below runs end to end, and Button
+    is implemented (`projects/ttc-ds`), unit-tested and in Storybook,
+    matching the Figma component 1:1. Step-by-step guide:
+    [`token-pipeline.md`](token-pipeline.md). Token pipeline: Figma Variables → a
     `tokens/.figma-raw.json` pull → a sync script transforming it into
     `tokens/*.json` (mirroring the `Primitives`/`Tokens`/`Sizing`
     collection split in §2) → [Style Dictionary](https://styledictionary.com/)
@@ -482,7 +504,8 @@ None blocking. The two typography re-checks in §5 are tracked there.
     deferred to the first complex component — candidates: Angular Aria
     (+ Angular CDK), Angular Primitives, or Spartan NG. See the 2026-10-04 decision
     log entry.
-11. Storybook or docs site.
+11. Storybook or docs site — Storybook exists (Button); a fuller docs
+    site is still to come.
 
 ---
 

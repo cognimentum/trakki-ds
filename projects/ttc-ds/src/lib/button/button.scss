@@ -1,0 +1,98 @@
+// Only *consumes* the token CSS custom properties (--ttc-*). The token
+// stylesheet (tokens/variables.css) is loaded once globally by the host —
+// Storybook's preview, or a consuming app's root styles — never here.
+// Every value maps to the same token the Figma Button binds; see the Specs
+// table on the Figma Button page.
+
+:host {
+  display: inline-block;
+}
+
+.ttc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ttc-button-gap);
+  // Figma draws the Secondary outline as an *inside* stroke, which doesn't
+  // change the button's size. Every variant gets a 1px border here (transparent
+  // unless outlined) and the padding gives that pixel back, so all variants
+  // match Figma's 40px / 28px heights exactly.
+  border: var(--ttc-border-width-1) solid transparent;
+  padding: calc(var(--ttc-button-padding-y-default) - var(--ttc-border-width-1))
+    calc(var(--ttc-button-padding-x-default) - var(--ttc-border-width-1));
+  border-radius: var(--ttc-radius-control);
+  // Body/M/SemiBold text style. Text styles aren't tokens in code yet, so
+  // the style's own primitives are used directly.
+  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  font-size: var(--ttc-font-size-16);
+  line-height: var(--ttc-line-height-24);
+  font-weight: var(--ttc-font-weight-semibold);
+  cursor: pointer;
+  transition:
+    background-color 0.1s ease,
+    border-color 0.1s ease;
+
+  // Keyboard focus only — a refinement over Figma, which can't tell a mouse
+  // click from a Tab. Same two-layer ring as the Figma Focus variant: a
+  // surface-coloured gap, then the focus colour.
+  &:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 var(--ttc-focus-ring-gap) var(--ttc-color-surface-default),
+      0 0 0 var(--ttc-focus-ring-width) var(--ttc-color-border-focus);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    background: var(--ttc-color-action-disabled);
+    color: var(--ttc-color-text-disabled);
+  }
+}
+
+.ttc-button--small {
+  padding: calc(var(--ttc-button-padding-y-small) - var(--ttc-border-width-1))
+    calc(var(--ttc-button-padding-x-small) - var(--ttc-border-width-1));
+  // Body/S/SemiBold
+  font-size: var(--ttc-font-size-14);
+  line-height: var(--ttc-line-height-20);
+}
+
+.ttc-button--primary {
+  background: var(--ttc-color-action-primary);
+  color: var(--ttc-color-text-on-color);
+
+  &:hover:not(:disabled) {
+    background: var(--ttc-color-action-primary-hover);
+  }
+  &:active:not(:disabled) {
+    background: var(--ttc-color-action-primary-active);
+  }
+}
+
+.ttc-button--secondary {
+  background: var(--ttc-color-action-secondary);
+  color: var(--ttc-color-text-primary);
+  border-color: var(--ttc-button-secondary-border-color);
+
+  &:hover:not(:disabled) {
+    background: var(--ttc-color-action-secondary-hover);
+  }
+  &:active:not(:disabled) {
+    background: var(--ttc-color-action-secondary-active);
+  }
+  &:disabled {
+    border-color: var(--ttc-color-border-default);
+  }
+}
+
+.ttc-button--danger {
+  background: var(--ttc-color-action-danger);
+  color: var(--ttc-color-text-on-color);
+
+  &:hover:not(:disabled) {
+    background: var(--ttc-color-action-danger-hover);
+  }
+  &:active:not(:disabled) {
+    background: var(--ttc-color-action-danger-active);
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm"
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "ttc-ds": {
+      "projectType": "library",
+      "root": "projects/ttc-ds",
+      "sourceRoot": "projects/ttc-ds/src",
+      "prefix": "ttc",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/ttc-ds/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/ttc-ds/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/ttc-ds/tsconfig.spec.json"
+          }
+        },
+        "storybook": {
+          "builder": "@storybook/angular-vite:start-storybook",
+          "options": {
+            "configDir": "projects/ttc-ds/.storybook",
+            "browserTarget": "ttc-ds:build",
+            "port": 6006
+          }
+        },
+        "build-storybook": {
+          "builder": "@storybook/angular-vite:build-storybook",
+          "options": {
+            "configDir": "projects/ttc-ds/.storybook",
+            "browserTarget": "ttc-ds:build",
+            "outputDir": "storybook-static"
+          }
+        }
+      }
+    }
+  }
+}

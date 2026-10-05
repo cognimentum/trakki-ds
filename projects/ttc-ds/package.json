@@ -1,0 +1,22 @@
+{
+  "name": "ttc-ds",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/common": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@fontsource/radio-canada": "^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@fontsource/radio-canada": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false,
+  "exports": {
+    "./styles/variables.css": "./styles/variables.css",
+    "./styles/theme-dark.css": "./styles/theme-dark.css"
+  }
+}

@@ -1,0 +1,170 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root {
+  --ttc-border-width-1: 1px;
+  --ttc-border-width-2: 2px;
+  --ttc-color-black: #000000;
+  --ttc-color-blue-100: #b8d3ff;
+  --ttc-color-blue-200: #8bbbfa;
+  --ttc-color-blue-300: #63a5f3;
+  --ttc-color-blue-400: #3e91e8;
+  --ttc-color-blue-500: #1d7fda;
+  --ttc-color-blue-600: #1977c3;
+  --ttc-color-blue-700: #146dac;
+  --ttc-color-blue-800: #116295;
+  --ttc-color-blue-900: #0d567d;
+  --ttc-color-green-100: #c7e1b5;
+  --ttc-color-green-200: #91cd7f;
+  --ttc-color-green-300: #60b960;
+  --ttc-color-green-400: #3bb154;
+  --ttc-color-green-500: #00923f;
+  --ttc-color-green-600: #007e2d;
+  --ttc-color-green-700: #00691d;
+  --ttc-color-green-800: #005210;
+  --ttc-color-green-900: #003b07;
+  --ttc-color-neutral-50: #f2f3f4;
+  --ttc-color-neutral-75: #e5e6e8;
+  --ttc-color-neutral-100: #d8dadd;
+  --ttc-color-neutral-200: #b1b5ba;
+  --ttc-color-neutral-300: #8a9097;
+  --ttc-color-neutral-400: #646b74;
+  --ttc-color-neutral-500: #3e4750;
+  --ttc-color-neutral-600: #31363f;
+  --ttc-color-neutral-700: #23262e;
+  --ttc-color-neutral-800: #16171d;
+  --ttc-color-neutral-900: #09090b;
+  --ttc-color-orange-100: #ffe4be;
+  --ttc-color-orange-200: #ffd098;
+  --ttc-color-orange-300: #fdb975;
+  --ttc-color-orange-400: #f6a155;
+  --ttc-color-orange-500: #eb8738;
+  --ttc-color-orange-600: #d27331;
+  --ttc-color-orange-700: #b9602a;
+  --ttc-color-orange-800: #a04e23;
+  --ttc-color-orange-900: #873d1c;
+  --ttc-color-purple-100: #ecb8d0;
+  --ttc-color-purple-200: #dd8db4;
+  --ttc-color-purple-300: #cc649a;
+  --ttc-color-purple-400: #b83e80;
+  --ttc-color-purple-500: #a21a68;
+  --ttc-color-purple-600: #911661;
+  --ttc-color-purple-700: #801359;
+  --ttc-color-purple-800: #6f0f50;
+  --ttc-color-purple-900: #5d0c45;
+  --ttc-color-red-100: #ffaea8;
+  --ttc-color-red-200: #fc897e;
+  --ttc-color-red-300: #f4665a;
+  --ttc-color-red-400: #e9443a;
+  --ttc-color-red-500: #da251d;
+  --ttc-color-red-600: #c51414;
+  --ttc-color-red-700: #ad0c14;
+  --ttc-color-red-800: #950613;
+  --ttc-color-red-900: #7a0112;
+  --ttc-color-white: #ffffff;
+  --ttc-color-yellow-100: #fff38b;
+  --ttc-color-yellow-200: #ffe964;
+  --ttc-color-yellow-300: #ffdb2d;
+  --ttc-color-yellow-400: #fed11c;
+  --ttc-color-yellow-500: #f8c300;
+  --ttc-color-yellow-600: #d7a300;
+  --ttc-color-yellow-700: #af8000;
+  --ttc-color-yellow-800: #875c00;
+  --ttc-color-yellow-900: #5e3a00;
+  --ttc-radius-0: 0px;
+  --ttc-radius-2: 2px;
+  --ttc-radius-4: 4px;
+  --ttc-radius-8: 8px;
+  --ttc-radius-12: 12px;
+  --ttc-radius-16: 16px;
+  --ttc-radius-full: 9999px;
+  --ttc-space-0: 0px;
+  --ttc-space-2: 2px;
+  --ttc-space-4: 4px;
+  --ttc-space-8: 8px;
+  --ttc-space-12: 12px;
+  --ttc-space-16: 16px;
+  --ttc-space-20: 20px;
+  --ttc-space-24: 24px;
+  --ttc-space-32: 32px;
+  --ttc-space-40: 40px;
+  --ttc-space-48: 48px;
+  --ttc-space-64: 64px;
+  --ttc-space-80: 80px;
+  --ttc-font-family-body: 'Radio Canada';
+  --ttc-font-family-heading: 'Radio Canada Big';
+  --ttc-font-size-12: 12px;
+  --ttc-font-size-14: 14px;
+  --ttc-font-size-16: 16px;
+  --ttc-font-size-18: 18px;
+  --ttc-font-size-20: 20px;
+  --ttc-font-size-24: 24px;
+  --ttc-font-size-32: 32px;
+  --ttc-font-size-48: 48px;
+  --ttc-font-size-64: 64px;
+  --ttc-font-weight-bold: 700;
+  --ttc-font-weight-regular: 400;
+  --ttc-font-weight-semibold: 600;
+  --ttc-line-height-16: 16px;
+  --ttc-line-height-20: 20px;
+  --ttc-line-height-24: 24px;
+  --ttc-line-height-28: 28px;
+  --ttc-line-height-32: 32px;
+  --ttc-line-height-40: 40px;
+  --ttc-line-height-56: 56px;
+  --ttc-line-height-72: 72px;
+  --ttc-color-overlay-hover: rgba(0, 0, 0, 0.06); /** Black at 6% opacity. Hover wash over any surface. */
+  --ttc-color-overlay-scrim: rgba(0, 0, 0, 0.4); /** Black at 40% opacity. Modal backdrops. Raw value, not an alias -- Figma variables cannot layer opacity on top of an aliased color. */
+  --ttc-color-shadow-default: rgba(0, 0, 0, 0.12); /** Black at 12% opacity. Card elevation. */
+  --ttc-radius-container: var(--ttc-radius-8); /** Surfaces family: cards, tiles, popovers, dialogs. */
+  --ttc-radius-control: var(--ttc-radius-4); /** Form controls family: buttons, inputs, selects, checkboxes. Change once to reshape every control. */
+  --ttc-radius-pill: var(--ttc-radius-full); /** Fully rounded: badges, tags, line bullets. */
+  --ttc-color-action-danger-active: var(--ttc-color-red-800); /** Pressed state for action/danger. */
+  --ttc-color-action-danger-hover: var(--ttc-color-red-700); /** Hover state for action/danger. */
+  --ttc-color-action-disabled: var(--ttc-color-neutral-75); /** Disabled control fill. Flat and light so it never reads as an enabled button. */
+  --ttc-color-action-primary: var(--ttc-color-neutral-900); /** Primary button fill. Black (neutral-900): red is reserved for danger/error. Decision log 2026-10-04. */
+  --ttc-color-action-primary-active: var(--ttc-color-neutral-700);
+  --ttc-color-action-primary-hover: var(--ttc-color-neutral-800);
+  --ttc-color-action-secondary: var(--ttc-color-white); /** Secondary (outlined) button fill — pair with button/secondary/border. */
+  --ttc-color-action-secondary-active: var(--ttc-color-neutral-75); /** Pressed state for action/secondary. */
+  --ttc-color-action-secondary-hover: var(--ttc-color-neutral-50); /** Secondary button fill (hover). Must stay distinct from action/disabled -- do not reuse the same neutral step. */
+  --ttc-color-border-default: var(--ttc-color-neutral-300); /** Standard dividers, input borders. */
+  --ttc-color-border-focus: var(--ttc-color-neutral-900); /** Keyboard focus ring only -- never a decorative border. Deliberately neutral (TTC black identity), not a brand hue, since focus is universal chrome unrelated to any specific line. May be invisible on surface/inverse -- revisit only if a real dark-background interactive component appears. */
+  --ttc-color-border-strong: var(--ttc-color-neutral-500); /** Emphasized borders. */
+  --ttc-button-padding-x-small: var(--ttc-space-12); /** Horizontal padding, small button. */
+  --ttc-button-padding-y-default: var(--ttc-space-8); /** Vertical padding, default-size button (40px tall with Body M). */
+  --ttc-button-padding-y-small: var(--ttc-space-4); /** Vertical padding, small button (28px tall with Body S). */
+  --ttc-color-feedback-error: var(--ttc-color-red-600); /** Error messages and states. Also the destructive-action red (action/danger aliases it). */
+  --ttc-color-feedback-info: var(--ttc-color-blue-500);
+  --ttc-color-feedback-success: var(--ttc-color-green-500);
+  --ttc-color-feedback-warning: var(--ttc-color-yellow-600); /** Not 500 -- usually fails contrast on white. */
+  --ttc-color-surface-default: var(--ttc-color-white); /** Cards, inputs, base containers. */
+  --ttc-color-surface-inverse: var(--ttc-color-neutral-900); /** Dark panels, tooltips. */
+  --ttc-color-surface-page: var(--ttc-color-neutral-100); /** App background. */
+  --ttc-color-surface-raised: var(--ttc-color-white); /** Modals, popovers. Pair with shadow/default for elevation. */
+  --ttc-color-surface-subtle: var(--ttc-color-neutral-75); /** Nested/secondary containers, typically inside surface/default. Lighter than surface/page on purpose -- read against white, not against the page. */
+  --ttc-color-text-disabled: var(--ttc-color-neutral-400); /** Disabled labels. */
+  --ttc-color-text-inverse: var(--ttc-color-neutral-100); /** Text on dark/filled surfaces. */
+  --ttc-color-text-link: var(--ttc-color-blue-600); /** Inline links. */
+  --ttc-color-text-on-color: var(--ttc-color-white); /** Text on top of a brand-color fill (buttons, badges, chips). Fails WCAG AA on 3 swatches (green-500, blue-500, orange-700) -- manually override to neutral-900 on those specific fills; see 2026-08-18 and 2026-08-30 decision log entries. */
+  --ttc-color-text-primary: var(--ttc-color-neutral-800); /** Body/heading text on page/surface backgrounds. */
+  --ttc-color-text-secondary: var(--ttc-color-neutral-700); /** Supporting text, captions. */
+  --ttc-focus-ring-gap: var(--ttc-space-2); /** Inner spread of the focus ring: the gap between control and ring, filled with surface/default. */
+  --ttc-focus-ring-width: var(--ttc-space-4); /** Outer spread of the focus ring shadow (gap + ring). 4 = 2px gap + 2px ring. */
+  --ttc-space-gap-2xl: var(--ttc-space-48); /** Space between items in a container. Between major page sections. */
+  --ttc-space-gap-l: var(--ttc-space-24); /** Space between items in a container. Groups within a section. */
+  --ttc-space-gap-m: var(--ttc-space-16); /** Space between items in a container. Stacked related items, e.g. form fields. */
+  --ttc-space-gap-s: var(--ttc-space-8); /** Space between items in a container. Related items in a row, e.g. buttons in a group. */
+  --ttc-space-gap-xl: var(--ttc-space-32); /** Space between items in a container. Between sections in a card or panel. */
+  --ttc-space-gap-xs: var(--ttc-space-4); /** Space between items in a container. Tight groups: icon + label. */
+  --ttc-space-inset-l: var(--ttc-space-24); /** Space inside a container (padding). Roomy containers: dialogs, panels. */
+  --ttc-space-inset-m: var(--ttc-space-16); /** Space inside a container (padding). Default: inputs, cards. */
+  --ttc-space-inset-s: var(--ttc-space-8); /** Space inside a container (padding). Small controls. */
+  --ttc-space-inset-xl: var(--ttc-space-32); /** Space inside a container (padding). Page-level containers. */
+  --ttc-space-inset-xs: var(--ttc-space-4); /** Space inside a container (padding). Compact chips, tags. */
+  --ttc-color-action-danger: var(--ttc-color-feedback-error); /** Destructive action fill (Delete, Remove). Aliases feedback/error: a destructive button and an error message are the same signal. */
+  --ttc-button-secondary-border-color: var(--ttc-color-border-strong); /** Outline of the Secondary button. */
+  --ttc-button-gap: var(--ttc-space-gap-s); /** Space between icon and label. */
+  --ttc-button-padding-x-default: var(--ttc-space-inset-m); /** Horizontal padding, default-size button. */
+}

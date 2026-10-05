@@ -1,0 +1,58 @@
+import { Component, signal } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { Button, ButtonSize, ButtonVariant } from './button';
+
+@Component({
+  imports: [Button],
+  template: `<ttc-button [variant]="variant()" [size]="size()" [disabled]="disabled()" [type]="type()">Plan trip</ttc-button>`,
+})
+class Host {
+  readonly variant = signal<ButtonVariant>('primary');
+  readonly size = signal<ButtonSize>('default');
+  readonly disabled = signal(false);
+  readonly type = signal<'button' | 'submit' | 'reset'>('button');
+}
+
+describe('Button', () => {
+  let fixture: ComponentFixture<Host>;
+  const button = () => fixture.nativeElement.querySelector('button') as HTMLButtonElement;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [Host] }).compileComponents();
+    fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+  });
+
+  it('projects its label and defaults to a primary, default-size, type="button" button', () => {
+    expect(button().textContent?.trim()).toBe('Plan trip');
+    expect(button().classList).toContain('ttc-button--primary');
+    expect(button().classList).toContain('ttc-button--default');
+    expect(button().type).toBe('button');
+  });
+
+  it.each<ButtonVariant>(['primary', 'secondary', 'danger'])('applies the %s variant class', async (variant) => {
+    fixture.componentInstance.variant.set(variant);
+    await fixture.whenStable();
+    expect(button().classList).toContain(`ttc-button--${variant}`);
+  });
+
+  it('applies the small size class', async () => {
+    fixture.componentInstance.size.set('small');
+    await fixture.whenStable();
+    expect(button().classList).toContain('ttc-button--small');
+    expect(button().classList).not.toContain('ttc-button--default');
+  });
+
+  it('disables the native button', async () => {
+    fixture.componentInstance.disabled.set(true);
+    await fixture.whenStable();
+    expect(button().disabled).toBe(true);
+  });
+
+  it('passes the type through, so it can submit a form', async () => {
+    fixture.componentInstance.type.set('submit');
+    await fixture.whenStable();
+    expect(button().type).toBe('submit');
+  });
+});

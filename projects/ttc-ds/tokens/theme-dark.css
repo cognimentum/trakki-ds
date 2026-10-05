@@ -1,0 +1,38 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+[data-theme='dark'] {
+  --ttc-color-overlay-hover: rgba(0, 0, 0, 0.06); /** Black at 6% opacity. Hover wash over any surface. */
+  --ttc-color-overlay-scrim: rgba(0, 0, 0, 0.4); /** Black at 40% opacity. Modal backdrops. Raw value, not an alias -- Figma variables cannot layer opacity on top of an aliased color. */
+  --ttc-color-shadow-default: rgba(0, 0, 0, 0.12); /** Black at 12% opacity. Card elevation. */
+  --ttc-color-action-danger-active: var(--ttc-color-red-800); /** Pressed state for action/danger. */
+  --ttc-color-action-danger-hover: var(--ttc-color-red-700); /** Hover state for action/danger. */
+  --ttc-color-action-disabled: var(--ttc-color-neutral-75); /** Disabled control fill. Flat and light so it never reads as an enabled button. */
+  --ttc-color-action-primary: var(--ttc-color-neutral-900); /** Primary button fill. Black (neutral-900): red is reserved for danger/error. Decision log 2026-10-04. */
+  --ttc-color-action-primary-active: var(--ttc-color-neutral-700);
+  --ttc-color-action-primary-hover: var(--ttc-color-neutral-800);
+  --ttc-color-action-secondary: var(--ttc-color-white); /** Secondary (outlined) button fill — pair with button/secondary/border. */
+  --ttc-color-action-secondary-active: var(--ttc-color-neutral-75); /** Pressed state for action/secondary. */
+  --ttc-color-action-secondary-hover: var(--ttc-color-neutral-50); /** Secondary button fill (hover). Must stay distinct from action/disabled -- do not reuse the same neutral step. */
+  --ttc-color-border-default: var(--ttc-color-neutral-300); /** Standard dividers, input borders. */
+  --ttc-color-border-focus: var(--ttc-color-neutral-900); /** Keyboard focus ring only -- never a decorative border. Deliberately neutral (TTC black identity), not a brand hue, since focus is universal chrome unrelated to any specific line. May be invisible on surface/inverse -- revisit only if a real dark-background interactive component appears. */
+  --ttc-color-border-strong: var(--ttc-color-neutral-500); /** Emphasized borders. */
+  --ttc-color-feedback-error: var(--ttc-color-red-600); /** Error messages and states. Also the destructive-action red (action/danger aliases it). */
+  --ttc-color-feedback-info: var(--ttc-color-blue-500);
+  --ttc-color-feedback-success: var(--ttc-color-green-500);
+  --ttc-color-feedback-warning: var(--ttc-color-yellow-600); /** Not 500 -- usually fails contrast on white. */
+  --ttc-color-surface-default: var(--ttc-color-white); /** Cards, inputs, base containers. */
+  --ttc-color-surface-inverse: var(--ttc-color-neutral-900); /** Dark panels, tooltips. */
+  --ttc-color-surface-page: var(--ttc-color-neutral-100); /** App background. */
+  --ttc-color-surface-raised: var(--ttc-color-white); /** Modals, popovers. Pair with shadow/default for elevation. */
+  --ttc-color-surface-subtle: var(--ttc-color-neutral-75); /** Nested/secondary containers, typically inside surface/default. Lighter than surface/page on purpose -- read against white, not against the page. */
+  --ttc-color-text-disabled: var(--ttc-color-neutral-400); /** Disabled labels. */
+  --ttc-color-text-inverse: var(--ttc-color-neutral-100); /** Text on dark/filled surfaces. */
+  --ttc-color-text-link: var(--ttc-color-blue-600); /** Inline links. */
+  --ttc-color-text-on-color: var(--ttc-color-white); /** Text on top of a brand-color fill (buttons, badges, chips). Fails WCAG AA on 3 swatches (green-500, blue-500, orange-700) -- manually override to neutral-900 on those specific fills; see 2026-08-18 and 2026-08-30 decision log entries. */
+  --ttc-color-text-primary: var(--ttc-color-neutral-800); /** Body/heading text on page/surface backgrounds. */
+  --ttc-color-text-secondary: var(--ttc-color-neutral-700); /** Supporting text, captions. */
+  --ttc-color-action-danger: var(--ttc-color-feedback-error); /** Destructive action fill (Delete, Remove). Aliases feedback/error: a destructive button and an error message are the same signal. */
+  --ttc-button-secondary-border-color: var(--ttc-color-border-strong); /** Outline of the Secondary button. */
+}

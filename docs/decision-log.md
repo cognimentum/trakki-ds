@@ -15,6 +15,69 @@ originally logged.
 
 ---
 
+### 2026-10-04 — README rewritten for first-time readers; writing rules
+
+**Decided:** The README is rewritten as the project's front door: what
+it is and why it's interesting first (a "Worth a look" list of signature
+decisions), then a status table, a "Try it" section with commands, and a
+"Where things live" table; the maintainer sync rules move to the end.
+Six writing rules are added to `project-spec.md` §8: lead with what and
+why; plain words; scannable; friendly and direct ("I" in the README,
+"you" in guides, neutral in reference docs); honest about status;
+Canadian spelling in prose, US in code.
+
+**Why:** The old README read like internal notes — one dense status
+paragraph (partly stale), unexplained jargon, and commands only in
+`CLAUDE.md`, which is written for agents. For a portfolio, the README
+is often the only page a reviewer reads. Voice and tone is also a
+standard design-system foundation; starting with docs gives it a real
+first consumer before it grows into UI content guidelines.
+
+### 2026-10-04 — First code slice: token pipeline, Angular Button, Storybook
+
+**Decided:**
+- **Workspace:** Angular 21 CLI workspace with no app and one library,
+  `ttc-ds` (placeholder name, like the `--ttc-` prefix). Same proven
+  shape as the owner's sibling design-system project: standalone
+  components with signal `input()`s, Vitest, ng-packagr, Storybook 10
+  (`@storybook/angular-vite`).
+- **Token pipeline:** Figma → `tokens/.figma-raw.json` (agent pull) →
+  `scripts/sync-tokens.mjs` → DTCG `tokens/{primitives,tokens,tokens.dark,sizing}.json`
+  → Style Dictionary → `variables.css` (`:root`) + `theme-dark.css`
+  (`[data-theme='dark']`).
+- **CSS names come from Figma's code syntax**, carried in each token's
+  `$extensions["com.figma"].codeSyntax.web` — the naming rule lives in
+  one place (Figma), not re-implemented in Style Dictionary.
+- **Dimensions stay in px**, matching Figma 1:1 (not converted to rem).
+- **Alpha colours** become `rgba()` with alpha rounded to 2 decimals.
+- **Button** in Angular matches the Figma component: `variant`
+  (primary/secondary/danger), `size` (default/small), `disabled`,
+  `type` (defaults to `button`). States are CSS (`:hover`, `:active`,
+  `:focus-visible`, `:disabled`), not inputs. Every value is a
+  `var(--ttc-…)`.
+- **Storybook** mirrors the Figma page: Playground, a Variants & states
+  grid (hover/active/focus forced with the pseudo-states addon), and the
+  same Ready-made examples. The Figma Button page's code badge now reads
+  `Angular ✓`.
+
+**Why:**
+- This closes the portfolio's biggest gap — the project now runs
+  design → tokens → code → docs end to end, for one component.
+- Reusing the sibling project's stack avoids re-solving known problems
+  (ng-packagr asset paths, Storybook/Vite file access).
+- Differences from the sibling's pipeline, needed here: multi-mode
+  (Light/Dark) support, alpha colours, and names from code syntax.
+- **Refinements over Figma, by design:** focus shows only for keyboard
+  focus (`:focus-visible`), which Figma can't express; and Figma's
+  inside-stroke outline is matched with a 1px border plus 1px less
+  padding, so all variants keep Figma's 40px / 28px heights.
+- px over rem keeps code and Figma numerically identical; revisit if
+  user font-size scaling becomes a requirement.
+
+**Not yet:** typography text styles aren't exported as CSS (Button uses
+the style's primitives directly); the pull is a manual, agent-run step
+(the Variables REST API needs an Enterprise plan).
+
 ### 2026-10-04 — Lowercase variable names; CSS code names with a temporary `--ttc-` prefix
 
 **Decided:**

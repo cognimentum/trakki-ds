@@ -16,6 +16,8 @@ points to.
 - [`docs/figma-build-notes.md`](docs/figma-build-notes.md) — Figma
   Plugin API gotchas and build details; check before editing the Figma
   file programmatically.
+- [`docs/token-pipeline.md`](docs/token-pipeline.md) — how tokens get
+  from Figma into CSS (pull → sync → build), step by step.
 - [`README.md`](README.md) — current status and orientation, kept in
   sync with `project-spec.md` (see that file's own "Keeping this file
   in sync" section — the same obligation applies here).
@@ -36,8 +38,47 @@ database. Check it when looking for inspiration or prior research.
 
 ## Commands
 
-None yet — no application code exists. This section gets filled in
-once Angular implementation starts (`project-spec.md` §9, step 10):
-build/test/storybook commands, repo layout, and the token pipeline,
-following the pattern of the sibling `design-system` project's own
-`CLAUDE.md`.
+```bash
+npm install
+
+npm run tokens:refresh   # tokens:sync (Figma dump → tokens/*.json) + tokens:build (→ CSS)
+npm run tokens:test      # node --test for scripts/ (the sync transform)
+
+npx ng test ttc-ds --watch=false   # component unit tests (Vitest)
+npx ng build ttc-ds                # build the library to dist/ttc-ds
+npm run storybook                  # Storybook dev server, port 6006
+npm run build-storybook            # static Storybook → storybook-static/
+```
+
+## Repo layout
+
+Angular 21 CLI workspace with no app — one library, `ttc-ds`, plus its
+Storybook. `ttc-ds` and the `--ttc-` CSS prefix are **placeholders**
+until the project has a real name (`project-spec.md` §8).
+
+- `tokens/` — token **sources**, generated, never hand-edited:
+  `primitives.json`, `tokens.json` (Light), `tokens.dark.json` (Dark),
+  `sizing.json` — 1:1 with the Figma collections/modes.
+  `.figma-raw.json` (gitignored) is the raw Figma pull.
+  `style-dictionary.config.mjs` builds them.
+- `scripts/sync-tokens.mjs` — Figma dump → DTCG JSON. Throws rather than
+  guesses on anything unknown (collection, mode, FLOAT scope, missing
+  code syntax, dangling alias). Tests in `sync-tokens.test.mjs`.
+- `scripts/build-tokens.mjs` — runs both Style Dictionary builds.
+- `projects/ttc-ds/tokens/variables.css` (`:root`) and `theme-dark.css`
+  (`[data-theme='dark']`) — **build output**, inside the library because
+  ng-packagr only ships assets from within the project root.
+- `projects/ttc-ds/src/lib/<component>/` — `.ts` (standalone, signal
+  `input()`s), `.html`, `.scss`, `.spec.ts`, `.stories.ts`.
+- `projects/ttc-ds/.storybook/` — Storybook 10 (`@storybook/angular-vite`),
+  with the a11y and pseudo-states addons.
+
+**Components only use `var(--ttc-…)`** — never a hardcoded value — and
+the token CSS is loaded once globally, never imported by a component.
+
+## Token pipeline
+
+Full guide, including the exact read-only `use_figma` pull script:
+[`docs/token-pipeline.md`](docs/token-pipeline.md). When asked to sync
+tokens from Figma, follow it — pull twice (Figma truncates at 20KB),
+merge into `tokens/.figma-raw.json`, then `npm run tokens:refresh`.

@@ -1,0 +1,53 @@
+{
+  "name": "ttc-workspace",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "tokens:sync": "node scripts/sync-tokens.mjs",
+    "tokens:build": "node scripts/build-tokens.mjs",
+    "tokens:refresh": "npm run tokens:sync && npm run tokens:build",
+    "tokens:test": "node --test scripts/",
+    "storybook": "ng run ttc-ds:storybook",
+    "build-storybook": "ng run ttc-ds:build-storybook"
+  },
+  "private": true,
+  "packageManager": "npm@11.19.0",
+  "dependencies": {
+    "@angular/common": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/forms": "^21.2.0",
+    "@angular/platform-browser": "^21.2.0",
+    "@angular/router": "^21.2.0",
+    "@fontsource/radio-canada": "^5.3.0",
+    "@fontsource/radio-canada-big": "^5.3.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@analogjs/vite-plugin-angular": "^2.8.0",
+    "@angular-devkit/architect": "^0.2102.24",
+    "@angular-devkit/core": "^21.2.24",
+    "@angular/animations": "^21.2.25",
+    "@angular/build": "^21.2.24",
+    "@angular/cli": "^21.2.24",
+    "@angular/compiler-cli": "^21.2.0",
+    "@compodoc/compodoc": "^2.0.0",
+    "@storybook/addon-a11y": "^10.6.1",
+    "@storybook/addon-docs": "^10.6.1",
+    "@storybook/angular-vite": "^10.6.1",
+    "jsdom": "^28.0.0",
+    "ng-packagr": "^21.2.0",
+    "prettier": "^3.8.1",
+    "storybook": "^10.6.1",
+    "storybook-addon-pseudo-states": "^10.6.1",
+    "style-dictionary": "^5.6.0",
+    "typescript": "~5.9.2",
+    "vite": "^8.3.2",
+    "vitest": "^4.0.8"
+  }
+}

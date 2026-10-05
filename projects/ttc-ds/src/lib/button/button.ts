@@ -1,0 +1,35 @@
+import { Component, input } from '@angular/core';
+
+export type ButtonVariant = 'primary' | 'secondary' | 'danger';
+export type ButtonSize = 'default' | 'small';
+
+/**
+ * Triggers an action. Matches the Figma `Button` component set 1:1:
+ * `variant` × `size`, with hover / active / focus / disabled states
+ * driven by CSS (and design tokens) rather than inputs.
+ *
+ * - **primary** — the main action on a view (one per view). Black: red is
+ *   reserved for danger.
+ * - **secondary** — supporting actions; outlined.
+ * - **danger** — destructive actions (Delete, Remove). Pair with a
+ *   confirmation step; colour alone is a weak signal.
+ */
+@Component({
+  selector: 'ttc-button',
+  templateUrl: './button.html',
+  styleUrl: './button.scss',
+  host: { class: 'ttc-button-host' },
+})
+export class Button {
+  /** Visual variant. */
+  readonly variant = input<ButtonVariant>('primary');
+
+  /** Default is 40px tall (Body M), small is 28px (Body S). */
+  readonly size = input<ButtonSize>('default');
+
+  /** Disables the native `<button>` and applies the disabled style. */
+  readonly disabled = input(false);
+
+  /** Native button type. Defaults to `button` so it never submits a form by accident. */
+  readonly type = input<'button' | 'submit' | 'reset'>('button');
+}

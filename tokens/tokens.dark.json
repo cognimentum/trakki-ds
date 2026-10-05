@@ -1,0 +1,400 @@
+{
+  "action": {
+    "danger": {
+      "$value": "{feedback.error}",
+      "$type": "color",
+      "$description": "Destructive action fill (Delete, Remove). Aliases feedback/error: a destructive button and an error message are the same signal.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-action-danger"
+          }
+        }
+      }
+    },
+    "danger-active": {
+      "$value": "{colour.red.800}",
+      "$type": "color",
+      "$description": "Pressed state for action/danger.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-action-danger-active"
+          }
+        }
+      }
+    },
+    "danger-hover": {
+      "$value": "{colour.red.700}",
+      "$type": "color",
+      "$description": "Hover state for action/danger.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-action-danger-hover"
+          }
+        }
+      }
+    },
+    "disabled": {
+      "$value": "{colour.neutral.75}",
+      "$type": "color",
+      "$description": "Disabled control fill. Flat and light so it never reads as an enabled button.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-action-disabled"
+          }
+        }
+      }
+    },
+    "primary": {
+      "$value": "{colour.neutral.900}",
+      "$type": "color",
+      "$description": "Primary button fill. Black (neutral-900): red is reserved for danger/error. Decision log 2026-10-04.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-action-primary"
+          }
+        }
+      }
+    },
+    "primary-active": {
+      "$value": "{colour.neutral.700}",
+      "$type": "color",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-action-primary-active"
+          }
+        }
+      }
+    },
+    "primary-hover": {
+      "$value": "{colour.neutral.800}",
+      "$type": "color",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-action-primary-hover"
+          }
+        }
+      }
+    },
+    "secondary": {
+      "$value": "{colour.white}",
+      "$type": "color",
+      "$description": "Secondary (outlined) button fill — pair with button/secondary/border.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-action-secondary"
+          }
+        }
+      }
+    },
+    "secondary-active": {
+      "$value": "{colour.neutral.75}",
+      "$type": "color",
+      "$description": "Pressed state for action/secondary.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-action-secondary-active"
+          }
+        }
+      }
+    },
+    "secondary-hover": {
+      "$value": "{colour.neutral.50}",
+      "$type": "color",
+      "$description": "Secondary button fill (hover). Must stay distinct from action/disabled -- do not reuse the same neutral step.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-action-secondary-hover"
+          }
+        }
+      }
+    }
+  },
+  "border": {
+    "default": {
+      "$value": "{colour.neutral.300}",
+      "$type": "color",
+      "$description": "Standard dividers, input borders.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-border-default"
+          }
+        }
+      }
+    },
+    "focus": {
+      "$value": "{colour.neutral.900}",
+      "$type": "color",
+      "$description": "Keyboard focus ring only -- never a decorative border. Deliberately neutral (TTC black identity), not a brand hue, since focus is universal chrome unrelated to any specific line. May be invisible on surface/inverse -- revisit only if a real dark-background interactive component appears.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-border-focus"
+          }
+        }
+      }
+    },
+    "strong": {
+      "$value": "{colour.neutral.500}",
+      "$type": "color",
+      "$description": "Emphasized borders.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-border-strong"
+          }
+        }
+      }
+    }
+  },
+  "button": {
+    "secondary": {
+      "border": {
+        "$value": "{border.strong}",
+        "$type": "color",
+        "$description": "Outline of the Secondary button.",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-button-secondary-border-color"
+            }
+          }
+        }
+      }
+    }
+  },
+  "feedback": {
+    "error": {
+      "$value": "{colour.red.600}",
+      "$type": "color",
+      "$description": "Error messages and states. Also the destructive-action red (action/danger aliases it).",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-feedback-error"
+          }
+        }
+      }
+    },
+    "info": {
+      "$value": "{colour.blue.500}",
+      "$type": "color",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-feedback-info"
+          }
+        }
+      }
+    },
+    "success": {
+      "$value": "{colour.green.500}",
+      "$type": "color",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-feedback-success"
+          }
+        }
+      }
+    },
+    "warning": {
+      "$value": "{colour.yellow.600}",
+      "$type": "color",
+      "$description": "Not 500 -- usually fails contrast on white.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-feedback-warning"
+          }
+        }
+      }
+    }
+  },
+  "overlay": {
+    "hover": {
+      "$value": "#0000000F",
+      "$type": "color",
+      "$description": "Black at 6% opacity. Hover wash over any surface.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-overlay-hover"
+          }
+        }
+      }
+    },
+    "scrim": {
+      "$value": "#00000066",
+      "$type": "color",
+      "$description": "Black at 40% opacity. Modal backdrops. Raw value, not an alias -- Figma variables cannot layer opacity on top of an aliased color.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-overlay-scrim"
+          }
+        }
+      }
+    }
+  },
+  "shadow": {
+    "default": {
+      "$value": "#0000001F",
+      "$type": "color",
+      "$description": "Black at 12% opacity. Card elevation.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-shadow-default"
+          }
+        }
+      }
+    }
+  },
+  "surface": {
+    "default": {
+      "$value": "{colour.white}",
+      "$type": "color",
+      "$description": "Cards, inputs, base containers.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-surface-default"
+          }
+        }
+      }
+    },
+    "inverse": {
+      "$value": "{colour.neutral.900}",
+      "$type": "color",
+      "$description": "Dark panels, tooltips.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-surface-inverse"
+          }
+        }
+      }
+    },
+    "page": {
+      "$value": "{colour.neutral.100}",
+      "$type": "color",
+      "$description": "App background.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-surface-page"
+          }
+        }
+      }
+    },
+    "raised": {
+      "$value": "{colour.white}",
+      "$type": "color",
+      "$description": "Modals, popovers. Pair with shadow/default for elevation.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-surface-raised"
+          }
+        }
+      }
+    },
+    "subtle": {
+      "$value": "{colour.neutral.75}",
+      "$type": "color",
+      "$description": "Nested/secondary containers, typically inside surface/default. Lighter than surface/page on purpose -- read against white, not against the page.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-surface-subtle"
+          }
+        }
+      }
+    }
+  },
+  "text": {
+    "disabled": {
+      "$value": "{colour.neutral.400}",
+      "$type": "color",
+      "$description": "Disabled labels.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-text-disabled"
+          }
+        }
+      }
+    },
+    "inverse": {
+      "$value": "{colour.neutral.100}",
+      "$type": "color",
+      "$description": "Text on dark/filled surfaces.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-text-inverse"
+          }
+        }
+      }
+    },
+    "link": {
+      "$value": "{colour.blue.600}",
+      "$type": "color",
+      "$description": "Inline links.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-text-link"
+          }
+        }
+      }
+    },
+    "on-color": {
+      "$value": "{colour.white}",
+      "$type": "color",
+      "$description": "Text on top of a brand-color fill (buttons, badges, chips). Fails WCAG AA on 3 swatches (green-500, blue-500, orange-700) -- manually override to neutral-900 on those specific fills; see 2026-08-18 and 2026-08-30 decision log entries.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-text-on-color"
+          }
+        }
+      }
+    },
+    "primary": {
+      "$value": "{colour.neutral.800}",
+      "$type": "color",
+      "$description": "Body/heading text on page/surface backgrounds.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-text-primary"
+          }
+        }
+      }
+    },
+    "secondary": {
+      "$value": "{colour.neutral.700}",
+      "$type": "color",
+      "$description": "Supporting text, captions.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-text-secondary"
+          }
+        }
+      }
+    }
+  }
+}

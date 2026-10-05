@@ -1,77 +1,134 @@
 # TTC-Inspired Design System
 
-A design system inspired by the TTC (Toronto Transit Commission) — a
-portfolio project exploring design system architecture, design tokens,
-theming, and component-driven development. Built and designed solo,
-using Figma for tokens/components and this repo for implementation.
-Not an official TTC product.
+A design system inspired by Toronto's transit system, built end to end:
+from tokens in Figma, through an automated pipeline, to an Angular
+component library documented in Storybook.
+
+It's a portfolio project by **Carlos Jovel**. I designed and built it
+on my own, and I've written down the reasoning behind every decision
+along the way. It's **not** an official TTC product, and "TTC-Inspired
+Design System" is a working title.
+
+I built it with AI assistance: Claude Code, connected to Figma and
+Notion, helped me research options, build the Figma file, write the code
+and keep these docs current. I set the direction and made the design
+decisions.
+
+## What you'll find here
+
+- **Design tokens in Figma**: colour, typography, spacing and radius,
+  organised in three layers (raw values → meaning → component).
+- **A token pipeline** that turns those Figma variables into CSS
+  variables with one command, so design and code can't drift apart.
+- **Components designed in Figma and built in Angular**, documented the
+  same way in both places. Button is the first one, built end to end.
+- **A decision log** explaining *why* things are the way they are,
+  including the choices I changed my mind about.
+
+## Worth a look
+
+A few decisions that show how the system thinks:
+
+- **Primary buttons are black, not TTC red.** Red is reserved for danger
+  and errors, so it only ever means one thing.
+- **Corner radius is grouped by family, not by size.** Buttons and
+  inputs share one token, cards another, so "make every control square"
+  is a single change.
+- **Names are decided once, in Figma.** Each Figma variable carries its
+  CSS name, and the pipeline uses it as is, so Figma's Dev Mode and the
+  code always agree.
+- **The visual identity borrows from transit maps:** route lines and
+  stations appear on the cover and on every component page.
+
+The full reasoning is in the [decision log](docs/decision-log.md).
 
 ## Status
 
-Pre-implementation. Primitive and semantic (Light mode) color tokens
-are live as Figma variables, currently being validated group-by-group
-in a `UI Test Frame` Figma page built using only semantic tokens
-(Surface and Border groups done; Action/Feedback/Overlay next). A
-first-draft typography scale, spacing and radius tokens exist as
-Figma variables and text styles, each with a specimen page. The first
-component, Button, is designed in Figma with a documentation page. No application code exists yet —
-implementation will be in Angular once the token foundation is in
-place.
+| Area | Where it stands |
+|---|---|
+| Colour tokens | Done (Light mode) |
+| Typography, spacing, radius | Done: tokens, text styles and specimen pages |
+| Token pipeline (Figma → CSS) | Done, with tests |
+| Button | Done in Figma and Angular, with Storybook and tests |
+| Dark mode | Wired through the pipeline, but the colours aren't designed yet |
+| More components | Next up |
 
-See [`docs/project-spec.md`](docs/project-spec.md) for exactly where
-things stand, including the roadmap, and
-[`docs/decision-log.md`](docs/decision-log.md) for *why* each
-architecture choice was made.
+The detailed roadmap is in [`docs/project-spec.md`](docs/project-spec.md) §9.
+
+## Try it
+
+You'll need Node.js 22 or later.
+
+```bash
+npm install
+npm run storybook          # open http://localhost:6006
+```
+
+Other useful commands:
+
+```bash
+npx ng test ttc-ds --watch=false   # run the component tests
+npx ng build ttc-ds                # build the library into dist/ttc-ds
+npm run tokens:refresh             # rebuild the CSS tokens from the Figma data
+npm run tokens:test                # test the token pipeline
+```
 
 ## Where things live
 
-- [`docs/project-spec.md`](docs/project-spec.md) — living source of
-  truth for the current architecture and design decisions. Start here.
-- [`docs/decision-log.md`](docs/decision-log.md) — dated record of
-  *why* each decision was made, newest first.
-- [`docs/figma-build-notes.md`](docs/figma-build-notes.md) — how the
-  Figma file was built: Plugin API gotchas and layout fixes.
-- [`CLAUDE.md`](CLAUDE.md) — loaded automatically by Claude Code (and
-  read natively by some other AI coding tools) at the start of every
-  session; points any agent at the docs below without relying on it to
-  go looking.
-- [`resources/`](resources/) — earlier planning notes, kept for
-  historical context.
-- **Figma file:** https://www.figma.com/design/ZxE90SVOH7BjWXhYCtJLG7/TTCDS?node-id=428-20&t=CeC3q7VdPBR7jLkV-1
+| What | Where |
+|---|---|
+| Figma file | [TTCDS on Figma](https://www.figma.com/design/ZxE90SVOH7BjWXhYCtJLG7/TTCDS?node-id=428-20&t=CeC3q7VdPBR7jLkV-1) |
+| How the system works today | [`docs/project-spec.md`](docs/project-spec.md) |
+| Why each decision was made | [`docs/decision-log.md`](docs/decision-log.md) |
+| Getting tokens from Figma into CSS | [`docs/token-pipeline.md`](docs/token-pipeline.md) |
+| How the Figma file was built | [`docs/figma-build-notes.md`](docs/figma-build-notes.md) |
+| Angular library | [`projects/ttc-ds/`](projects/ttc-ds/) |
+| Token source files | [`tokens/`](tokens/) |
+| Notes for AI coding agents | [`CLAUDE.md`](CLAUDE.md) |
+| Early planning notes | [`resources/`](resources/) |
 
-Research links, inspiration, and project-management notes live in
-Notion, not this repo: [**Transit**](https://app.notion.com/p/2b2ad8c9fe9f80ab89daff35ee054f8f)
-(project page), including the
-[**🔖 Reference Links**](https://app.notion.com/p/3b3ad8c9fe9f804cac0ac738eb47939f)
-database of design systems, Figma libraries and articles used as
-inspiration. These are private to the owner's Notion workspace.
+## How it's built
 
-## Stack
+- **Design:** Figma variables, text styles and components.
+- **Tokens:** a sync script plus [Style Dictionary](https://styledictionary.com/)
+  turn the Figma variables into CSS custom properties such as
+  `--ttc-color-action-primary`. A `data-theme="dark"` attribute switches
+  to the dark theme.
+- **Code:** an Angular 21 component library (`ttc-ds`). Components are
+  styled only with those CSS variables, never with hard-coded values.
+- **Docs and tests:** Storybook 10 and Vitest.
 
-- **Design tokens:** Figma Variables (primitive → semantic → optional
-  component-role tiers), compiled to CSS via
-  [Style Dictionary](https://styledictionary.com/) once implementation
-  starts
-- **Implementation:** Angular (not yet started). Hand-built styling on
-  the tokens; a headless library (Angular Aria, Angular Primitives or
-  Spartan NG, not yet chosen) for complex-interaction components only
+`ttc-ds` and the `--ttc-` prefix are placeholders that will change once
+the project has a real name.
 
-`CLAUDE.md` currently only points to the docs below — its own
-commands/repo-layout section is filled in once implementation begins.
+## Inspiration
 
-## Keeping this file in sync
+I drew on Helsinki's design system for visual identity, Atlassian's for
+how component pages are organised, Carbon's for thoroughness, and NS
+(Dutch Railways) Tractie for token naming. My research notes and
+reference links are in a private Notion workspace.
 
-This file is a derived summary of `docs/project-spec.md` — it has no
-ground truth of its own. Update it in the same change whenever:
+## About
 
-- A roadmap step in `project-spec.md` §9 flips to done, or the current
-  focus changes → update **Status** here to match.
-- A framework/stack decision is recorded in `decision-log.md` → update
-  **Stack**.
-- A new top-level doc is added (e.g. a docs/Storybook site later) → add
-  it under **Where things live**.
-- The Figma file URL/fileKey ever changes → update it here *and* in
-  `CLAUDE.md` *and* `project-spec.md` — all three currently duplicate it.
+Made by **Carlos Jovel**, Design Engineer ·
+[carlosjovel.com](https://carlosjovel.com) ·
+[LinkedIn](https://www.linkedin.com/in/carlosjovel/)
 
-If `project-spec.md` says something this file doesn't, that's a bug —
-fix both in the same change, don't leave this file for later.
+---
+
+### Keeping this README up to date
+
+This README summarises [`docs/project-spec.md`](docs/project-spec.md),
+which is the source of truth. When you change the project, update this
+file in the same change if:
+
+- a roadmap step in the spec (§9) is finished, or the current focus
+  changes → update **Status**;
+- a tool or framework choice is logged in the decision log → update
+  **How it's built**;
+- a new top-level doc or folder is added → add it to **Where things live**;
+- the Figma file link changes → update it here, in `CLAUDE.md` and in
+  the spec, which all repeat it.
+
+If the spec and this README disagree, treat it as a bug and fix both
+together. Writing style for all docs: spec §8, "Writing".
