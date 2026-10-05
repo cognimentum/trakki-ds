@@ -8,6 +8,43 @@ lives in [`project-spec.md`](project-spec.md).
 
 ---
 
+### 2026-10-04 — Focus ring as drop-shadow spread
+
+- Two `DROP_SHADOW` effects (offset 0, radius 0): `border/focus` with
+  spread bound to `Focus-Ring/Width` (4), and `surface/default` with
+  spread bound to `Focus-Ring/Gap` (2). Bind with
+  `figma.variables.setBoundVariableForEffect(effect, 'color' | 'spread',
+  variable)` — it returns a new effect object.
+- **Gotcha:** drop-shadow *spread* only renders on a frame/component
+  with `clipsContent = true`. With clipping off the effects exist (and
+  stay bound) but nothing shows. All Button variants now clip.
+
+### 2026-10-04 — `Component Header` component (Base page)
+
+- Made from the Button page's header with `createComponentFromNode`,
+  then the Button page's header was swapped for an instance.
+- Properties: `Eyebrow`, `Title`, `Description` (TEXT), and for each
+  badge a TEXT label plus a BOOLEAN show/hide — `Status`, `Figma
+  status`, `Code status`.
+- **Track gotcha:** with stations positioned absolutely and constraint
+  `vertical: SCALE`, they squash into ovals whenever the header's
+  height changes (e.g. a one-line description). Fixed by making the
+  `Route track` frame a vertical auto-layout with `SPACE_BETWEEN`
+  (fixed 48×48 stations) and the red bar an absolute child with
+  `vertical: STRETCH` — stations stay round and evenly spaced at any
+  height.
+- Track colour isn't a property yet: change it by swapping the bound
+  `Colour/*` variable on the `Track` and `Station` layers.
+
+### 2026-10-04 — Vertical route track in the component header
+
+- The track is a child frame of the header (auto-layout) with
+  `layoutPositioning = 'ABSOLUTE'`, 48px wide at `x = 40`, so it ignores
+  the auto-layout flow.
+- Inside it: a 16px red bar (`vertical: STRETCH`) and three 48px
+  station ellipses (white fill, red ring). Header `paddingLeft` raised
+  to 128 to clear the track.
+
 ### 2026-10-04 — Button component set
 
 - Variants were built as 30 `COMPONENT`s then `figma.combineAsVariants`;

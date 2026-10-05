@@ -15,6 +15,81 @@ originally logged.
 
 ---
 
+### 2026-10-04 — `action/danger` semantic tokens replace `button/danger/*`
+
+**Decided (supersedes the "no `action/danger` token" part of the
+2026-08-30 destructive-buttons entry):** new semantic tokens
+`action/danger` → `feedback/error`, `action/danger-hover` → `red-700`,
+`action/danger-active` → `red-800`. The component tokens
+`button/danger/background`, `-hover`, `-active` are deleted; the Danger
+button binds `action/danger*` directly, the same way Primary binds
+`action/primary*`.
+
+**Why:**
+- The `button/danger/*` hover/active tokens had to alias primitives
+  directly, skipping the semantic layer — there was no semantic token
+  for "error, hovered".
+- With Primary now black, the action family is Primary / Secondary /
+  Danger; giving Danger the same `action/*` shape keeps it consistent.
+- `button/danger/background` was a straight pass-through to
+  `feedback/error` — redundant under §2's recurring test.
+- The 2026-08-30 *reasoning* still holds and is kept: `action/danger`
+  **aliases `feedback/error`** instead of a primitive, so a destructive
+  button and an error message stay the same red.
+- Named "danger" (not Tractie's "destructive") to match the Button's
+  `Variant=Danger`.
+
+### 2026-10-04 — Primary is black; red reserved for danger. Outlined Secondary, lighter Disabled, gap focus ring
+
+**Decided (supersedes the 2026-08-30 "`action/primary` is `red`" entry):**
+- `action/primary` → `neutral-900` (black); hover `neutral-800`, active
+  `neutral-700` — lighter on interaction, since 900 is the darkest step.
+- **Red is reserved for danger and error.** Brand red becomes the brand
+  *accent* (cover, route tracks, illustrations), not the action colour.
+- **Secondary is outlined:** `action/secondary` → `white`, hover
+  `neutral-50`, active `neutral-75`, plus new component token
+  `button/secondary/border` → `border/strong`.
+- `action/disabled` → `neutral-75`: flat and light.
+- **Focus ring = two zero-blur drop shadows**, both bound to tokens:
+  `surface/default` at spread `Focus-Ring/Gap` (2) under `border/focus`
+  at spread `Focus-Ring/Width` (4) — a 2px gap then a 2px ring. Same
+  technique as the owner's sibling design-system file; it's the exact
+  equivalent of CSS `box-shadow: 0 0 0 2px <gap>, 0 0 0 4px <ring>`.
+
+**Why:** Building the Button showed `red-500` Primary and `red-600`
+Danger were nearly indistinguishable — the 2026-08-30 assumption that
+one step darker "reads distinctly" didn't hold. Making Primary black
+removes the conflict at the root: red now has one meaning. Black is
+equally core to TTC's identity (2026-08-30 `border/focus` entry), and
+black primaries are a familiar modern pattern (Geist, Uber, Nike);
+white on `neutral-900` is ~19:1. The same pass fixed the other issues
+from the Button entry: Secondary-active no longer equals Disabled,
+Disabled no longer looks heavier than enabled Secondary, Secondary no
+longer vanishes on `surface/subtle`, and the Figma-vs-spec mismatch on
+`action/secondary` is resolved by the new values. The shadow focus ring
+adds the gap a stroke couldn't, which a black ring on a black button
+needs.
+
+**Still open:** Danger hover/active alias primitives directly (no
+semantic error-hover token) — *resolved by the `action/danger` entry above*;
+`border/focus` on `surface/inverse` is still near-invisible (the gap
+colour would need to follow the surface).
+
+**Dark-mode note:** a black Primary must flip to a light value in Dark
+mode — a good theming demonstration when step 7 happens.
+
+### 2026-10-04 — Component header: route track moves to the left side
+
+**Decided:** The component page header's route track runs **vertically
+down the left side**, fully visible (red line, white-centre stations),
+replacing the full-width track along the bottom edge (earlier
+2026-10-04 Button entry).
+
+**Why:** Owner's design call. A vertical route reads like a line
+diagram running alongside the content, and frees the bottom edge.
+Tried and rejected the same day: cropping the track in half at the
+frame edge, and adding a red dot inside each station.
+
 ### 2026-10-04 — Button v1 and the component page template
 
 **Decided:**

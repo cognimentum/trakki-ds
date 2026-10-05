@@ -66,8 +66,9 @@ doesn't turn into speculative tokens.
 - `::Playground::` — `UI Test Frame` (semantic-token test frame, §9
   step 6), plus two working pages, `Single page` and `Colours
   Scratchpad`, that aren't part of the documented system
-- `::Base::` — `Base` (documentation building blocks such as `Header`
-  and `Base Swatch Row`)
+- `::Base::` — `Base` (documentation building blocks: `Header` for
+  foundation pages, `Component Header` for component pages, and
+  `Base Swatch Row`)
 
 ---
 
@@ -88,7 +89,7 @@ Salesforce Lightning), just under different layer names — see the
 2026-08-15 decision log entry for the comparison.
 
 **Status of the component token layer:** started 2026-10-04 with the
-Button — `button/danger/*` colour tokens in `Tokens`, and `Button/*`
+Button — `button/secondary/border` in `Tokens`, and `Button/*`
 padding/gap tokens in `Sizing`. Still added only when a real component
 needs them. See the 2026-10-04 Button decision log entry.
 
@@ -220,23 +221,30 @@ unedited placeholder, not a designed theme. Designing it is §9, step 7.
 |---|---|---|
 | `border/default` | `neutral-300` | Standard dividers, input borders |
 | `border/strong` | `neutral-500` | Emphasized borders |
-| `border/focus` | `neutral-900` | Keyboard focus ring only, never decorative. Deliberately neutral, not a brand hue — see 2026-08-30 decision log entry |
+| `border/focus` | `neutral-900` | Keyboard focus ring only, never decorative. Deliberately neutral, not a brand hue — see 2026-08-30 decision log entry. Drawn as a 2px ring outside a 2px `surface/default` gap (`Focus-Ring/Gap`, `Focus-Ring/Width`), so it stays visible on the black Primary button |
 
 **Action**
 
 | Token | Maps to | Notes |
 |---|---|---|
-| `action/primary` | `red-500` | Primary buttons/links. Confirmed against TTC's official brand red (Pantone 485 C / `#DA251D`) — see 2026-08-30 decision log entry |
-| `action/primary-hover` | `red-600` | |
-| `action/primary-active` | `red-700` | |
-| `action/secondary` | `neutral-200` | Secondary button fill. ⚠️ Figma currently has `neutral-100` — unresolved, see 2026-10-04 Button entry |
-| `action/secondary-hover` | `neutral-300` | ⚠️ Figma currently has `neutral-200` |
-| `action/secondary-active` | `neutral-300` | Added 2026-10-04 for the Button; one step past Figma's current hover value |
-| `action/disabled` | `neutral-300` | |
+| `action/primary` | `neutral-900` | Primary button fill. **Black, not brand red** — red is reserved for danger/error. See the 2026-10-04 "Primary is black" decision log entry |
+| `action/primary-hover` | `neutral-800` | Hover/pressed get *lighter* — `neutral-900` is already the darkest step |
+| `action/primary-active` | `neutral-700` | |
+| `action/secondary` | `white` | Outlined Secondary button fill, paired with `button/secondary/border` (→ `border/strong`) |
+| `action/secondary-hover` | `neutral-50` | |
+| `action/secondary-active` | `neutral-75` | |
+| `action/danger` | → `feedback/error` (`red-600`) | Destructive actions (Delete, Remove). Aliases the semantic error token — same signal, same red |
+| `action/danger-hover` | `red-700` | |
+| `action/danger-active` | `red-800` | |
+| `action/disabled` | `neutral-75` | Flat and light so it never reads as an enabled button |
 
-**No `action/danger` token.** A future destructive button (Delete,
-Remove) reuses `feedback/error`, not a new hue or tier — see 2026-08-30
-decision log entry.
+**Brand red's role:** TTC red (`red-500`, Pantone 485 C) is the *brand
+accent* — cover, header route tracks, illustrations — not the action
+colour.
+
+**`action/danger` aliases `feedback/error`** rather than a primitive, so
+a destructive button and an error message can never drift apart — see
+the 2026-10-04 "`action/danger` semantic tokens" decision log entry.
 
 **Feedback**
 
@@ -432,7 +440,8 @@ None blocking. The two typography re-checks in §5 are tracked there.
 9. **In progress** — component design in Figma. Button done
    2026-10-04: 30 variants (Variant × Size × State) fully bound to
    tokens, on a documentation page that is the template for every
-   future component (header with track edge and status badges →
+   future component (`Component Header` — a reusable component on the
+   `Base` page with a vertical route track and status badges →
    Variants & states → Ready-made examples → Usage → Specs).
 10. Implementation in Angular. Token pipeline: Figma Variables → a
     `tokens/.figma-raw.json` pull → a sync script transforming it into
