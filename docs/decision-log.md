@@ -15,6 +15,27 @@ originally logged.
 
 ---
 
+### 2026-10-04 — Figma tidy: archive section, one header style everywhere
+
+**Decided:**
+- `::Playground::` becomes **`::Archive::`**, moved to the end of the
+  file, holding `UI Test Frame`, `Colours Scratchpad` and `Single page`.
+  Nothing deleted.
+- **Roadmap step 6 (UI test frame) is retired, not finished.**
+- **Every Foundations page now uses `Component Header`** (route track,
+  eyebrow, status badges) — the same header as component pages. Badges
+  show `Figma ✓` plus the code state: `CSS tokens ✓` for Colour and
+  Spacing & Radius, `CSS tokens — partial` for Typography (text styles
+  aren't exported to CSS yet).
+- The old `Header` component is renamed `Header (legacy)`.
+
+**Why:** Two header styles in one file read as two systems; the
+half-finished test frame and scratch pages read as unfinished work to a
+reviewer. Archiving rather than deleting keeps the history (the
+scratchpad is the original palette exploration) while the main file
+reads clean. The test frame's purpose — validating semantic tokens in
+context — is now served by real components and specimen pages.
+
 ### 2026-10-04 — Palette matched to official TTC standards: TTC Black, Line 3 blue
 
 **Decided:**

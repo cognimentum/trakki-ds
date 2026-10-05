@@ -67,15 +67,16 @@ doesn't turn into speculative tokens.
 - `Cover` — 1920×1080 file cover: dark `surface/inverse` background,
   six subway-line tracks (one per hue, `{hue}-500`), title in the
   heading family. No TTC logo — this isn't an official TTC product.
-- `::Foundations::` — `Colour` (swatches, §3), `Typography` (type
-  specimen, §5), `Spacing & Radius` (specimen, §6)
+- `::Foundations::` — `Colour` (TTC official colours + swatches, §3),
+  `Typography` (type specimen, §5), `Spacing & Radius` (specimen, §6)
 - `::Components::` — `Button` (component set + documentation page, §9 step 9)
-- `::Playground::` — `UI Test Frame` (semantic-token test frame, §9
-  step 6), plus two working pages, `Single page` and `Colours
-  Scratchpad`, that aren't part of the documented system
-- `::Base::` — `Base` (documentation building blocks: `Header` for
-  foundation pages, `Component Header` for component pages, and
-  `Base Swatch Row`)
+- `::Base::` — `Base` (documentation building blocks: `Component
+  Header`, used by every Foundations and Components page; `Base Swatch
+  Row`; and `Header (legacy)`, kept only for archived pages)
+- `::Archive::` — kept for history, not part of the documented system:
+  `UI Test Frame` (the token test frame, retired — see §9 step 6),
+  `Colours Scratchpad` (the original palette exploration), and
+  `Single page` (an empty frame).
 
 ---
 
@@ -485,17 +486,12 @@ content foundation later):
    2026-08-18, see decision log. `text/on-color` is now modeled as a
    single `Tokens` variable (`white`) with its 3-swatch exception
    documented rather than automated — done 2026-08-30, see decision log.
-6. **In progress** — a `UI Test Frame` Figma page was started
-   2026-08-30, built incrementally alongside the semantic-token review
-   (§4) rather than as a single later pass. Surface group done (a
-   `surface/page` background containing a `surface/default` card with a
-   nested `surface/subtle` block, a `surface/raised` example with a
-   bound `shadow/default` effect, and a `surface/inverse` panel — all
-   fills/text bound to semantic variables, no hardcoded values). Border
-   group done (three boxes on `surface/default` demonstrating
-   `border/default`, `border/strong`, `border/focus`). Action/Feedback/
-   Overlay groups, plus buttons, text hierarchy, input, alert, tabs, and
-   nav item, get added as each is reviewed.
+6. ~~UI test frame using only semantic tokens~~ — **retired
+   2026-10-04.** Started 2026-08-30 and built up to the Surface and
+   Border groups; the Button documentation page (Variants & states,
+   Ready-made examples) and the foundation specimen pages now do its
+   job with real components, so the frame was moved to `::Archive::`
+   instead of being finished.
 7. Add Dark mode by remapping semantic tokens to different primitives.
    (A placeholder `Dark` mode already exists in Figma, identical to
    `Light` — see §4.)
