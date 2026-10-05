@@ -12,8 +12,9 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--ttc-space-gap-l);
-  // Right padding keeps text clear of the route track.
-  padding: var(--ttc-space-48) calc(var(--ttc-space-80) * 2) var(--ttc-space-48) var(--ttc-space-inset-xl);
+  // Generous whitespace: 80 top/bottom, 64 left (matching the track's
+  // 64 from the right). Right padding keeps text clear of the track.
+  padding: var(--ttc-space-80) calc(var(--ttc-space-80) * 2) var(--ttc-space-80) var(--ttc-space-64);
   background: var(--ttc-theme-block);
   color: var(--ttc-theme-on-block);
   font-family: var(--ttc-font-family-body), system-ui, sans-serif;
@@ -96,7 +97,9 @@
 
 .ttc-hero__station {
   position: absolute;
-  top: var(--ttc-space-48);
+  // Centred on the eyebrow line: 80 top padding + half the 28px eyebrow
+  // row (14) − half the 48px station (24) = 70.
+  top: calc(var(--ttc-space-80) - var(--ttc-space-8) - var(--ttc-space-2));
   left: 0;
   box-sizing: border-box;
   width: var(--ttc-space-48);

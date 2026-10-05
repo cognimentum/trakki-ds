@@ -35,6 +35,13 @@ MCP connection: [Transit](https://app.notion.com/p/2b2ad8c9fe9f80ab89daff35ee054
 (project page) and its
 [🔖 Reference Links](https://app.notion.com/p/3b3ad8c9fe9f804cac0ac738eb47939f)
 database. Check it when looking for inspiration or prior research.
+Case-study ideas for the portfolio are parked in
+[Case Study — Ideas & Story Beats](https://app.notion.com/p/3f0ad8c9fe9f8185b29dea5d207a3066)
+(also under Transit) — add new story beats or assets to capture there,
+not in this repo.
+The component plan (audit → reimagine → invent, build order, findings)
+lives in [Component Roadmap](https://app.notion.com/p/3f0ad8c9fe9f81fda3a6f874ded4340f) —
+tick items and add findings there as work progresses.
 
 ## Commands
 

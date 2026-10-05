@@ -15,6 +15,33 @@ originally logged.
 
 ---
 
+### 2026-10-05 — Hero: more whitespace; station on the eyebrow line
+
+**Decided:** Hero padding 80px top and bottom (`spacing/80`, was 48) and
+64px on the left (`spacing/64`, was `inset/xl` 32) — 352 → 416px tall.
+The station is centred on the eyebrow line, the same rule as the page
+header. Figma component and `<ttc-hero>` updated together.
+
+**Why:** Owner's call — the hero should feel taller and the text less
+tight against the left edge. 64px on the left mirrors the track's 64px
+from the right edge, so the composition balances.
+
+### 2026-10-05 — Page header: one station, level with the eyebrow
+
+**Decided:** `Component Header` (every Foundations and Components page)
+has **one** route station, centred on the eyebrow line ("Components",
+"Foundations"), instead of three evenly spaced stations. The Hero is
+unchanged.
+
+**Why:** Three evenly spaced stations read as decoration. Two stations
+at the top (tried, then aligned exactly to eyebrow and title) ended up
+only 22px apart and crowded the title. One station level with the
+title sat almost in the vertical middle of the header and felt too
+symmetric. Level with the eyebrow it sits in the upper third — top-
+weighted and asymmetric, with the line running on below — and the
+eyebrow is always present in this header, so it never aligns with
+nothing. The comparisons are in section K of the Visual direction page.
+
 ### 2026-10-05 — "Line Block" renamed to "Hero"
 
 **Decided:** The component is **`Hero`** — Figma page and component,

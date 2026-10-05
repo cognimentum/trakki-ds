@@ -8,6 +8,17 @@ lives in [`project-spec.md`](project-spec.md).
 
 ---
 
+### 2026-10-05 — Pages shrank after the header swap
+
+- The Typography and Spacing & Radius page frames were auto-layout with
+  **hug** width; their width had come from the old 1340px `Header`.
+  `Component Header` instances are set to **fill**, so once they replaced
+  the old header nothing held the width and both pages collapsed to
+  948px — the 64px type specimen wrapped onto two lines.
+- Fixed by giving those page frames a **fixed 1340px** width (the
+  documentation template width). Rule: a page frame that contains
+  fill-width children needs a fixed width.
+
 ### 2026-10-05 — Stale instance rendering after scripted changes
 
 - After a script moved many `Line Block` instances (new parents, FILL /
