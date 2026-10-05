@@ -4,10 +4,12 @@ A design system inspired by Toronto's transit system, built end to end:
 from tokens in Figma, through an automated pipeline, to an Angular
 component library documented in Storybook.
 
-It's a portfolio project by **Carlos Jovel**. I designed and built it
-on my own, and I've written down the reasoning behind every decision
-along the way. It's **not** an official TTC product, and "TTC-Inspired
-Design System" is a working title.
+A portfolio piece by **Carlos Jovel**: a personal exploration of what
+it takes to build a design system end to end, from first token to
+working component, with every decision documented along the way.
+
+*Not an official TTC product. "TTC-Inspired Design System" is a working
+title.*
 
 I built it with AI assistance: Claude Code, connected to Figma and
 Notion, helped me research options, build the Figma file, write the code
