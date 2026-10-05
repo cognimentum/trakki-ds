@@ -137,12 +137,15 @@ On-colour buttons rely on their label to identify them (white on
 boundary isn't needed to recognise the control); they must not be used
 on light surfaces, where a white borderless button would disappear.
 
-**Name: still a working title.** Shortlist as of 2026-10-04 (both free
-on npm): **Trakki** — "track" with a playful spelling, keeping design
-and code on the same track — and **Tranzi** — from "transit". Plain
-"Tracki" was dropped because it's an existing GPS-tracker brand. To be
-decided before publishing; the chosen name replaces `ttc-ds`, the
-`--ttc-` CSS prefix (§8) and the repo name together.
+**Name: still a working title.** Shortlist as of 2026-10-05 (all free
+on npm): **Trakki** — "track" with a playful spelling (the double *k*
+keeps the "track-ee" sound); **Trakkii** — the same, more distinctive but
+easier to misspell; **Tranzi** — from "transit"; **Junxion** — "junction",
+where design meets code. Dropped: "Tracki" (an existing GPS-tracker
+brand), plain "Junction" (taken on npm, too generic to own), "Traki"
+(easier to spell, but its pronunciation drifts away from "track").
+To be decided before publishing; the chosen name replaces
+`ttc-ds`, the `--ttc-` CSS prefix (§8) and the repo name together.
 
 **Guiding principle — explore, don't just document.** This is a
 portfolio piece, so the goal is to show what's *possible*, not only to
