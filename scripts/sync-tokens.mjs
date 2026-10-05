@@ -10,6 +10,7 @@
 //   Tokens     -> tokens/tokens.json        (Light mode, the default)
 //                 tokens/tokens.dark.json   (Dark mode)
 //   Sizing     -> tokens/sizing.json
+//   Theme      -> tokens/theme.<mode>.json   (TTC base, line-1 … line-5)
 //
 // Every token keeps its Figma code syntax under
 // $extensions["com.figma"].codeSyntax.web, and Style Dictionary names CSS
@@ -31,6 +32,16 @@ const OUTPUTS = {
   Primitives: { 'Mode 1': 'primitives.json' },
   Tokens: { Light: 'tokens.json', Dark: 'tokens.dark.json' },
   Sizing: { Default: 'sizing.json' },
+  // Contextual themes (project-spec §1): TTC base for network-wide
+  // content, one mode per subway line. Built into themes.css.
+  Theme: {
+    'TTC base': 'theme.base.json',
+    'Line 1': 'theme.line-1.json',
+    'Line 2': 'theme.line-2.json',
+    'Line 3': 'theme.line-3.json',
+    'Line 4': 'theme.line-4.json',
+    'Line 5': 'theme.line-5.json',
+  },
 };
 
 // FLOAT scopes that mean "a pixel dimension".

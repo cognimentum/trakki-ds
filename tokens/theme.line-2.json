@@ -1,0 +1,112 @@
+{
+  "theme": {
+    "accent": {
+      "$value": "{colour.green.500}",
+      "$type": "color",
+      "$description": "Small theme accents in the Default expression: top borders, dots, active indicators.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-theme-accent"
+          }
+        }
+      }
+    },
+    "block": {
+      "$value": "{colour.green.500}",
+      "$type": "color",
+      "$description": "Full-bleed colour field of a line block (Bold expression).",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-theme-block"
+          }
+        }
+      }
+    },
+    "block-action": {
+      "$value": "{colour.neutral.900}",
+      "$type": "color",
+      "$description": "Primary button fill inside a line block (on-colour button).",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-theme-block-action"
+          }
+        }
+      }
+    },
+    "block-action-secondary": {
+      "$value": "{colour.white}",
+      "$type": "color",
+      "$description": "Secondary button fill inside a line block — borderless.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-theme-block-action-secondary"
+          }
+        }
+      }
+    },
+    "block-action-secondary-text": {
+      "$value": "{colour.neutral.900}",
+      "$type": "color",
+      "$description": "Label on theme/block-action-secondary.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-theme-block-action-secondary-text"
+          }
+        }
+      }
+    },
+    "block-action-text": {
+      "$value": "{colour.white}",
+      "$type": "color",
+      "$description": "Label on theme/block-action.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-theme-block-action-text"
+          }
+        }
+      }
+    },
+    "on-block": {
+      "$value": "{colour.neutral.900}",
+      "$type": "color",
+      "$description": "Text and icons on theme/block. White on dark blocks (TTC base, Line 4), TTC black on light ones — every mode passes WCAG AA.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-theme-on-block"
+          }
+        }
+      }
+    },
+    "subtle": {
+      "$value": "{colour.green.100}",
+      "$type": "color",
+      "$description": "Light theme tint for calm backgrounds (Default expression). Use text/primary on it.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-theme-subtle"
+          }
+        }
+      }
+    },
+    "track": {
+      "$value": "{colour.green.600}",
+      "$type": "color",
+      "$description": "Route track and station ring: the block colour one step darker (TTC red on the base theme).",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-theme-track"
+          }
+        }
+      }
+    }
+  }
+}

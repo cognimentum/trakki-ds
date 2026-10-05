@@ -86,10 +86,27 @@ AA contrast always, and every value comes from a token.
   line. A multi-line place (a station) gets one themed section per line.
 - **Line bullets always keep their line colour** in every theme — that's
   wayfinding, not theming.
-- **Planned mechanism:** a `Theme` variable collection with one mode per
-  theme (TTC base, Line 1–5) holding a few role tokens — `theme/block`,
-  `theme/track` (one step darker), `theme/on-block`, `theme/subtle` —
-  separate from Light/Dark so the two combine; `data-line` in code.
+- **Mechanism (built 2026-10-04):** the `Theme` variable collection,
+  modes `TTC base` and `Line 1`–`Line 5`, with nine tokens, each aliasing
+  a primitive per mode:
+
+  | Token | Role | TTC base | Line themes |
+  |---|---|---|---|
+  | `theme/block` | Line-block colour field | TTC black | `{hue}-500` |
+  | `theme/on-block` | Text on the block | white | TTC black (Lines 1, 2, 3, 5) · white (Line 4) |
+  | `theme/track` | Route track, one step darker | `red-500` | `{hue}-600` |
+  | `theme/accent` | Small accents (Default expression) | `red-500` | `{hue}-500` |
+  | `theme/subtle` | Light tint (Default expression) | `neutral-50` | `{hue}-100` |
+  | `theme/block-action` / `-text` | Primary on-colour button | white / black | black / white (Line 4: white / black) |
+  | `theme/block-action-secondary` / `-text` | Secondary on-colour button | `neutral-700` / white | white / black (Line 4: `purple-700` / white) |
+
+  Text on every block passes AA: white on TTC black 19.7:1 and on Line 4
+  7.3:1; black on Line 1 12.0, Line 5 7.6, Line 2 4.9, Line 3 4.7.
+  In Figma a frame picks a theme by setting its `Theme` mode; in code a
+  section sets `data-line="1"` … `"5"` (`themes.css`), with TTC base on
+  `:root`. Storybook has a **Theme** toolbar and a Foundations/Themes
+  story. Not yet built: the on-colour mode of the Button component and a
+  reusable Line block / Route track component.
 
 **Signature patterns** (chosen in the `Visual direction` exploration,
 2026-10-04 — agreed direction, not yet built as components or tokens):
@@ -167,7 +184,7 @@ Button — `button/secondary/border` in `Tokens`, and `Button/*`
 padding/gap tokens in `Sizing`. Still added only when a real component
 needs them. See the 2026-10-04 Button decision log entry.
 
-**Figma collection structure:** three collections, split by mode-need
+**Figma collection structure:** four collections, split by mode-need
 rather than by category — `Primitives` (single mode, every raw value),
 `Tokens` (color semantics only — color is the type most likely to need
 Light/Dark branching), and `Sizing` (geometry role-tokens: radius,
@@ -176,6 +193,10 @@ never varies by theme, and bundling it with color would force a
 meaningless "dark-mode radius" onto every geometry token once Dark mode
 (§9, step 7) lands). `Sizing` was created 2026-10-04 with the spacing
 and radius role tokens (§6). See the 2026-08-30 decision log entry.
+`Theme` (added 2026-10-04) holds the contextual line themes — one mode
+per theme (TTC base, Line 1–5; Figma allows 10 modes per collection on
+this account), separate from `Tokens` so line theme and Light/Dark
+combine freely (§1).
 
 **When to tokenize (the recurring test):** before adding a token or
 promoting a raw value to one, ask whether this value would ever need to

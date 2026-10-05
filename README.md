@@ -42,6 +42,9 @@ A few decisions that show how the system thinks:
 - **The palette matches the TTC's official standards:** TTC Red, TTC
   Black (a rich black, not `#000000`) and every subway line colour,
   checked against the TTC's own signage manual.
+- **Every line has its own theme.** Content about Line 1 turns yellow,
+  Line 2 green, and so on — one set of tokens, six looks, switched with a
+  single `data-line` attribute.
 - **The visual identity borrows from transit maps:** route lines and
   stations appear on the cover and on every component page.
 
@@ -55,6 +58,7 @@ The full reasoning is in the [decision log](docs/decision-log.md).
 | Typography, spacing, radius | Done: tokens, text styles and specimen pages |
 | Token pipeline (Figma → CSS) | Done, with tests |
 | Button | Done in Figma and Angular, with Storybook and tests |
+| Line themes | Done: TTC base + Lines 1–5 as Figma modes and `data-line` CSS, with a Storybook switcher |
 | Dark mode | Wired through the pipeline, but the colours aren't designed yet |
 | More components | Next up |
 

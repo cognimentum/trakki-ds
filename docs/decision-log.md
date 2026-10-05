@@ -15,6 +15,33 @@ originally logged.
 
 ---
 
+### 2026-10-04 — Theme collection built: TTC base + Lines 1–5
+
+**Decided:** A `Theme` variable collection with modes `TTC base`,
+`Line 1`–`Line 5` and nine tokens (`theme/block`, `on-block`, `track`,
+`accent`, `subtle`, and the on-colour button pair) — table in spec §1.
+The pipeline emits `themes.css` (`:root` + `[data-line='N']`), and
+Storybook gets a Theme toolbar and a Foundations/Themes story. The
+`Visual direction` page binds its screens to the theme tokens and adds
+"F — One hero, six themes": the same frame in every mode.
+
+**Why:** Realises the expression × theme model with one set of tokens:
+a pattern is designed once and renders in every line colour by switching
+a mode (Figma) or an attribute (code).
+
+**Details worth keeping:**
+- **Mode limit checked, not assumed:** a throwaway collection on this
+  account stopped at **10 modes** ("Limited to 10 modes only"), leaving
+  4 spare after the 6 used.
+- **Text colour per theme by contrast:** white on TTC black and Line 4
+  purple; TTC black on Lines 1, 2, 3, 5. Lines 2 (4.86:1) and 3 (4.72:1)
+  pass AA only narrowly with black text — don't lighten those blocks.
+- **On dark blocks the on-colour buttons invert** (white Primary) and
+  the Secondary becomes a darker step of the block (`neutral-700`,
+  `purple-700`).
+- Line 3 is kept as a theme although the line closed in 2023 — the
+  colour is still part of the TTC standards.
+
 ### 2026-10-04 — Two axes: expression (Default/Bold) × theme (TTC base/lines)
 
 **Decided:**

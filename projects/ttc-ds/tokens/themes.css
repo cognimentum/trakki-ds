@@ -1,0 +1,77 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ * Contextual themes: TTC base (default) and one block per subway line.
+ * Use data-line="1" … "5" on a section to theme it.
+ */
+
+:root, [data-line='base'] {
+  --ttc-theme-accent: var(--ttc-color-red-500); /** Small theme accents in the Default expression: top borders, dots, active indicators. */
+  --ttc-theme-block: var(--ttc-color-neutral-900); /** Full-bleed colour field of a line block (Bold expression). */
+  --ttc-theme-block-action: var(--ttc-color-white); /** Primary button fill inside a line block (on-colour button). */
+  --ttc-theme-block-action-secondary: var(--ttc-color-neutral-700); /** Secondary button fill inside a line block — borderless. */
+  --ttc-theme-block-action-secondary-text: var(--ttc-color-white); /** Label on theme/block-action-secondary. */
+  --ttc-theme-block-action-text: var(--ttc-color-neutral-900); /** Label on theme/block-action. */
+  --ttc-theme-on-block: var(--ttc-color-white); /** Text and icons on theme/block. White on dark blocks (TTC base, Line 4), TTC black on light ones — every mode passes WCAG AA. */
+  --ttc-theme-subtle: var(--ttc-color-neutral-50); /** Light theme tint for calm backgrounds (Default expression). Use text/primary on it. */
+  --ttc-theme-track: var(--ttc-color-red-500); /** Route track and station ring: the block colour one step darker (TTC red on the base theme). */
+}
+
+[data-line='1'] {
+  --ttc-theme-accent: var(--ttc-color-yellow-500); /** Small theme accents in the Default expression: top borders, dots, active indicators. */
+  --ttc-theme-block: var(--ttc-color-yellow-500); /** Full-bleed colour field of a line block (Bold expression). */
+  --ttc-theme-block-action: var(--ttc-color-neutral-900); /** Primary button fill inside a line block (on-colour button). */
+  --ttc-theme-block-action-secondary: var(--ttc-color-white); /** Secondary button fill inside a line block — borderless. */
+  --ttc-theme-block-action-secondary-text: var(--ttc-color-neutral-900); /** Label on theme/block-action-secondary. */
+  --ttc-theme-block-action-text: var(--ttc-color-white); /** Label on theme/block-action. */
+  --ttc-theme-on-block: var(--ttc-color-neutral-900); /** Text and icons on theme/block. White on dark blocks (TTC base, Line 4), TTC black on light ones — every mode passes WCAG AA. */
+  --ttc-theme-subtle: var(--ttc-color-yellow-100); /** Light theme tint for calm backgrounds (Default expression). Use text/primary on it. */
+  --ttc-theme-track: var(--ttc-color-yellow-600); /** Route track and station ring: the block colour one step darker (TTC red on the base theme). */
+}
+
+[data-line='2'] {
+  --ttc-theme-accent: var(--ttc-color-green-500); /** Small theme accents in the Default expression: top borders, dots, active indicators. */
+  --ttc-theme-block: var(--ttc-color-green-500); /** Full-bleed colour field of a line block (Bold expression). */
+  --ttc-theme-block-action: var(--ttc-color-neutral-900); /** Primary button fill inside a line block (on-colour button). */
+  --ttc-theme-block-action-secondary: var(--ttc-color-white); /** Secondary button fill inside a line block — borderless. */
+  --ttc-theme-block-action-secondary-text: var(--ttc-color-neutral-900); /** Label on theme/block-action-secondary. */
+  --ttc-theme-block-action-text: var(--ttc-color-white); /** Label on theme/block-action. */
+  --ttc-theme-on-block: var(--ttc-color-neutral-900); /** Text and icons on theme/block. White on dark blocks (TTC base, Line 4), TTC black on light ones — every mode passes WCAG AA. */
+  --ttc-theme-subtle: var(--ttc-color-green-100); /** Light theme tint for calm backgrounds (Default expression). Use text/primary on it. */
+  --ttc-theme-track: var(--ttc-color-green-600); /** Route track and station ring: the block colour one step darker (TTC red on the base theme). */
+}
+
+[data-line='3'] {
+  --ttc-theme-accent: var(--ttc-color-blue-500); /** Small theme accents in the Default expression: top borders, dots, active indicators. */
+  --ttc-theme-block: var(--ttc-color-blue-500); /** Full-bleed colour field of a line block (Bold expression). */
+  --ttc-theme-block-action: var(--ttc-color-neutral-900); /** Primary button fill inside a line block (on-colour button). */
+  --ttc-theme-block-action-secondary: var(--ttc-color-white); /** Secondary button fill inside a line block — borderless. */
+  --ttc-theme-block-action-secondary-text: var(--ttc-color-neutral-900); /** Label on theme/block-action-secondary. */
+  --ttc-theme-block-action-text: var(--ttc-color-white); /** Label on theme/block-action. */
+  --ttc-theme-on-block: var(--ttc-color-neutral-900); /** Text and icons on theme/block. White on dark blocks (TTC base, Line 4), TTC black on light ones — every mode passes WCAG AA. */
+  --ttc-theme-subtle: var(--ttc-color-blue-100); /** Light theme tint for calm backgrounds (Default expression). Use text/primary on it. */
+  --ttc-theme-track: var(--ttc-color-blue-600); /** Route track and station ring: the block colour one step darker (TTC red on the base theme). */
+}
+
+[data-line='4'] {
+  --ttc-theme-accent: var(--ttc-color-purple-500); /** Small theme accents in the Default expression: top borders, dots, active indicators. */
+  --ttc-theme-block: var(--ttc-color-purple-500); /** Full-bleed colour field of a line block (Bold expression). */
+  --ttc-theme-block-action: var(--ttc-color-white); /** Primary button fill inside a line block (on-colour button). */
+  --ttc-theme-block-action-secondary: var(--ttc-color-purple-700); /** Secondary button fill inside a line block — borderless. */
+  --ttc-theme-block-action-secondary-text: var(--ttc-color-white); /** Label on theme/block-action-secondary. */
+  --ttc-theme-block-action-text: var(--ttc-color-neutral-900); /** Label on theme/block-action. */
+  --ttc-theme-on-block: var(--ttc-color-white); /** Text and icons on theme/block. White on dark blocks (TTC base, Line 4), TTC black on light ones — every mode passes WCAG AA. */
+  --ttc-theme-subtle: var(--ttc-color-purple-100); /** Light theme tint for calm backgrounds (Default expression). Use text/primary on it. */
+  --ttc-theme-track: var(--ttc-color-purple-600); /** Route track and station ring: the block colour one step darker (TTC red on the base theme). */
+}
+
+[data-line='5'] {
+  --ttc-theme-accent: var(--ttc-color-orange-500); /** Small theme accents in the Default expression: top borders, dots, active indicators. */
+  --ttc-theme-block: var(--ttc-color-orange-500); /** Full-bleed colour field of a line block (Bold expression). */
+  --ttc-theme-block-action: var(--ttc-color-neutral-900); /** Primary button fill inside a line block (on-colour button). */
+  --ttc-theme-block-action-secondary: var(--ttc-color-white); /** Secondary button fill inside a line block — borderless. */
+  --ttc-theme-block-action-secondary-text: var(--ttc-color-neutral-900); /** Label on theme/block-action-secondary. */
+  --ttc-theme-block-action-text: var(--ttc-color-white); /** Label on theme/block-action. */
+  --ttc-theme-on-block: var(--ttc-color-neutral-900); /** Text and icons on theme/block. White on dark blocks (TTC base, Line 4), TTC black on light ones — every mode passes WCAG AA. */
+  --ttc-theme-subtle: var(--ttc-color-orange-100); /** Light theme tint for calm backgrounds (Default expression). Use text/primary on it. */
+  --ttc-theme-track: var(--ttc-color-orange-600); /** Route track and station ring: the block colour one step darker (TTC red on the base theme). */
+}

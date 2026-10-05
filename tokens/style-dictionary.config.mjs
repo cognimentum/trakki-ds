@@ -56,6 +56,36 @@ export default {
   },
 };
 
+// Contextual themes: one Style Dictionary run per Theme mode, each scoped
+// to its own selector. scripts/build-tokens.mjs concatenates them into
+// themes.css. TTC base is the default (:root) and can also be restored
+// inside a line section with data-line="base".
+export const themes = [
+  ['base', ":root, [data-line='base']"],
+  ['line-1', "[data-line='1']"],
+  ['line-2', "[data-line='2']"],
+  ['line-3', "[data-line='3']"],
+  ['line-4', "[data-line='4']"],
+  ['line-5', "[data-line='5']"],
+].map(([mode, selector]) => ({
+  source: ['tokens/primitives.json', `tokens/theme.${mode}.json`],
+  hooks,
+  log: { warnings: 'disabled' },
+  platforms: {
+    css: {
+      transforms: cssTransforms,
+      files: [
+        {
+          destination: 'themes.css',
+          format: 'css/variables',
+          filter: (token) => token.filePath.endsWith(`theme.${mode}.json`),
+          options: { outputReferences: true, selector },
+        },
+      ],
+    },
+  },
+}));
+
 // Dark theme: same primitives/sizing for reference resolution, Dark
 // semantic values, and only the semantic tokens are emitted.
 export const dark = {

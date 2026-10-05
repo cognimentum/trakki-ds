@@ -58,16 +58,19 @@ until the project has a real name (`project-spec.md` §8).
 
 - `tokens/` — token **sources**, generated, never hand-edited:
   `primitives.json`, `tokens.json` (Light), `tokens.dark.json` (Dark),
-  `sizing.json` — 1:1 with the Figma collections/modes.
+  `sizing.json`, `theme.{base,line-1…line-5}.json` — 1:1 with the Figma
+  collections/modes.
   `.figma-raw.json` (gitignored) is the raw Figma pull.
   `style-dictionary.config.mjs` builds them.
 - `scripts/sync-tokens.mjs` — Figma dump → DTCG JSON. Throws rather than
   guesses on anything unknown (collection, mode, FLOAT scope, missing
   code syntax, dangling alias). Tests in `sync-tokens.test.mjs`.
-- `scripts/build-tokens.mjs` — runs both Style Dictionary builds.
-- `projects/ttc-ds/tokens/variables.css` (`:root`) and `theme-dark.css`
-  (`[data-theme='dark']`) — **build output**, inside the library because
-  ng-packagr only ships assets from within the project root.
+- `scripts/build-tokens.mjs` — runs every Style Dictionary build (light,
+  dark, line themes).
+- `projects/ttc-ds/tokens/variables.css` (`:root`), `theme-dark.css`
+  (`[data-theme='dark']`) and `themes.css` (`[data-line='1']` …) —
+  **build output**, inside the library because ng-packagr only ships
+  assets from within the project root.
 - `projects/ttc-ds/src/lib/<component>/` — `.ts` (standalone, signal
   `input()`s), `.html`, `.scss`, `.spec.ts`, `.stories.ts`.
 - `projects/ttc-ds/.storybook/` — Storybook 10 (`@storybook/angular-vite`),

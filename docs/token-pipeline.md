@@ -86,6 +86,7 @@ collection and mode:
 | Tokens / Light | `tokens/tokens.json` |
 | Tokens / Dark | `tokens/tokens.dark.json` |
 | Sizing | `tokens/sizing.json` |
+| Theme / TTC base, Line 1 … Line 5 | `tokens/theme.base.json`, `theme.line-1.json` … `theme.line-5.json` |
 
 Aliases stay as references (`{colour.neutral.900}`), and each token
 keeps its description and Figma code syntax.
@@ -104,6 +105,9 @@ Tests: `npm run tokens:test`.
 
 - `variables.css` — `:root` with primitives, Light semantics and sizing
 - `theme-dark.css` — `[data-theme='dark']` with the Dark semantics only
+- `themes.css` — the contextual line themes: TTC base on `:root` (and
+  `[data-line='base']`), then `[data-line='1']` … `[data-line='5']`. Built
+  in memory per Theme mode and concatenated by `scripts/build-tokens.mjs`
 
 CSS variable names come straight from each variable's Figma code syntax,
 so Dev Mode and the CSS always match. Dimensions are emitted in px, and
@@ -133,6 +137,7 @@ Import the stylesheets once, globally — components never import them:
 ```css
 @import 'ttc-ds/styles/variables.css';
 @import 'ttc-ds/styles/theme-dark.css'; /* optional: enables data-theme="dark" */
+@import 'ttc-ds/styles/themes.css';     /* line themes: data-line="1" … "5" */
 ```
 
 Fonts are an optional peer dependency (`@fontsource/radio-canada`);

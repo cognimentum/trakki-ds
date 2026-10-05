@@ -47,3 +47,17 @@ test('dangling aliases fail loudly', () => {
   };
   assert.throws(() => transform(raw), /unknown variable/);
 });
+
+test('the Theme collection writes one file per mode', () => {
+  const raw = {
+    collections: [{ name: 'Primitives', modes: ['Mode 1'] }, { name: 'Theme', modes: ['TTC base', 'Line 1'] }],
+    variables: [
+      prim('colour/black', 'COLOR', '#000000', ['ALL_SCOPES'], 'color-black'),
+      prim('colour/yellow/500', 'COLOR', '#F8C300', ['ALL_SCOPES'], 'color-yellow-500'),
+      { n: 'theme/block', c: 'Theme', t: 'COLOR', v: ['{colour/black}', '{colour/yellow/500}'], s: ['FRAME_FILL'], w: 'var(--ttc-theme-block)' },
+    ],
+  };
+  const files = transform(raw);
+  assert.equal(files['theme.base.json'].theme.block.$value, '{colour.black}');
+  assert.equal(files['theme.line-1.json'].theme.block.$value, '{colour.yellow.500}');
+});
