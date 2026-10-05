@@ -44,6 +44,69 @@ Figma for design tokens/components and this repo for implementation.
 colours, its feel) is the starting point, not a spec to reproduce. This
 is not an official TTC product.
 
+**Visual direction: modern and playful.** The system should feel as
+contemporary and characterful as Helsinki's design system, but through
+Toronto's own transit language. Six principles, used to judge every
+visual decision:
+
+*Modern*
+1. **Flat and confident.** Flat colour, no gradients; shadows only when
+   elevation means something (a dialog over a page).
+2. **Type does the work.** Hierarchy comes from big size contrast, not
+   decoration; large headings can be lighter in weight.
+3. **Restraint.** Generous space, few borders, one accent per view.
+
+*Playful*
+4. **Colour as wayfinding.** Line colours are used as bold theme blocks,
+   not only as small accents — like the subway's own colour coding.
+   Every colour block has an approved text colour that passes WCAG AA.
+5. **The route is our shape.** The track-and-station motif is the
+   signature element — edges, dividers, progress, loading — the way
+   Helsinki uses its wave.
+6. **A local, human voice.** Toronto and transit references, friendly
+   copy, small surprises in examples and empty states.
+
+*Guardrail:* playful never at the cost of accessibility or the tokens —
+AA contrast always, and every value comes from a token.
+
+**Two axes: expression × theme** (agreed direction from the
+`Visual direction` exploration, 2026-10-04 — not yet built as tokens):
+
+- **Expression — how loud a screen is.** *Default* (calm, functional:
+  white cards, colour as small accents, 40px buttons) and *Bold*
+  (expressive: full-bleed colour block, Bold display type, route track,
+  56px on-colour buttons). Both are valid; Carbon calls the same split
+  "productive vs expressive". Typical use: Bold for heroes and key
+  moments, Default for lists, forms and settings — often on the same
+  page.
+- **Theme — whose colour it is.** *TTC base* for network-wide content:
+  white, black, and TTC red as the brand accent (in Bold, a black block
+  with a red route track — the same look as `Component Header`). *Line
+  themes* (Line 1 yellow, Line 2 green, …) only for content about that
+  line. A multi-line place (a station) gets one themed section per line.
+- **Line bullets always keep their line colour** in every theme — that's
+  wayfinding, not theming.
+- **Planned mechanism:** a `Theme` variable collection with one mode per
+  theme (TTC base, Line 1–5) holding a few role tokens — `theme/block`,
+  `theme/track` (one step darker), `theme/on-block`, `theme/subtle` —
+  separate from Light/Dark so the two combine; `data-line` in code.
+
+**Signature patterns** (chosen in the `Visual direction` exploration,
+2026-10-04 — agreed direction, not yet built as components or tokens):
+
+| Pattern | Rule | Design terms |
+|---|---|---|
+| **Line block** | A hero or key section as a full-bleed line-colour field (e.g. Line 1 yellow), with approved AA text colours | Full-bleed colour field, high chroma, theming by line, colour blocking |
+| **Display heading** | XXL (64px) Radio Canada Big **Bold** on line blocks | Display type, extreme scale contrast (~3.6:1 vs body), high visual weight |
+| **Route track** | A vertical line in the block's colour **one step darker** (e.g. `yellow-600` on `yellow-500`), bleeding off the top and bottom, one station near the top, on the opposite side from left-aligned content | Signature motif, tone-on-tone, bleed, asymmetric balance |
+| **Large hero buttons** | The Button's `Large` size — **56px** (Helsinki's height): `Label/L` (18/24 SemiBold), 16px vertical / 32px horizontal padding. **Built** in Figma, tokens and Angular | Matches the display-type scale; 48px touch target and more |
+| **On-colour buttons** | Inside a line block, buttons are **borderless solid fills** — black Primary, white Secondary. Elsewhere Secondary keeps its outline | Flat solid-fill buttons, colour blocking |
+
+On-colour buttons rely on their label to identify them (white on
+`yellow-500` is ~1.7:1 at the edge, which WCAG 1.4.11 allows when the
+boundary isn't needed to recognise the control); they must not be used
+on light surfaces, where a white borderless button would disappear.
+
 **Name: still a working title.** Shortlist as of 2026-10-04 (both free
 on npm): **Trakki** — "track" with a playful spelling, keeping design
 and code on the same track — and **Tranzi** — from "transit". Plain
@@ -70,6 +133,9 @@ doesn't turn into speculative tokens.
 - `::Foundations::` — `Colour` (TTC official colours + swatches, §3),
   `Typography` (type specimen, §5), `Spacing & Radius` (specimen, §6)
 - `::Components::` — `Button` (component set + documentation page, §9 step 9)
+- `::Explorations::` — `Visual direction`: the same "Plan your trip"
+  screen as **A — Default** and **B — Bold**, plus **E — Expression ×
+  Theme**, a 2×2 matrix (Default/Bold × TTC base/Line 1).
 - `::Base::` — `Base` (documentation building blocks: `Component
   Header`, used by every Foundations and Components page; `Base Swatch
   Row`; and `Header (legacy)`, kept only for archived pages)
@@ -338,11 +404,13 @@ Unlike the colour primitives (`ALL_SCOPES`, §3), these are scoped
 narrowly: a number variable left at `ALL_SCOPES` would show up in every
 numeric picker (radius, gap, width…).
 
-**Figma text styles** — 21, every one with family, size, line height
+**Figma text styles** — 22, every one with family, size, line height
 and weight all bound to the variables above (no typed-in values):
 
 - `Heading/{XXL,XL,L,M,S}`
 - `Body/{L,M,S,XS}/{Regular,SemiBold,Bold}` — size first, then weight
+- `Label/L` — 18/24 SemiBold, for large control labels (the Large
+  button). Tighter line than `Body/L` so a 56px control stays compact
 - `Documentation/{Section Title,Label,Caption,Caption Strong}` — for
   documentation pages only (specimen labels, etc.), deliberately kept
   out of the product type scale
@@ -496,7 +564,7 @@ content foundation later):
    (A placeholder `Dark` mode already exists in Figma, identical to
    `Light` — see §4.)
 8. ~~Typography and spacing tokens~~ — done 2026-10-04. Typography:
-   scale v1 as Figma variables + 21 fully-bound text styles (§5).
+   scale v1 as Figma variables + fully-bound text styles (§5).
    Spacing and radius: primitives plus gap/inset/radius role tokens in
    the new `Sizing` collection (§6). Both have specimen pages.
 9. **In progress** — component design in Figma. Button done

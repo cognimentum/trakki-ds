@@ -49,6 +49,14 @@
   }
 }
 
+.ttc-button--large {
+  padding: calc(var(--ttc-button-padding-y-large) - var(--ttc-border-width-1))
+    calc(var(--ttc-button-padding-x-large) - var(--ttc-border-width-1));
+  // Label/L (18/24 SemiBold) — a tighter line than Body/L keeps it at 56px
+  font-size: var(--ttc-font-size-18);
+  line-height: var(--ttc-line-height-24);
+}
+
 .ttc-button--small {
   padding: calc(var(--ttc-button-padding-y-small) - var(--ttc-border-width-1))
     calc(var(--ttc-button-padding-x-small) - var(--ttc-border-width-1));

@@ -19,7 +19,7 @@ const meta: Meta<Args> = {
   },
   argTypes: {
     variant: { control: 'inline-radio', options: ['primary', 'secondary', 'danger'] },
-    size: { control: 'inline-radio', options: ['default', 'small'] },
+    size: { control: 'inline-radio', options: ['large', 'default', 'small'] },
     disabled: { control: 'boolean' },
     type: { control: 'inline-radio', options: ['button', 'submit', 'reset'] },
     label: { control: 'text', description: 'Projected label content.' },
@@ -37,7 +37,7 @@ type Story = StoryObj<Args>;
 export const Playground: Story = {};
 
 const variants: ButtonVariant[] = ['primary', 'secondary', 'danger'];
-const sizes: ButtonSize[] = ['default', 'small'];
+const sizes: ButtonSize[] = ['large', 'default', 'small'];
 const states = ['default', 'hover', 'active', 'focus', 'disabled'] as const;
 
 const cell = (variant: ButtonVariant, size: ButtonSize, state: (typeof states)[number]) =>

@@ -15,6 +15,105 @@ originally logged.
 
 ---
 
+### 2026-10-04 — Two axes: expression (Default/Bold) × theme (TTC base/lines)
+
+**Decided:**
+- Keep **both** expressions from the exploration: **A — Default** (calm)
+  and **B — Bold** (expressive). Earlier intermediate versions were
+  removed; the 56px borderless version became B.
+- Add **contextual theming**: a *TTC base* look (white, black, red brand
+  accent) for network-wide content, and *line themes* for content about
+  a specific line (Line 1 → heavy yellow presence).
+- Treat them as **orthogonal**: any expression works with any theme. The
+  `Visual direction` page shows the 2×2 matrix (E).
+
+**Why:** The owner didn't want to discard the calm Default look — it
+suits everyday screens — and proposed a neutral default with line
+colours reserved for line-specific information. Separating "how loud"
+from "whose colour" lets a page mix a Bold hero with Default lists in
+the same line theme, and mirrors the real TTC: neutral stations, colour
+where a specific line is concerned. Productive/expressive is an
+established split (IBM Carbon).
+
+**Mapping found while building E:** in Bold × TTC base the block is TTC
+black, so on-colour buttons invert — white Primary, `neutral-700`
+Secondary — and the route track is TTC red; that block is the same look
+as the existing `Component Header`.
+
+**Next:** build the `Theme` collection (modes TTC base, Line 1–5) with
+`theme/block`, `theme/track`, `theme/on-block`, `theme/subtle`, and the
+CSS `data-line` hook.
+
+### 2026-10-04 — Button gets a Large size (56px)
+
+**Decided:** `size="large"` / `Size=Large` — **56px** tall, `Label/L`
+(new text style, 18/24 SemiBold), padding `button/padding-y/large`
+(→ `spacing/16`) and `button/padding-x/large` (→ `spacing/32`). Used for
+heroes and line blocks, one per view. Built in Figma (15 new variants,
+45 total; grid reordered Large → Default → Small), tokens, Angular (with
+a test) and Storybook.
+
+**Why:** In the visual-direction exploration the 40px buttons looked
+timid under 64px display headings. 48px and 52px were tried and judged
+too close to each other; the owner chose **56px**, Helsinki's own
+height, which pairs with the heading's scale and exceeds the 48px touch
+target. Sizes now step 28 → 40 → 56. The new `Label/L` style exists
+because no existing style had an 18px size on a 24px line, which is
+what keeps a 56px control compact.
+
+**Note on the 45-variant set:** above the usual ~30 guideline for one
+component set, but three sizes is normal for a button, and splitting the
+set would make it harder to use.
+
+**Not yet:** the on-colour (borderless) treatment inside line blocks —
+still an exploration-only override.
+
+### 2026-10-04 — Signature patterns chosen in the visual-direction exploration
+
+**Decided:** Five patterns, from comparing versions of the same "Plan
+your trip" screen on the Figma `Visual direction` page (spec §1): **Line
+block**, **Display heading** (Bold), **Route track** (one step darker,
+vertical, one station), **Large hero buttons** (52px) and **On-colour
+buttons** (borderless inside a line block).
+
+**How they were chosen:** the owner reacted to versions in plain words
+("I like how bold this looks, the big yellow with large type and the
+track/station element"); each reaction was translated into design terms
+and tested as a new version next to the previous one rather than
+editing it:
+- Hero buttons: 48px felt too close to 52px; 52px (Helsinki uses 56px)
+  kept.
+- Route track: moved from a horizontal edge under the block to a
+  vertical line on the right with a single station, in `yellow-600` —
+  tone-on-tone instead of black.
+- Display type: tried Medium (Helsinki-style lighter headings), owner
+  preferred **Bold** — so the existing Bold heading styles stay; no
+  weight token change.
+- Buttons: borderless solid fills read better inside a big colour
+  block; outlined Secondary stays everywhere else.
+
+**Next:** build them for real — a `Large` Button size, an on-colour
+treatment, and the line block / route track as reusable components —
+in Figma, tokens and Angular.
+
+### 2026-10-04 — Visual direction: modern and playful (six principles)
+
+**Decided:** A visual direction in `project-spec.md` §1 — modern (flat
+and confident; type does the work; restraint) and playful (colour as
+wayfinding; the route is our shape; a local, human voice), with the
+guardrail that playful never costs accessibility or token use.
+
+**Why:** The owner wants the system to look modern, and sees Helsinki's
+design system as modern and playful. Analysing it showed where that
+comes from: big flat colour blocks, a signature organic shape (the
+"koro" wave), square corners, large light headings, high-contrast
+restraint, colour-as-theme, and local storytelling. The principles
+translate those into TTC terms — line colours as theme blocks, the
+route track as the signature shape — so decisions can be judged
+against something written, not taste in the moment. They'll be tested
+with a side-by-side sample (current style vs. principles applied)
+before changing any tokens.
+
 ### 2026-10-04 — Figma tidy: archive section, one header style everywhere
 
 **Decided:**

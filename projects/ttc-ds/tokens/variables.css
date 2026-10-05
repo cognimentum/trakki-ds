@@ -132,8 +132,10 @@
   --ttc-color-border-default: var(--ttc-color-neutral-300); /** Standard dividers, input borders. */
   --ttc-color-border-focus: var(--ttc-color-neutral-900); /** Keyboard focus ring only -- never a decorative border. Deliberately neutral (TTC black identity), not a brand hue, since focus is universal chrome unrelated to any specific line. May be invisible on surface/inverse -- revisit only if a real dark-background interactive component appears. */
   --ttc-color-border-strong: var(--ttc-color-neutral-500); /** Emphasized borders. */
+  --ttc-button-padding-x-large: var(--ttc-space-32); /** Horizontal padding, large button (hero and line-block actions). */
   --ttc-button-padding-x-small: var(--ttc-space-12); /** Horizontal padding, small button. */
   --ttc-button-padding-y-default: var(--ttc-space-8); /** Vertical padding, default-size button (40px tall with Body M). */
+  --ttc-button-padding-y-large: var(--ttc-space-16); /** Vertical padding, large button (56px tall with Label/L). */
   --ttc-button-padding-y-small: var(--ttc-space-4); /** Vertical padding, small button (28px tall with Body S). */
   --ttc-color-feedback-error: var(--ttc-color-red-600); /** Error messages and states. Also the destructive-action red (action/danger aliases it). */
   --ttc-color-feedback-info: var(--ttc-color-blue-500);

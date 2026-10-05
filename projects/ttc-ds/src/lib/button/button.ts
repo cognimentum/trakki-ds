@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'danger';
-export type ButtonSize = 'default' | 'small';
+export type ButtonSize = 'large' | 'default' | 'small';
 
 /**
  * Triggers an action. Matches the Figma `Button` component set 1:1:
@@ -24,7 +24,10 @@ export class Button {
   /** Visual variant. */
   readonly variant = input<ButtonVariant>('primary');
 
-  /** Default is 40px tall (Body M), small is 28px (Body S). */
+  /**
+   * Large is 56px (Label/L) — for heroes and line blocks, one per view.
+   * Default is 40px (Body M), small is 28px (Body S).
+   */
   readonly size = input<ButtonSize>('default');
 
   /** Disables the native `<button>` and applies the disabled style. */

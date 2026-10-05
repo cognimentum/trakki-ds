@@ -25,6 +25,18 @@
           }
         }
       },
+      "large": {
+        "$value": "{spacing.32}",
+        "$type": "dimension",
+        "$description": "Horizontal padding, large button (hero and line-block actions).",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-button-padding-x-large"
+            }
+          }
+        }
+      },
       "small": {
         "$value": "{spacing.12}",
         "$type": "dimension",
@@ -47,6 +59,18 @@
           "com.figma": {
             "codeSyntax": {
               "web": "--ttc-button-padding-y-default"
+            }
+          }
+        }
+      },
+      "large": {
+        "$value": "{spacing.16}",
+        "$type": "dimension",
+        "$description": "Vertical padding, large button (56px tall with Label/L).",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-button-padding-y-large"
             }
           }
         }

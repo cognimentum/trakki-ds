@@ -44,6 +44,13 @@ describe('Button', () => {
     expect(button().classList).not.toContain('ttc-button--default');
   });
 
+  it('applies the large size class', async () => {
+    fixture.componentInstance.size.set('large');
+    await fixture.whenStable();
+    expect(button().classList).toContain('ttc-button--large');
+    expect(button().classList).not.toContain('ttc-button--default');
+  });
+
   it('disables the native button', async () => {
     fixture.componentInstance.disabled.set(true);
     await fixture.whenStable();

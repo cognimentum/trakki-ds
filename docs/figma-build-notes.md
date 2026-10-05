@@ -8,6 +8,31 @@ lives in [`project-spec.md`](project-spec.md).
 
 ---
 
+### 2026-10-04 — Stale fill after rebinding to the same variable
+
+- Re-binding a fill to the **same** variable it already used, via
+  `setBoundVariableForPaint({ type: 'SOLID', color: {r:0,g:0,b:0} }, …)`,
+  can leave the placeholder black showing — the binding is unchanged so
+  Figma doesn't re-resolve. Rebinding to a *different* variable works.
+- Fix: use the variable's resolved colour (follow aliases) as the
+  paint's base colour before binding. A sweep over the E matrix fixed 9
+  such fills.
+
+### 2026-10-04 — Visual direction explorations
+
+- Explorations override instances instead of editing components, so
+  the real Button is untouched (Version C's 48px buttons are overrides).
+- **Gotcha:** binding `fontSize`/`lineHeight` on a text node that has a
+  text style applied silently does nothing — the style wins and the
+  value stays. Clear the style first (`await
+  text.setTextStyleIdAsync('')`), then bind.
+- **Gotcha:** an instance's height included its 1px inside stroke
+  (`strokesIncludedInLayout`), making the outlined Secondary 2px taller
+  than Primary at the same padding. Set it to `false` to match.
+  **Fixed at the source the same day:** all 45 Button variants now have
+  `strokesIncludedInLayout = false`, so every outlined Secondary is the
+  same height as Primary/Danger (40 / 28 / 56) everywhere it's used.
+
 ### 2026-10-04 — Variable renames and code syntax
 
 - `variable.name = '…'` renames in place and keeps the ID, so every
