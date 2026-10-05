@@ -138,9 +138,13 @@
   --ttc-button-padding-y-large: var(--ttc-space-16); /** Vertical padding, large button (56px tall with Label/L). */
   --ttc-button-padding-y-small: var(--ttc-space-4); /** Vertical padding, small button (28px tall with Body S). */
   --ttc-color-feedback-error: var(--ttc-color-red-600); /** Error messages and states. Also the destructive-action red (action/danger aliases it). */
+  --ttc-color-feedback-error-subtle: var(--ttc-color-red-100); /** Light error tint for status pills and alert backgrounds. Use text/primary on it. */
   --ttc-color-feedback-info: var(--ttc-color-blue-500);
+  --ttc-color-feedback-info-subtle: var(--ttc-color-blue-100); /** Light info tint for status pills and alert backgrounds. Use text/primary on it. */
   --ttc-color-feedback-success: var(--ttc-color-green-500);
+  --ttc-color-feedback-success-subtle: var(--ttc-color-green-100); /** Light success tint for status pills and alert backgrounds. Use text/primary on it. */
   --ttc-color-feedback-warning: var(--ttc-color-yellow-600); /** Not 500 -- usually fails contrast on white. */
+  --ttc-color-feedback-warning-subtle: var(--ttc-color-yellow-100); /** Light warning tint for status pills and alert backgrounds. Use text/primary on it. */
   --ttc-color-route-express: var(--ttc-color-green-700); /** Route badge fill for Express routes (900 series). green-700, not 500, so white text passes WCAG AA. */
   --ttc-color-route-express-text: var(--ttc-color-white); /** Route number on route/express. */
   --ttc-color-route-regular: var(--ttc-color-red-500); /** Route badge fill for regular bus and streetcar routes (TTC red). */
@@ -170,13 +174,19 @@
   --ttc-space-gap-s: var(--ttc-space-8); /** Space between items in a container. Related items in a row, e.g. buttons in a group. */
   --ttc-space-gap-xl: var(--ttc-space-32); /** Space between items in a container. Between sections in a card or panel. */
   --ttc-space-gap-xs: var(--ttc-space-4); /** Space between items in a container. Tight groups: icon + label. */
+  --ttc-icon-size-default: var(--ttc-space-20); /** Icon size, default (20px). Pair small with Body/S, default with Body/M, large with Label/L and headings. */
+  --ttc-icon-size-large: var(--ttc-space-24); /** Icon size, large (24px). Pair small with Body/S, default with Body/M, large with Label/L and headings. */
+  --ttc-icon-size-small: var(--ttc-space-16); /** Icon size, small (16px). Pair small with Body/S, default with Body/M, large with Label/L and headings. */
   --ttc-space-inset-l: var(--ttc-space-24); /** Space inside a container (padding). Roomy containers: dialogs, panels. */
   --ttc-space-inset-m: var(--ttc-space-16); /** Space inside a container (padding). Default: inputs, cards. */
   --ttc-space-inset-s: var(--ttc-space-8); /** Space inside a container (padding). Small controls. */
   --ttc-space-inset-xl: var(--ttc-space-32); /** Space inside a container (padding). Page-level containers. */
   --ttc-space-inset-xs: var(--ttc-space-4); /** Space inside a container (padding). Compact chips, tags. */
+  --ttc-status-pill-padding-x: var(--ttc-space-12); /** Horizontal padding of a status pill. */
+  --ttc-status-pill-padding-y: var(--ttc-space-4); /** Vertical padding of a status pill (28px tall with Body/S). */
   --ttc-color-action-danger: var(--ttc-color-feedback-error); /** Destructive action fill (Delete, Remove). Aliases feedback/error: a destructive button and an error message are the same signal. */
   --ttc-button-secondary-border-color: var(--ttc-color-border-strong); /** Outline of the Secondary button. */
   --ttc-button-gap: var(--ttc-space-gap-s); /** Space between icon and label. */
   --ttc-button-padding-x-default: var(--ttc-space-inset-m); /** Horizontal padding, default-size button. */
+  --ttc-status-pill-gap: var(--ttc-space-gap-s); /** Space between marker and label. */
 }

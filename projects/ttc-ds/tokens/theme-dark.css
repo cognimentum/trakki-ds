@@ -19,9 +19,13 @@
   --ttc-color-border-focus: var(--ttc-color-neutral-900); /** Keyboard focus ring only -- never a decorative border. Deliberately neutral (TTC black identity), not a brand hue, since focus is universal chrome unrelated to any specific line. May be invisible on surface/inverse -- revisit only if a real dark-background interactive component appears. */
   --ttc-color-border-strong: var(--ttc-color-neutral-500); /** Emphasized borders. */
   --ttc-color-feedback-error: var(--ttc-color-red-600); /** Error messages and states. Also the destructive-action red (action/danger aliases it). */
+  --ttc-color-feedback-error-subtle: var(--ttc-color-red-100); /** Light error tint for status pills and alert backgrounds. Use text/primary on it. */
   --ttc-color-feedback-info: var(--ttc-color-blue-500);
+  --ttc-color-feedback-info-subtle: var(--ttc-color-blue-100); /** Light info tint for status pills and alert backgrounds. Use text/primary on it. */
   --ttc-color-feedback-success: var(--ttc-color-green-500);
+  --ttc-color-feedback-success-subtle: var(--ttc-color-green-100); /** Light success tint for status pills and alert backgrounds. Use text/primary on it. */
   --ttc-color-feedback-warning: var(--ttc-color-yellow-600); /** Not 500 -- usually fails contrast on white. */
+  --ttc-color-feedback-warning-subtle: var(--ttc-color-yellow-100); /** Light warning tint for status pills and alert backgrounds. Use text/primary on it. */
   --ttc-color-route-express: var(--ttc-color-green-700); /** Route badge fill for Express routes (900 series). green-700, not 500, so white text passes WCAG AA. */
   --ttc-color-route-express-text: var(--ttc-color-white); /** Route number on route/express. */
   --ttc-color-route-regular: var(--ttc-color-red-500); /** Route badge fill for regular bus and streetcar routes (TTC red). */

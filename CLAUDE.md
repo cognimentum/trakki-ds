@@ -50,6 +50,7 @@ npm install
 
 npm run tokens:refresh   # tokens:sync (Figma dump → tokens/*.json) + tokens:build (→ CSS)
 npm run tokens:test      # node --test for scripts/ (the sync transform)
+npm run icons:build      # icons/icons.json → projects/ttc-ds/src/lib/icon/icons.generated.ts
 
 npx ng test ttc-ds --watch=false   # component unit tests (Vitest)
 npx ng build ttc-ds                # build the library to dist/ttc-ds
@@ -74,6 +75,10 @@ until the project has a real name (`project-spec.md` §8).
   code syntax, dangling alias). Tests in `sync-tokens.test.mjs`.
 - `scripts/build-tokens.mjs` — runs every Style Dictionary build (light,
   dark, line themes).
+- `icons/icons.json` — the curated Phosphor icon list (the only icons
+  that ship). `scripts/build-icons.mjs` generates `icons.generated.ts`
+  (never hand-edit) and `icons/.figma-icons.json` (gitignored, path data
+  for importing icons into Figma).
 - `projects/ttc-ds/tokens/variables.css` (`:root`), `theme-dark.css`
   (`[data-theme='dark']`) and `themes.css` (`[data-line='1']` …) —
   **build output**, inside the library because ng-packagr only ships

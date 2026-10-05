@@ -13,6 +13,9 @@
   align-items: center;
   justify-content: center;
   gap: var(--ttc-button-gap);
+  // A projected <ttc-icon> without a size picks this up — the same icon
+  // size the Figma Button binds per size (16 / 20 / 24).
+  --_icon-size: var(--ttc-icon-size-default);
   // Figma draws the Secondary outline as an *inside* stroke, which doesn't
   // change the button's size. Every variant gets a 1px border here (transparent
   // unless outlined) and the padding gives that pixel back, so all variants
@@ -52,6 +55,7 @@
 .ttc-button--large {
   padding: calc(var(--ttc-button-padding-y-large) - var(--ttc-border-width-1))
     calc(var(--ttc-button-padding-x-large) - var(--ttc-border-width-1));
+  --_icon-size: var(--ttc-icon-size-large);
   // Label/L (18/24 SemiBold) — a tighter line than Body/L keeps it at 56px
   font-size: var(--ttc-font-size-18);
   line-height: var(--ttc-line-height-24);
@@ -60,6 +64,7 @@
 .ttc-button--small {
   padding: calc(var(--ttc-button-padding-y-small) - var(--ttc-border-width-1))
     calc(var(--ttc-button-padding-x-small) - var(--ttc-border-width-1));
+  --_icon-size: var(--ttc-icon-size-small);
   // Body/S/SemiBold
   font-size: var(--ttc-font-size-14);
   line-height: var(--ttc-line-height-20);

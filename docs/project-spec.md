@@ -167,12 +167,16 @@ doesn't turn into speculative tokens.
   six subway-line tracks (one per hue, `{hue}-500`), title in the
   heading family. No TTC logo — this isn't an official TTC product.
 - `::Foundations::` — `Colour` (TTC official colours + swatches, §3),
-  `Typography` (type specimen, §5), `Spacing & Radius` (specimen, §6)
+  `Typography` (type specimen, §5), `Spacing & Radius` (specimen, §6),
+  `Icons` (the curated Phosphor set, one component set per icon with
+  `Weight = Regular | Bold`). The Status Pill uses them too: one icon
+  per status (check-circle, clock, warning, x-circle, calendar-blank)
 - `::Components::` — `Button` (component sets `Button` and `Button / On
   colour` + documentation page) and `Hero` (component +
   documentation page showing all six themes) and `Line Badge`
   (component sets `Line badge` and `Route badge` + documentation
-  page), §9 step 9
+  page) and `Status Pill` (component set + documentation page), §9
+  step 9
 - `::Explorations::` — `Visual direction`: the same "Plan your trip"
   screen as **A — Default** and **B — Bold**, plus **E — Expression ×
   Theme**, a 2×2 matrix (Default/Bold × TTC base/Line 1).
@@ -228,7 +232,7 @@ switch, or a single-lever redesign like "make every button square." If
 yes, tokenize it, even if only one thing uses it today. If a token would
 be a straight pass-through with no transformation and no plausible
 divergence, it's redundant — collapse it. This is what already justified
-deferring the component token layer and `feedback/*-subtle` above; apply
+deferring the component token layer and `feedback/*-subtle` (until the Status Pill needed it); apply
 it to every semantic-token decision in §4 going forward rather than
 re-deriving the reasoning each time. See the 2026-08-30 decision log
 entry.
@@ -315,16 +319,17 @@ second collection, `Tokens`, holds the semantic layer (§4) — see
 
 ## 4. Semantic Token Mapping (current)
 
-Light mode. As of 2026-10-05 the `Tokens` collection holds **36
-variables**: the 31 semantic colour tokens in the tables below, plus
+Light mode. As of 2026-10-05 the `Tokens` collection holds **40
+variables**: the 35 semantic colour tokens in the tables below, plus
 five component tokens — `button/secondary/border` (§2) and the four
 `route/*` badge colours (below). Each aliases another
 variable — usually a `Primitives` colour, sometimes another semantic
 token (`action/danger` → `feedback/error`) — except Overlay/Alpha, which
 use raw values (see the decision log). `feedback/*-subtle` is
-deliberately excluded, per §2's recurring test.
+now defined (2026-10-05) for the Status Pill — it was held back until a
+real component needed it, per §2's recurring test.
 
-The `Tokens` collection also has a `Dark` mode, but every one of its 36
+The `Tokens` collection also has a `Dark` mode, but every one of its 40
 values is still identical to `Light` — an unedited placeholder, not a
 designed theme. The token pipeline already builds it
 (`theme-dark.css`); designing the values is §9, step 7.
@@ -389,10 +394,7 @@ the 2026-10-04 "`action/danger` semantic tokens" decision log entry.
 | `feedback/warning` | `yellow-600` | Not 500 — usually fails contrast on white |
 | `feedback/error` | `red-600` | Darker than `action/primary` to read distinctly |
 | `feedback/info` | `blue-500` | |
-
-`feedback/*-subtle` (alert/toast backgrounds, likely the hue's `-100`
-step) is deliberately **not** defined yet — it waits for the Alert/Toast
-component, per §2's recurring test.
+| `feedback/success-subtle` · `warning-subtle` · `error-subtle` · `info-subtle` | `green-100` · `yellow-100` · `red-100` · `blue-100` | Status pill (and later alert) backgrounds. Use `text/primary` on them (10.1–15.7:1). Added 2026-10-05 |
 
 **Route badges** (component tokens, added 2026-10-05)
 
@@ -510,6 +512,8 @@ aliasing a primitive and carrying a one-line "use for…" description):
 | `radius/pill` | `radius/full` | Badges, tags, line bullets |
 | `badge/size/small` · `default` · `large` | `spacing/20` · `24` · `32` | Line/route badge height (and line-badge width). Scope `WIDTH_HEIGHT` |
 | `badge/padding-x/small` · `default` · `large` | `spacing/4` · `4` · `8` | Route badge side padding |
+| `icon/size/small` · `default` · `large` | `spacing/16` · `20` · `24` | Icon sizes; Button binds them per size (Small · Default · Large) |
+| `status-pill/padding-x` · `padding-y` · `gap` | `spacing/12` · `spacing/4` · `gap/s` | Status pill layout (28px tall with Body/S) |
 
 **Gap vs. Inset, not "padding":** *gap* is the space between items in
 a container, *inset* the space inside one — mapping directly onto
@@ -627,9 +631,16 @@ content foundation later):
    future component (`Component Header` — a reusable component on the
    `Base` page with a vertical route track and status badges →
    Variants & states → Ready-made examples → Usage → Specs).
-   **Line Badge** done 2026-10-05 (Figma + Angular), the first
-   component picked by the TTC website audit — the audit, findings and
+   **Line Badge** and **Status Pill** done 2026-10-05 (Figma + Angular), the first
+   components picked by the TTC website audit — the audit, findings and
    build order live in the Notion *Component Roadmap* page.
+   **Variant grid rule:** every component page shows its component
+   set inside a `Variant grid` — the set keeps Figma's own dashed
+   component-set outline (`#9747FF`, 6/4 dash, radius 8), property
+   values label the rows and columns (`Size=Large`), and a one-line
+   `Property summary` (Figma properties + Angular inputs) sits below.
+   Copy the Button page's structure, not the Hero page's (Hero has no
+   variants).
    **Template rule:** everything below the header — including
    full-width components like `Hero` — sits inside the page padding
    (60px each side); examples never bleed edge to edge.
@@ -650,7 +661,10 @@ content foundation later):
     library for keyboard/focus/ARIA behaviour. Library choice is
     deferred to the first complex component — candidates: Angular Aria
     (+ Angular CDK), Angular Primitives, or Spartan NG. See the 2026-10-04 decision
-    log entry.
+    log entry. **Icons:** a curated [Phosphor](https://phosphoricons.com)
+    set (MIT) — `icons/icons.json` lists the icons we use;
+    `npm run icons:build` generates `<ttc-icon>`'s data, so only those
+    ship. See the 2026-10-05 decision log entry.
 11. Storybook or docs site — Storybook exists (Button); a fuller docs
     site is still to come.
 

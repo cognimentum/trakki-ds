@@ -64,6 +64,8 @@ The full reasoning is in the [decision log](docs/decision-log.md).
 | Button | Done in Figma and Angular (three sizes, plus an on-colour tone), with Storybook and tests |
 | Hero | Done in Figma and Angular: the bold page hero, in all six themes |
 | Line Badge | Done in Figma and Angular: round line bullets and rectangular route numbers |
+| Status Pill | Done in Figma and Angular: five service statuses, each with its own icon, so colour is never the only signal |
+| Icons | Done: a curated Phosphor set in Figma and `<ttc-icon>`, plus an optional icon in every Button |
 | Line themes | Done: TTC base + Lines 1–5 as Figma modes and `data-line` CSS, with a Storybook switcher |
 | Dark mode | Wired through the pipeline, but the colours aren't designed yet |
 | More components | Next up |
@@ -86,6 +88,7 @@ npx ng test ttc-ds --watch=false   # run the component tests
 npx ng build ttc-ds                # build the library into dist/ttc-ds
 npm run tokens:refresh             # rebuild the CSS tokens from the Figma data
 npm run tokens:test                # test the token pipeline
+npm run icons:build                # regenerate icons after editing icons/icons.json
 ```
 
 ## Where things live
@@ -99,6 +102,7 @@ npm run tokens:test                # test the token pipeline
 | How the Figma file was built | [`docs/figma-build-notes.md`](docs/figma-build-notes.md) |
 | Angular library | [`projects/ttc-ds/`](projects/ttc-ds/) |
 | Token source files | [`tokens/`](tokens/) |
+| The icon list | [`icons/icons.json`](icons/icons.json) |
 | Notes for AI coding agents | [`CLAUDE.md`](CLAUDE.md) |
 
 ## How it's built
@@ -110,6 +114,8 @@ npm run tokens:test                # test the token pipeline
   to the dark theme.
 - **Code:** an Angular 21 component library (`ttc-ds`). Components are
   styled only with those CSS variables, never with hard-coded values.
+- **Icons:** [Phosphor](https://phosphoricons.com) (MIT), curated — only
+  the icons the system uses are generated into the library.
 - **Docs and tests:** Storybook 10 and Vitest.
 
 `ttc-ds` and the `--ttc-` prefix are placeholders that will change once

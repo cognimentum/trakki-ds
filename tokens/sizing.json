@@ -267,6 +267,46 @@
       }
     }
   },
+  "icon": {
+    "size": {
+      "default": {
+        "$value": "{spacing.20}",
+        "$type": "dimension",
+        "$description": "Icon size, default (20px). Pair small with Body/S, default with Body/M, large with Label/L and headings.",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-icon-size-default"
+            }
+          }
+        }
+      },
+      "large": {
+        "$value": "{spacing.24}",
+        "$type": "dimension",
+        "$description": "Icon size, large (24px). Pair small with Body/S, default with Body/M, large with Label/L and headings.",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-icon-size-large"
+            }
+          }
+        }
+      },
+      "small": {
+        "$value": "{spacing.16}",
+        "$type": "dimension",
+        "$description": "Icon size, small (16px). Pair small with Body/S, default with Body/M, large with Label/L and headings.",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-icon-size-small"
+            }
+          }
+        }
+      }
+    }
+  },
   "inset": {
     "l": {
       "$value": "{spacing.24}",
@@ -362,6 +402,44 @@
         "com.figma": {
           "codeSyntax": {
             "web": "--ttc-radius-pill"
+          }
+        }
+      }
+    }
+  },
+  "status-pill": {
+    "gap": {
+      "$value": "{gap.s}",
+      "$type": "dimension",
+      "$description": "Space between marker and label.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-status-pill-gap"
+          }
+        }
+      }
+    },
+    "padding-x": {
+      "$value": "{spacing.12}",
+      "$type": "dimension",
+      "$description": "Horizontal padding of a status pill.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-status-pill-padding-x"
+          }
+        }
+      }
+    },
+    "padding-y": {
+      "$value": "{spacing.4}",
+      "$type": "dimension",
+      "$description": "Vertical padding of a status pill (28px tall with Body/S).",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-status-pill-padding-y"
           }
         }
       }

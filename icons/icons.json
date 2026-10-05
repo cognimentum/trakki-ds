@@ -1,0 +1,11 @@
+{
+  "$comment": "The curated Phosphor icon set. Only these icons ship (code) and get imported (Figma). Add a name from https://phosphoricons.com, then run npm run icons:build.",
+  "weights": ["regular", "bold"],
+  "icons": [
+    "subway", "train", "tram", "bus", "bicycle", "ticket", "map-pin", "path",
+    "elevator", "escalator-up", "escalator-down", "stairs", "wheelchair",
+    "warning", "warning-circle", "info", "check-circle", "x-circle", "clock", "calendar-blank",
+    "magnifying-glass", "arrow-right", "arrow-left", "arrows-down-up", "arrow-square-out",
+    "caret-down", "caret-right", "check", "x"
+  ]
+}

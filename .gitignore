@@ -51,3 +51,4 @@ debug-storybook.log
 # Editor swap files
 *.swp
 projects/ttc-ds/documentation.json
+icons/.figma-icons.json

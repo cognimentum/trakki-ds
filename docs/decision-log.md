@@ -15,6 +15,93 @@ originally logged.
 
 ---
 
+### 2026-10-05 — Status Pill: icons instead of shape markers
+
+**Supersedes** the marker shapes in "Status Pill: tint + label + shape"
+and the "Not icons" note in "Icons: a curated Phosphor set" (both
+below).
+
+**Decided:** each status shows a Phosphor icon (Bold, `icon/size/small`
+16px, in the label colour) instead of a shape: **check-circle** normal
+service, **clock** delays, **warning** major delays, **x-circle** no
+service, **calendar-blank** planned closure. Chosen from a side-by-side
+exploration on the Status Pill page — A shapes, B icons, C label only.
+`status-pill/marker-size` was deleted (nothing else used it).
+
+**Why:** the shapes were a code riders had to learn — only ▲ was a
+real convention; ◆ "major" and ■ "no service" were invented, and at
+12px they looked alike. The icons carry their meaning on their own (✓
+fine, clock = late, warning = worse, ✕ = not running, calendar =
+scheduled), so the marker earns its place at a glance; the label still
+carries the meaning for assistive tech. It also puts the pill on the
+shared icon system instead of a parallel one. Label only (C) was the
+cleanest but the slowest to scan in a list. The transit-map identity
+lives in the route track and stations, not in the pill.
+
+### 2026-10-05 — Icons: a curated Phosphor set
+
+**Decided:** [Phosphor](https://phosphoricons.com) (MIT) is the icon
+library, used as a **curated set**: `icons/icons.json` lists the icons
+the system uses (29 to start), in two weights — Regular (next to body
+text) and Bold (next to SemiBold/Bold labels, e.g. in buttons). One list
+drives both sides: `npm run icons:build` generates the data for
+`<ttc-icon>` from `@phosphor-icons/core`, and the same paths were
+imported into the Figma `Icons` page (one component set per icon,
+`Weight = Regular | Bold`). Sizes are tokens: `icon/size/small · default
+· large` (16 / 20 / 24). Icons take the text colour and are decorative
+unless given a `label`.
+
+The Button gets an optional leading icon in Figma (`Icon` boolean +
+`Icon glyph` instance swap, Bold by default, size and colour following
+the button) and in code (project a `<ttc-icon>`; the button sets its
+size).
+
+**Why Phosphor:** it covers the transit vocabulary the audit needs —
+elevator, escalator up/down, wheelchair, subway, train, tram, bus,
+ticket — where Lucide has no elevator or escalator; six consistent
+weights let icons match our type weights; its rounded, friendly shapes
+suit the "modern and playful" direction; MIT licence; plain SVGs.
+Material Symbols was the other real option (strong transit coverage)
+but carries Google's look.
+
+**Why curated, not the whole library:** only listed icons ship, so the
+bundle carries 29 icons instead of ~9,000 SVGs, and the system stays a
+deliberate vocabulary — adding an icon is a one-line, reviewable change.
+
+**Not icons:** the Status Pill's marker shapes stay shapes (● ▲ ◆ ■ ○) —
+they're part of the transit-map identity, not UI icons.
+
+### 2026-10-05 — Doc pages keep Figma's dashed purple outline
+
+**Decided:** component sets on documentation pages keep Figma's own
+dashed component-set outline, standardised to Figma's exact purple
+`#9747FF` (was a near-miss `#9966E6`), 6/4 dash, radius 8 — on every
+page, in a `Variant grid` with property labels on rows and columns and a
+property summary below (the Button page template).
+
+**Why:** the purple was inherited, not chosen — so it was checked. It's
+Figma's convention for "this is a component set", which every designer
+reads instantly, and it's documentation chrome, not part of the system,
+so it doesn't need to come from our palette.
+
+### 2026-10-05 — Status Pill: tint + label + shape
+
+**Decided:** five statuses — Normal service, Delays, Major delays, No
+service, Planned closure. Each is a pill with a soft tint
+(`feedback/*-subtle`, the hue's `100` step), a label and **its own marker
+shape**: ● ▲ ◆ ■ ○. No service is the one solid pill (`feedback/error` +
+white) — the loudest status gets the loudest look. Markers use the text
+colour, not the hue. The label can be overridden ("Delays up to 10
+min"). In code: `<ttc-status-pill status="delays">`.
+
+**Why:** the audit found the TTC's status relies on colour (identical
+green checks; red/green bars that contradict the numbers). Shape + label
+means colour is never the only signal (WCAG 1.4.1) and works for
+colour-blind riders; the shapes echo map symbols. Coloured markers on
+the tints only reached 2.0–3.4:1, so they take the text colour instead
+(10:1+). This also brings in `feedback/*-subtle`, held back until a real
+component needed it.
+
 ### 2026-10-05 — Line Badge: line bullets and route numbers
 
 **Decided:** one component family for the audit's most-repeated atom.

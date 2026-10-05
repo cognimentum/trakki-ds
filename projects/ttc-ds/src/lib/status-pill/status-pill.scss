@@ -1,0 +1,44 @@
+// Every value is a token. Tints use feedback/*-subtle with text/primary;
+// No service is the one solid fill. The icon takes the text colour, so it
+// passes contrast on every tint. See the Figma Status Pill page.
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ttc-status-pill-gap);
+  padding: var(--ttc-status-pill-padding-y) var(--ttc-status-pill-padding-x);
+  border-radius: var(--ttc-radius-pill);
+  color: var(--ttc-color-text-primary);
+  // Body/S/SemiBold
+  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  font-size: var(--ttc-font-size-14);
+  line-height: var(--ttc-line-height-20);
+  font-weight: var(--ttc-font-weight-semibold);
+  white-space: nowrap;
+}
+
+// ✓ normal
+:host(.ttc-status-pill--normal) {
+  background: var(--ttc-color-feedback-success-subtle);
+}
+
+// clock — delays
+:host(.ttc-status-pill--delays) {
+  background: var(--ttc-color-feedback-warning-subtle);
+}
+
+// ▲ major delays
+:host(.ttc-status-pill--major-delays) {
+  background: var(--ttc-color-feedback-error-subtle);
+}
+
+// ✕ no service — the one solid pill
+:host(.ttc-status-pill--no-service) {
+  background: var(--ttc-color-feedback-error);
+  color: var(--ttc-color-text-on-color);
+}
+
+// calendar — planned
+:host(.ttc-status-pill--planned) {
+  background: var(--ttc-color-feedback-info-subtle);
+}

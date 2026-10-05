@@ -8,6 +8,42 @@ lives in [`project-spec.md`](project-spec.md).
 
 ---
 
+### 2026-10-05 — Icons import and Button icon slot
+
+- **Plugin scripts have no `fetch`**, so SVGs can't be pulled from a CDN
+  inside `use_figma`. `npm run icons:build` writes
+  `icons/.figma-icons.json` (path data per icon and weight); the import
+  script embeds those paths and calls `figma.createNodeFromSvg()` with a
+  24×24 / `viewBox 0 0 256 256` wrapper, then
+  `createComponentFromNode`. Each glyph is one `VECTOR` named `Glyph`,
+  constraints SCALE, fill bound to `text/primary`.
+- **Check imported paths visually** — the first import had one
+  hand-copy typo (an arc flag in `tram` Bold); it was invisible at 24px
+  but was rebuilt from the exact path anyway.
+- **`swapComponent()` to a component on another page can leave empty
+  instances** (0 children) even after `page.loadAsync()`. Recreating the
+  instance with `createInstance()` (and re-linking
+  `componentPropertyReferences`) worked. Button icons: `visible` → the
+  `Icon` boolean, `mainComponent` → the `Icon glyph` instance swap; the
+  glyph's fill copies the label's bound fill so it follows every
+  variant's colour (including Disabled).
+- A fresh `Component Header` instance shows the code badge in its
+  default dark style; the other pages override it to the green "done"
+  style — copy the `Figma ✓` badge's fills onto it.
+
+### 2026-10-05 — Status Pill build
+
+- **A TEXT component property has one default for the whole set.**
+  Linking every variant's label to a `Label` property made all five show
+  the last value set. Each status needs its own default label, so the
+  property was removed; labels are plain text, overridden per instance.
+- Marker shapes are native nodes: ellipse (●), `createPolygon()` with
+  `pointCount` 3 (▲) and 4 (◆), rectangle (■), and an ellipse with a 2px
+  inside stroke (○), each sized by `status-pill/marker-size`.
+- `resize()` on an auto-layout frame fixes **both** axes — the board
+  preview collapsed to 10px until `primaryAxisSizingMode` was set back
+  to `AUTO`.
+
 ### 2026-10-05 — Line Badge build
 
 - **A failed `use_figma` script rolls back completely** — a script that
