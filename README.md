@@ -16,6 +16,10 @@ Notion, helped me research options, build the Figma file, write the code
 and keep these docs current. I set the direction and made the design
 decisions.
 
+![The same Hero component cycling through the TTC base theme and the Line 1 to Line 5 themes: black, yellow, green, blue, purple and orange](docs/images/hero-themes.gif)
+
+*One `Hero` component, six themes — only the `line` attribute changes.*
+
 ## What you'll find here
 
 - **Design tokens in Figma**: colour, typography, spacing and radius,

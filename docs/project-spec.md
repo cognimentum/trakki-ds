@@ -609,6 +609,9 @@ content foundation later):
    future component (`Component Header` — a reusable component on the
    `Base` page with a vertical route track and status badges →
    Variants & states → Ready-made examples → Usage → Specs).
+   **Template rule:** everything below the header — including
+   full-width components like `Hero` — sits inside the page padding
+   (60px each side); examples never bleed edge to edge.
 10. **In progress** — implementation in Angular. **First slice done
     2026-10-04:** the token pipeline below runs end to end, and Button
     is implemented (`projects/ttc-ds`), unit-tested and in Storybook,
