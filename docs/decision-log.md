@@ -15,6 +15,33 @@ originally logged.
 
 ---
 
+### 2026-10-05 — Line Badge: line bullets and route numbers
+
+**Decided:** one component family for the audit's most-repeated atom.
+`Line badge` (round, Line 1–5 × Small/Default/Large, 20/24/32px) and
+`Route badge` (rectangular, Regular/Express × size, grows with the
+number, never narrower than it is tall). In code both are
+`<ttc-line-badge>` — `line="1"` or `route="52"`.
+
+- **Colour reuses the Theme tokens** (`theme/block` + `theme/on-block`)
+  rather than new `line/*` tokens: each badge sets its own Theme mode
+  (`data-line`), so it keeps its line colour inside any themed section,
+  and every pair already passes AA.
+- **Ring:** a badge on a block of its own colour vanishes (Line 1 on a
+  Line 1 hero). An optional 2px `theme/on-block` ring fixes it — needed
+  for the station-page hero idea.
+- **Route colours:** new `route/*` tokens. Regular = TTC red
+  (`red-500`, 4.9:1 with white); Express = `green-700` (6.9:1) — the TTC
+  site's brighter green fails AA with white.
+- **Numbers** in Radio Canada Big Bold, tabular figures.
+- **Accessible name** "Line 1" / "Route 52"; `decorative` hides it
+  when the name is written next to it.
+
+**Why:** the TTC site audit (Notion *Component Roadmap*) showed line
+bullets and route numbers next to almost every piece of service
+information, in two shapes. Line 6 (Finch West) isn't in the palette
+yet — a later addition (a Theme mode plus its colour).
+
 ### 2026-10-05 — Hero: more whitespace; station on the eyebrow line
 
 **Decided:** Hero padding 80px top and bottom (`spacing/80`, was 48) and

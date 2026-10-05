@@ -85,7 +85,10 @@ AA contrast always, and every value comes from a token.
   themes* (Line 1 yellow, Line 2 green, …) only for content about that
   line. A multi-line place (a station) gets one themed section per line.
 - **Line bullets always keep their line colour** in every theme — that's
-  wayfinding, not theming.
+  wayfinding, not theming. **Built 2026-10-05** as the `Line badge`
+  component / `<ttc-line-badge>`: each badge sets its own Theme mode
+  (`data-line` in code), and turns on a `Ring` (2px `theme/on-block`)
+  when it sits on a block of its own colour.
 - **Mechanism (built 2026-10-04):** the `Theme` variable collection,
   modes `TTC base` and `Line 1`–`Line 5`, with nine tokens, each aliasing
   a primitive per mode:
@@ -167,7 +170,9 @@ doesn't turn into speculative tokens.
   `Typography` (type specimen, §5), `Spacing & Radius` (specimen, §6)
 - `::Components::` — `Button` (component sets `Button` and `Button / On
   colour` + documentation page) and `Hero` (component +
-  documentation page showing all six themes), §9 step 9
+  documentation page showing all six themes) and `Line Badge`
+  (component sets `Line badge` and `Route badge` + documentation
+  page), §9 step 9
 - `::Explorations::` — `Visual direction`: the same "Plan your trip"
   screen as **A — Default** and **B — Bold**, plus **E — Expression ×
   Theme**, a 2×2 matrix (Default/Bold × TTC base/Line 1).
@@ -310,15 +315,16 @@ second collection, `Tokens`, holds the semantic layer (§4) — see
 
 ## 4. Semantic Token Mapping (current)
 
-Light mode. As of 2026-10-04 the `Tokens` collection holds **32
-variables**: the 31 semantic colour tokens in the tables below, plus one
-component token, `button/secondary/border` (§2). Each aliases another
+Light mode. As of 2026-10-05 the `Tokens` collection holds **36
+variables**: the 31 semantic colour tokens in the tables below, plus
+five component tokens — `button/secondary/border` (§2) and the four
+`route/*` badge colours (below). Each aliases another
 variable — usually a `Primitives` colour, sometimes another semantic
 token (`action/danger` → `feedback/error`) — except Overlay/Alpha, which
 use raw values (see the decision log). `feedback/*-subtle` is
 deliberately excluded, per §2's recurring test.
 
-The `Tokens` collection also has a `Dark` mode, but every one of its 32
+The `Tokens` collection also has a `Dark` mode, but every one of its 36
 values is still identical to `Light` — an unedited placeholder, not a
 designed theme. The token pipeline already builds it
 (`theme-dark.css`); designing the values is §9, step 7.
@@ -387,6 +393,13 @@ the 2026-10-04 "`action/danger` semantic tokens" decision log entry.
 `feedback/*-subtle` (alert/toast backgrounds, likely the hue's `-100`
 step) is deliberately **not** defined yet — it waits for the Alert/Toast
 component, per §2's recurring test.
+
+**Route badges** (component tokens, added 2026-10-05)
+
+| Token | Maps to | Notes |
+|---|---|---|
+| `route/regular` / `-text` | `red-500` / `white` | Bus and streetcar route numbers (4.9:1) |
+| `route/express` / `-text` | `green-700` / `white` | Express (900-series) routes. `green-700`, not 500, so white passes AA (6.9:1) |
 
 **Overlay / Alpha**
 
@@ -495,6 +508,8 @@ aliasing a primitive and carrying a one-line "use for…" description):
 | `radius/control` | `radius/4` | **Controls family:** buttons, inputs, selects, checkboxes |
 | `radius/container` | `radius/8` | **Containers family:** cards, tiles, popovers, dialogs |
 | `radius/pill` | `radius/full` | Badges, tags, line bullets |
+| `badge/size/small` · `default` · `large` | `spacing/20` · `24` · `32` | Line/route badge height (and line-badge width). Scope `WIDTH_HEIGHT` |
+| `badge/padding-x/small` · `default` · `large` | `spacing/4` · `4` · `8` | Route badge side padding |
 
 **Gap vs. Inset, not "padding":** *gap* is the space between items in
 a container, *inset* the space inside one — mapping directly onto
@@ -612,6 +627,9 @@ content foundation later):
    future component (`Component Header` — a reusable component on the
    `Base` page with a vertical route track and status badges →
    Variants & states → Ready-made examples → Usage → Specs).
+   **Line Badge** done 2026-10-05 (Figma + Angular), the first
+   component picked by the TTC website audit — the audit, findings and
+   build order live in the Notion *Component Roadmap* page.
    **Template rule:** everything below the header — including
    full-width components like `Hero` — sits inside the page padding
    (60px each side); examples never bleed edge to edge.

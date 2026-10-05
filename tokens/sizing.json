@@ -1,4 +1,82 @@
 {
+  "badge": {
+    "padding-x": {
+      "default": {
+        "$value": "{spacing.4}",
+        "$type": "dimension",
+        "$description": "Horizontal padding of a route badge, default size.",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-badge-padding-x-default"
+            }
+          }
+        }
+      },
+      "large": {
+        "$value": "{spacing.8}",
+        "$type": "dimension",
+        "$description": "Horizontal padding of a route badge, large size.",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-badge-padding-x-large"
+            }
+          }
+        }
+      },
+      "small": {
+        "$value": "{spacing.4}",
+        "$type": "dimension",
+        "$description": "Horizontal padding of a route badge, small size.",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-badge-padding-x-small"
+            }
+          }
+        }
+      }
+    },
+    "size": {
+      "default": {
+        "$value": "{spacing.24}",
+        "$type": "dimension",
+        "$description": "Height of a line or route badge, default size (round line badges are also this wide).",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-badge-size-default"
+            }
+          }
+        }
+      },
+      "large": {
+        "$value": "{spacing.32}",
+        "$type": "dimension",
+        "$description": "Height of a line or route badge, large size (round line badges are also this wide).",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-badge-size-large"
+            }
+          }
+        }
+      },
+      "small": {
+        "$value": "{spacing.20}",
+        "$type": "dimension",
+        "$description": "Height of a line or route badge, small size (round line badges are also this wide).",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-badge-size-small"
+            }
+          }
+        }
+      }
+    }
+  },
   "button": {
     "gap": {
       "$value": "{gap.s}",

@@ -22,6 +22,10 @@
   --ttc-color-feedback-info: var(--ttc-color-blue-500);
   --ttc-color-feedback-success: var(--ttc-color-green-500);
   --ttc-color-feedback-warning: var(--ttc-color-yellow-600); /** Not 500 -- usually fails contrast on white. */
+  --ttc-color-route-express: var(--ttc-color-green-700); /** Route badge fill for Express routes (900 series). green-700, not 500, so white text passes WCAG AA. */
+  --ttc-color-route-express-text: var(--ttc-color-white); /** Route number on route/express. */
+  --ttc-color-route-regular: var(--ttc-color-red-500); /** Route badge fill for regular bus and streetcar routes (TTC red). */
+  --ttc-color-route-regular-text: var(--ttc-color-white); /** Route number on route/regular. */
   --ttc-color-surface-default: var(--ttc-color-white); /** Cards, inputs, base containers. */
   --ttc-color-surface-inverse: var(--ttc-color-neutral-900); /** Dark panels, tooltips. */
   --ttc-color-surface-page: var(--ttc-color-neutral-100); /** App background. */

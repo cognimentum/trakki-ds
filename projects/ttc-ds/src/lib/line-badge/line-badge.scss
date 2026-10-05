@@ -1,0 +1,60 @@
+// Every value is a token. A line badge's colours come from the Theme tokens
+// via its own data-line; route badges use the route/* tokens. See the Figma
+// Line Badge page. --_size and --_padding-x are private per-size values.
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border-radius: var(--ttc-radius-pill);
+  background: var(--ttc-theme-block);
+  color: var(--ttc-theme-on-block);
+  font-family: var(--ttc-font-family-heading), system-ui, sans-serif;
+  font-weight: var(--ttc-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  // Round: as wide as it is tall. Route badges override width below.
+  width: var(--_size);
+  height: var(--_size);
+}
+
+:host(.ttc-line-badge--small) {
+  --_size: var(--ttc-badge-size-small);
+  --_padding-x: var(--ttc-badge-padding-x-small);
+  font-size: var(--ttc-font-size-12);
+  line-height: var(--ttc-line-height-16);
+}
+
+:host(.ttc-line-badge--default) {
+  --_size: var(--ttc-badge-size-default);
+  --_padding-x: var(--ttc-badge-padding-x-default);
+  font-size: var(--ttc-font-size-14);
+  line-height: var(--ttc-line-height-20);
+}
+
+:host(.ttc-line-badge--large) {
+  --_size: var(--ttc-badge-size-large);
+  --_padding-x: var(--ttc-badge-padding-x-large);
+  font-size: var(--ttc-font-size-18);
+  line-height: var(--ttc-line-height-24);
+}
+
+:host(.ttc-line-badge--ring) {
+  box-shadow: inset 0 0 0 var(--ttc-border-width-2) var(--ttc-theme-on-block);
+}
+
+:host(.ttc-line-badge--route) {
+  width: auto;
+  min-width: var(--_size);
+  padding-inline: var(--_padding-x);
+  border-radius: var(--ttc-radius-control);
+  background: var(--ttc-color-route-regular);
+  color: var(--ttc-color-route-regular-text);
+}
+
+:host(.ttc-line-badge--route.ttc-line-badge--express) {
+  background: var(--ttc-color-route-express);
+  color: var(--ttc-color-route-express-text);
+}

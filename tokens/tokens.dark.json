@@ -247,6 +247,56 @@
       }
     }
   },
+  "route": {
+    "express": {
+      "$value": "{colour.green.700}",
+      "$type": "color",
+      "$description": "Route badge fill for Express routes (900 series). green-700, not 500, so white text passes WCAG AA.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-route-express"
+          }
+        }
+      }
+    },
+    "express-text": {
+      "$value": "{colour.white}",
+      "$type": "color",
+      "$description": "Route number on route/express.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-route-express-text"
+          }
+        }
+      }
+    },
+    "regular": {
+      "$value": "{colour.red.500}",
+      "$type": "color",
+      "$description": "Route badge fill for regular bus and streetcar routes (TTC red).",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-route-regular"
+          }
+        }
+      }
+    },
+    "regular-text": {
+      "$value": "{colour.white}",
+      "$type": "color",
+      "$description": "Route number on route/regular.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-color-route-regular-text"
+          }
+        }
+      }
+    }
+  },
   "shadow": {
     "default": {
       "$value": "#0000001F",

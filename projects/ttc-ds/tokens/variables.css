@@ -141,6 +141,10 @@
   --ttc-color-feedback-info: var(--ttc-color-blue-500);
   --ttc-color-feedback-success: var(--ttc-color-green-500);
   --ttc-color-feedback-warning: var(--ttc-color-yellow-600); /** Not 500 -- usually fails contrast on white. */
+  --ttc-color-route-express: var(--ttc-color-green-700); /** Route badge fill for Express routes (900 series). green-700, not 500, so white text passes WCAG AA. */
+  --ttc-color-route-express-text: var(--ttc-color-white); /** Route number on route/express. */
+  --ttc-color-route-regular: var(--ttc-color-red-500); /** Route badge fill for regular bus and streetcar routes (TTC red). */
+  --ttc-color-route-regular-text: var(--ttc-color-white); /** Route number on route/regular. */
   --ttc-color-surface-default: var(--ttc-color-white); /** Cards, inputs, base containers. */
   --ttc-color-surface-inverse: var(--ttc-color-neutral-900); /** Dark panels, tooltips. */
   --ttc-color-surface-page: var(--ttc-color-neutral-100); /** App background. */
@@ -152,6 +156,12 @@
   --ttc-color-text-on-color: var(--ttc-color-white); /** Text on top of a brand-color fill (buttons, badges, chips). Fails WCAG AA on 3 swatches (green-500, blue-500, orange-700) -- manually override to neutral-900 on those specific fills; see 2026-08-18 and 2026-08-30 decision log entries. */
   --ttc-color-text-primary: var(--ttc-color-neutral-800); /** Body/heading text on page/surface backgrounds. */
   --ttc-color-text-secondary: var(--ttc-color-neutral-700); /** Supporting text, captions. */
+  --ttc-badge-padding-x-default: var(--ttc-space-4); /** Horizontal padding of a route badge, default size. */
+  --ttc-badge-padding-x-large: var(--ttc-space-8); /** Horizontal padding of a route badge, large size. */
+  --ttc-badge-padding-x-small: var(--ttc-space-4); /** Horizontal padding of a route badge, small size. */
+  --ttc-badge-size-default: var(--ttc-space-24); /** Height of a line or route badge, default size (round line badges are also this wide). */
+  --ttc-badge-size-large: var(--ttc-space-32); /** Height of a line or route badge, large size (round line badges are also this wide). */
+  --ttc-badge-size-small: var(--ttc-space-20); /** Height of a line or route badge, small size (round line badges are also this wide). */
   --ttc-focus-ring-gap: var(--ttc-space-2); /** Inner spread of the focus ring: the gap between control and ring, filled with surface/default. */
   --ttc-focus-ring-width: var(--ttc-space-4); /** Outer spread of the focus ring shadow (gap + ring). 4 = 2px gap + 2px ring. */
   --ttc-space-gap-2xl: var(--ttc-space-48); /** Space between items in a container. Between major page sections. */

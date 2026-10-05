@@ -8,6 +8,23 @@ lives in [`project-spec.md`](project-spec.md).
 
 ---
 
+### 2026-10-05 — Line Badge build
+
+- **A failed `use_figma` script rolls back completely** — a script that
+  threw halfway (cloning the Hero doc page, then failing on the spec
+  table) left nothing behind, so it was safe to fix and rerun as a
+  whole.
+- Route badges hug their text: `primaryAxisSizingMode = 'AUTO'` must be
+  set **after** `resize()` (which resets it to FIXED), and `minWidth`
+  can be bound to a variable (`badge/size/*`) so short numbers stay
+  square.
+- The line badge's `Ring` is an absolute ellipse (stroke
+  `theme/on-block`, 2px inside, constraints STRETCH) whose `visible` is
+  linked to a BOOLEAN component property.
+- The doc page was cloned from the Hero documentation frame; cloning a
+  frame that contains a main component duplicates the component, so the
+  copy was removed before moving the real sets in.
+
 ### 2026-10-05 — Pages shrank after the header swap
 
 - The Typography and Spacing & Radius page frames were auto-layout with
