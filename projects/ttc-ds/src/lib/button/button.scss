@@ -104,3 +104,47 @@
     background: var(--ttc-color-action-danger-active);
   }
 }
+
+// On colour — inside a line block (Figma: "Button / On colour"). Every
+// colour comes from the Theme tokens, so the same markup works on all six
+// line blocks. Borderless; the focus ring uses the block colour for the gap
+// and the on-block colour for the ring, so it stays visible on dark blocks.
+.ttc-button--on-colour {
+  border-color: transparent;
+
+  &:focus-visible {
+    box-shadow:
+      0 0 0 var(--ttc-focus-ring-gap) var(--ttc-theme-block),
+      0 0 0 var(--ttc-focus-ring-width) var(--ttc-theme-on-block);
+  }
+
+  &.ttc-button--primary {
+    background: var(--ttc-theme-block-action);
+    color: var(--ttc-theme-block-action-text);
+
+    &:hover:not(:disabled) {
+      background: var(--ttc-theme-block-action-hover);
+    }
+    &:active:not(:disabled) {
+      background: var(--ttc-theme-block-action-active);
+    }
+  }
+
+  &.ttc-button--secondary {
+    background: var(--ttc-theme-block-action-secondary);
+    color: var(--ttc-theme-block-action-secondary-text);
+
+    &:hover:not(:disabled) {
+      background: var(--ttc-theme-block-action-secondary-hover);
+    }
+    &:active:not(:disabled) {
+      background: var(--ttc-theme-block-action-secondary-active);
+    }
+  }
+
+  &:disabled {
+    background: var(--ttc-color-action-disabled);
+    color: var(--ttc-color-text-disabled);
+    border-color: transparent;
+  }
+}

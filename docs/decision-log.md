@@ -15,6 +15,55 @@ originally logged.
 
 ---
 
+### 2026-10-05 — Tonal Secondary on line blocks; official colours stay for the hero
+
+**Decided:**
+- **On-colour Secondary is a tint of the line colour, on the opposite
+  side from the Primary** (exploration H). Light blocks (Lines 1, 2, 3,
+  5): `{hue}-100` fill, `{hue}-900` label, hover `200`, pressed `300`.
+  Dark blocks (Line 4, TTC base) keep a dark tint with white text. The
+  Primary stays black / white for maximum hierarchy.
+- **Line 3** uses a TTC-black label instead of `blue-900`, because
+  `blue-900` on the `blue-200` hover is only 4.06:1.
+- **The Bold hero keeps the official `500` colours.** Explorations I
+  (`600`) and J (`300`) were compared: darker made yellow mustard and
+  orange burnt; lighter made purple read as pink. Each cost line
+  recognition, which matters most in the hero.
+- **Pastel (J) parked** as an idea for a different element or visual
+  direction later (spec §1).
+
+**Explored and rejected:** fully tonal buttons (G — `{hue}-900`
+Primary): harmonious but the main action lost contrast against blue and
+purple blocks (~1.9:1 shape contrast).
+
+**Pipeline fix found on the way:** a Figma description containing
+`{hue}-100` broke the build — Style Dictionary treats braces in
+`$description` as token references. The sync script now swaps `{ }` in
+descriptions for `‹ ›` (with a test).
+
+### 2026-10-04 — On-colour Button and Line Block components; tinted station
+
+**Decided:**
+- **`Button / On colour`** — a *separate* Figma component set
+  (Primary/Secondary × Large/Default × 5 states = 20 variants), not a
+  property on `Button`, which would have doubled it to 90 variants. In
+  code it's the same component: `<ttc-button tone="on-colour">`.
+  Borderless; fills, hover/active and focus ring all from Theme tokens.
+- **`Line Block`** component (Figma + `<ttc-line-block line="…">`):
+  eyebrow with line bullet, Heading/XXL, description, projected actions,
+  route track. All colour from the Theme mode / `data-line`.
+- **`theme/station`** — the station centre uses the line's lightest step
+  (`{hue}-100`; white on TTC base). Owner's idea: it reads as white seen
+  through the colour (like opacity) while staying a solid colour, and
+  stops the station from being the brightest thing in the hero.
+- **Focus on a block:** ring = `theme/on-block` over a `theme/block`
+  gap, so it stays visible on every block (the default black ring
+  disappears on TTC black).
+
+**Why:** turns the Bold-expression patterns from exploration frames into
+real, reusable components, in both Figma and code, themed by one
+attribute.
+
 ### 2026-10-04 — Theme collection built: TTC base + Lines 1–5
 
 **Decided:** A `Theme` variable collection with modes `TTC base`,

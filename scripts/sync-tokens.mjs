@@ -96,7 +96,9 @@ export function tokenFor(variable, rawValue) {
   }
 
   const token = { $value: value, $type: type };
-  if (variable.d) token.$description = variable.d;
+  // Figma descriptions are free text; curly braces would be read by Style
+  // Dictionary as token references ("{hue}-100"), so swap them for ‹ ›.
+  if (variable.d) token.$description = variable.d.replace(/\{/g, '‹').replace(/\}/g, '›');
   token.$extensions = { 'com.figma': { codeSyntax: { web: cssNameFromCodeSyntax(variable.w, variable.n) } } };
   return token;
 }

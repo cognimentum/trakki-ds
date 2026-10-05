@@ -98,26 +98,38 @@ AA contrast always, and every value comes from a token.
   | `theme/accent` | Small accents (Default expression) | `red-500` | `{hue}-500` |
   | `theme/subtle` | Light tint (Default expression) | `neutral-50` | `{hue}-100` |
   | `theme/block-action` / `-text` | Primary on-colour button | white / black | black / white (Line 4: white / black) |
-  | `theme/block-action-secondary` / `-text` | Secondary on-colour button | `neutral-700` / white | white / black (Line 4: `purple-700` / white) |
+  | `theme/block-action-secondary` / `-text` | Secondary on-colour button — a tint of the line colour on the opposite side from the Primary | `neutral-700` / white | `{hue}-100` / `{hue}-900` (Line 3: TTC-black text; Line 4: `purple-700` / white) |
 
   Text on every block passes AA: white on TTC black 19.7:1 and on Line 4
   7.3:1; black on Line 1 12.0, Line 5 7.6, Line 2 4.9, Line 3 4.7.
   In Figma a frame picks a theme by setting its `Theme` mode; in code a
   section sets `data-line="1"` … `"5"` (`themes.css`), with TTC base on
   `:root`. Storybook has a **Theme** toolbar and a Foundations/Themes
-  story. Not yet built: the on-colour mode of the Button component and a
-  reusable Line block / Route track component.
+  story. **Built on it (2026-10-04):** `Button / On colour` (Figma set,
+  20 variants) = `<ttc-button tone="on-colour">`, and the `Line Block`
+  component = `<ttc-line-block line="1">`. Five more theme tokens support
+  them: `theme/block-action(-secondary)-hover/-active` and
+  `theme/station` (route-station centre: `{hue}-100`, white on TTC base —
+  reads as see-through white while staying a flat colour). On a block
+  the focus ring uses `theme/block` for the gap and `theme/on-block` for
+  the ring, so it never disappears on the black TTC-base block.
+
+**Ideas parked for later:** a **pastel direction** — line blocks at the
+`300` step with black text everywhere (exploration J) felt friendly and
+playful but weakened line recognition (purple reads pink). Not for the
+Bold hero; worth revisiting for a different element or a separate
+visual direction.
 
 **Signature patterns** (chosen in the `Visual direction` exploration,
 2026-10-04 — agreed direction, not yet built as components or tokens):
 
 | Pattern | Rule | Design terms |
 |---|---|---|
-| **Line block** | A hero or key section as a full-bleed line-colour field (e.g. Line 1 yellow), with approved AA text colours | Full-bleed colour field, high chroma, theming by line, colour blocking |
+| **Line block** | A hero or key section as a full-bleed line-colour field (e.g. Line 1 yellow), with approved AA text colours. **Built:** `Line Block` component, `<ttc-line-block>` | Full-bleed colour field, high chroma, theming by line, colour blocking |
 | **Display heading** | XXL (64px) Radio Canada Big **Bold** on line blocks | Display type, extreme scale contrast (~3.6:1 vs body), high visual weight |
 | **Route track** | A vertical line in the block's colour **one step darker** (e.g. `yellow-600` on `yellow-500`), bleeding off the top and bottom, one station near the top, on the opposite side from left-aligned content | Signature motif, tone-on-tone, bleed, asymmetric balance |
 | **Large hero buttons** | The Button's `Large` size — **56px** (Helsinki's height): `Label/L` (18/24 SemiBold), 16px vertical / 32px horizontal padding. **Built** in Figma, tokens and Angular | Matches the display-type scale; 48px touch target and more |
-| **On-colour buttons** | Inside a line block, buttons are **borderless solid fills** — black Primary, white Secondary. Elsewhere Secondary keeps its outline | Flat solid-fill buttons, colour blocking |
+| **On-colour buttons** | Inside a line block, buttons are **borderless solid fills** from the Theme tokens. Elsewhere Secondary keeps its outline. **Built:** `Button / On colour`, `tone="on-colour"` | Flat solid-fill buttons, colour blocking |
 
 On-colour buttons rely on their label to identify them (white on
 `yellow-500` is ~1.7:1 at the edge, which WCAG 1.4.11 allows when the
@@ -149,7 +161,9 @@ doesn't turn into speculative tokens.
   heading family. No TTC logo — this isn't an official TTC product.
 - `::Foundations::` — `Colour` (TTC official colours + swatches, §3),
   `Typography` (type specimen, §5), `Spacing & Radius` (specimen, §6)
-- `::Components::` — `Button` (component set + documentation page, §9 step 9)
+- `::Components::` — `Button` (component sets `Button` and `Button / On
+  colour` + documentation page) and `Line Block` (component +
+  documentation page showing all six themes), §9 step 9
 - `::Explorations::` — `Visual direction`: the same "Plan your trip"
   screen as **A — Default** and **B — Bold**, plus **E — Expression ×
   Theme**, a 2×2 matrix (Default/Bold × TTC base/Line 1).

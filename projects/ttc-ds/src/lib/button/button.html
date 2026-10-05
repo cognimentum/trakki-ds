@@ -1,6 +1,7 @@
 <button
   class="ttc-button"
   [class]="['ttc-button--' + variant(), 'ttc-button--' + size()]"
+  [class.ttc-button--on-colour]="tone() === 'on-colour'"
   [type]="type()"
   [disabled]="disabled()"
 >

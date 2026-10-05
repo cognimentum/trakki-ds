@@ -1,0 +1,20 @@
+<section class="ttc-line-block">
+  @if (eyebrow(); as text) {
+    <p class="ttc-line-block__eyebrow">
+      <span class="ttc-line-block__bullet" aria-hidden="true">{{ lineNumber() }}</span>
+      {{ text }}
+    </p>
+  }
+  <h2 class="ttc-line-block__heading">{{ heading() }}</h2>
+  @if (description(); as text) {
+    <p class="ttc-line-block__description">{{ text }}</p>
+  }
+  <div class="ttc-line-block__actions">
+    <ng-content select="[actions]"></ng-content>
+  </div>
+  @if (showTrack()) {
+    <div class="ttc-line-block__track" aria-hidden="true">
+      <span class="ttc-line-block__station"></span>
+    </div>
+  }
+</section>

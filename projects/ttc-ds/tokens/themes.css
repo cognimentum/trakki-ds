@@ -8,10 +8,15 @@
   --ttc-theme-accent: var(--ttc-color-red-500); /** Small theme accents in the Default expression: top borders, dots, active indicators. */
   --ttc-theme-block: var(--ttc-color-neutral-900); /** Full-bleed colour field of a line block (Bold expression). */
   --ttc-theme-block-action: var(--ttc-color-white); /** Primary button fill inside a line block (on-colour button). */
-  --ttc-theme-block-action-secondary: var(--ttc-color-neutral-700); /** Secondary button fill inside a line block — borderless. */
-  --ttc-theme-block-action-secondary-text: var(--ttc-color-white); /** Label on theme/block-action-secondary. */
+  --ttc-theme-block-action-active: var(--ttc-color-neutral-75); /** Pressed state for theme/block-action. */
+  --ttc-theme-block-action-hover: var(--ttc-color-neutral-50); /** Hover state for theme/block-action. */
+  --ttc-theme-block-action-secondary: var(--ttc-color-neutral-700); /** Secondary button fill inside a line block — borderless. A tint of the line colour on the opposite side from the Primary: ‹hue›-100 on light blocks, a dark tint on dark blocks (Line 4, TTC base). */
+  --ttc-theme-block-action-secondary-active: var(--ttc-color-neutral-500); /** Pressed state for theme/block-action-secondary. */
+  --ttc-theme-block-action-secondary-hover: var(--ttc-color-neutral-600); /** Hover state for theme/block-action-secondary. */
+  --ttc-theme-block-action-secondary-text: var(--ttc-color-white); /** Label on theme/block-action-secondary: ‹hue›-900 on light blocks, white on dark ones. */
   --ttc-theme-block-action-text: var(--ttc-color-neutral-900); /** Label on theme/block-action. */
   --ttc-theme-on-block: var(--ttc-color-white); /** Text and icons on theme/block. White on dark blocks (TTC base, Line 4), TTC black on light ones — every mode passes WCAG AA. */
+  --ttc-theme-station: var(--ttc-color-white); /** Centre of a route-track station: the lightest step of the line colour, so it reads as see-through white while staying a flat colour. White on TTC base. */
   --ttc-theme-subtle: var(--ttc-color-neutral-50); /** Light theme tint for calm backgrounds (Default expression). Use text/primary on it. */
   --ttc-theme-track: var(--ttc-color-red-500); /** Route track and station ring: the block colour one step darker (TTC red on the base theme). */
 }
@@ -20,10 +25,15 @@
   --ttc-theme-accent: var(--ttc-color-yellow-500); /** Small theme accents in the Default expression: top borders, dots, active indicators. */
   --ttc-theme-block: var(--ttc-color-yellow-500); /** Full-bleed colour field of a line block (Bold expression). */
   --ttc-theme-block-action: var(--ttc-color-neutral-900); /** Primary button fill inside a line block (on-colour button). */
-  --ttc-theme-block-action-secondary: var(--ttc-color-white); /** Secondary button fill inside a line block — borderless. */
-  --ttc-theme-block-action-secondary-text: var(--ttc-color-neutral-900); /** Label on theme/block-action-secondary. */
+  --ttc-theme-block-action-active: var(--ttc-color-neutral-700); /** Pressed state for theme/block-action. */
+  --ttc-theme-block-action-hover: var(--ttc-color-neutral-800); /** Hover state for theme/block-action. */
+  --ttc-theme-block-action-secondary: var(--ttc-color-yellow-100); /** Secondary button fill inside a line block — borderless. A tint of the line colour on the opposite side from the Primary: ‹hue›-100 on light blocks, a dark tint on dark blocks (Line 4, TTC base). */
+  --ttc-theme-block-action-secondary-active: var(--ttc-color-yellow-300); /** Pressed state for theme/block-action-secondary. */
+  --ttc-theme-block-action-secondary-hover: var(--ttc-color-yellow-200); /** Hover state for theme/block-action-secondary. */
+  --ttc-theme-block-action-secondary-text: var(--ttc-color-yellow-900); /** Label on theme/block-action-secondary: ‹hue›-900 on light blocks, white on dark ones. */
   --ttc-theme-block-action-text: var(--ttc-color-white); /** Label on theme/block-action. */
   --ttc-theme-on-block: var(--ttc-color-neutral-900); /** Text and icons on theme/block. White on dark blocks (TTC base, Line 4), TTC black on light ones — every mode passes WCAG AA. */
+  --ttc-theme-station: var(--ttc-color-yellow-100); /** Centre of a route-track station: the lightest step of the line colour, so it reads as see-through white while staying a flat colour. White on TTC base. */
   --ttc-theme-subtle: var(--ttc-color-yellow-100); /** Light theme tint for calm backgrounds (Default expression). Use text/primary on it. */
   --ttc-theme-track: var(--ttc-color-yellow-600); /** Route track and station ring: the block colour one step darker (TTC red on the base theme). */
 }
@@ -32,10 +42,15 @@
   --ttc-theme-accent: var(--ttc-color-green-500); /** Small theme accents in the Default expression: top borders, dots, active indicators. */
   --ttc-theme-block: var(--ttc-color-green-500); /** Full-bleed colour field of a line block (Bold expression). */
   --ttc-theme-block-action: var(--ttc-color-neutral-900); /** Primary button fill inside a line block (on-colour button). */
-  --ttc-theme-block-action-secondary: var(--ttc-color-white); /** Secondary button fill inside a line block — borderless. */
-  --ttc-theme-block-action-secondary-text: var(--ttc-color-neutral-900); /** Label on theme/block-action-secondary. */
+  --ttc-theme-block-action-active: var(--ttc-color-neutral-700); /** Pressed state for theme/block-action. */
+  --ttc-theme-block-action-hover: var(--ttc-color-neutral-800); /** Hover state for theme/block-action. */
+  --ttc-theme-block-action-secondary: var(--ttc-color-green-100); /** Secondary button fill inside a line block — borderless. A tint of the line colour on the opposite side from the Primary: ‹hue›-100 on light blocks, a dark tint on dark blocks (Line 4, TTC base). */
+  --ttc-theme-block-action-secondary-active: var(--ttc-color-green-300); /** Pressed state for theme/block-action-secondary. */
+  --ttc-theme-block-action-secondary-hover: var(--ttc-color-green-200); /** Hover state for theme/block-action-secondary. */
+  --ttc-theme-block-action-secondary-text: var(--ttc-color-green-900); /** Label on theme/block-action-secondary: ‹hue›-900 on light blocks, white on dark ones. */
   --ttc-theme-block-action-text: var(--ttc-color-white); /** Label on theme/block-action. */
   --ttc-theme-on-block: var(--ttc-color-neutral-900); /** Text and icons on theme/block. White on dark blocks (TTC base, Line 4), TTC black on light ones — every mode passes WCAG AA. */
+  --ttc-theme-station: var(--ttc-color-green-100); /** Centre of a route-track station: the lightest step of the line colour, so it reads as see-through white while staying a flat colour. White on TTC base. */
   --ttc-theme-subtle: var(--ttc-color-green-100); /** Light theme tint for calm backgrounds (Default expression). Use text/primary on it. */
   --ttc-theme-track: var(--ttc-color-green-600); /** Route track and station ring: the block colour one step darker (TTC red on the base theme). */
 }
@@ -44,10 +59,15 @@
   --ttc-theme-accent: var(--ttc-color-blue-500); /** Small theme accents in the Default expression: top borders, dots, active indicators. */
   --ttc-theme-block: var(--ttc-color-blue-500); /** Full-bleed colour field of a line block (Bold expression). */
   --ttc-theme-block-action: var(--ttc-color-neutral-900); /** Primary button fill inside a line block (on-colour button). */
-  --ttc-theme-block-action-secondary: var(--ttc-color-white); /** Secondary button fill inside a line block — borderless. */
-  --ttc-theme-block-action-secondary-text: var(--ttc-color-neutral-900); /** Label on theme/block-action-secondary. */
+  --ttc-theme-block-action-active: var(--ttc-color-neutral-700); /** Pressed state for theme/block-action. */
+  --ttc-theme-block-action-hover: var(--ttc-color-neutral-800); /** Hover state for theme/block-action. */
+  --ttc-theme-block-action-secondary: var(--ttc-color-blue-100); /** Secondary button fill inside a line block — borderless. A tint of the line colour on the opposite side from the Primary: ‹hue›-100 on light blocks, a dark tint on dark blocks (Line 4, TTC base). */
+  --ttc-theme-block-action-secondary-active: var(--ttc-color-blue-300); /** Pressed state for theme/block-action-secondary. */
+  --ttc-theme-block-action-secondary-hover: var(--ttc-color-blue-200); /** Hover state for theme/block-action-secondary. */
+  --ttc-theme-block-action-secondary-text: var(--ttc-color-neutral-900); /** Label on theme/block-action-secondary: ‹hue›-900 on light blocks, white on dark ones. */
   --ttc-theme-block-action-text: var(--ttc-color-white); /** Label on theme/block-action. */
   --ttc-theme-on-block: var(--ttc-color-neutral-900); /** Text and icons on theme/block. White on dark blocks (TTC base, Line 4), TTC black on light ones — every mode passes WCAG AA. */
+  --ttc-theme-station: var(--ttc-color-blue-100); /** Centre of a route-track station: the lightest step of the line colour, so it reads as see-through white while staying a flat colour. White on TTC base. */
   --ttc-theme-subtle: var(--ttc-color-blue-100); /** Light theme tint for calm backgrounds (Default expression). Use text/primary on it. */
   --ttc-theme-track: var(--ttc-color-blue-600); /** Route track and station ring: the block colour one step darker (TTC red on the base theme). */
 }
@@ -56,10 +76,15 @@
   --ttc-theme-accent: var(--ttc-color-purple-500); /** Small theme accents in the Default expression: top borders, dots, active indicators. */
   --ttc-theme-block: var(--ttc-color-purple-500); /** Full-bleed colour field of a line block (Bold expression). */
   --ttc-theme-block-action: var(--ttc-color-white); /** Primary button fill inside a line block (on-colour button). */
-  --ttc-theme-block-action-secondary: var(--ttc-color-purple-700); /** Secondary button fill inside a line block — borderless. */
-  --ttc-theme-block-action-secondary-text: var(--ttc-color-white); /** Label on theme/block-action-secondary. */
+  --ttc-theme-block-action-active: var(--ttc-color-neutral-75); /** Pressed state for theme/block-action. */
+  --ttc-theme-block-action-hover: var(--ttc-color-neutral-50); /** Hover state for theme/block-action. */
+  --ttc-theme-block-action-secondary: var(--ttc-color-purple-700); /** Secondary button fill inside a line block — borderless. A tint of the line colour on the opposite side from the Primary: ‹hue›-100 on light blocks, a dark tint on dark blocks (Line 4, TTC base). */
+  --ttc-theme-block-action-secondary-active: var(--ttc-color-purple-900); /** Pressed state for theme/block-action-secondary. */
+  --ttc-theme-block-action-secondary-hover: var(--ttc-color-purple-800); /** Hover state for theme/block-action-secondary. */
+  --ttc-theme-block-action-secondary-text: var(--ttc-color-white); /** Label on theme/block-action-secondary: ‹hue›-900 on light blocks, white on dark ones. */
   --ttc-theme-block-action-text: var(--ttc-color-neutral-900); /** Label on theme/block-action. */
   --ttc-theme-on-block: var(--ttc-color-white); /** Text and icons on theme/block. White on dark blocks (TTC base, Line 4), TTC black on light ones — every mode passes WCAG AA. */
+  --ttc-theme-station: var(--ttc-color-purple-100); /** Centre of a route-track station: the lightest step of the line colour, so it reads as see-through white while staying a flat colour. White on TTC base. */
   --ttc-theme-subtle: var(--ttc-color-purple-100); /** Light theme tint for calm backgrounds (Default expression). Use text/primary on it. */
   --ttc-theme-track: var(--ttc-color-purple-600); /** Route track and station ring: the block colour one step darker (TTC red on the base theme). */
 }
@@ -68,10 +93,15 @@
   --ttc-theme-accent: var(--ttc-color-orange-500); /** Small theme accents in the Default expression: top borders, dots, active indicators. */
   --ttc-theme-block: var(--ttc-color-orange-500); /** Full-bleed colour field of a line block (Bold expression). */
   --ttc-theme-block-action: var(--ttc-color-neutral-900); /** Primary button fill inside a line block (on-colour button). */
-  --ttc-theme-block-action-secondary: var(--ttc-color-white); /** Secondary button fill inside a line block — borderless. */
-  --ttc-theme-block-action-secondary-text: var(--ttc-color-neutral-900); /** Label on theme/block-action-secondary. */
+  --ttc-theme-block-action-active: var(--ttc-color-neutral-700); /** Pressed state for theme/block-action. */
+  --ttc-theme-block-action-hover: var(--ttc-color-neutral-800); /** Hover state for theme/block-action. */
+  --ttc-theme-block-action-secondary: var(--ttc-color-orange-100); /** Secondary button fill inside a line block — borderless. A tint of the line colour on the opposite side from the Primary: ‹hue›-100 on light blocks, a dark tint on dark blocks (Line 4, TTC base). */
+  --ttc-theme-block-action-secondary-active: var(--ttc-color-orange-300); /** Pressed state for theme/block-action-secondary. */
+  --ttc-theme-block-action-secondary-hover: var(--ttc-color-orange-200); /** Hover state for theme/block-action-secondary. */
+  --ttc-theme-block-action-secondary-text: var(--ttc-color-orange-900); /** Label on theme/block-action-secondary: ‹hue›-900 on light blocks, white on dark ones. */
   --ttc-theme-block-action-text: var(--ttc-color-white); /** Label on theme/block-action. */
   --ttc-theme-on-block: var(--ttc-color-neutral-900); /** Text and icons on theme/block. White on dark blocks (TTC base, Line 4), TTC black on light ones — every mode passes WCAG AA. */
+  --ttc-theme-station: var(--ttc-color-orange-100); /** Centre of a route-track station: the lightest step of the line colour, so it reads as see-through white while staying a flat colour. White on TTC base. */
   --ttc-theme-subtle: var(--ttc-color-orange-100); /** Light theme tint for calm backgrounds (Default expression). Use text/primary on it. */
   --ttc-theme-track: var(--ttc-color-orange-600); /** Route track and station ring: the block colour one step darker (TTC red on the base theme). */
 }

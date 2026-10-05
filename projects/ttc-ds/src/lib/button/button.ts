@@ -2,6 +2,7 @@ import { Component, input } from '@angular/core';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'danger';
 export type ButtonSize = 'large' | 'default' | 'small';
+export type ButtonTone = 'default' | 'on-colour';
 
 /**
  * Triggers an action. Matches the Figma `Button` component set 1:1:
@@ -29,6 +30,13 @@ export class Button {
    * Default is 40px (Body M), small is 28px (Body S).
    */
   readonly size = input<ButtonSize>('default');
+
+  /**
+   * `on-colour` is for buttons inside a line block: borderless solid fills
+   * from the Theme tokens (Figma: "Button / On colour"). Applies to the
+   * primary and secondary variants.
+   */
+  readonly tone = input<ButtonTone>('default');
 
   /** Disables the native `<button>` and applies the disabled style. */
   readonly disabled = input(false);

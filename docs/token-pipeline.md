@@ -89,7 +89,9 @@ collection and mode:
 | Theme / TTC base, Line 1 … Line 5 | `tokens/theme.base.json`, `theme.line-1.json` … `theme.line-5.json` |
 
 Aliases stay as references (`{colour.neutral.900}`), and each token
-keeps its description and Figma code syntax.
+keeps its description and Figma code syntax. Curly braces inside a
+description are swapped for `‹ ›`, because Style Dictionary would read
+`{…}` as a reference.
 
 **It stops instead of guessing** when it finds a new collection or mode,
 a number variable whose scope it doesn't know, a variable without code

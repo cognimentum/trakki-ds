@@ -1,17 +1,18 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Button, ButtonSize, ButtonVariant } from './button';
+import { Button, ButtonSize, ButtonTone, ButtonVariant } from './button';
 
 @Component({
   imports: [Button],
-  template: `<ttc-button [variant]="variant()" [size]="size()" [disabled]="disabled()" [type]="type()">Plan trip</ttc-button>`,
+  template: `<ttc-button [variant]="variant()" [size]="size()" [tone]="tone()" [disabled]="disabled()" [type]="type()">Plan trip</ttc-button>`,
 })
 class Host {
   readonly variant = signal<ButtonVariant>('primary');
   readonly size = signal<ButtonSize>('default');
   readonly disabled = signal(false);
   readonly type = signal<'button' | 'submit' | 'reset'>('button');
+  readonly tone = signal<ButtonTone>('default');
 }
 
 describe('Button', () => {
@@ -49,6 +50,13 @@ describe('Button', () => {
     await fixture.whenStable();
     expect(button().classList).toContain('ttc-button--large');
     expect(button().classList).not.toContain('ttc-button--default');
+  });
+
+  it('defaults to the default tone and switches to on-colour inside a line block', async () => {
+    expect(button().classList).not.toContain('ttc-button--on-colour');
+    fixture.componentInstance.tone.set('on-colour');
+    await fixture.whenStable();
+    expect(button().classList).toContain('ttc-button--on-colour');
   });
 
   it('disables the native button', async () => {

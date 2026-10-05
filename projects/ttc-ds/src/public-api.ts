@@ -3,3 +3,4 @@
  */
 
 export * from './lib/button/button';
+export * from './lib/line-block/line-block';

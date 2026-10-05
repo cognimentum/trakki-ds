@@ -61,3 +61,8 @@ test('the Theme collection writes one file per mode', () => {
   assert.equal(files['theme.base.json'].theme.block.$value, '{colour.black}');
   assert.equal(files['theme.line-1.json'].theme.block.$value, '{colour.yellow.500}');
 });
+
+test('braces in descriptions are neutralised so Style Dictionary does not read them as references', () => {
+  const token = tokenFor({ n: 'theme/x', t: 'COLOR', s: ['ALL_FILLS'], w: 'var(--ttc-theme-x)', d: 'Use {hue}-100 on light blocks' }, '#FFFFFF');
+  assert.equal(token.$description, 'Use ‹hue›-100 on light blocks');
+});

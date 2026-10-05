@@ -20,14 +20,15 @@ const meta: Meta<Args> = {
   argTypes: {
     variant: { control: 'inline-radio', options: ['primary', 'secondary', 'danger'] },
     size: { control: 'inline-radio', options: ['large', 'default', 'small'] },
+    tone: { control: 'inline-radio', options: ['default', 'on-colour'] },
     disabled: { control: 'boolean' },
     type: { control: 'inline-radio', options: ['button', 'submit', 'reset'] },
     label: { control: 'text', description: 'Projected label content.' },
   },
-  args: { variant: 'primary', size: 'default', disabled: false, type: 'button', label: 'Plan trip' },
+  args: { variant: 'primary', size: 'default', tone: 'default', disabled: false, type: 'button', label: 'Plan trip' },
   render: (args) => ({
     props: args,
-    template: `<ttc-button [variant]="variant" [size]="size" [disabled]="disabled" [type]="type">{{ label }}</ttc-button>`,
+    template: `<ttc-button [variant]="variant" [size]="size" [tone]="tone" [disabled]="disabled" [type]="type">{{ label }}</ttc-button>`,
   }),
 };
 
@@ -96,6 +97,32 @@ export const Examples: Story = {
           `<strong style="font: 700 20px/28px var(--ttc-font-family-heading), sans-serif; color: var(--ttc-color-text-primary);">Remove “Commute home”?</strong>
            <div style="display: flex; gap: var(--ttc-space-gap-s);"><ttc-button variant="secondary">Cancel</ttc-button><ttc-button variant="danger">Remove trip</ttc-button></div>`,
         )}
+      </div>`,
+  }),
+};
+
+/**
+ * On colour — inside a line block. Colours come from the Theme tokens, so use the **Theme** toolbar to see the
+ * same buttons on every line colour (hover, active and focus are forced here for comparison).
+ */
+export const OnColour: Story = {
+  parameters: {
+    controls: { disable: true },
+    pseudo: { hover: ['.state-hover button'], active: ['.state-active button'], focusVisible: ['.state-focus button'] },
+  },
+  render: () => ({
+    template: `
+      <div style="display: inline-grid; grid-template-columns: repeat(5, auto); gap: 24px; padding: 32px; background: var(--ttc-theme-block);">
+        ${['primary', 'secondary']
+          .map((v) =>
+            ['default', 'hover', 'active', 'focus', 'disabled']
+              .map(
+                (st) =>
+                  `<div class="state-${st}"><ttc-button tone="on-colour" size="large" variant="${v}" [disabled]="${st === 'disabled'}">${st}</ttc-button></div>`,
+              )
+              .join(''),
+          )
+          .join('')}
       </div>`,
   }),
 };

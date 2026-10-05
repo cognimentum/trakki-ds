@@ -36,10 +36,34 @@
         }
       }
     },
-    "block-action-secondary": {
-      "$value": "{colour.white}",
+    "block-action-active": {
+      "$value": "{colour.neutral.700}",
       "$type": "color",
-      "$description": "Secondary button fill inside a line block — borderless.",
+      "$description": "Pressed state for theme/block-action.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-theme-block-action-active"
+          }
+        }
+      }
+    },
+    "block-action-hover": {
+      "$value": "{colour.neutral.800}",
+      "$type": "color",
+      "$description": "Hover state for theme/block-action.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-theme-block-action-hover"
+          }
+        }
+      }
+    },
+    "block-action-secondary": {
+      "$value": "{colour.blue.100}",
+      "$type": "color",
+      "$description": "Secondary button fill inside a line block — borderless. A tint of the line colour on the opposite side from the Primary: ‹hue›-100 on light blocks, a dark tint on dark blocks (Line 4, TTC base).",
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
@@ -48,10 +72,34 @@
         }
       }
     },
+    "block-action-secondary-active": {
+      "$value": "{colour.blue.300}",
+      "$type": "color",
+      "$description": "Pressed state for theme/block-action-secondary.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-theme-block-action-secondary-active"
+          }
+        }
+      }
+    },
+    "block-action-secondary-hover": {
+      "$value": "{colour.blue.200}",
+      "$type": "color",
+      "$description": "Hover state for theme/block-action-secondary.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-theme-block-action-secondary-hover"
+          }
+        }
+      }
+    },
     "block-action-secondary-text": {
       "$value": "{colour.neutral.900}",
       "$type": "color",
-      "$description": "Label on theme/block-action-secondary.",
+      "$description": "Label on theme/block-action-secondary: ‹hue›-900 on light blocks, white on dark ones.",
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
@@ -80,6 +128,18 @@
         "com.figma": {
           "codeSyntax": {
             "web": "--ttc-theme-on-block"
+          }
+        }
+      }
+    },
+    "station": {
+      "$value": "{colour.blue.100}",
+      "$type": "color",
+      "$description": "Centre of a route-track station: the lightest step of the line colour, so it reads as see-through white while staying a flat colour. White on TTC base.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-theme-station"
           }
         }
       }

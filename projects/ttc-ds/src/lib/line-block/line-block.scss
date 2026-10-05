@@ -1,0 +1,108 @@
+// Every value is a token; colours come from the Theme tokens, which follow
+// the host's data-line attribute (themes.css). See the Figma Line Block page.
+
+:host {
+  display: block;
+}
+
+.ttc-line-block {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ttc-space-gap-l);
+  // Right padding keeps text clear of the route track.
+  padding: var(--ttc-space-48) calc(var(--ttc-space-80) * 2) var(--ttc-space-48) var(--ttc-space-inset-xl);
+  background: var(--ttc-theme-block);
+  color: var(--ttc-theme-on-block);
+  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+}
+
+.ttc-line-block__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--ttc-space-gap-s);
+  margin: 0;
+  // Body/M/SemiBold
+  font-size: var(--ttc-font-size-16);
+  line-height: var(--ttc-line-height-24);
+  font-weight: var(--ttc-font-weight-semibold);
+}
+
+.ttc-line-block__bullet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ttc-space-24);
+  height: var(--ttc-space-24);
+  padding: var(--ttc-space-2);
+  border-radius: var(--ttc-radius-pill);
+  background: var(--ttc-theme-on-block);
+  color: var(--ttc-theme-block);
+  // Body/S/Bold
+  font-size: var(--ttc-font-size-14);
+  line-height: var(--ttc-line-height-20);
+  font-weight: var(--ttc-font-weight-bold);
+}
+
+.ttc-line-block__heading {
+  margin: 0;
+  // Heading/XXL
+  font-family: var(--ttc-font-family-heading), system-ui, sans-serif;
+  font-size: var(--ttc-font-size-64);
+  line-height: var(--ttc-line-height-72);
+  font-weight: var(--ttc-font-weight-bold);
+}
+
+.ttc-line-block__description {
+  margin: 0;
+  // Body/L/Regular
+  font-size: var(--ttc-font-size-18);
+  line-height: var(--ttc-line-height-28);
+  font-weight: var(--ttc-font-weight-regular);
+}
+
+.ttc-line-block__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ttc-space-gap-s);
+
+  &:empty {
+    display: none;
+  }
+}
+
+// Route track: the block colour one step darker, bleeding off the top and
+// bottom, with one station near the top.
+.ttc-line-block__track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: var(--ttc-space-64);
+  width: var(--ttc-space-48);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: var(--ttc-space-16);
+    transform: translateX(-50%);
+    background: var(--ttc-theme-track);
+  }
+}
+
+.ttc-line-block__station {
+  position: absolute;
+  top: var(--ttc-space-48);
+  left: 0;
+  box-sizing: border-box;
+  width: var(--ttc-space-48);
+  height: var(--ttc-space-48);
+  border-radius: var(--ttc-radius-pill);
+  background: var(--ttc-theme-station);
+  // 10px ring, from the spacing scale
+  border: calc(var(--ttc-space-8) + var(--ttc-space-2)) solid var(--ttc-theme-track);
+}

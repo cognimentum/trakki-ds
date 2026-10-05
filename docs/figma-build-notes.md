@@ -8,6 +8,26 @@ lives in [`project-spec.md`](project-spec.md).
 
 ---
 
+### 2026-10-05 — Stale instance rendering after scripted changes
+
+- After a script moved many `Line Block` instances (new parents, FILL /
+  HUG sizing, explicit modes), some instances *looked* wrongly spaced in
+  the editor while their measured values (padding, gaps, sizes) were
+  identical to the others. Expanding those instances' layers in the
+  sidebar made Figma redraw them correctly.
+- So when something looks off after a big scripted change but the
+  numbers match: force a redraw first (expand the layers, or reload the
+  file) before treating it as a real bug.
+
+### 2026-10-04 — Theme-bound components
+
+- Components bound to `Theme` tokens show whatever mode their container
+  sets; the component masters set an explicit mode (Line 1) so they
+  don't render in TTC base by default. Instances set their own mode with
+  `setExplicitVariableModeForCollection`.
+- The stale-fill gotcha (below) hit again when the On colour set kept
+  `action/disabled` from its source variant — fixed the same way.
+
 ### 2026-10-04 — Stale fill after rebinding to the same variable
 
 - Re-binding a fill to the **same** variable it already used, via
