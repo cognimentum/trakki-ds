@@ -8,6 +8,17 @@ lives in [`project-spec.md`](project-spec.md).
 
 ---
 
+### 2026-10-04 — Variable renames and code syntax
+
+- `variable.name = '…'` renames in place and keeps the ID, so every
+  binding survives. Ran a read-only dry run first (all 164 new names
+  and CSS names, checked for collisions) before applying.
+- `variable.setVariableCodeSyntax('WEB', 'var(--ttc-…)')` — the value is
+  the full `var(...)` expression, not just the custom-property name.
+- Doc pages contain variable names as plain text; those don't follow a
+  rename. Updated them with a regex over text nodes on the affected
+  pages (load each node's fonts via `getRangeAllFontNames` first).
+
 ### 2026-10-04 — Focus ring as drop-shadow spread
 
 - Two `DROP_SHADOW` effects (offset 0, radius 0): `border/focus` with

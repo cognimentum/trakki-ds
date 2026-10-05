@@ -15,6 +15,36 @@ originally logged.
 
 ---
 
+### 2026-10-04 — Lowercase variable names; CSS code names with a temporary `--ttc-` prefix
+
+**Decided:**
+- **All 164 Figma variables renamed to lowercase** (`Colour/red/500` →
+  `colour/red/500`, `Gap/M` → `gap/m`, `Button/Padding-X/Default` →
+  `button/padding-x/default`, …). Renaming keeps variable IDs, so no
+  binding broke. Text styles and components stay Title Case. Variable
+  names mentioned as text on the `Spacing & Radius` and `Button` pages
+  were updated to match. Older entries below keep the names that were
+  current when they were written.
+- **Every variable has a WEB code syntax**, `var(--ttc-{type}-{name})`,
+  set by script from one rule (spec §8), e.g. `action/primary` →
+  `var(--ttc-color-action-primary)`, `gap/m` → `var(--ttc-space-gap-m)`.
+- **Prefix `--ttc-` is a placeholder.** It must change once the project
+  has a real name (the current name is a working title — see the
+  2026-10-03 naming entry).
+
+**Why:**
+- Mixed casing (`Gap/M`, `text/primary`, `Typography/Font-Size`) read
+  as inconsistent and would leak into anything generated from names.
+- Code syntax makes Figma Dev Mode show the real CSS variable, and the
+  same rule becomes the Style Dictionary name transform — one naming
+  rule for design and code, applied by script, never typed by hand.
+- Type-first names (`color-`, `space-`, `radius-`, `font-size-`) group
+  related variables in code and make the value type obvious; "colour"
+  becomes "color" because CSS and developers use US spelling.
+- `--ttc-` was the owner's pick over a neutral `--tds-`: it's short and
+  obvious. Because the project is TTC-*inspired*, not official, it's
+  recorded as temporary rather than final.
+
 ### 2026-10-04 — `action/danger` semantic tokens replace `button/danger/*`
 
 **Decided (supersedes the "no `action/danger` token" part of the

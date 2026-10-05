@@ -173,8 +173,8 @@ Swatch` component per step). Registered here from that source on
 **Figma variables:** all 67 values above (63 hue steps + `neutral-50` +
 `neutral-75` + `white` + `black`) exist as variables in a single-mode
 collection named `Primitives`,
-grouped under `Colour/{hue}/{step}` (e.g. `Colour/red/100`,
-`Colour/neutral/900`), scope `ALL_SCOPES`. Every swatch `Sample` fill
+grouped under `colour/{hue}/{step}` (e.g. `colour/red/100`,
+`colour/neutral/900`), scope `ALL_SCOPES`. Every swatch `Sample` fill
 across all 7 rows in `Colour Swatches` is bound to its matching variable
 rather than a static hex fill — see 2026-08-19 decision log entry. A
 second collection, `Tokens`, holds the semantic layer (§4) — see
@@ -221,7 +221,7 @@ unedited placeholder, not a designed theme. Designing it is §9, step 7.
 |---|---|---|
 | `border/default` | `neutral-300` | Standard dividers, input borders |
 | `border/strong` | `neutral-500` | Emphasized borders |
-| `border/focus` | `neutral-900` | Keyboard focus ring only, never decorative. Deliberately neutral, not a brand hue — see 2026-08-30 decision log entry. Drawn as a 2px ring outside a 2px `surface/default` gap (`Focus-Ring/Gap`, `Focus-Ring/Width`), so it stays visible on the black Primary button |
+| `border/focus` | `neutral-900` | Keyboard focus ring only, never decorative. Deliberately neutral, not a brand hue — see 2026-08-30 decision log entry. Drawn as a 2px ring outside a 2px `surface/default` gap (`focus-ring/gap`, `focus-ring/width`), so it stays visible on the black Primary button |
 
 **Action**
 
@@ -280,8 +280,8 @@ heading sizes) that uses its own text styles. See the 2026-10-03 and
 
 | Family | Role | Figma |
 |---|---|---|
-| Radio Canada Big | Headings | `Typography/Font-Family/Heading` |
-| Radio Canada | Body, labels, UI text | `Typography/Font-Family/Body` (renamed from `Typography/default`) |
+| Radio Canada Big | Headings | `typography/font-family/heading` |
+| Radio Canada | Body, labels, UI text | `typography/font-family/body` (renamed from `Typography/default`) |
 
 **Weights:** Regular 400, SemiBold 600, Bold 700. Headings use Bold;
 body is shown in all three.
@@ -304,10 +304,10 @@ body is shown in all three.
 raw value rather than t-shirt size because headings and body share one
 numeric scale:
 
-- `Typography/Font-Family/{Body,Heading}` — scope `FONT_FAMILY`
-- `Typography/Font-Size/{12,14,16,18,20,24,32,48,64}` — scope `FONT_SIZE`
-- `Typography/Line-Height/{16,20,24,28,32,40,56,72}` — scope `LINE_HEIGHT`
-- `Typography/Font-Weight/{Regular,SemiBold,Bold}` (400/600/700) —
+- `typography/font-family/{body,heading}` — scope `FONT_FAMILY`
+- `typography/font-size/{12,14,16,18,20,24,32,48,64}` — scope `FONT_SIZE`
+- `typography/line-height/{16,20,24,28,32,40,56,72}` — scope `LINE_HEIGHT`
+- `typography/font-weight/{regular,semibold,bold}` (400/600/700) —
   scope `FONT_WEIGHT`
 
 Unlike the colour primitives (`ALL_SCOPES`, §3), these are scoped
@@ -323,7 +323,7 @@ and weight all bound to the variables above (no typed-in values):
   documentation pages only (specimen labels, etc.), deliberately kept
   out of the product type scale
 
-No role tokens (e.g. `Button/Font-Size`) yet — they wait for the
+No role tokens (e.g. `button/font-size`) yet — they wait for the
 component that needs them, per §2's recurring test. A future
 responsive (Mobile) variant would need role tokens in a multi-mode
 collection, since `Primitives` is single-mode.
@@ -341,29 +341,29 @@ they document. See the 2026-10-04 decision log entry.
 **Primitives** (`Primitives` collection, named by raw value like the
 typography primitives):
 
-- `Spacing/{0,2,4,8,12,16,20,24,32,40,48,64,80}` — 4px base unit, plus
+- `spacing/{0,2,4,8,12,16,20,24,32,40,48,64,80}` — 4px base unit, plus
   `2` for hairline adjustments. Scope `GAP`.
-- `Radius/{0,2,4,8,12,16,Full}` (`Full` = 9999). Scope `CORNER_RADIUS`.
+- `radius/{0,2,4,8,12,16,full}` (`Full` = 9999). Scope `CORNER_RADIUS`.
 
 **Role tokens** (`Sizing` collection, single mode `Default`, every one
 aliasing a primitive and carrying a one-line "use for…" description):
 
 | Token | → Primitive | Use for |
 |---|---|---|
-| `Gap/XS` | `Spacing/4` | Tight groups: icon + label |
-| `Gap/S` | `Spacing/8` | Related items in a row, e.g. a button group |
-| `Gap/M` | `Spacing/16` | Stacked related items, e.g. form fields |
-| `Gap/L` | `Spacing/24` | Groups within a section |
-| `Gap/XL` | `Spacing/32` | Between sections in a card or panel |
-| `Gap/2XL` | `Spacing/48` | Between major page sections |
-| `Inset/XS` | `Spacing/4` | Compact chips, tags |
-| `Inset/S` | `Spacing/8` | Small controls |
-| `Inset/M` | `Spacing/16` | Default: inputs, cards |
-| `Inset/L` | `Spacing/24` | Roomy containers: dialogs, panels |
-| `Inset/XL` | `Spacing/32` | Page-level containers |
-| `Radius/Control` | `Radius/4` | **Controls family:** buttons, inputs, selects, checkboxes |
-| `Radius/Container` | `Radius/8` | **Containers family:** cards, tiles, popovers, dialogs |
-| `Radius/Pill` | `Radius/Full` | Badges, tags, line bullets |
+| `gap/xs` | `spacing/4` | Tight groups: icon + label |
+| `gap/s` | `spacing/8` | Related items in a row, e.g. a button group |
+| `gap/m` | `spacing/16` | Stacked related items, e.g. form fields |
+| `gap/l` | `spacing/24` | Groups within a section |
+| `gap/xl` | `spacing/32` | Between sections in a card or panel |
+| `gap/2xl` | `spacing/48` | Between major page sections |
+| `inset/xs` | `spacing/4` | Compact chips, tags |
+| `inset/s` | `spacing/8` | Small controls |
+| `inset/m` | `spacing/16` | Default: inputs, cards |
+| `inset/l` | `spacing/24` | Roomy containers: dialogs, panels |
+| `inset/xl` | `spacing/32` | Page-level containers |
+| `radius/control` | `radius/4` | **Controls family:** buttons, inputs, selects, checkboxes |
+| `radius/container` | `radius/8` | **Containers family:** cards, tiles, popovers, dialogs |
+| `radius/pill` | `radius/full` | Badges, tags, line bullets |
 
 **Gap vs. Inset, not "padding":** *gap* is the space between items in
 a container, *inset* the space inside one — mapping directly onto
@@ -373,11 +373,11 @@ implies four independent sides and means different things per platform.
 **Radius by family:** a radius token names a *family of components*,
 not a size. Controls and containers both use small values today, but
 each family can change independently — making every control square is
-one edit to `Radius/Control`. Buttons are deliberately in the Controls
+one edit to `radius/control`. Buttons are deliberately in the Controls
 family so they line up with inputs in forms.
 
 **Not tokenized yet:** vertical padding inside controls (the specimen's
-sample input/button use `Spacing/8` directly) — it becomes a Button /
+sample input/button use `spacing/8` directly) — it becomes a Button /
 Input role token when those components are designed, per §2's
 recurring test. Same for border widths.
 
@@ -391,9 +391,34 @@ None blocking. The two typography re-checks in §5 are tracked there.
 
 ## 8. Conventions & Naming
 
-- Primitive tokens: `category/scale`, e.g. `red/500`, `neutral/900`.
-- Semantic tokens: `purpose/subpurpose`, e.g. `text/primary`,
-  `surface/page`.
+- **Figma variable names are all lowercase**, slash-grouped, words
+  joined with hyphens: primitives `category/scale` (`colour/red/500`,
+  `spacing/16`, `typography/font-size/16`), semantics
+  `purpose/subpurpose` (`text/primary`, `action/primary-hover`,
+  `gap/m`, `radius/control`), component tokens
+  `component/part[/variant]` (`button/padding-x/default`). Figma *text
+  style* and *component* names stay Title Case (`Heading/XXL`,
+  `Body/M/SemiBold`, `Button`), following Figma convention.
+- **CSS code names** — every variable carries a WEB code syntax, set by
+  script from one rule: `var(--ttc-{type}-{name})`, lowercase kebab-case.
+  The same rule will be Style Dictionary's name transform (§9, step 10),
+  so Figma Dev Mode and generated CSS always match.
+
+  | Figma | CSS | Rule |
+  |---|---|---|
+  | `colour/red/500` | `--ttc-color-red-500` | colour primitives → `color-` (US spelling in code) |
+  | `text/primary` | `--ttc-color-text-primary` | `Tokens` colour semantics → `color-` + name |
+  | `button/secondary/border` | `--ttc-button-secondary-border-color` | component colour tokens → name + `-color` |
+  | `typography/font-size/16` | `--ttc-font-size-16` | typography primitives drop `typography/` |
+  | `spacing/16` | `--ttc-space-16` | spacing primitives → `space-` |
+  | `gap/m`, `inset/m` | `--ttc-space-gap-m`, `--ttc-space-inset-m` | spacing roles → `space-` + name |
+  | `radius/control`, `radius/4` | `--ttc-radius-control`, `--ttc-radius-4` | everything else → name as-is |
+  | `button/padding-x/default` | `--ttc-button-padding-x-default` | |
+
+- **⚠️ The `--ttc-` prefix is temporary.** It's a placeholder until the
+  project has a real name (see §1 and the 2026-10-04 naming entry);
+  when it does, change the prefix in the code-syntax script and the
+  Style Dictionary config together and re-run both.
 - Naming should stay consistent and predictable across all layers.
 - When a value is computed rather than chosen directly (e.g. a
   line-height derived from a font-size × percentage), round it to a
@@ -435,7 +460,7 @@ None blocking. The two typography re-checks in §5 are tracked there.
    `Light` — see §4.)
 8. ~~Typography and spacing tokens~~ — done 2026-10-04. Typography:
    scale v1 as Figma variables + 21 fully-bound text styles (§5).
-   Spacing and radius: primitives plus Gap/Inset/Radius role tokens in
+   Spacing and radius: primitives plus gap/inset/radius role tokens in
    the new `Sizing` collection (§6). Both have specimen pages.
 9. **In progress** — component design in Figma. Button done
    2026-10-04: 30 variants (Variant × Size × State) fully bound to
