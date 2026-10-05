@@ -1,13 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { LineBadge } from '../line-badge/line-badge';
+import { LineStatus } from '../line-status-board/line-status';
+import { LineStatusBoard } from '../line-status-board/line-status-board';
 import { StatusPill } from './status-pill';
 
 const meta: Meta<StatusPill> = {
   title: 'Components/Status Pill',
   component: StatusPill,
   tags: ['autodocs'],
-  decorators: [moduleMetadata({ imports: [LineBadge] })],
+  decorators: [moduleMetadata({ imports: [LineStatusBoard, LineStatus] })],
   parameters: {
     docs: {
       description: {
@@ -39,29 +40,16 @@ export const AllStatuses: Story = {
   }),
 };
 
-const rows: [string, string, string, string][] = [
-  ['1', 'Yonge-University', 'normal', ''],
-  ['2', 'Bloor-Danforth', 'delays', 'Delays up to 10 min'],
-  ['4', 'Sheppard', 'no-service', ''],
-  ['5', 'Eglinton', 'planned', 'Closed this weekend'],
-];
-
-/** A preview of the Line status board: line badge, name and status per line. */
+/** In context: the Line Status Board, one pill per line. */
 export const InContext: Story = {
   parameters: { controls: { disable: true } },
   render: () => ({
     template: `
-      <ul style="list-style: none; margin: 0; padding: 0; width: 560px; border: 1px solid var(--ttc-color-border-default); border-radius: var(--ttc-radius-container); font-family: var(--ttc-font-family-body); font-weight: var(--ttc-font-weight-bold); color: var(--ttc-color-text-primary);">
-        ${rows
-          .map(
-            ([line, name, status, label], i) => `
-          <li style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; ${i ? 'border-top: 1px solid var(--ttc-color-border-default);' : ''}">
-            <ttc-line-badge line="${line}" decorative />
-            <span style="flex: 1;">Line ${line} ${name}</span>
-            <ttc-status-pill status="${status}">${label}</ttc-status-pill>
-          </li>`,
-          )
-          .join('')}
-      </ul>`,
+      <ttc-line-status-board heading="Subway status" updated="Updated 2:14 pm" style="max-width: 560px;">
+        <ttc-line-status line="1" name="Yonge-University" />
+        <ttc-line-status line="2" name="Bloor-Danforth" status="delays" label="Delays up to 10 min" />
+        <ttc-line-status line="4" name="Sheppard" status="no-service" />
+        <ttc-line-status line="5" name="Eglinton" status="planned" label="Closed this weekend" />
+      </ttc-line-status-board>`,
   }),
 };

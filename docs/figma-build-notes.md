@@ -19,6 +19,7 @@ instancing its components.
 | Hero | `1006:2` | `1007:4` | `Hero` component `1006:3` |
 | Line Badge | `1062:111` | `1063:361` | `Line badge` `1062:142` · `Route badge` `1062:155` |
 | Status Pill | `1076:10` | `1076:57` | `Status pill` `1076:26` |
+| Line Status Board | `1112:2` | `1114:62` | `Line status row` `1114:61` · `Line status board` (component) `1112:16` |
 | Icons | `1082:5` | `1082:1225` | one set per icon (e.g. `arrow-right` Bold = `1082:158`) |
 | Doc template (exploration) | `1093:2` | — | — |
 | Base (`Component Header` `946:84`) | `450:418` | — | — |
@@ -37,6 +38,24 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 (neutral-400, same style) + title text.
 
 ---
+
+### 2026-10-05 — Line Status Board build
+
+- **A TEXT property can't share a name with a variant property** —
+  the row's `Detail` text property clashed with the new `Detail = Off |
+  On` variant; renamed it `Detail text` before setting both on
+  instances.
+- **`findOne(n => n.name === 'Track')` finds the header's track first**
+  (inside the `Component Header` instance). The page track is a direct
+  child of the documentation frame — look it up with
+  `doc.children.find(…)`. It has vertical constraint STRETCH, so it
+  follows the frame's height without a resize.
+- A cloned doc frame keeps the source page's **green "Code ✓" badge
+  style** even after the label changes to "Code — not started" — copy
+  the master badge's fills back (and the reverse for a finished page).
+- The board's rows are **exposed instances**, and so are the badge and
+  pill inside each row, so Line / Status / Name / Detail are all
+  editable from the board instance's properties panel.
 
 ### 2026-10-05 — Doc template rollout
 

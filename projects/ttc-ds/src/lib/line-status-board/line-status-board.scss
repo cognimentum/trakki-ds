@@ -1,0 +1,37 @@
+// Every value is a token. A neutral card — line colour comes only from the
+// badges, so the board needs no Theme mode. See the Figma Line Status Board page.
+
+:host {
+  display: block;
+  overflow: hidden;
+  background: var(--ttc-color-surface-default);
+  border: var(--ttc-border-width-1) solid var(--ttc-color-border-default);
+  border-radius: var(--ttc-radius-container);
+}
+
+.ttc-line-status-board__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ttc-space-gap-m);
+  padding: var(--ttc-space-inset-m);
+}
+
+// Heading/S
+.ttc-line-status-board__heading {
+  color: var(--ttc-color-text-primary);
+  font-family: var(--ttc-font-family-heading), system-ui, sans-serif;
+  font-size: var(--ttc-font-size-20);
+  line-height: var(--ttc-line-height-28);
+  font-weight: var(--ttc-font-weight-bold);
+}
+
+// Body/S/Regular
+.ttc-line-status-board__updated {
+  color: var(--ttc-color-text-secondary);
+  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  font-size: var(--ttc-font-size-14);
+  line-height: var(--ttc-line-height-20);
+  font-weight: var(--ttc-font-weight-regular);
+  white-space: nowrap;
+}

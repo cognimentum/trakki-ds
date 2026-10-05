@@ -175,7 +175,9 @@ doesn't turn into speculative tokens.
   colour` + documentation page) and `Hero` (component +
   documentation page showing all six themes) and `Line Badge`
   (component sets `Line badge` and `Route badge` + documentation
-  page) and `Status Pill` (component set + documentation page), §9
+  page) and `Status Pill` (component set + documentation page) and
+  `Line Status Board` (component set `Line status row` + component
+  `Line status board` + documentation page), §9
   step 9
 - `::Explorations::` — `Visual direction`: the same "Plan your trip"
   screen as **A — Default** and **B — Bold**, plus **E — Expression ×
@@ -633,10 +635,13 @@ content foundation later):
    Variants & states → Ready-made examples → Usage → Specs).
    **Line Badge** and **Status Pill** done 2026-10-05 (Figma + Angular), the first
    components picked by the TTC website audit — the audit, findings and
-   build order live in the Notion *Component Roadmap* page. **Next up
-   (per that page):** the Line status board pattern (Line badge + name +
-   Status pill per line), then Alert, Input, Accessibility status,
-   Tabs/Accordion, Card and the Route diagram. Open follow-ups: Line 6
+   build order live in the Notion *Component Roadmap* page. **Line
+   Status Board** done 2026-10-05 (Figma + Angular): a header (heading +
+   "Updated …") over one row per line or station — line badge, name,
+   status pill, optional detail line (cause · timing); built only from
+   existing tokens and components. **Next up (per that page):** Alert,
+   then Input, Accessibility status, Tabs/Accordion, Card and the Route
+   diagram. Open follow-ups: Line 6
    (Finch West) colour + Theme mode; the Hero eyebrow bullet could use
    `<ttc-line-badge>`; an Anatomy section for Button and Hero; Dark mode
    values (step 7).
@@ -688,7 +693,7 @@ content foundation later):
     `npm run icons:build` generates `<ttc-icon>`'s data, so only those
     ship. See the 2026-10-05 decision log entry.
 11. Storybook or docs site — Storybook covers every built component
-    (Button, Hero, Line Badge, Status Pill), Foundations/Icons and
+    (Button, Hero, Line Badge, Status Pill, Line Status Board), Foundations/Icons and
     Foundations/Themes; a fuller docs site is still to come.
 
 ---

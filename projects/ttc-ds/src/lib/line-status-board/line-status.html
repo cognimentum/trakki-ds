@@ -1,0 +1,12 @@
+<span class="ttc-line-status__lead">
+  <ttc-line-badge class="ttc-line-status__badge" [line]="line()" />
+  <span class="ttc-line-status__text">
+    <span class="ttc-line-status__name">{{ name() }}</span>
+    <span class="ttc-line-status__detail"><ng-content /></span>
+  </span>
+</span>
+@if (label(); as label) {
+  <ttc-status-pill class="ttc-line-status__pill" [status]="status()">{{ label }}</ttc-status-pill>
+} @else {
+  <ttc-status-pill class="ttc-line-status__pill" [status]="status()" />
+}

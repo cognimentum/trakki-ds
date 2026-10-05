@@ -1,0 +1,9 @@
+<div class="ttc-line-status-board__header">
+  <span class="ttc-line-status-board__heading" role="heading" [attr.aria-level]="headingLevel()">{{ heading() }}</span>
+  @if (updated()) {
+    <span class="ttc-line-status-board__updated">{{ updated() }}</span>
+  }
+</div>
+<div class="ttc-line-status-board__list" role="list">
+  <ng-content />
+</div>

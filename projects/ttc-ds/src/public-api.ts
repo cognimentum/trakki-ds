@@ -7,3 +7,5 @@ export * from './lib/hero/hero';
 export * from './lib/line-badge/line-badge';
 export * from './lib/status-pill/status-pill';
 export * from './lib/icon/icon';
+export * from './lib/line-status-board/line-status-board';
+export * from './lib/line-status-board/line-status';

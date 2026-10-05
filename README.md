@@ -69,6 +69,7 @@ The full reasoning is in the [decision log](docs/decision-log.md).
 | Hero | Done in Figma and Angular: the bold page hero, in all six themes |
 | Line Badge | Done in Figma and Angular: round line bullets and rectangular route numbers |
 | Status Pill | Done in Figma and Angular: five service statuses, each with its own icon, so colour is never the only signal |
+| Line Status Board | Done in Figma and Angular: "is my line OK?" at a glance — every line (or every station on one line) with its status in words and when it was last updated |
 | Icons | Done: a curated Phosphor set in Figma and `<ttc-icon>`, plus an optional icon in every Button |
 | Line themes | Done: TTC base + Lines 1–5 as Figma modes and `data-line` CSS, with a Storybook switcher |
 | Dark mode | Wired through the pipeline, but the colours aren't designed yet |

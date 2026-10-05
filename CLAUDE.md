@@ -49,6 +49,16 @@ Component Roadmap's Log for where work stopped;
 quick reference of Figma node IDs and the recipe for a new component
 doc page.
 
+**Before designing a new component** (an agent checklist — skipping it
+once led to a design that missed existing work):
+1. Read `project-spec.md` §1 (principles, expression × theme) and §9
+   (doc page template) in full, not just the *Next up* line.
+2. Read the Component Roadmap's **Ground rules** in Notion.
+3. Search the Figma file for an existing preview of the component (by
+   name, across pages) — patterns often appear in other pages' Examples
+   first.
+4. Build the doc page from the recipe in `figma-build-notes.md`.
+
 ## Commands
 
 ```bash

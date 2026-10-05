@@ -15,6 +15,41 @@ originally logged.
 
 ---
 
+### 2026-10-05 — Line Status Board: a header over line rows
+
+**Decided:** the audit's "is my line OK?" view is a component pair —
+`Line status board` (header: heading + "Updated 2:14 pm") wrapping
+`Line status row`s (line badge · name · status pill · optional detail
+line). In code `<ttc-line-status-board heading updated headingLevel>`
+with `<ttc-line-status line name status label>` rows; projected text is
+the detail line.
+
+- **Name only, no "Line 2" prefix** — the badge already carries the
+  number, and it isn't hidden from screen readers, so a row reads
+  "Line 2, Bloor-Danforth, Delays up to 10 min, Signal problem at
+  Kipling · until 3 pm". The same row works for stations on one line
+  (Finch, Union …), as in the Hero page's line-page example.
+- **Two text slots, two jobs:** the pill keeps a short status ("Delays
+  up to 10 min", per the Status Pill's Usage), the detail line carries
+  cause and timing.
+- **Freshness in the header** — the audit found no timestamps on TTC
+  status.
+- **Neutral card, no Theme mode:** line colour comes from the badges,
+  which keep their own colour anywhere. Only existing tokens:
+  `inset/m` and `gap/m` (16) — the old hand-built preview's 12px
+  padding isn't on the scale, and adding a component token for it
+  failed §2's test.
+- **Row in Figma is a set (`Detail = Off | On`)**, not a boolean, so the
+  doc page shows it in the standard dashed Variant grid; Line and Status
+  are set on the exposed badge and pill.
+- **`heading`, not `title`, in code** — a static `title="…"` attribute
+  would stay on the element and show a browser tooltip.
+
+**Why:** the board already existed as two hand-built copies (Status
+Pill and Hero examples); making it a component keeps them in sync and
+gives the reimagined home and line pages a ready-made status block.
+Both copies are now instances.
+
 ### 2026-10-05 — Doc stations: blank, charcoal; number by the title
 
 **Supersedes** the numbered red-ringed stations in "Doc pages: one
