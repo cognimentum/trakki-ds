@@ -1,18 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { Button } from '../button/button';
-import { LineBlock } from './line-block';
+import { Hero } from './hero';
 
-const meta: Meta<LineBlock> = {
-  title: 'Components/Line Block',
-  component: LineBlock,
+const meta: Meta<Hero> = {
+  title: 'Components/Hero',
+  component: Hero,
   tags: ['autodocs'],
   decorators: [moduleMetadata({ imports: [Button] })],
   parameters: {
     docs: {
       description: {
         component:
-          'The Bold-expression hero (Figma: **Line Block** page). A full-bleed theme colour with a display heading, ' +
+          'The Bold-expression page hero (Figma: **Hero** page). A full-bleed theme colour (the "line block" pattern) with a display heading, ' +
           'on-colour buttons and a route track. `line` sets `data-line`, so all colour comes from the Theme tokens. ' +
           'Use one per view; pair it with calm Default-expression content below.',
       },
@@ -31,14 +31,14 @@ const meta: Meta<LineBlock> = {
   render: (args) => ({
     props: args,
     template: `
-      <ttc-line-block [line]="line" [eyebrow]="eyebrow" [heading]="heading" [description]="description" [showTrack]="showTrack">
+      <ttc-hero [line]="line" [eyebrow]="eyebrow" [heading]="heading" [description]="description" [showTrack]="showTrack">
         <ttc-button actions tone="on-colour" size="large">Plan trip</ttc-button>
         <ttc-button actions tone="on-colour" size="large" variant="secondary">Service alerts</ttc-button>
-      </ttc-line-block>`,
+      </ttc-hero>`,
   }),
 };
 export default meta;
-type Story = StoryObj<LineBlock>;
+type Story = StoryObj<Hero>;
 
 export const Playground: Story = {};
 
@@ -60,10 +60,10 @@ export const AllThemes: Story = {
         ${lines
           .map(
             ([line, eyebrow, heading, description]) => `
-          <ttc-line-block line="${line}" eyebrow="${eyebrow}" heading="${heading}" description="${description}">
+          <ttc-hero line="${line}" eyebrow="${eyebrow}" heading="${heading}" description="${description}">
             <ttc-button actions tone="on-colour" size="large">Plan trip</ttc-button>
             <ttc-button actions tone="on-colour" size="large" variant="secondary">Service alerts</ttc-button>
-          </ttc-line-block>`,
+          </ttc-hero>`,
           )
           .join('')}
       </div>`,

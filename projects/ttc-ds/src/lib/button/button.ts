@@ -32,7 +32,7 @@ export class Button {
   readonly size = input<ButtonSize>('default');
 
   /**
-   * `on-colour` is for buttons inside a line block: borderless solid fills
+   * `on-colour` is for buttons inside a hero (line block): borderless solid fills
    * from the Theme tokens (Figma: "Button / On colour"). Applies to the
    * primary and secondary variants.
    */

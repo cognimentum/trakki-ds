@@ -3,24 +3,24 @@ import { Component, computed, input } from '@angular/core';
 export type LineTheme = 'base' | '1' | '2' | '3' | '4' | '5';
 
 /**
- * Line block — the Bold-expression hero: a full-bleed theme colour field
- * with a display heading, on-colour actions and a route track. Matches the
- * Figma `Line Block` component.
+ * Hero — the Bold-expression page hero: a full-bleed theme colour field
+ * (the "line block" pattern) with a display heading, on-colour actions and
+ * a route track. Matches the Figma `Hero` component. One per view.
  *
  * `line` sets `data-line` on the host, so every colour comes from the Theme
  * tokens in `themes.css` (TTC base, Line 1–5). Project actions with the
  * `actions` attribute, using `<ttc-button tone="on-colour" size="large">`.
  */
 @Component({
-  selector: 'ttc-line-block',
-  templateUrl: './line-block.html',
-  styleUrl: './line-block.scss',
+  selector: 'ttc-hero',
+  templateUrl: './hero.html',
+  styleUrl: './hero.scss',
   host: {
-    class: 'ttc-line-block-host',
+    class: 'ttc-hero-host',
     '[attr.data-line]': 'line()',
   },
 })
-export class LineBlock {
+export class Hero {
   /** Theme: `base` for network-wide content, `1`–`5` for a subway line. */
   readonly line = input<LineTheme>('base');
 

@@ -15,6 +15,23 @@ originally logged.
 
 ---
 
+### 2026-10-05 — "Line Block" renamed to "Hero"
+
+**Decided:** The component is **`Hero`** — Figma page and component,
+`<ttc-hero line="…">`, class `Hero`, CSS `ttc-hero__*`. "Line block"
+stays as the name of the visual *pattern* (a full-bleed line-colour
+field) and of the `theme/block` tokens.
+
+**Why:** Components are named by role, which is what people search for
+(Helsinki, Atlassian and Carbon do the same); visual words fit patterns
+and tokens. The component is unmistakably a hero — display type, Large
+buttons, one per view at the top of a page. A role name also leaves room
+for other hero styles (a Default-expression hero, an image hero) as
+variants of `Hero`; a mid-page colour section would be a separate
+component with its own role name (e.g. Banner). Renamed before
+publishing, so nothing depends on the old name. Older entries below keep
+"Line Block".
+
 ### 2026-10-05 — Tonal Secondary on line blocks; official colours stay for the hero
 
 **Decided:**

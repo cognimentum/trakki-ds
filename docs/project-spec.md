@@ -106,8 +106,9 @@ AA contrast always, and every value comes from a token.
   section sets `data-line="1"` … `"5"` (`themes.css`), with TTC base on
   `:root`. Storybook has a **Theme** toolbar and a Foundations/Themes
   story. **Built on it (2026-10-04):** `Button / On colour` (Figma set,
-  20 variants) = `<ttc-button tone="on-colour">`, and the `Line Block`
-  component = `<ttc-line-block line="1">`. Five more theme tokens support
+  20 variants) = `<ttc-button tone="on-colour">`, and the `Hero`
+  component = `<ttc-hero line="1">` (named by role; "line block" stays
+  the name of the visual pattern and the `theme/block` tokens). Five more theme tokens support
   them: `theme/block-action(-secondary)-hover/-active` and
   `theme/station` (route-station centre: `{hue}-100`, white on TTC base —
   reads as see-through white while staying a flat colour). On a block
@@ -125,7 +126,7 @@ visual direction.
 
 | Pattern | Rule | Design terms |
 |---|---|---|
-| **Line block** | A hero or key section as a full-bleed line-colour field (e.g. Line 1 yellow), with approved AA text colours. **Built:** `Line Block` component, `<ttc-line-block>` | Full-bleed colour field, high chroma, theming by line, colour blocking |
+| **Line block** | A hero or key section as a full-bleed line-colour field (e.g. Line 1 yellow), with approved AA text colours. **Built** as the `Hero` component, `<ttc-hero>` | Full-bleed colour field, high chroma, theming by line, colour blocking |
 | **Display heading** | XXL (64px) Radio Canada Big **Bold** on line blocks | Display type, extreme scale contrast (~3.6:1 vs body), high visual weight |
 | **Route track** | A vertical line in the block's colour **one step darker** (e.g. `yellow-600` on `yellow-500`), bleeding off the top and bottom, one station near the top, on the opposite side from left-aligned content | Signature motif, tone-on-tone, bleed, asymmetric balance |
 | **Large hero buttons** | The Button's `Large` size — **56px** (Helsinki's height): `Label/L` (18/24 SemiBold), 16px vertical / 32px horizontal padding. **Built** in Figma, tokens and Angular | Matches the display-type scale; 48px touch target and more |
@@ -162,7 +163,7 @@ doesn't turn into speculative tokens.
 - `::Foundations::` — `Colour` (TTC official colours + swatches, §3),
   `Typography` (type specimen, §5), `Spacing & Radius` (specimen, §6)
 - `::Components::` — `Button` (component sets `Button` and `Button / On
-  colour` + documentation page) and `Line Block` (component +
+  colour` + documentation page) and `Hero` (component +
   documentation page showing all six themes), §9 step 9
 - `::Explorations::` — `Visual direction`: the same "Plan your trip"
   screen as **A — Default** and **B — Bold**, plus **E — Expression ×

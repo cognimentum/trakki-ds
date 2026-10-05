@@ -1,11 +1,11 @@
 // Every value is a token; colours come from the Theme tokens, which follow
-// the host's data-line attribute (themes.css). See the Figma Line Block page.
+// the host's data-line attribute (themes.css). See the Figma Hero page.
 
 :host {
   display: block;
 }
 
-.ttc-line-block {
+.ttc-hero {
   position: relative;
   overflow: hidden;
   display: flex;
@@ -19,7 +19,7 @@
   font-family: var(--ttc-font-family-body), system-ui, sans-serif;
 }
 
-.ttc-line-block__eyebrow {
+.ttc-hero__eyebrow {
   display: flex;
   align-items: center;
   gap: var(--ttc-space-gap-s);
@@ -30,7 +30,7 @@
   font-weight: var(--ttc-font-weight-semibold);
 }
 
-.ttc-line-block__bullet {
+.ttc-hero__bullet {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -46,7 +46,7 @@
   font-weight: var(--ttc-font-weight-bold);
 }
 
-.ttc-line-block__heading {
+.ttc-hero__heading {
   margin: 0;
   // Heading/XXL
   font-family: var(--ttc-font-family-heading), system-ui, sans-serif;
@@ -55,7 +55,7 @@
   font-weight: var(--ttc-font-weight-bold);
 }
 
-.ttc-line-block__description {
+.ttc-hero__description {
   margin: 0;
   // Body/L/Regular
   font-size: var(--ttc-font-size-18);
@@ -63,7 +63,7 @@
   font-weight: var(--ttc-font-weight-regular);
 }
 
-.ttc-line-block__actions {
+.ttc-hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--ttc-space-gap-s);
@@ -75,7 +75,7 @@
 
 // Route track: the block colour one step darker, bleeding off the top and
 // bottom, with one station near the top.
-.ttc-line-block__track {
+.ttc-hero__track {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -94,7 +94,7 @@
   }
 }
 
-.ttc-line-block__station {
+.ttc-hero__station {
   position: absolute;
   top: var(--ttc-space-48);
   left: 0;

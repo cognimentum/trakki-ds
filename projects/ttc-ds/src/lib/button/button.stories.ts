@@ -102,7 +102,7 @@ export const Examples: Story = {
 };
 
 /**
- * On colour — inside a line block. Colours come from the Theme tokens, so use the **Theme** toolbar to see the
+ * On colour — inside a hero (line block). Colours come from the Theme tokens, so use the **Theme** toolbar to see the
  * same buttons on every line colour (hover, active and focus are forced here for comparison).
  */
 export const OnColour: Story = {

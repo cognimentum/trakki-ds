@@ -58,7 +58,7 @@ The full reasoning is in the [decision log](docs/decision-log.md).
 | Typography, spacing, radius | Done: tokens, text styles and specimen pages |
 | Token pipeline (Figma → CSS) | Done, with tests |
 | Button | Done in Figma and Angular (three sizes, plus an on-colour tone), with Storybook and tests |
-| Line Block | Done in Figma and Angular: the bold hero, in all six themes |
+| Hero | Done in Figma and Angular: the bold page hero, in all six themes |
 | Line themes | Done: TTC base + Lines 1–5 as Figma modes and `data-line` CSS, with a Storybook switcher |
 | Dark mode | Wired through the pipeline, but the colours aren't designed yet |
 | More components | Next up |

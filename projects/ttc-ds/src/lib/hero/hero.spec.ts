@@ -1,14 +1,14 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { LineBlock, LineTheme } from './line-block';
+import { Hero, LineTheme } from './hero';
 
 @Component({
-  imports: [LineBlock],
+  imports: [Hero],
   template: `
-    <ttc-line-block [line]="line()" [eyebrow]="eyebrow()" [heading]="heading()" [description]="description()" [showTrack]="showTrack()">
+    <ttc-hero [line]="line()" [eyebrow]="eyebrow()" [heading]="heading()" [description]="description()" [showTrack]="showTrack()">
       <button actions>Plan trip</button>
-    </ttc-line-block>`,
+    </ttc-hero>`,
 })
 class Host {
   readonly line = signal<LineTheme>('1');
@@ -18,9 +18,9 @@ class Host {
   readonly showTrack = signal(true);
 }
 
-describe('LineBlock', () => {
+describe('Hero', () => {
   let fixture: ComponentFixture<Host>;
-  const host = () => fixture.nativeElement.querySelector('ttc-line-block') as HTMLElement;
+  const host = () => fixture.nativeElement.querySelector('ttc-hero') as HTMLElement;
   const q = (sel: string) => host().querySelector(sel);
 
   beforeEach(async () => {
@@ -38,30 +38,30 @@ describe('LineBlock', () => {
 
   it('renders the heading as an h2, with eyebrow and description', () => {
     expect(q('h2')?.textContent?.trim()).toBe('Yonge–University');
-    expect(q('.ttc-line-block__eyebrow')?.textContent).toContain('Line 1');
-    expect(q('.ttc-line-block__description')?.textContent).toContain('38 stations');
+    expect(q('.ttc-hero__eyebrow')?.textContent).toContain('Line 1');
+    expect(q('.ttc-hero__description')?.textContent).toContain('38 stations');
   });
 
   it('shows the line number in the bullet, and no number for TTC base', async () => {
-    expect(q('.ttc-line-block__bullet')?.textContent?.trim()).toBe('1');
+    expect(q('.ttc-hero__bullet')?.textContent?.trim()).toBe('1');
     fixture.componentInstance.line.set('base');
     await fixture.whenStable();
-    expect(q('.ttc-line-block__bullet')?.textContent?.trim()).toBe('');
+    expect(q('.ttc-hero__bullet')?.textContent?.trim()).toBe('');
   });
 
   it('omits optional parts when not provided', async () => {
     fixture.componentInstance.eyebrow.set(undefined);
     fixture.componentInstance.description.set(undefined);
     await fixture.whenStable();
-    expect(q('.ttc-line-block__eyebrow')).toBeNull();
-    expect(q('.ttc-line-block__description')).toBeNull();
+    expect(q('.ttc-hero__eyebrow')).toBeNull();
+    expect(q('.ttc-hero__description')).toBeNull();
   });
 
   it('projects actions and hides the decorative track from assistive tech', async () => {
-    expect(q('.ttc-line-block__actions button')?.textContent).toBe('Plan trip');
-    expect(q('.ttc-line-block__track')?.getAttribute('aria-hidden')).toBe('true');
+    expect(q('.ttc-hero__actions button')?.textContent).toBe('Plan trip');
+    expect(q('.ttc-hero__track')?.getAttribute('aria-hidden')).toBe('true');
     fixture.componentInstance.showTrack.set(false);
     await fixture.whenStable();
-    expect(q('.ttc-line-block__track')).toBeNull();
+    expect(q('.ttc-hero__track')).toBeNull();
   });
 });
