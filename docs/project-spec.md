@@ -633,7 +633,29 @@ content foundation later):
    Variants & states → Ready-made examples → Usage → Specs).
    **Line Badge** and **Status Pill** done 2026-10-05 (Figma + Angular), the first
    components picked by the TTC website audit — the audit, findings and
-   build order live in the Notion *Component Roadmap* page.
+   build order live in the Notion *Component Roadmap* page. **Next up
+   (per that page):** the Line status board pattern (Line badge + name +
+   Status pill per line), then Alert, Input, Accessibility status,
+   Tabs/Accordion, Card and the Route diagram. Open follow-ups: Line 6
+   (Finch West) colour + Theme mode; the Hero eyebrow bullet could use
+   `<ttc-line-badge>`; an Anatomy section for Button and Hero; Dark mode
+   values (step 7).
+   **Doc page structure (2026-10-05)** — every component page, in this
+   order: **Variants** (always) · Anatomy (optional, 3+ parts) · Themes
+   & tones (optional, only if it reacts to Theme modes) · **Examples**
+   (always) · **Usage** (always) · **Accessibility** (always: contrast,
+   colour-not-alone, focus, what a screen reader says) · **Specs**
+   (always: token table ending with a **Code** row — the matching
+   selector and inputs). Optional sections keep their slot. Sections are
+   **stations on the route track**: the header's track continues down
+   the left edge in charcoal (`colour/neutral/600`) once it leaves the
+   black header, with a blank 48px station (white, 10px ring in the track's
+   charcoal — the header station's shape, which stays red) level with
+   each section title; the section number sits **next to the title**,
+   same text style, in neutral-400, unpadded ("1 Variants"); the body is
+   inset 128px to clear it. Exploration: `Doc template` page (A
+   numbered rules vs D stations). The header's code badge reads
+   "Code ✓" (not "Angular") — framework-neutral, like the Code row.
    **Variant grid rule:** every component page shows its component
    set inside a `Variant grid` — the set keeps Figma's own dashed
    component-set outline (`#9747FF`, 6/4 dash, radius 8), property
@@ -665,8 +687,9 @@ content foundation later):
     set (MIT) — `icons/icons.json` lists the icons we use;
     `npm run icons:build` generates `<ttc-icon>`'s data, so only those
     ship. See the 2026-10-05 decision log entry.
-11. Storybook or docs site — Storybook exists (Button); a fuller docs
-    site is still to come.
+11. Storybook or docs site — Storybook covers every built component
+    (Button, Hero, Line Badge, Status Pill), Foundations/Icons and
+    Foundations/Themes; a fuller docs site is still to come.
 
 ---
 

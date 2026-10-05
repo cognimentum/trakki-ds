@@ -50,7 +50,11 @@ A few decisions that show how the system thinks:
   Line 2 green, and so on — one set of tokens, six looks, switched with a
   single `data-line` attribute.
 - **The visual identity borrows from transit maps:** route lines and
-  stations appear on the cover and on every component page.
+  stations appear on the cover and on every component page — each doc
+  page reads like a line, with one station per section.
+- **Colour is never the only signal.** Every service status has a label
+  and its own icon, and every component page has an Accessibility
+  section.
 
 The full reasoning is in the [decision log](docs/decision-log.md).
 

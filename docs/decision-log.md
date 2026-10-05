@@ -15,6 +15,75 @@ originally logged.
 
 ---
 
+### 2026-10-05 — Doc stations: blank, charcoal; number by the title
+
+**Supersedes** the numbered red-ringed stations in "Doc pages: one
+structure, sections as stations" (below). Section stations are now
+**blank**, the same shape as the header station (white centre, 10px
+ring), in the **track's charcoal** (`colour/neutral/600`); the header
+keeps its red station. The section number moved **next to the title**
+("1 Variants"), in the title's own text style and `colour/neutral/400`.
+
+**Why:** one station symbol on the whole page instead of two (empty in
+the header, numbered below); an empty ring reads instantly as a stop,
+where a number inside looked like a badge. The number gets room at
+heading size, and the lighter grey keeps it a quiet index —
+`text/secondary` (neutral-700) was too close to the title to read as
+secondary. Charcoal stations keep everything below the header calm, so
+red stays in the header and the components.
+
+### 2026-10-05 — Doc track: charcoal below the header
+
+**Supersedes** the TTC-black track in the entry below. The track below
+the header is **charcoal, `colour/neutral/600`** (owner's call after
+seeing TTC black on all pages): a step lighter than the header, so the
+line visibly continues *out of* the black block instead of looking like
+the same shape, while staying dark and strong on white. Doc chrome, so
+it binds the primitive directly — no semantic token needed.
+
+### 2026-10-05 — Doc track: TTC black below the header; "Code" badge
+
+**Supersedes** the neutral-grey track in "Doc pages: one structure,
+sections as stations" (below).
+
+**Decided:** below the header the track is **TTC black**
+(`surface/inverse`, neutral-900), not `border/default` grey. Compared
+side by side with neutral-500 and neutral-700. The header's code status
+badge now reads **"Code ✓"** instead of "Angular ✓" on every page (and
+the `Component Header` default is "Code — not started").
+
+**Why:** the light grey looked washed out next to the black header.
+TTC black reads as the header's black block continuing down the page as
+a line — the official TTC black, so it's on-brand — while red still only
+appears in the header and at the stations. "Code" matches the Specs
+`Code` row: the docs describe the implementation, not the framework.
+
+### 2026-10-05 — Doc pages: one structure, sections as stations
+
+**Decided:** every component page follows one order — Variants ·
+(Anatomy) · (Themes & tones) · Examples · Usage · Accessibility · Specs —
+with five sections always present and two optional ones that keep their
+slot. "Ready-made examples" / "In context" became **Examples**; a new
+**Accessibility** section is always there; Specs ends with a **Code** row
+(selector and inputs — "Code", not "Angular", so it reads for any
+framework). Sections are separated by **numbered stations on the route
+track** (option D): the header's track continues down the page, turning
+**neutral** (`border/default`) once it leaves the black header, with a
+station per section numbered 1, 2, 3 (unpadded — fewer than 10 sections;
+Radio Canada Big Bold). Rolled out to Button, Hero, Line Badge and
+Status Pill; Button's "On colour" became Themes & tones and got the
+annotated variant grid; Line Badge's two grids share one Variants
+section; Hero gained an Examples section (Hero + status board).
+
+**Why:** the four pages had four structures and different names for the
+same job, and nothing covered accessibility or code. A fixed order
+answers a reader's questions in sequence (what is it → options → when →
+is it accessible → how is it built). The track makes the page read as a
+line map — a table of contents in the house motif — where a plain rule
+(option A, kept on the `Doc template` exploration page) was calm but
+flat. Neutral below the header keeps red as the accent at the stops
+rather than a long red stripe competing with the components.
+
 ### 2026-10-05 — Status Pill: icons instead of shape markers
 
 **Supersedes** the marker shapes in "Status Pill: tint + label + shape"

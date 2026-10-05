@@ -43,6 +43,12 @@ The component plan (audit → reimagine → invent, build order, findings)
 lives in [Component Roadmap](https://app.notion.com/p/3f0ad8c9fe9f81fda3a6f874ded4340f) —
 tick items and add findings there as work progresses.
 
+Starting a session? Read the spec's §9 *Next up* line and the Notion
+Component Roadmap's Log for where work stopped;
+[`docs/figma-build-notes.md`](docs/figma-build-notes.md) opens with a
+quick reference of Figma node IDs and the recipe for a new component
+doc page.
+
 ## Commands
 
 ```bash

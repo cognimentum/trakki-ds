@@ -6,7 +6,59 @@ but aren't design decisions. **Newest first.** Design decisions and their
 reasoning live in [`decision-log.md`](decision-log.md); the current state
 lives in [`project-spec.md`](project-spec.md).
 
+## Quick reference (as of 2026-10-05)
+
+Node IDs for `use_figma` scripts (fileKey `ZxE90SVOH7BjWXhYCtJLG7`).
+Remember: switch page with `await figma.setCurrentPageAsync(page)` once
+per call; load another page with `await page.loadAsync()` before
+instancing its components.
+
+| What | Page | Documentation frame | Component set(s) |
+|---|---|---|---|
+| Button | `936:560` | `937:2` | `Button` `936:621` · `Button / On colour` `1005:73` |
+| Hero | `1006:2` | `1007:4` | `Hero` component `1006:3` |
+| Line Badge | `1062:111` | `1063:361` | `Line badge` `1062:142` · `Route badge` `1062:155` |
+| Status Pill | `1076:10` | `1076:57` | `Status pill` `1076:26` |
+| Icons | `1082:5` | `1082:1225` | one set per icon (e.g. `arrow-right` Bold = `1082:158`) |
+| Doc template (exploration) | `1093:2` | — | — |
+| Base (`Component Header` `946:84`) | `450:418` | — | — |
+| Foundations: Colour · Typography · Spacing & Radius | `428:20` · `625:808` · `933:37` | | |
+
+**Adding a component doc page** (the template in `project-spec.md` §9):
+clone the Status Pill documentation frame onto the new page, delete the
+cloned component set (cloning duplicates components), move the real set
+into a `Variant grid` (labels + `Property summary`), fill the sections
+in order (Variants · Anatomy? · Themes & tones? · Examples · Usage ·
+Accessibility · Specs ending in a `Code` row), set the header props
+(`Title`, `Description`, `Status`, `Code status` "Code ✓"), then
+re-run the station step last — stations are absolute children whose y
+comes from each section title's `absoluteTransform` (see the rollout
+notes below). Section heading = a `Heading` auto-layout row: `Number`
+(neutral-400, same style) + title text.
+
 ---
+
+### 2026-10-05 — Doc template rollout
+
+- Track and stations are **absolute children** of the documentation
+  frame (`layoutPositioning = 'ABSOLUTE'`): the track starts at the
+  header's bottom (x 56, 16 wide), stations sit at x 40, centred on each
+  section title. Their y is computed from
+  `absoluteTransform` *after* every layout change — re-run that step
+  whenever a section's height changes, or the stations drift.
+- Moving the body inset from 60 to 128px made 1220-wide children
+  overflow: set them to FILL (texts also `textAutoResize = 'HEIGHT'`);
+  `Variant grid` frames (no auto-layout) are narrowed by **tightening
+  the column pitch**, keeping the variants' 40px inset inside the set.
+  The first attempt shifted the variants left past that inset, and
+  because component sets clip their content, the first column of
+  Button's Themes & tones grid was cut off.
+- **Lookup by name finds the first match**: cloning the Specs table for
+  Accessibility gave two `Token table` frames, so a later
+  `findOne(name)` added the Code row to the wrong one. Scope lookups to
+  the section.
+- A cloned table set to `layoutSizingVertical = 'FILL'` inside a hugging
+  section collapsed to 1px — set it to HUG.
 
 ### 2026-10-05 — Icons import and Button icon slot
 
