@@ -44,6 +44,13 @@ Figma for design tokens/components and this repo for implementation.
 colours, its feel) is the starting point, not a spec to reproduce. This
 is not an official TTC product.
 
+**Name: still a working title.** Shortlist as of 2026-10-04 (both free
+on npm): **Trakki** — "track" with a playful spelling, keeping design
+and code on the same track — and **Tranzi** — from "transit". Plain
+"Tracki" was dropped because it's an existing GPS-tracker brand. To be
+decided before publishing; the chosen name replaces `ttc-ds`, the
+`--ttc-` CSS prefix (§8) and the repo name together.
+
 **Guiding principle — explore, don't just document.** This is a
 portfolio piece, so the goal is to show what's *possible*, not only to
 follow established practice. When a choice is between the safe,
@@ -140,19 +147,32 @@ Swatch` component per step). Registered here from that source on
   Cosmetic only; token names in this doc (`red`, `yellow`, ...,
   `neutral`) are the ones that matter for code/naming (§8).
 
+**Matched to the official TTC standards.** As of 2026-10-04 every
+`500` step that represents a TTC colour equals its official value in the
+TTC *Signage and Wayfinding Standards* (November 2023): `red-500` = TTC
+Red (Pantone 485), `yellow-500` = Line 1 (Pantone 123), `green-500` =
+Line 2 (Pantone 347), `blue-500` = Line 3 (Pantone 2194), `purple-500` =
+Line 4 (Pantone 234), `orange-500` = Line 5 (Orange 021), and
+`neutral-900` = TTC Black (Pantone Black C, RGB 10/11/12 — *not* pure
+`#000000`). The blue ramp was regenerated around Line 3 blue in OKLCH,
+keeping each step's lightness. On Figma's `Colour` page these are
+grouped as **TTC official colours** (Brand + Subway lines), each swatch
+pointing at the existing primitive. `colour/black` (`#000000`) is not a
+TTC colour and nothing references it.
+
 **Primitive values:**
 
 | Step | red | yellow | purple | blue | green | orange |
 |---|---|---|---|---|---|---|
-| 100 | `#FFAEA8` | `#FFF38B` | `#ECB8D0` | `#B8D3FF` | `#C7E1B5` | `#FFE4BE` |
-| 200 | `#FC897E` | `#FFE964` | `#DD8DB4` | `#8BBBFA` | `#91CD7F` | `#FFD098` |
-| 300 | `#F4665A` | `#FFDB2D` | `#CC649A` | `#63A5F3` | `#60B960` | `#FDB975` |
-| 400 | `#E9443A` | `#FED11C` | `#B83E80` | `#3E91E8` | `#3BB154` | `#F6A155` |
-| 500 | `#DA251D` | `#F8C300` | `#A21A68` | `#1D7FDA` | `#00923F` | `#EB8738` |
-| 600 | `#C51414` | `#D7A300` | `#911661` | `#1977C3` | `#007E2D` | `#D27331` |
-| 700 | `#AD0C14` | `#AF8000` | `#801359` | `#146DAC` | `#00691D` | `#B9602A` |
-| 800 | `#950613` | `#875C00` | `#6F0F50` | `#116295` | `#005210` | `#A04E23` |
-| 900 | `#7A0112` | `#5E3A00` | `#5D0C45` | `#0D567D` | `#003B07` | `#873D1C` |
+| 100 | `#FFAEA8` | `#FFF38B` | `#ECB8D0` | `#B5D4F8` | `#C7E1B5` | `#FFE4BE` |
+| 200 | `#FC897E` | `#FFE964` | `#DD8DB4` | `#87BDEF` | `#91CD7F` | `#FFD098` |
+| 300 | `#F4665A` | `#FFDB2D` | `#CC649A` | `#5DA7E5` | `#60B960` | `#FDB975` |
+| 400 | `#E9443A` | `#FED11C` | `#B83E80` | `#3494D8` | `#3BB154` | `#F6A155` |
+| 500 | `#DA251D` | `#F8C300` | `#A21A68` | `#0082C9` | `#00923F` | `#EB8738` |
+| 600 | `#C51414` | `#D7A300` | `#911661` | `#0879B4` | `#007E2D` | `#D27331` |
+| 700 | `#AD0C14` | `#AF8000` | `#801359` | `#0A6E9E` | `#00691D` | `#B9602A` |
+| 800 | `#950613` | `#875C00` | `#6F0F50` | `#0D6389` | `#005210` | `#A04E23` |
+| 900 | `#7A0112` | `#5E3A00` | `#5D0C45` | `#0E5673` | `#003B07` | `#873D1C` |
 
 | Neutral scale | Value |
 |---|---|
@@ -167,7 +187,7 @@ Swatch` component per step). Registered here from that source on
 | `neutral-600` | `#31363F` |
 | `neutral-700` | `#23262E` |
 | `neutral-800` | `#16171D` |
-| `neutral-900` | `#09090B` |
+| `neutral-900` | `#0A0B0C` — official TTC Black |
 | `black` | `#000000` |
 
 **Figma variables:** all 67 values above (63 hue steps + `neutral-50` +

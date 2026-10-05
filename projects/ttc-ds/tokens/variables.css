@@ -6,15 +6,15 @@
   --ttc-border-width-1: 1px;
   --ttc-border-width-2: 2px;
   --ttc-color-black: #000000;
-  --ttc-color-blue-100: #b8d3ff;
-  --ttc-color-blue-200: #8bbbfa;
-  --ttc-color-blue-300: #63a5f3;
-  --ttc-color-blue-400: #3e91e8;
-  --ttc-color-blue-500: #1d7fda;
-  --ttc-color-blue-600: #1977c3;
-  --ttc-color-blue-700: #146dac;
-  --ttc-color-blue-800: #116295;
-  --ttc-color-blue-900: #0d567d;
+  --ttc-color-blue-100: #b5d4f8;
+  --ttc-color-blue-200: #87bdef;
+  --ttc-color-blue-300: #5da7e5;
+  --ttc-color-blue-400: #3494d8;
+  --ttc-color-blue-500: #0082c9; /** Line 3 Blue — official TTC spec: Pantone 2194, RGB 0/130/201 (Signage and Wayfinding Standards, Nov 2023). */
+  --ttc-color-blue-600: #0879b4;
+  --ttc-color-blue-700: #0a6e9e;
+  --ttc-color-blue-800: #0d6389;
+  --ttc-color-blue-900: #0e5673;
   --ttc-color-green-100: #c7e1b5;
   --ttc-color-green-200: #91cd7f;
   --ttc-color-green-300: #60b960;
@@ -34,7 +34,7 @@
   --ttc-color-neutral-600: #31363f;
   --ttc-color-neutral-700: #23262e;
   --ttc-color-neutral-800: #16171d;
-  --ttc-color-neutral-900: #09090b;
+  --ttc-color-neutral-900: #0a0b0c; /** TTC Black — official TTC spec: Pantone Black C, CMYK 60/40/40/100 rich black, RGB 10/11/12 (Signage and Wayfinding Standards, Nov 2023). */
   --ttc-color-orange-100: #ffe4be;
   --ttc-color-orange-200: #ffd098;
   --ttc-color-orange-300: #fdb975;

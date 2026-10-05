@@ -15,6 +15,41 @@ originally logged.
 
 ---
 
+### 2026-10-04 — Palette matched to official TTC standards: TTC Black, Line 3 blue
+
+**Decided:**
+- `neutral-900` → **`#0A0B0C`**, the official **TTC Black** (Pantone
+  Black C, CMYK 60/40/40/100 rich black, RGB 10/11/12) — was `#09090B`,
+  visually identical. Every token built on `neutral-900` (Primary
+  button, focus ring, `surface/inverse`) is now literally TTC black.
+- **Blue ramp regenerated** so `blue-500` = **Line 3 Blue `#0082C9`**
+  (Pantone 2194), was `#1D7FDA`. Each step keeps its old lightness and
+  takes Line 3's hue (OKLCH); contrast re-checked — `text/link`
+  (`blue-600`) is 4.77:1 on white (was 4.70), all swatches pass AA with
+  the better of white / TTC black text.
+- **"TTC official colours" group** added at the top of the Figma
+  `Colour` page — Brand (TTC Red, TTC Black, White) and Subway lines
+  (Lines 1–5) — each card pointing at the existing primitive, with its
+  Pantone and hex.
+
+**Why:** Research against the TTC *Signage and Wayfinding Standards*
+(November 2023, §3.3) showed the palette already matched TTC Red and
+Lines 1, 2, 4 and 5 exactly; only Line 3 blue differed, and TTC black
+is a rich black, not `#000000`. Matching all of them means the system
+can say it uses the official colours — a credibility point for the
+portfolio.
+
+**Considered and rejected:** keeping `neutral-900` as it was and adding
+TTC Black as a separate `colour/black` swatch next to white. It would
+create two indistinguishable blacks and the system still wouldn't use
+TTC black (everything points at `neutral-900`). The owner's goal —
+seeing brand black named alongside white — is met by the grouped
+swatches instead, with no duplicate variables.
+
+**Open:** `colour/black` (`#000000`) is unused; remove it or keep it as
+a technical value. The standards also define Line 6 Grey `#969594` and
+Line 7 Mint `#8BCA98`, not in the palette yet.
+
 ### 2026-10-04 — README rewritten for first-time readers; writing rules
 
 **Decided:** The README is rewritten as the project's front door: what

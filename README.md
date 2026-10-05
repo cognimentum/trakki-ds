@@ -39,6 +39,9 @@ A few decisions that show how the system thinks:
 - **Names are decided once, in Figma.** Each Figma variable carries its
   CSS name, and the pipeline uses it as is, so Figma's Dev Mode and the
   code always agree.
+- **The palette matches the TTC's official standards:** TTC Red, TTC
+  Black (a rich black, not `#000000`) and every subway line colour,
+  checked against the TTC's own signage manual.
 - **The visual identity borrows from transit maps:** route lines and
   stations appear on the cover and on every component page.
 

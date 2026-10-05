@@ -37,7 +37,7 @@
     },
     "blue": {
       "100": {
-        "$value": "#B8D3FF",
+        "$value": "#B5D4F8",
         "$type": "color",
         "$extensions": {
           "com.figma": {
@@ -48,7 +48,7 @@
         }
       },
       "200": {
-        "$value": "#8BBBFA",
+        "$value": "#87BDEF",
         "$type": "color",
         "$extensions": {
           "com.figma": {
@@ -59,7 +59,7 @@
         }
       },
       "300": {
-        "$value": "#63A5F3",
+        "$value": "#5DA7E5",
         "$type": "color",
         "$extensions": {
           "com.figma": {
@@ -70,7 +70,7 @@
         }
       },
       "400": {
-        "$value": "#3E91E8",
+        "$value": "#3494D8",
         "$type": "color",
         "$extensions": {
           "com.figma": {
@@ -81,8 +81,9 @@
         }
       },
       "500": {
-        "$value": "#1D7FDA",
+        "$value": "#0082C9",
         "$type": "color",
+        "$description": "Line 3 Blue — official TTC spec: Pantone 2194, RGB 0/130/201 (Signage and Wayfinding Standards, Nov 2023).",
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
@@ -92,7 +93,7 @@
         }
       },
       "600": {
-        "$value": "#1977C3",
+        "$value": "#0879B4",
         "$type": "color",
         "$extensions": {
           "com.figma": {
@@ -103,7 +104,7 @@
         }
       },
       "700": {
-        "$value": "#146DAC",
+        "$value": "#0A6E9E",
         "$type": "color",
         "$extensions": {
           "com.figma": {
@@ -114,7 +115,7 @@
         }
       },
       "800": {
-        "$value": "#116295",
+        "$value": "#0D6389",
         "$type": "color",
         "$extensions": {
           "com.figma": {
@@ -125,7 +126,7 @@
         }
       },
       "900": {
-        "$value": "#0D567D",
+        "$value": "#0E5673",
         "$type": "color",
         "$extensions": {
           "com.figma": {
@@ -349,8 +350,9 @@
         }
       },
       "900": {
-        "$value": "#09090B",
+        "$value": "#0A0B0C",
         "$type": "color",
+        "$description": "TTC Black — official TTC spec: Pantone Black C, CMYK 60/40/40/100 rich black, RGB 10/11/12 (Signage and Wayfinding Standards, Nov 2023).",
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
