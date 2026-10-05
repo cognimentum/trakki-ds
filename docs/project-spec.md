@@ -184,15 +184,18 @@ second collection, `Tokens`, holds the semantic layer (§4) — see
 
 ## 4. Semantic Token Mapping (current)
 
-Light mode. Built in Figma as of 2026-08-30 — 27 variables in the
-`Tokens` collection's `Light` mode, each aliasing a `Primitives`
-variable (except Overlay/Alpha, which use raw values — see the decision
-log). `feedback/*-subtle` and any component-role tokens are
+Light mode. As of 2026-10-04 the `Tokens` collection holds **32
+variables**: the 31 semantic colour tokens in the tables below, plus one
+component token, `button/secondary/border` (§2). Each aliases another
+variable — usually a `Primitives` colour, sometimes another semantic
+token (`action/danger` → `feedback/error`) — except Overlay/Alpha, which
+use raw values (see the decision log). `feedback/*-subtle` is
 deliberately excluded, per §2's recurring test.
 
-The `Tokens` collection also has a `Dark` mode in Figma, but as of
-2026-10-03 every one of its 27 values is identical to `Light` — it's an
-unedited placeholder, not a designed theme. Designing it is §9, step 7.
+The `Tokens` collection also has a `Dark` mode, but every one of its 32
+values is still identical to `Light` — an unedited placeholder, not a
+designed theme. The token pipeline already builds it
+(`theme-dark.css`); designing the values is §9, step 7.
 
 **Text**
 

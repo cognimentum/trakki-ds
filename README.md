@@ -87,7 +87,6 @@ npm run tokens:test                # test the token pipeline
 | Angular library | [`projects/ttc-ds/`](projects/ttc-ds/) |
 | Token source files | [`tokens/`](tokens/) |
 | Notes for AI coding agents | [`CLAUDE.md`](CLAUDE.md) |
-| Early planning notes | [`resources/`](resources/) |
 
 ## How it's built
 
@@ -107,8 +106,9 @@ the project has a real name.
 
 I drew on Helsinki's design system for visual identity, Atlassian's for
 how component pages are organised, Carbon's for thoroughness, and NS
-(Dutch Railways) Tractie for token naming. My research notes and
-reference links are in a private Notion workspace.
+(Dutch Railways) Tractie for token naming. My research notes,
+reference links and early planning notes are in a private Notion
+workspace.
 
 ## About
 
