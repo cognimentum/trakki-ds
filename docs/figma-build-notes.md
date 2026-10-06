@@ -21,6 +21,9 @@ instancing its components.
 | Status Pill | `1076:10` | `1076:57` | `Status pill` `1076:26` |
 | Line Status Board | `1112:2` | `1114:62` | `Line status row` `1114:61` · `Line status board` (component) `1112:16` |
 | Alert | `1120:2` | `1122:57` | `Alert` `1121:187` |
+| Status Summary | `1158:10` | `1163:8` | `Status summary` component `1158:11` |
+| Route Track (Foundations, motif) | `1158:2` | `1161:3882` | `Route track` component `1158:7` |
+| Line Status (Patterns) | `1161:3` | `1161:4` | — (pattern) |
 | Icons | `1082:5` | `1082:1225` | one set per icon (e.g. `arrow-right` Bold = `1082:158`) |
 | DT — Doc template (exploration) | `1093:2` | — | — |
 | VD — Visual direction (exploration) | `980:3` | `980:4` | — |
@@ -43,6 +46,25 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 (neutral-400, same style) + title text.
 
 ---
+
+### 2026-10-05 — Route Track, Status Summary, Plain alerts, Line Status pattern
+
+- **Cloning a variant inside a set drops its component-property links**
+  (`componentPropertyReferences` came back `{}`): the Plain alerts
+  ignored Title/Body/Meta/Line badge until re-linked. After cloning
+  variants, re-link and check every variant.
+- **An explicit Theme mode on a nested component wins over its
+  parent's** — Route Track carried Line 2 from its master, so it stayed
+  green inside every Status Summary theme. Masters of nested building
+  blocks should *not* set an explicit mode (clear it with
+  `clearExplicitVariableModeForCollection`); only the top-level master
+  or the instance sets it.
+- Alignment by layout: rows are `paddingLeft/Right = spacing/64`,
+  `itemSpacing = gap/2xl`, content FILL + a 48px Route Track (FILL
+  height) — the track lands exactly under the Hero's.
+- Pattern page = the component template with sections renamed
+  (Examples · Anatomy · Usage · Accessibility · Code); Anatomy and Code
+  reuse the Specs token table.
 
 ### 2026-10-05 — Alert build
 

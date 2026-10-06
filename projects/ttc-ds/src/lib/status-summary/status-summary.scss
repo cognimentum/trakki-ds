@@ -1,0 +1,35 @@
+// Every value is a token. The line's tint, 64px side gutters — the Hero's
+// left inset and its track's right gutter — so the track lines up with the
+// Hero's. See the Figma Status Summary page.
+
+:host {
+  display: flex;
+  gap: var(--ttc-space-gap-2xl);
+  padding: 0 var(--ttc-space-64);
+  background: var(--ttc-theme-subtle);
+  color: var(--ttc-color-text-primary);
+  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  font-size: var(--ttc-font-size-16);
+  line-height: var(--ttc-line-height-24);
+}
+
+.ttc-status-summary__content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ttc-space-gap-s);
+  flex: 1;
+  min-width: 0;
+  padding: var(--ttc-space-inset-m) 0;
+}
+
+// Body/M/Bold
+.ttc-status-summary__stretch {
+  font-weight: var(--ttc-font-weight-bold);
+}
+
+// Body/M/Regular
+.ttc-status-summary__updated {
+  color: var(--ttc-color-text-secondary);
+  font-weight: var(--ttc-font-weight-regular);
+}

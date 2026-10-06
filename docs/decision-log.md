@@ -15,6 +15,36 @@ originally logged.
 
 ---
 
+### 2026-10-05 — Route Track motif, Status Summary, Alert Plain, Line Status pattern
+
+**Decided:** the line page decisions became real pieces.
+
+- **`Route Track`** — the track-and-station motif as a small, decorative
+  component (Figma under `::Foundations::`, light motif page;
+  `<ttc-route-track [station]>`, `aria-hidden`). Same geometry as the
+  Hero's track. Placed in a **48px column with a 64px right gutter**, it
+  continues the Hero's track by layout — the hand-placed copies had
+  drifted 2px. Precedent: Helsinki's wave (Koros) is a component too.
+  The Hero still draws its own track (switching it over is parked).
+- **`Status Summary`** — component: pill · stretch · updated in
+  `theme/subtle`, Route Track without a station; `line` sets the theme.
+  Text on the tints is 8.9–16.1:1 (measured).
+- **Alert `Expression=Plain`** — no fill, edge or side padding; the row
+  brings the gutters and a Route Track station.
+- **`::Patterns::`** — a new section for documented recipes that compose
+  components without being one. First: **Line Status** (Hero → Status
+  Summary → Plain alerts beside stations → Line Status Board). Pattern
+  pages use **Examples · Anatomy · Usage · Accessibility · Code**; code
+  shows it as a Storybook story (Patterns/Line Status), not a component.
+
+**Why components vs patterns:** a component when a piece is reused with
+its own logic (Status Summary's states, roll-up); a pattern when it's a
+page-level arrangement — the common split (Atomic Design; GOV.UK,
+Carbon, Atlassian).
+
+**Found:** the vanishing pill is broader than first noted — Delays on
+Line 1 yellow as well as Normal on Line 2 green (parked).
+
 ### 2026-10-05 — Line page: active alerts are plain, on the track
 
 **Decided (working direction):** under the summary band, active alerts

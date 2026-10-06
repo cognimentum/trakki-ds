@@ -40,6 +40,15 @@
   color: var(--ttc-theme-on-block);
 }
 
+// Plain — text on the page; the row around it brings the gutters and the
+// route track (Line status pattern).
+:host(.ttc-alert--plain) {
+  padding: var(--ttc-space-inset-m) 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+}
+
 .ttc-alert__content {
   display: flex;
   flex-direction: column;

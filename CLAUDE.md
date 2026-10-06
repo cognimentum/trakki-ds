@@ -42,6 +42,9 @@ not in this repo.
 The component plan (audit → reimagine → invent, build order, findings)
 lives in [Component Roadmap](https://app.notion.com/p/3f0ad8c9fe9f81fda3a6f874ded4340f) —
 tick items and add findings there as work progresses.
+"Good enough for now" ideas go to
+[Parked Refinements](https://app.notion.com/p/3f1ad8c9fe9f81a09807eb18b89645fd)
+(under Transit) — note where each came from; tick when done or dropped.
 
 Starting a session? Read the spec's §9 *Next up* line and the Notion
 Component Roadmap's Log for where work stopped;

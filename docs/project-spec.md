@@ -170,7 +170,9 @@ doesn't turn into speculative tokens.
   `Typography` (type specimen, §5), `Spacing & Radius` (specimen, §6),
   `Icons` (the curated Phosphor set, one component set per icon with
   `Weight = Regular | Bold`). The Status Pill uses them too: one icon
-  per status (check-circle, clock, warning, x-circle, calendar-blank)
+  per status (check-circle, clock, warning, x-circle, calendar-blank),
+  and `Route Track` — the motif (track + optional station) as a small
+  decorative component with a light motif page, not a full doc page
 - `::Components::` — `Button` (component sets `Button` and `Button / On
   colour` + documentation page) and `Hero` (component +
   documentation page showing all six themes) and `Line Badge`
@@ -178,8 +180,13 @@ doesn't turn into speculative tokens.
   page) and `Status Pill` (component set + documentation page) and
   `Line Status Board` (component set `Line status row` + component
   `Line status board` + documentation page) and `Alert` (component set,
-  Expression × Status, + documentation page with Themes & tones), §9
-  step 9
+  Expression × Status — Default, Bold, Plain — + documentation page with
+  Themes & tones) and `Status Summary` (component + documentation page),
+  §9 step 9
+- `::Patterns::` — documented recipes that compose components; no
+  component of their own. `Line Status` (Hero → Status Summary → Plain
+  alerts beside Route Track stations → Line Status Board). Pattern pages:
+  **Examples · Anatomy · Usage · Accessibility · Code**
 - `::Explorations::` — each page has a two-letter code and every
   option carries a unique ID (`code-option`), on its label and its layer:
   `VD — Visual direction` (VD-A Default vs VD-B Bold, VD-E Expression ×
@@ -659,10 +666,14 @@ content foundation later):
    joined to the Hero, on the route track — AC-2c with active alerts
    below it, AC-2b (one calm row) when all is good. **Active alerts
    (decided):** plain, a station each on the track (LP-A). Parked
-   refinements live in the Notion roadmap.
-   **Next up:** start Step 2 of the roadmap with a **Line 1 page**
-   (Hero + Line Status Board + Alerts) to find what's missing, then
-   Input, Accessibility status, Tabs/Accordion, Card and the Route
+   refinements live on their own Notion page, *Parked Refinements*. **Built as real pieces
+   (2026-10-05):** `Route Track` (motif), `Status Summary`, Alert
+   `Plain`, and the **Line Status** pattern (Figma `::Patterns::`,
+   Storybook Patterns/Line Status). **Components vs patterns:** a
+   component when it's reused with its own logic; a pattern (documented
+   recipe) when it's a page-level arrangement.
+   **Next up:** the next Step 2 screen (All alerts, or the Union station
+   page), then Input, Accessibility status, Tabs/Accordion, Card and the Route
    diagram. Open follow-ups: Line 6
    (Finch West) colour + Theme mode; the Hero eyebrow bullet could use
    `<ttc-line-badge>`; an Anatomy section for Button and Hero; Dark mode
@@ -720,7 +731,8 @@ content foundation later):
     `npm run icons:build` generates `<ttc-icon>`'s data, so only those
     ship. See the 2026-10-05 decision log entry.
 11. Storybook or docs site — Storybook covers every built component
-    (Button, Hero, Line Badge, Status Pill, Line Status Board, Alert), Foundations/Icons and
+    (Button, Hero, Line Badge, Status Pill, Line Status Board, Alert, Status
+    Summary), Foundations/Icons, Foundations/Route Track, Patterns/Line Status and
     Foundations/Themes; a fuller docs site is still to come.
 
 ---

@@ -96,6 +96,12 @@ describe('Alert', () => {
     expect(el('alert').querySelector('ttc-line-badge')?.classList).toContain('ttc-line-badge--ring');
   });
 
+  it('Plain sets its class and no theme', async () => {
+    await set((h) => h.expression.set('plain'));
+    expect(el('alert').classList).toContain('ttc-alert--plain');
+    expect(el('alert').hasAttribute('data-line')).toBe(false);
+  });
+
   it('Bold without a line uses the TTC base theme', async () => {
     await set((h) => {
       h.expression.set('bold');

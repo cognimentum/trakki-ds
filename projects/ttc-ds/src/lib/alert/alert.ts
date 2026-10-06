@@ -3,7 +3,7 @@ import { Component, computed, input, numberAttribute } from '@angular/core';
 import { LineBadge, LineNumber } from '../line-badge/line-badge';
 import { ServiceStatus, StatusPill } from '../status-pill/status-pill';
 
-export type AlertExpression = 'default' | 'bold';
+export type AlertExpression = 'default' | 'bold' | 'plain';
 
 /**
  * Alert — a service alert: what's wrong, where, what to do and until when.
@@ -14,6 +14,9 @@ export type AlertExpression = 'default' | 'bold';
  * - **Bold**: a block in the line's colour (Theme tokens via `data-line`,
  *   TTC base when there's no line), with the badge's ring on. Use once, on
  *   a line's own page.
+ * - **Plain**: no card, no edge, no side padding — text on the page. For a
+ *   line page's active alerts, each in a row beside a `<ttc-route-track
+ *   station>` under the Status Summary.
  *
  * Severity is always named by the Status pill (label + icon); the edge and
  * block colours are extra signals. Leave `line` empty for a network-wide
