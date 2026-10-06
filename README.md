@@ -83,6 +83,7 @@ The full reasoning is in the [decision log](docs/decision-log.md).
 | Alert | Done in Figma and Angular: service alerts with a status pill for severity — a calm card for lists, a bold line-colour block, or plain text beside the route track on a line page |
 | Accessibility Status | Done in Figma and Angular: one elevator or escalator — where, whether it works, what to do instead and until when |
 | Segmented Control | Done in Figma and Angular: two to four options side by side, one chosen — how All alerts switches between grouping by type and by line |
+| Link | Done in Figma and Angular: body text colour with an underline, inline or standalone with an arrow that slides on hover |
 | Count Badge | Done in Figma and Angular: a number in a lozenge — never round, because a circle with a number means a line |
 | Line Chip | Done in Figma and Angular: pick or filter lines — a row of chips becomes a strip of line colours, wayfinding and selection in one; a Step-free chip (elevator icon) sits at the end of the row |
 | Checkbox & Radio | Done in Figma and Angular: conventional on purpose, with one signature touch — a selected radio is a station, in the line's tint |

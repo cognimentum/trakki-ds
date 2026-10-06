@@ -30,6 +30,7 @@ instancing its components.
 | Line Chip | `1183:52` | `1184:22` | `Line chip` `1183:101` |
 | Count Badge | `1208:2` | `1209:2` | `Count badge` `1208:11` |
 | Accessibility Status | `1222:2` | `1223:23` | `Accessibility status` `1222:51` |
+| Link | `1320:2` | `1320:40` | `Link` `1320:39` |
 | Segmented Control | `1228:2` | `1230:4` | `Segment` `1228:19` · `Segmented control` `1228:20` |
 | Icons | `1082:5` | `1082:1225` | one set per icon (e.g. `arrow-right` Bold = `1082:158`) |
 | DT — Doc template (exploration) | `1093:2` | — | — |
@@ -140,6 +141,18 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 
 ### 2026-10-05 — Line Status Board build
 
+- **A TEXT property syncs text styling across every variant it links.**
+  The Link set's `Label` property linked Inline (Body/M/Regular) and
+  Standalone (Body/M/SemiBold) labels; any later edit to one label
+  (style, underline) was copied to all, and linking dropped the
+  underline. Fix: no text property — instances edit the label text
+  directly. Use a TEXT property only when every variant shares one style.
+- **A focus ring (drop shadows) needs a fill and `clipsContent`.** With
+  no fill, or with `clipsContent = false`, the frame casts its shadow from
+  its children, so the ring hugs the glyphs or vanishes. Give the Focus
+  variant its background fill and clip content.
+- **`textDecorationThickness` isn't available** through the plugin API —
+  a 2px hover underline lives in Specs and code only.
 - **A hidden nested instance has no loaded children.** Adding an
   `Icon` (visibility bound to a boolean, default off) to the Line chip
   variants: `findAll` found the glyph only in two variants, so its fill

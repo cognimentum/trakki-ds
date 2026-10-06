@@ -15,6 +15,31 @@ originally logged.
 
 ---
 
+### 2026-10-06 — Link: body text colour and an underline; `text/link` → `text/primary`
+
+**Decided:** `Link` (Figma set, Variant × Tone × State) and `<a
+ttcLink>` on a real anchor. Inline sits in a sentence; Standalone is
+SemiBold with an arrow. Default and On colour tones. The `text/link`
+token now aliases `text/primary`.
+
+- **The underline says "link"**, never the colour alone.
+- **Playful detail:** on hover the underline thickens and the arrow
+  slides 4px; the slide is off under `prefers-reduced-motion`. The
+  transition is a hardcoded 0.15s, like the Button's — the system has no
+  motion tokens yet (parked).
+- **A real `<a href>`** (attribute selector), so routing, middle-click
+  and screen readers work as for any link.
+
+**Why:** blue-600 was only 3.4:1 on `surface/page` (fails AA), and blue
+already means Planned on the status pills. Black with an underline is
+calm, matches the TTC base, and passes everywhere (12.8–17.9:1).
+
+**Explored and rejected:** blue links (contrast, and a clash with
+Planned); a Button variant for links (a link goes somewhere, a button
+does something).
+
+---
+
 ### 2026-10-06 — All Alerts pattern; Step-free is a Line chip with an icon
 
 **Decided:** All alerts is a **pattern** (Figma `::Patterns::` → All Alerts,

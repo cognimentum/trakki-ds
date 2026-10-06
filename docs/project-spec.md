@@ -390,7 +390,7 @@ designed theme. The token pipeline already builds it
 | `text/disabled` | `neutral-400` | Disabled labels |
 | `text/inverse` | `neutral-100` | Text on dark/filled surfaces |
 | `text/on-color` | `white`, falls back to `neutral-900` | Text placed on top of a brand-color swatch/fill (buttons, badges, chips). Pick whichever of the two passes WCAG AA (4.5:1); prefer white when both pass. See 2026-08-18 decision log entry |
-| `text/link` | `blue-600` | |
+| `text/link` | → `text/primary` | Links: the body text colour plus an underline; blue is kept for Planned. See 2026-10-06 decision log entry |
 
 **Surface**
 
@@ -717,7 +717,11 @@ US spelling in code). Agents load it automatically whenever they write.
    line page (a plain link until there's a Link component). **Line chip**
    gained `icon` for the one chip that isn't a line — Step-free (elevator
    icon, TTC base theme).
-   Next: the Union station page (Step 2), or a Link component.
+   **Link** done (Figma + Angular): `<a ttcLink>` on a real anchor —
+   Inline or Standalone (SemiBold + arrow), Default or On colour; body
+   text colour + underline; the arrow slides 4px on hover (off under
+   reduced motion). Used in All alerts → By line.
+   Next: the Union station page (Step 2).
    **Status summary band (decided):** a thin `theme/subtle` band
    joined to the Hero, on the route track — AC-2c with active alerts
    below it, AC-2b (one calm row) when all is good. **Active alerts

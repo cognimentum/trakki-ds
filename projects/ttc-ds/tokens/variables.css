@@ -157,7 +157,6 @@
   --ttc-color-surface-subtle: var(--ttc-color-neutral-75); /** Nested/secondary containers, typically inside surface/default. Lighter than surface/page on purpose -- read against white, not against the page. */
   --ttc-color-text-disabled: var(--ttc-color-neutral-400); /** Disabled labels. */
   --ttc-color-text-inverse: var(--ttc-color-neutral-100); /** Text on dark/filled surfaces. */
-  --ttc-color-text-link: var(--ttc-color-blue-600); /** Inline links. */
   --ttc-color-text-on-color: var(--ttc-color-white); /** Text on top of a brand-color fill (buttons, badges, chips). Fails WCAG AA on 3 swatches (green-500, blue-500, orange-700) -- manually override to neutral-900 on those specific fills; see 2026-08-18 and 2026-08-30 decision log entries. */
   --ttc-color-text-primary: var(--ttc-color-neutral-800); /** Body/heading text on page/surface backgrounds. */
   --ttc-color-text-secondary: var(--ttc-color-neutral-700); /** Supporting text, captions. */
@@ -195,5 +194,6 @@
   --ttc-button-secondary-border-color: var(--ttc-color-border-strong); /** Outline of the Secondary button. */
   --ttc-button-gap: var(--ttc-space-gap-s); /** Space between icon and label. */
   --ttc-button-padding-x-default: var(--ttc-space-inset-m); /** Horizontal padding, default-size button. */
+  --ttc-color-text-link: var(--ttc-color-text-primary); /** Links — the body text colour; the underline marks them (colour is never the only signal). Blue is kept for Planned. */
   --ttc-status-pill-gap: var(--ttc-space-gap-s); /** Space between marker and label. */
 }

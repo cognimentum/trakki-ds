@@ -18,3 +18,4 @@ export * from './lib/line-chip/line-chip';
 export * from './lib/count-badge/count-badge';
 export * from './lib/accessibility-status/accessibility-status';
 export * from './lib/segmented-control/segmented-control';
+export * from './lib/link/link';
