@@ -1,0 +1,95 @@
+// Checkbox and Radio. Every value is a token. The native input sits
+// invisibly on top of the drawn control (so it keeps focus, clicks and
+// form behaviour); the control after it is styled from the input's state.
+// Unscoped (ViewEncapsulation.None) so the projected input can be styled;
+// every selector is prefixed .ttc-choice. See the Figma Checkbox & Radio page.
+
+.ttc-choice {
+  display: block;
+  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  // Body/M/Regular
+  font-size: var(--ttc-font-size-16);
+  line-height: var(--ttc-line-height-24);
+  color: var(--ttc-color-text-primary);
+}
+
+.ttc-choice__row {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ttc-space-gap-s);
+  cursor: pointer;
+
+  &:has(.ttc-choice__input:disabled) {
+    cursor: not-allowed;
+    color: var(--ttc-color-text-disabled);
+  }
+}
+
+.ttc-choice__input {
+  position: absolute;
+  left: 0;
+  width: var(--ttc-space-20);
+  height: var(--ttc-space-20);
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.ttc-choice__control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--ttc-space-20);
+  height: var(--ttc-space-20);
+  background: var(--ttc-color-surface-default);
+  border: var(--ttc-border-width-2) solid var(--ttc-color-border-default);
+  border-radius: var(--ttc-radius-control);
+  color: var(--ttc-color-text-on-color);
+}
+
+.ttc-choice--radio .ttc-choice__control {
+  border-radius: var(--ttc-radius-pill);
+}
+
+.ttc-choice__check {
+  visibility: hidden;
+}
+
+.ttc-choice__row:hover .ttc-choice__input:not(:checked):not(:disabled) + .ttc-choice__control {
+  border-color: var(--ttc-color-border-strong);
+}
+
+// Checked: TTC black with a white check
+.ttc-choice__input:checked + .ttc-choice__control {
+  background: var(--ttc-color-action-primary);
+  border-color: var(--ttc-color-action-primary);
+
+  .ttc-choice__check {
+    visibility: visible;
+  }
+}
+
+// Selected radio: a station — a 4px TTC-black ring, the line's tint inside
+.ttc-choice--radio .ttc-choice__input:checked + .ttc-choice__control {
+  background: var(--ttc-theme-station);
+  border-width: var(--ttc-border-width-4);
+}
+
+// Focus: the line's colour on the edge + the two-layer ring (as on the
+// Text field and the Button)
+.ttc-choice__input:focus-visible + .ttc-choice__control {
+  border-color: var(--ttc-theme-focus-accent);
+  box-shadow:
+    0 0 0 var(--ttc-focus-ring-gap) var(--ttc-color-surface-default),
+    0 0 0 var(--ttc-focus-ring-width) var(--ttc-color-border-focus);
+}
+
+// Prefixed with .ttc-choice so it wins over the selected-radio rule
+.ttc-choice .ttc-choice__input:disabled + .ttc-choice__control {
+  background: var(--ttc-color-action-disabled);
+  border-color: var(--ttc-color-border-default);
+  color: var(--ttc-color-text-disabled);
+}

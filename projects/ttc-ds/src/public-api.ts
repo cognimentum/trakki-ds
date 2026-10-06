@@ -13,3 +13,4 @@ export * from './lib/alert/alert';
 export * from './lib/route-track/route-track';
 export * from './lib/status-summary/status-summary';
 export * from './lib/text-field/text-field';
+export * from './lib/choice/choice';

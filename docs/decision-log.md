@@ -15,6 +15,31 @@ originally logged.
 
 ---
 
+### 2026-10-05 — Checkbox & Radio: conventional, with a station
+
+**Decided:** `Checkbox` and `Radio` (two Figma sets on one page — a
+tight family — and `<ttc-checkbox>` / `<ttc-radio>` around a projected
+native input, `ttcCheckbox` / `ttcRadio`).
+
+- **Conventional on purpose:** people must recognise them instantly and
+  state must come from shape, so there's little room for creativity —
+  that goes to **line filter chips** later (parked).
+- **The one playful detail:** a selected radio is a **station** — a 4px
+  (`border-width/4`) TTC-black ring with `theme/station` in the centre,
+  the Hero station's proportions at 20px. Checked checkbox = TTC black
+  with a white check. Focus = `theme/focus-accent` edge + the ring, as on
+  the Text field.
+- **Unselected edges use `border/default`** (3.2:1), not `border/strong`:
+  with the darker edge, selected vs unselected differed only by ring
+  thickness on the base theme. The lighter edge also matches the Text
+  field; `border/strong` is the hover.
+- The native input sits invisibly over the drawn control, so clicks,
+  focus, keyboard and forms are the browser's own; the whole row is the
+  `<label>`.
+
+**Parked:** the "mixed" checkbox (needs a `minus` icon), group error
+messages, motion (the check draws in, the station arrives).
+
 ### 2026-10-05 — Text Field: functional core, line colour on focus
 
 **Decided:** the first form element. `Text field` (Figma set, Size ×

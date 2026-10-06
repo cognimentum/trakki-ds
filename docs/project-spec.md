@@ -197,7 +197,8 @@ doesn't turn into speculative tokens.
   Expression × Status — Default, Bold, Plain — + documentation page with
   Themes & tones) and `Status Summary` (component + documentation page)
   and `Text Field` (component set, Size × State, + documentation page
-  with Themes & tones), §9 step 9
+  with Themes & tones) and `Checkbox & Radio` (two component sets on one
+  documentation page with Themes & tones), §9 step 9
 - `::Patterns::` — documented recipes that compose components; no
   component of their own. `Line Status` (Hero → Status Summary → Plain
   alerts beside Route Track stations → Line Status Board). Pattern pages:
@@ -693,7 +694,10 @@ content foundation later):
    label, input, hint or error; sizes line up with the Button; focus = the
    two-layer ring plus `theme/focus-accent` on the border (the one
    playful detail). Native `<input ttcInput>` projected, so Angular forms
-   work unchanged. **Next up:** Checkbox and Radio, then the next Step 2
+   work unchanged. **Checkbox & Radio** done (Figma + Angular) — conventional
+   on purpose; the selected radio is a station (4px TTC-black ring, the
+   line's tint inside). Creativity for selection goes to **line filter
+   chips** later. **Next up:** the next Step 2
    screen (All alerts, or the Union station page); Combobox / custom
    Select later, with the headless-library decision. Then Accessibility status, Tabs/Accordion, Card and the Route
    diagram. Open follow-ups: Line 6

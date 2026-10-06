@@ -25,6 +25,7 @@ instancing its components.
 | Route Track (Foundations, motif) | `1158:2` | `1161:3882` | `Route track` component `1158:7` |
 | Line Status (Patterns) | `1161:3` | `1161:4` | — (pattern) |
 | Text Field | `1170:2` | `1171:5` | `Text field` `1170:201` |
+| Checkbox & Radio | `1176:2` | `1178:6` | `Checkbox` `1176:35` · `Radio` `1176:60` |
 | Icons | `1082:5` | `1082:1225` | one set per icon (e.g. `arrow-right` Bold = `1082:158`) |
 | DT — Doc template (exploration) | `1093:2` | — | — |
 | VD — Visual direction (exploration) | `980:3` | `980:4` | — |
