@@ -177,11 +177,17 @@ doesn't turn into speculative tokens.
   (component sets `Line badge` and `Route badge` + documentation
   page) and `Status Pill` (component set + documentation page) and
   `Line Status Board` (component set `Line status row` + component
-  `Line status board` + documentation page), §9
+  `Line status board` + documentation page) and `Alert` (component set,
+  Expression × Status, + documentation page with Themes & tones), §9
   step 9
-- `::Explorations::` — `Visual direction`: the same "Plan your trip"
-  screen as **A — Default** and **B — Bold**, plus **E — Expression ×
-  Theme**, a 2×2 matrix (Default/Bold × TTC base/Line 1).
+- `::Explorations::` — each page has a two-letter code and every
+  option carries a unique ID (`code-option`), on its label and its layer:
+  `VD — Visual direction` (VD-A Default vs VD-B Bold, VD-E Expression ×
+  Theme, VD-F…K), `DT — Doc template` (DT-A … DT-G), `AC — Alert in
+  context` (AC-A … AC-D, AC-A2 … AC-D2, AC-1a … AC-2c) and `LS — Line page
+  structure` (LS-A, LS-B) and `LP — Line page` (LP-1, LP-2 decided base;
+  LP-A … LP-D active-alert looks). A new exploration page gets a new code; IDs are
+  never reused.
 - `::Base::` — `Base` (documentation building blocks: `Component
   Header`, used by every Foundations and Components page; `Base Swatch
   Row`; and `Header (legacy)`, kept only for archived pages)
@@ -492,6 +498,8 @@ typography primitives):
 - `spacing/{0,2,4,8,12,16,20,24,32,40,48,64,80}` — 4px base unit, plus
   `2` for hairline adjustments. Scope `GAP`.
 - `radius/{0,2,4,8,12,16,full}` (`Full` = 9999). Scope `CORNER_RADIUS`.
+- `border-width/{1,2,4}`. Scope `STROKE_FLOAT`. `4` added 2026-10-05
+  for the Alert's severity edge.
 
 **Role tokens** (`Sizing` collection, single mode `Default`, every one
 aliasing a primitive and carrying a one-line "use for…" description):
@@ -531,7 +539,9 @@ family so they line up with inputs in forms.
 **Not tokenized yet:** vertical padding inside controls (the specimen's
 sample input/button use `spacing/8` directly) — it becomes a Button /
 Input role token when those components are designed, per §2's
-recurring test. Same for border widths.
+recurring test. Border widths are used as primitives directly (no role
+tokens yet): `1` for borders and dividers, `2` for the badge ring, `4`
+for the Alert edge.
 
 ---
 
@@ -639,8 +649,20 @@ content foundation later):
    Status Board** done 2026-10-05 (Figma + Angular): a header (heading +
    "Updated …") over one row per line or station — line badge, name,
    status pill, optional detail line (cause · timing); built only from
-   existing tokens and components. **Next up (per that page):** Alert,
-   then Input, Accessibility status, Tabs/Accordion, Card and the Route
+   existing tokens and components. **Alert** done 2026-10-05 (Figma +
+   Angular): Default (white card, severity-colour edge) and Bold (line
+   block via Theme tokens), a Status pill for severity, optional line
+   badge. **Line page structure (2026-10-05):** status summary in the Hero,
+   then **Now** (active alerts), Stations, **Upcoming** — see the
+   `LS — Line page structure` exploration (LS-A); tabs and alert look still
+   open. **Status summary band (decided):** a thin `theme/subtle` band
+   joined to the Hero, on the route track — AC-2c with active alerts
+   below it, AC-2b (one calm row) when all is good. **Active alerts
+   (decided):** plain, a station each on the track (LP-A). Parked
+   refinements live in the Notion roadmap.
+   **Next up:** start Step 2 of the roadmap with a **Line 1 page**
+   (Hero + Line Status Board + Alerts) to find what's missing, then
+   Input, Accessibility status, Tabs/Accordion, Card and the Route
    diagram. Open follow-ups: Line 6
    (Finch West) colour + Theme mode; the Hero eyebrow bullet could use
    `<ttc-line-badge>`; an Anatomy section for Button and Hero; Dark mode
@@ -658,8 +680,8 @@ content foundation later):
    charcoal — the header station's shape, which stays red) level with
    each section title; the section number sits **next to the title**,
    same text style, in neutral-400, unpadded ("1 Variants"); the body is
-   inset 128px to clear it. Exploration: `Doc template` page (A
-   numbered rules vs D stations). The header's code badge reads
+   inset 128px to clear it. Exploration: `DT — Doc template` page
+   (DT-A numbered rules vs DT-D stations). The header's code badge reads
    "Code ✓" (not "Angular") — framework-neutral, like the Code row.
    **Variant grid rule:** every component page shows its component
    set inside a `Variant grid` — the set keeps Figma's own dashed
@@ -671,6 +693,11 @@ content foundation later):
    **Template rule:** everything below the header — including
    full-width components like `Hero` — sits inside the page padding
    (60px each side); examples never bleed edge to edge.
+   **Decisions only:** a doc page shows the decided component.
+   Side-by-side option comparisons live on an `::Explorations::` page.
+   An alternative that should stay available becomes a **variant**
+   (as Alert's Default / Bold expressions are); otherwise it stays
+   parked on the Explorations page until it's decided.
 10. **In progress** — implementation in Angular. **First slice done
     2026-10-04:** the token pipeline below runs end to end, and Button
     is implemented (`projects/ttc-ds`), unit-tested and in Storybook,
@@ -693,7 +720,7 @@ content foundation later):
     `npm run icons:build` generates `<ttc-icon>`'s data, so only those
     ship. See the 2026-10-05 decision log entry.
 11. Storybook or docs site — Storybook covers every built component
-    (Button, Hero, Line Badge, Status Pill, Line Status Board), Foundations/Icons and
+    (Button, Hero, Line Badge, Status Pill, Line Status Board, Alert), Foundations/Icons and
     Foundations/Themes; a fuller docs site is still to come.
 
 ---

@@ -1,0 +1,89 @@
+// Every value is a token. Default: a white card whose edge takes the
+// severity colour (--_edge, set per status). Bold: a line block from the
+// Theme tokens (data-line on the host). See the Figma Alert page.
+
+:host {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ttc-space-gap-m);
+  padding: var(--ttc-space-inset-m);
+  background: var(--ttc-color-surface-default);
+  border: var(--ttc-border-width-1) solid var(--_edge);
+  border-left-width: var(--ttc-border-width-4);
+  border-radius: var(--ttc-radius-container);
+  color: var(--ttc-color-text-primary);
+}
+
+:host(.ttc-alert--normal) {
+  --_edge: var(--ttc-color-feedback-success);
+}
+
+:host(.ttc-alert--delays) {
+  --_edge: var(--ttc-color-feedback-warning);
+}
+
+:host(.ttc-alert--major-delays),
+:host(.ttc-alert--no-service) {
+  --_edge: var(--ttc-color-feedback-error);
+}
+
+:host(.ttc-alert--planned) {
+  --_edge: var(--ttc-color-feedback-info);
+}
+
+// Bold — the line block: no edge, no radius, roomier.
+:host(.ttc-alert--bold) {
+  padding: var(--ttc-space-inset-l) var(--ttc-space-inset-xl);
+  background: var(--ttc-theme-block);
+  border: none;
+  border-radius: 0;
+  color: var(--ttc-theme-on-block);
+}
+
+.ttc-alert__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ttc-space-gap-xs);
+  flex: 1;
+  min-width: 0;
+}
+
+.ttc-alert__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ttc-space-gap-s);
+}
+
+// Body/M/Bold
+.ttc-alert__heading {
+  flex: 1;
+  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  font-size: var(--ttc-font-size-16);
+  line-height: var(--ttc-line-height-24);
+  font-weight: var(--ttc-font-weight-bold);
+}
+
+// Body/M/Regular — hidden when nothing is projected.
+.ttc-alert__body {
+  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  font-size: var(--ttc-font-size-16);
+  line-height: var(--ttc-line-height-24);
+  font-weight: var(--ttc-font-weight-regular);
+
+  &:empty {
+    display: none;
+  }
+}
+
+// Body/S/Regular — secondary grey on the card, the block's text colour in Bold.
+.ttc-alert__meta {
+  color: var(--ttc-color-text-secondary);
+  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  font-size: var(--ttc-font-size-14);
+  line-height: var(--ttc-line-height-20);
+  font-weight: var(--ttc-font-weight-regular);
+}
+
+:host(.ttc-alert--bold) .ttc-alert__meta {
+  color: var(--ttc-theme-on-block);
+}

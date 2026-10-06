@@ -21,6 +21,17 @@
           }
         }
       }
+    },
+    "4": {
+      "$value": "4px",
+      "$type": "dimension",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-border-width-4"
+          }
+        }
+      }
     }
   },
   "colour": {

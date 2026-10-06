@@ -20,8 +20,13 @@ instancing its components.
 | Line Badge | `1062:111` | `1063:361` | `Line badge` `1062:142` · `Route badge` `1062:155` |
 | Status Pill | `1076:10` | `1076:57` | `Status pill` `1076:26` |
 | Line Status Board | `1112:2` | `1114:62` | `Line status row` `1114:61` · `Line status board` (component) `1112:16` |
+| Alert | `1120:2` | `1122:57` | `Alert` `1121:187` |
 | Icons | `1082:5` | `1082:1225` | one set per icon (e.g. `arrow-right` Bold = `1082:158`) |
-| Doc template (exploration) | `1093:2` | — | — |
+| DT — Doc template (exploration) | `1093:2` | — | — |
+| VD — Visual direction (exploration) | `980:3` | `980:4` | — |
+| AC — Alert in context (exploration) | `1130:2` | `1130:3` | — |
+| LS — Line page structure (exploration) | `1140:2` | `1140:3` | — |
+| LP — Line page (exploration) | `1149:2` | `1149:3` | — |
 | Base (`Component Header` `946:84`) | `450:418` | — | — |
 | Foundations: Colour · Typography · Spacing & Radius | `428:20` · `625:808` · `933:37` | | |
 
@@ -38,6 +43,23 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 (neutral-400, same style) + title text.
 
 ---
+
+### 2026-10-05 — Alert build
+
+- **Adding a Themes & tones section to a cloned doc page:** clone the
+  Examples section as the shell, insert it after Variants, clone the
+  last Station, then renumber every section's `Number` text — the
+  stations step re-pairs stations to sections by order.
+- **Grid width budget:** the body is 1152 wide; label column (~151px
+  for `Status=Major delays`) + 40 + 2 × variant + 32 + 40 must fit, so
+  the variants are 432 wide. Instances are resized freely in examples.
+- **Token pull without retyping:** for a one-variable change, the new
+  variable was added to `.figma-raw.json` by script and the file was
+  checked against Figma with a per-collection checksum computed the
+  same way on both sides (it caught a pure ordering difference in
+  Primitives, fixed to match Figma).
+- Bold variants set the `Theme` mode (Line 2) on the variant component;
+  instances in Themes & tones override it per line.
 
 ### 2026-10-05 — Line Status Board build
 

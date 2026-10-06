@@ -1,0 +1,106 @@
+import { Component, signal } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { LineNumber } from '../line-badge/line-badge';
+import { ServiceStatus } from '../status-pill/status-pill';
+import { Alert, AlertExpression } from './alert';
+
+@Component({
+  imports: [Alert],
+  template: `
+    <ttc-alert
+      id="alert"
+      [line]="line()"
+      [status]="status()"
+      [expression]="expression()"
+      heading="Signal problem at Kipling"
+      [meta]="meta()"
+      >Allow an extra 10 minutes.</ttc-alert
+    >
+    <ttc-alert id="network" status="planned" heading="Service changes this weekend" label="Closed this weekend" />`,
+})
+class Host {
+  readonly line = signal<LineNumber | undefined>('2');
+  readonly status = signal<ServiceStatus>('delays');
+  readonly expression = signal<AlertExpression>('default');
+  readonly meta = signal<string | undefined>('Posted 1:52 pm · until 3 pm');
+}
+
+describe('Alert', () => {
+  let fixture: ComponentFixture<Host>;
+  const el = (id: string) => fixture.nativeElement.querySelector(`#${id}`) as HTMLElement;
+  const set = async (fn: (h: Host) => void) => {
+    fn(fixture.componentInstance);
+    await fixture.whenStable();
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [Host] }).compileComponents();
+    fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+  });
+
+  it('is an article with a level-3 heading', () => {
+    expect(el('alert').getAttribute('role')).toBe('article');
+    const heading = el('alert').querySelector('[role="heading"]');
+    expect(heading?.textContent?.trim()).toBe('Signal problem at Kipling');
+    expect(heading?.getAttribute('aria-level')).toBe('3');
+  });
+
+  it('never uses role="alert", so it does not interrupt screen readers', () => {
+    expect(fixture.nativeElement.querySelector('[role="alert"]')).toBeNull();
+  });
+
+  it('shows the line badge, announced as the line', () => {
+    expect(el('alert').querySelector('ttc-line-badge')?.getAttribute('aria-label')).toBe('Line 2');
+  });
+
+  it('drops the badge for a network-wide alert', () => {
+    expect(el('network').querySelector('ttc-line-badge')).toBeNull();
+  });
+
+  it('names the severity with the status pill', () => {
+    const pill = el('alert').querySelector('ttc-status-pill');
+    expect(pill?.classList).toContain('ttc-status-pill--delays');
+    expect(pill?.textContent?.trim()).toBe('Delays');
+  });
+
+  it('replaces the pill label with label', () => {
+    expect(el('network').querySelector('ttc-status-pill')?.textContent?.trim()).toBe('Closed this weekend');
+  });
+
+  it('shows projected text as the body, and meta below it', () => {
+    expect(el('alert').querySelector('.ttc-alert__body')?.textContent?.trim()).toBe('Allow an extra 10 minutes.');
+    expect(el('alert').querySelector('.ttc-alert__meta')?.textContent?.trim()).toBe('Posted 1:52 pm · until 3 pm');
+  });
+
+  it('hides meta when empty', async () => {
+    await set((h) => h.meta.set(undefined));
+    expect(el('alert').querySelector('.ttc-alert__meta')).toBeNull();
+  });
+
+  it('sets expression and status classes', async () => {
+    expect(el('alert').classList).toContain('ttc-alert--default');
+    expect(el('alert').classList).toContain('ttc-alert--delays');
+    await set((h) => h.status.set('no-service'));
+    expect(el('alert').classList).toContain('ttc-alert--no-service');
+    expect(el('alert').classList).not.toContain('ttc-alert--delays');
+  });
+
+  it('Default does not set a theme; Bold themes the block by its line, with a ringed badge', async () => {
+    expect(el('alert').hasAttribute('data-line')).toBe(false);
+    expect(el('alert').querySelector('ttc-line-badge')?.classList).not.toContain('ttc-line-badge--ring');
+    await set((h) => h.expression.set('bold'));
+    expect(el('alert').classList).toContain('ttc-alert--bold');
+    expect(el('alert').getAttribute('data-line')).toBe('2');
+    expect(el('alert').querySelector('ttc-line-badge')?.classList).toContain('ttc-line-badge--ring');
+  });
+
+  it('Bold without a line uses the TTC base theme', async () => {
+    await set((h) => {
+      h.expression.set('bold');
+      h.line.set(undefined);
+    });
+    expect(el('alert').getAttribute('data-line')).toBe('base');
+  });
+});

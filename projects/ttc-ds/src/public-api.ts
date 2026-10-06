@@ -9,3 +9,4 @@ export * from './lib/status-pill/status-pill';
 export * from './lib/icon/icon';
 export * from './lib/line-status-board/line-status-board';
 export * from './lib/line-status-board/line-status';
+export * from './lib/alert/alert';

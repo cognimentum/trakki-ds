@@ -15,6 +15,100 @@ originally logged.
 
 ---
 
+### 2026-10-05 — Line page: active alerts are plain, on the track
+
+**Decided (working direction):** under the summary band, active alerts
+are **plain** — no card, no fill, no edge — each marked by a station on
+the route track (`LP — Line page`, LP-A). The summary band has no
+station of its own; the track passes through it. The track below the
+Hero is positioned from the Hero's own track.
+
+**Why:** the lightest option; the stations already separate the alerts,
+and the Hero, band and alerts read as one unit on the line.
+
+**Parked ideas** (Notion roadmap → Parked refinements): tinted alerts or
+a card with an accent colour; a "Now" / "Active" heading over the active
+alerts; how the track ends below the last alert; the alert action
+("Plan another way") as its own task.
+
+### 2026-10-05 — Line page status: a summary band under the Hero
+
+**Decided:** under the Hero, a thin **status summary band** in the
+line's tint (`theme/subtle`), joined to the Hero, on the route track
+with its own station: status pill · affected stretch · updated time.
+
+- **With active alerts (AC-2c):** the band holds only the summary
+  ("[Delays] Kipling → Jane · Updated 7:48 am"); the active alerts
+  follow below it, still on the track.
+- **All good (AC-2b):** the band is one calm row ("Normal service · All
+  31 stations · Updated 7:48 am") and nothing follows, so the page keeps
+  its shape.
+- The Hero stays identity only (no status line), so the component
+  needs no new slot. Refines "status summary first, then active alerts"
+  (below): the summary moved from inside the Hero to the band.
+
+**Still open:** the look of the active alerts under the band. **Known
+issue:** in the all-good state the green "Normal service" pill vanishes
+on Line 2's green tint (same for Line 1 yellow / Line 3 blue on their
+matching statuses) — the summary needs a treatment that holds on every
+tint. Explorations: `AC — Alert in context`, Round 3.
+
+### 2026-10-05 — Line page: status summary first, then active alerts
+
+**Decided (structure only):** the Line page opens with a **status
+summary** in the Hero — one line: status pill, affected stretch, last
+updated ("[Delays] Kipling → Jane · Updated 7:48 am"; "Normal service"
+when all is well) — followed by **Now**, the list of active alerts in
+full (cause, extra time, until when, an action). Planned closures go in a
+separate **Upcoming** section. Grey-box sketch A on the `Line page —
+structure` exploration page.
+
+- The summary answers the commuter's first question at a glance; Now
+  answers "why, how long, what instead" (journey on the Notion Riders
+  page).
+- With several active alerts the summary rolls them up (the worst one,
+  or "2 active alerts").
+
+**Still open:** tabs (Service | Departures — departures may belong on
+the station page), folding quiet stations into one row, and the alert's
+look (leaning towards the tint band on the route track, *Alert in
+context* option D).
+
+**Needs from the system:** a status line in the Hero, an action slot on
+the Alert, and the affected stretch as alert data.
+
+### 2026-10-05 — Alert: Default card, Bold line block, Status pill for severity
+
+**Decided:** `Alert` (Figma set, Expression × Status = 10 variants;
+`<ttc-alert line status heading meta label expression headingLevel>`,
+projected body). Built from the `Visual direction` exploration's two
+alerts (A Default, B Bold), now with a title, body and time line.
+
+- **Severity = the Status pill**, the same signal as on the Line Status
+  Board (label + icon). The edge (Default) and block (Bold) colours are
+  extra signals only.
+- **Default:** white card, 1px edge in the severity colour with a 4px
+  left side — as explored. The warning edge (`yellow-600`) is only
+  2.3:1 on white, under 1.4.11's 3:1, which is acceptable *because* the
+  edge is decorative; the doc page says so rather than hiding it.
+- **Bold:** `theme/block` + `theme/on-block` via `data-line` (TTC base
+  when there's no line), no radius, `inset/l × inset/xl`; the line
+  badge turns its **Ring** on so it doesn't vanish on its own colour
+  (exploration B used an inverted black badge instead — the Ring is the
+  system's existing answer). Use once per view; lists use Default.
+- **Title and pill share a header row**, so body and time get the full
+  width (a first build with the pill beside the whole text squeezed
+  everything at card width).
+- **Not `role="alert"`**: an article with a heading (level 3 by
+  default). A live region would interrupt screen readers; live updates
+  are a page concern.
+- **New primitive `border-width/4`** for the edge (only 1 and 2
+  existed). No role token — one consumer, per §2's test.
+
+**Why:** the audit found alerts with no severity, no line identity and
+no time. This answers all three with parts the system already has, and
+gives the reimagined line page its second building block.
+
 ### 2026-10-05 — Line Status Board: a header over line rows
 
 **Decided:** the audit's "is my line OK?" view is a component pair —
