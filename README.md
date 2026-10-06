@@ -84,11 +84,12 @@ The full reasoning is in the [decision log](docs/decision-log.md).
 | Accessibility Status | Done in Figma and Angular: one elevator or escalator — where, whether it works, what to do instead and until when |
 | Segmented Control | Done in Figma and Angular: two to four options side by side, one chosen — how All alerts switches between grouping by type and by line |
 | Count Badge | Done in Figma and Angular: a number in a lozenge — never round, because a circle with a number means a line |
-| Line Chip | Done in Figma and Angular: pick or filter lines — a row of chips becomes a strip of line colours, wayfinding and selection in one |
+| Line Chip | Done in Figma and Angular: pick or filter lines — a row of chips becomes a strip of line colours, wayfinding and selection in one; a Step-free chip (elevator icon) sits at the end of the row |
 | Checkbox & Radio | Done in Figma and Angular: conventional on purpose, with one signature touch — a selected radio is a station, in the line's tint |
 | Text Field | Done in Figma and Angular: label, input, hint or error, in three sizes that line up with the buttons; the field picks up the line's colour on focus |
 | Status Summary | Done in Figma and Angular: a line's status in one row under the Hero, with the route track passing through |
 | Line Status pattern | Done: how a line page answers "is my line OK?" — Hero, status summary, active alerts as stops on the route track, every station. The first **pattern**: a recipe made of components |
+| All Alerts pattern | Done: every subway alert in one place — filter by your lines or Step-free, group by type or by line; every count adds up, and each group is a station on the route track |
 | Icons | Done: a curated Phosphor set in Figma and `<ttc-icon>`, plus an optional icon in every Button |
 | Line themes | Done: TTC base + Lines 1–5 as Figma modes and `data-line` CSS, with a Storybook switcher |
 | Dark mode | Wired through the pipeline, but the colours aren't designed yet |

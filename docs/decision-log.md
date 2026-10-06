@@ -15,6 +15,32 @@ originally logged.
 
 ---
 
+### 2026-10-06 — All Alerts pattern; Step-free is a Line chip with an icon
+
+**Decided:** All alerts is a **pattern** (Figma `::Patterns::` → All Alerts,
+Storybook *Patterns/All Alerts*): Hero (TTC base) → Status Summary → My
+lines (Line chips + Step-free) → Group by → groups. Three examples: By
+type, By line, All clear. The Step-free chip is `<ttc-line-chip
+icon="elevator">` — an icon in place of the badge, in the TTC base theme.
+
+- **Each group is a station on the route track**, like the doc pages'
+  sections and the Line page's alerts.
+- **Counts add up:** summary = sum of the groups = rows shown.
+- **By line** links each group to its line page — a plain link for now;
+  the system has no Link component yet.
+- **All clear** names the rider's lines in the summary and offers "Show
+  all lines".
+
+**Why:** the page arranges existing components and has no logic of its
+own, so it's a pattern, like Line Status. A Step-free chip in the same
+row behaves like the line chips and keeps step-free information one tap
+from the top (accessibility first).
+
+**Explored and rejected:** a separate Filter chip component for Step-free
+(a second chip family for one chip).
+
+---
+
 ### 2026-10-06 — Segmented Control: the grouping switch is a radio group
 
 **Decided:** `Segment` (Figma set, Selected × State) inside `Segmented

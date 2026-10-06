@@ -24,6 +24,7 @@ instancing its components.
 | Status Summary | `1158:10` | `1163:8` | `Status summary` component `1158:11` |
 | Route Track (Foundations, motif) | `1158:2` | `1161:3882` | `Route track` component `1158:7` |
 | Line Status (Patterns) | `1161:3` | `1161:4` | — (pattern) |
+| All Alerts (Patterns) | `1313:282` | `1313:283` | — (pattern) |
 | Text Field | `1170:2` | `1171:5` | `Text field` `1170:201` |
 | Checkbox & Radio | `1176:2` | `1178:6` | `Checkbox` `1176:35` · `Radio` `1176:60` |
 | Line Chip | `1183:52` | `1184:22` | `Line chip` `1183:101` |
@@ -139,6 +140,15 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 
 ### 2026-10-05 — Line Status Board build
 
+- **A hidden nested instance has no loaded children.** Adding an
+  `Icon` (visibility bound to a boolean, default off) to the Line chip
+  variants: `findAll` found the glyph only in two variants, so its fill
+  stayed `text/primary` and the Step-free icon vanished on black. Fix:
+  unbind `visible`, show it, set the fill, hide it, rebind.
+- **Instances keep the source's Theme mode.** Hero and Status summary
+  instances cloned from a line page came out in Line 1 / Line 2 — set
+  `setExplicitVariableModeForCollection(theme, '1004:0')` (TTC base) on
+  each, and on nested Route track instances.
 - **A TEXT property can't share a name with a variant property** —
   the row's `Detail` text property clashed with the new `Detail = Off |
   On` variant; renamed it `Detail text` before setting both on

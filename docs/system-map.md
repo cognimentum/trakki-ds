@@ -8,23 +8,23 @@ What is connected to what, right now. *Why* it is that way lives in the [decisio
 
 | Component | Selector | Built from | Used by |
 |---|---|---|---|
-| AccessibilityStatus | `ttc-accessibility-status` | Icon, LineBadge, StatusPill | — |
-| Alert | `ttc-alert` | LineBadge, StatusPill | *Patterns/Line Status* |
-| Button | `ttc-button` | — | *Patterns/Line Status* |
+| AccessibilityStatus | `ttc-accessibility-status` | Icon, LineBadge, StatusPill | *Patterns/All Alerts* |
+| Alert | `ttc-alert` | LineBadge, StatusPill | *Patterns/All Alerts*, *Patterns/Line Status* |
+| Button | `ttc-button` | — | *Patterns/All Alerts*, *Patterns/Line Status* |
 | Checkbox | `ttc-checkbox` | Icon | — |
-| CountBadge | `ttc-count-badge` | — | — |
-| Hero | `ttc-hero` | — | *Patterns/Line Status* |
-| Icon | `ttc-icon` | — | AccessibilityStatus, Checkbox, LineChip, StatusPill, TextField |
-| LineBadge | `ttc-line-badge` | — | AccessibilityStatus, Alert, LineChip, LineStatus |
-| LineChip | `ttc-line-chip` | LineBadge, Icon | — |
+| CountBadge | `ttc-count-badge` | — | *Patterns/All Alerts* |
+| Hero | `ttc-hero` | — | *Patterns/All Alerts*, *Patterns/Line Status* |
+| Icon | `ttc-icon` | — | AccessibilityStatus, Checkbox, LineChip, StatusPill, TextField, *Patterns/All Alerts* |
+| LineBadge | `ttc-line-badge` | — | AccessibilityStatus, Alert, LineChip, LineStatus, *Patterns/All Alerts* |
+| LineChip | `ttc-line-chip` | LineBadge, Icon | *Patterns/All Alerts* |
 | LineStatus | `ttc-line-status` | LineBadge, StatusPill | LineStatusBoard, *Patterns/Line Status* |
 | LineStatusBoard | `ttc-line-status-board` | LineStatus (projected) | *Patterns/Line Status* |
 | Radio | `ttc-radio` | — | — |
-| RouteTrack | `ttc-route-track` | — | StatusSummary, *Patterns/Line Status* |
-| Segment | `ttc-segment` | — | SegmentedControl |
-| SegmentedControl | `ttc-segmented-control` | Segment (projected) | — |
+| RouteTrack | `ttc-route-track` | — | StatusSummary, *Patterns/All Alerts*, *Patterns/Line Status* |
+| Segment | `ttc-segment` | — | SegmentedControl, *Patterns/All Alerts* |
+| SegmentedControl | `ttc-segmented-control` | Segment (projected) | *Patterns/All Alerts* |
 | StatusPill | `ttc-status-pill` | Icon | AccessibilityStatus, Alert, LineStatus, StatusSummary |
-| StatusSummary | `ttc-status-summary` | StatusPill, RouteTrack | *Patterns/Line Status* |
+| StatusSummary | `ttc-status-summary` | StatusPill, RouteTrack | *Patterns/All Alerts*, *Patterns/Line Status* |
 | TextField | `ttc-text-field` | Icon | — |
 
 ## Directives
@@ -41,6 +41,7 @@ What is connected to what, right now. *Why* it is that way lives in the [decisio
 
 | Pattern | Built from |
 |---|---|
+| Patterns/All Alerts | Hero, Button, Icon, StatusSummary, LineBadge, LineChip, LineChipInput, SegmentedControl, Segment, SegmentInput, CountBadge, Alert, AccessibilityStatus, RouteTrack |
 | Patterns/Line Status | Hero, Button, StatusSummary, Alert, RouteTrack, LineStatusBoard, LineStatus |
 
 ## Shared tokens

@@ -214,7 +214,9 @@ doesn't turn into speculative tokens.
   `Segmented control` component + documentation page), §9 step 9
 - `::Patterns::` — documented recipes that compose components; no
   component of their own. `Line Status` (Hero → Status Summary → Plain
-  alerts beside Route Track stations → Line Status Board). Pattern pages:
+  alerts beside Route Track stations → Line Status Board) and `All Alerts`
+  (Hero → Status Summary → My lines chips + Step-free → Group by → groups,
+  each a station on the Route Track). Pattern pages:
   **Examples · Anatomy · Usage · Accessibility · Code**
 - `::Explorations::` — each page has a two-letter code and every
   option carries a unique ID (`code-option`), on its label and its layer:
@@ -709,7 +711,13 @@ US spelling in code). Agents load it automatically whenever they write.
    2–4 options, exactly one chosen; selected is TTC black, like a checked
    checkbox; a radio group of native radios (`ttcSegment`). Changes how
    content is shown, never what — filters are Line chips.
-   Next: the All alerts screen.
+   **All Alerts pattern** done (Figma + Storybook *Patterns/All Alerts*):
+   By type, By line and All clear. Each group is a station on the route
+   track; elevators get their own group; By line links each group to its
+   line page (a plain link until there's a Link component). **Line chip**
+   gained `icon` for the one chip that isn't a line — Step-free (elevator
+   icon, TTC base theme).
+   Next: the Union station page (Step 2), or a Link component.
    **Status summary band (decided):** a thin `theme/subtle` band
    joined to the Hero, on the route track — AC-2c with active alerts
    below it, AC-2b (one calm row) when all is good. **Active alerts

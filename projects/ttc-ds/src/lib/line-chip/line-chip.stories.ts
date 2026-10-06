@@ -13,7 +13,8 @@ const meta: Meta = {
         component:
           'Pick or filter lines (Figma: **Line Chip** page). Selected fills with the line’s colour, rings the badge and adds a check. ' +
           'Each chip carries its own line’s theme, so a row of chips is a strip of line colours — wayfinding and selection in one. ' +
-          'Project a native checkbox (any number) or radio (one) marked `ttcLineChip`, with the line’s name as content.',
+          'Project a native checkbox (any number) or radio (one) marked `ttcLineChip`, with the line’s name as content. ' +
+          'The one chip that isn’t a line, Step-free, sets `icon` instead of `line`.',
       },
     },
   },
@@ -24,7 +25,7 @@ type Story = StoryObj;
 const LEGEND = 'font: var(--ttc-font-weight-semibold) var(--ttc-font-size-14) / var(--ttc-line-height-20) var(--ttc-font-family-body), system-ui, sans-serif; margin-bottom: var(--ttc-space-gap-s); padding: 0;';
 const FIELDSET = 'display: flex; flex-wrap: wrap; gap: var(--ttc-space-gap-s); border: none; margin: 0; padding: 0;';
 
-/** Filter All alerts by line — choose any. */
+/** Filter All alerts by line — choose any — plus Step-free (an icon in place of the badge, TTC base theme). */
 export const Filter: Story = {
   render: () => ({
     template: `
@@ -34,6 +35,7 @@ export const Filter: Story = {
         <ttc-line-chip line="2"><input type="checkbox" ttcLineChip checked /> Bloor-Danforth</ttc-line-chip>
         <ttc-line-chip line="4"><input type="checkbox" ttcLineChip /> Sheppard</ttc-line-chip>
         <ttc-line-chip line="5"><input type="checkbox" ttcLineChip /> Eglinton</ttc-line-chip>
+        <ttc-line-chip icon="elevator"><input type="checkbox" ttcLineChip /> Step-free</ttc-line-chip>
       </fieldset>`,
   }),
 };

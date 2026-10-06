@@ -1,6 +1,6 @@
 import { Component, Directive, input, ViewEncapsulation } from '@angular/core';
 
-import { Icon } from '../icon/icon';
+import { Icon, IconName } from '../icon/icon';
 import { LineBadge, LineNumber } from '../line-badge/line-badge';
 
 /**
@@ -16,6 +16,11 @@ import { LineBadge, LineNumber } from '../line-badge/line-badge';
  * `<ttc-line-chip line="2"><input type="checkbox" ttcLineChip /> Bloor-Danforth</ttc-line-chip>`.
  * The badge is decorative here — the name is the label; group chips in a
  * `<fieldset>` with a `<legend>`.
+ *
+ * Not a line? Only Step-free: set `icon` instead of `line` and the chip
+ * shows the icon in place of the badge, in the TTC base theme (selected
+ * is black): `<ttc-line-chip icon="elevator"><input type="checkbox"
+ * ttcLineChip /> Step-free</ttc-line-chip>`.
  */
 @Component({
   selector: 'ttc-line-chip',
@@ -24,7 +29,11 @@ import { LineBadge, LineNumber } from '../line-badge/line-badge';
     <label class="ttc-line-chip__row">
       <ng-content select="input" />
       <span class="ttc-line-chip__pill">
-        <ttc-line-badge class="ttc-line-chip__badge" [line]="line()" decorative />
+        @if (line(); as line) {
+          <ttc-line-badge class="ttc-line-chip__badge" [line]="line" decorative />
+        } @else if (icon(); as icon) {
+          <ttc-icon class="ttc-line-chip__icon" [name]="icon" size="large" />
+        }
         <span class="ttc-line-chip__label"><ng-content /></span>
         <ttc-icon class="ttc-line-chip__check" name="check" weight="bold" />
       </span>
@@ -34,11 +43,15 @@ import { LineBadge, LineNumber } from '../line-badge/line-badge';
   encapsulation: ViewEncapsulation.None,
   host: {
     class: 'ttc-line-chip',
-    '[attr.data-line]': 'line()',
+    '[attr.data-line]': "line() ?? 'base'",
   },
 })
 export class LineChip {
-  readonly line = input.required<LineNumber>();
+  /** The line: its badge and its colours. */
+  readonly line = input<LineNumber>();
+
+  /** An icon in place of the badge, for the one chip that isn't a line (Step-free). */
+  readonly icon = input<IconName>();
 }
 
 /** Marks the native checkbox or radio inside a `<ttc-line-chip>`. */

@@ -11,6 +11,7 @@ import { LineChip, LineChipInput } from './line-chip';
       <ttc-line-chip id="l1" line="1"><input type="checkbox" ttcLineChip checked /> Yonge-University</ttc-line-chip>
       <ttc-line-chip id="l2" line="2"><input type="checkbox" ttcLineChip /> Bloor-Danforth</ttc-line-chip>
     </fieldset>
+    <ttc-line-chip id="sf" icon="elevator"><input type="checkbox" ttcLineChip /> Step-free</ttc-line-chip>
     <ttc-line-chip id="r4" line="4"><input type="radio" ttcLineChip name="line" checked /> Sheppard</ttc-line-chip>
     <ttc-line-chip id="r5" line="5"><input type="radio" ttcLineChip name="line" /> Eglinton</ttc-line-chip>`,
 })
@@ -55,5 +56,13 @@ describe('LineChip', () => {
 
   it('includes the check icon, hidden from assistive tech', () => {
     expect(q('#l1 .ttc-line-chip__check').getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('Step-free: an icon in place of the badge, in the TTC base theme', () => {
+    expect(q('#sf').getAttribute('data-line')).toBe('base');
+    expect(q('#sf ttc-line-badge')).toBeNull();
+    expect(q('#sf .ttc-line-chip__icon')).not.toBeNull();
+    expect(q('#sf .ttc-line-chip__icon').getAttribute('aria-hidden')).toBe('true');
+    expect(q('#sf .ttc-line-chip__label').textContent?.trim()).toBe('Step-free');
   });
 });
