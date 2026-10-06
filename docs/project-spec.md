@@ -225,7 +225,8 @@ doesn't turn into speculative tokens.
   context` (AC-A … AC-D, AC-A2 … AC-D2, AC-1a … AC-2c) and `LS — Line page
   structure` (LS-A, LS-B) and `LP — Line page` (LP-1, LP-2 decided base;
   LP-A … LP-D active-alert looks) and `AA — All alerts` (AA-1 by type, AA-2 by
-  line, AA-3 all clear — grey boxes). A new exploration page gets a new code; IDs are
+  line, AA-3 all clear — grey boxes) and `US — Union station` (US-1
+  elevator out of service, US-2 all working — grey boxes). A new exploration page gets a new code; IDs are
   never reused.
 - `::Base::` — `Base` (documentation building blocks: `Component
   Header`, used by every Foundations and Components page; `Base Swatch
@@ -721,7 +722,14 @@ US spelling in code). Agents load it automatically whenever they write.
    Inline or Standalone (SemiBold + arrow), Default or On colour; body
    text colour + underline; the arrow slides 4px on hover (off under
    reduced motion). Used in All alerts → By line.
-   Next: the Union station page (Step 2).
+   **Union station page (decided structure, 2026-10-06, US):** Hero →
+   step-free summary (the station's step-free status) → elevators and
+   escalators → lines at this station → entrances (Card) → more info
+   (Accordion). No tabs. **Accordion** done (Figma + Angular): native
+   `<details>`/`<summary>`; the caret sits in a ringed station that fills
+   with the line colour when open. Next: **Card** (entrances), then the
+   Union station screen as a pattern (Figma *US — Union station* has the
+   grey boxes).
    **Status summary band (decided):** a thin `theme/subtle` band
    joined to the Hero, on the route track — AC-2c with active alerts
    below it, AC-2b (one calm row) when all is good. **Active alerts

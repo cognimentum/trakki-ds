@@ -30,6 +30,7 @@ instancing its components.
 | Line Chip | `1183:52` | `1184:22` | `Line chip` `1183:101` |
 | Count Badge | `1208:2` | `1209:2` | `Count badge` `1208:11` |
 | Accessibility Status | `1222:2` | `1223:23` | `Accessibility status` `1222:51` |
+| Accordion | `1328:2` | `1329:4732` | `Accordion item` `1328:51` |
 | Link | `1320:2` | `1320:40` | `Link` `1320:39` |
 | Segmented Control | `1228:2` | `1230:4` | `Segment` `1228:19` · `Segmented control` `1228:20` |
 | Icons | `1082:5` | `1082:1225` | one set per icon (e.g. `arrow-right` Bold = `1082:158`) |
@@ -39,6 +40,7 @@ instancing its components.
 | LS — Line page structure (exploration) | `1140:2` | `1140:3` | — |
 | LP — Line page (exploration) | `1149:2` | `1149:3` | — |
 | AA — All alerts (exploration) | `1201:2` | `1201:3` | — |
+| US — Union station (exploration) | `1324:873` | `1324:874` | — |
 | Base (`Component Header` `946:84`) | `450:418` | — | — |
 | Foundations: Colour · Typography · Spacing & Radius | `428:20` · `625:808` · `933:37` | | |
 
@@ -141,6 +143,10 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 
 ### 2026-10-05 — Line Status Board build
 
+- **A cloned layer loses its property links.** Cloning the open
+  variant's `Panel` into the closed variants (hidden, so a Body override
+  survives switching Open) dropped the `Body` link — re-link after the
+  clone; the doc audit catches it.
 - **A TEXT property syncs text styling across every variant it links.**
   The Link set's `Label` property linked Inline (Body/M/Regular) and
   Standalone (Body/M/SemiBold) labels; any later edit to one label

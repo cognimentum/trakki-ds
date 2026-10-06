@@ -15,6 +15,51 @@ originally logged.
 
 ---
 
+### 2026-10-06 — Accordion: native details, a station that fills when open
+
+**Decided:** `Accordion item` (Figma set, Open × State) and
+`<ttc-accordion>` with `<ttc-accordion-item label meta [open] name>`,
+built on native `<details>`/`<summary>`.
+
+- **Playful detail:** the caret sits in a small station (ringed circle)
+  that fills with the line colour (`theme/block`) when the item opens.
+- **The ring stays `border/strong`** when open: Line 1's yellow is only
+  1.6:1 on white, and the ring keeps the station visible (9.5:1).
+- **Meta** gives the answer in brief ("Open today", "All in service").
+- **`name`** makes a one-at-a-time group (native exclusive details).
+
+**Why:** native details gives keyboard, expanded/collapsed announcements
+and find-in-page with no script. The station ties it to the route-track
+motif, as on the doc pages and the radio.
+
+**Explored and rejected:** a plus/minus icon (no link to the motif); a
+script-driven accordion (more code for what the browser already does).
+
+---
+
+### 2026-10-06 — Union station page: step-free first, one page, no tabs
+
+**Decided:** the station page order is Hero (line theme) → **step-free
+summary** → elevators and escalators → lines at this station → entrances
+→ more info (folded). On a station page the Status summary band shows the
+station's **step-free status**, not line service. Build order: Accordion
+→ Card → the screen as a pattern.
+
+- No tabs: one page, in the order riders need it.
+- All working: the summary says so, and the elevator list folds into one
+  line (an Accordion).
+- Line service still shows, in "Lines at this station".
+
+**Why:** the wheelchair user's question ("can I get through step-free?")
+is the one with no workaround, so it comes first (accessibility first).
+The TTC's own Union page buries elevators in an accordion as a phone
+number and a link. Grey boxes: Figma *US — Union station* (US-1, US-2).
+
+**Explored and rejected:** tabs (Overview · Entrances · Accessibility) —
+they hide step-free information behind a click.
+
+---
+
 ### 2026-10-06 — Link: body text colour and an underline; `text/link` → `text/primary`
 
 **Decided:** `Link` (Figma set, Variant × Tone × State) and `<a

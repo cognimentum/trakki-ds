@@ -1,0 +1,101 @@
+// Accordion and Accordion item. Every value is a token, except the caret's
+// short turn (no motion tokens yet; the Button and Link do the same).
+// Unscoped (ViewEncapsulation.None) so the group can style its items;
+// every selector is prefixed .ttc-accordion. See the Figma Accordion page.
+
+.ttc-accordion {
+  display: block;
+  border-bottom: var(--ttc-border-width-1) solid var(--ttc-color-border-default);
+  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  color: var(--ttc-color-text-primary);
+}
+
+.ttc-accordion-item {
+  display: block;
+  padding-top: var(--ttc-space-4);
+  border-top: var(--ttc-border-width-1) solid var(--ttc-color-border-default);
+}
+
+.ttc-accordion-item__summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ttc-space-gap-s);
+  padding: var(--ttc-space-inset-m) var(--ttc-space-inset-s);
+  border-radius: var(--ttc-radius-control);
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:hover {
+    background: var(--ttc-color-overlay-hover);
+  }
+
+  &:focus-visible {
+    outline: none;
+    background: var(--ttc-color-surface-default);
+    box-shadow:
+      0 0 0 var(--ttc-focus-ring-gap) var(--ttc-color-surface-default),
+      0 0 0 var(--ttc-focus-ring-width) var(--ttc-color-border-focus);
+  }
+}
+
+// Body/M/SemiBold
+.ttc-accordion-item__label {
+  flex: 1;
+  font-size: var(--ttc-font-size-16);
+  line-height: var(--ttc-line-height-24);
+  font-weight: var(--ttc-font-weight-semibold);
+}
+
+// Body/S/Regular
+.ttc-accordion-item__meta {
+  color: var(--ttc-color-text-secondary);
+  font-size: var(--ttc-font-size-14);
+  line-height: var(--ttc-line-height-20);
+  font-weight: var(--ttc-font-weight-regular);
+}
+
+// The station: a ringed circle that fills with the line colour when open
+.ttc-accordion-item__station {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--ttc-badge-size-default);
+  height: var(--ttc-badge-size-default);
+  border: var(--ttc-border-width-2) solid var(--ttc-color-border-strong);
+  border-radius: var(--ttc-radius-pill);
+  background: var(--ttc-color-surface-default);
+  color: var(--ttc-color-text-primary);
+}
+
+.ttc-accordion-item__caret {
+  transition: transform 0.15s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.ttc-accordion-item__details[open] {
+  .ttc-accordion-item__station {
+    background: var(--ttc-theme-block);
+    color: var(--ttc-theme-on-block);
+  }
+
+  .ttc-accordion-item__caret {
+    transform: rotate(180deg);
+  }
+}
+
+// Body/M/Regular
+.ttc-accordion-item__panel {
+  padding: 0 var(--ttc-space-inset-s) var(--ttc-space-inset-m);
+  font-size: var(--ttc-font-size-16);
+  line-height: var(--ttc-line-height-24);
+  font-weight: var(--ttc-font-weight-regular);
+}
