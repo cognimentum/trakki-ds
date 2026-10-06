@@ -93,6 +93,7 @@ The full reasoning is in the [decision log](docs/decision-log.md).
 | Status Summary | Done in Figma and Angular: a line's status in one row under the Hero, with the route track passing through |
 | Line Status pattern | Done: how a line page answers "is my line OK?" — Hero, status summary, active alerts as stops on the route track, every station. The first **pattern**: a recipe made of components |
 | All Alerts pattern | Done: every subway alert in one place — filter by your lines or Step-free, group by type or by line; every count adds up, and each group is a station on the route track |
+| Union Station pattern | Done: the first station page, step-free first — what's out and what to do instead, then lines, entrance cards and the rest folded; no tabs |
 | Icons | Done: a curated Phosphor set in Figma and `<ttc-icon>`, plus an optional icon in every Button |
 | Line themes | Done: TTC base + Lines 1–5 as Figma modes and `data-line` CSS, with a Storybook switcher |
 | Dark mode | Wired through the pipeline, but the colours aren't designed yet |

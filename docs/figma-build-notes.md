@@ -25,6 +25,7 @@ instancing its components.
 | Route Track (Foundations, motif) | `1158:2` | `1161:3882` | `Route track` component `1158:7` |
 | Line Status (Patterns) | `1161:3` | `1161:4` | — (pattern) |
 | All Alerts (Patterns) | `1313:282` | `1313:283` | — (pattern) |
+| Union Station (Patterns) | `1344:371` | `1344:372` | — (pattern) |
 | Text Field | `1170:2` | `1171:5` | `Text field` `1170:201` |
 | Checkbox & Radio | `1176:2` | `1178:6` | `Checkbox` `1176:35` · `Radio` `1176:60` |
 | Line Chip | `1183:52` | `1184:22` | `Line chip` `1183:101` |
@@ -75,6 +76,16 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 (neutral-400, same style) + title text.
 
 ---
+
+### 2026-10-06 — Union Station pattern build
+
+- **Cloned screens keep their explicit Theme modes.** The All Alerts
+  Hero and Status summary instances carried TTC base, so they stayed
+  black after the screen was set to Line 1. Clear the instances' modes
+  (`clearExplicitVariableModeForCollection`) and set the mode once on
+  the screen.
+- A Status pill's label isn't a property: for "Out of service" / "In
+  service", set the variant (No service / Normal) and override the text.
 
 ### 2026-10-06 — Card build
 

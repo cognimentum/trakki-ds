@@ -8,28 +8,28 @@ What is connected to what, right now. *Why* it is that way lives in the [decisio
 
 | Component | Selector | Built from | Used by |
 |---|---|---|---|
-| AccessibilityStatus | `ttc-accessibility-status` | Icon, LineBadge, StatusPill | *Patterns/All Alerts* |
-| Accordion | `ttc-accordion` | AccordionItem (projected) | — |
-| AccordionItem | `ttc-accordion-item` | Icon | Accordion |
+| AccessibilityStatus | `ttc-accessibility-status` | Icon, LineBadge, StatusPill | *Patterns/All Alerts*, *Patterns/Union Station* |
+| Accordion | `ttc-accordion` | AccordionItem (projected) | *Patterns/Union Station* |
+| AccordionItem | `ttc-accordion-item` | Icon | Accordion, *Patterns/Union Station* |
 | Alert | `ttc-alert` | LineBadge, StatusPill | *Patterns/All Alerts*, *Patterns/Line Status* |
-| Button | `ttc-button` | — | *Patterns/All Alerts*, *Patterns/Line Status* |
-| Card | `ttc-card` | CardDetail (projected) | — |
-| CardDetail | `ttc-card-detail` | Icon | Card |
+| Button | `ttc-button` | — | *Patterns/All Alerts*, *Patterns/Line Status*, *Patterns/Union Station* |
+| Card | `ttc-card` | CardDetail (projected) | *Patterns/Union Station* |
+| CardDetail | `ttc-card-detail` | Icon | Card, *Patterns/Union Station* |
 | Checkbox | `ttc-checkbox` | Icon | — |
-| CountBadge | `ttc-count-badge` | — | *Patterns/All Alerts* |
-| Hero | `ttc-hero` | — | *Patterns/All Alerts*, *Patterns/Line Status* |
+| CountBadge | `ttc-count-badge` | — | *Patterns/All Alerts*, *Patterns/Union Station* |
+| Hero | `ttc-hero` | — | *Patterns/All Alerts*, *Patterns/Line Status*, *Patterns/Union Station* |
 | Icon | `ttc-icon` | — | AccessibilityStatus, AccordionItem, CardDetail, Checkbox, LineChip, Link, StatusPill, TextField |
 | LineBadge | `ttc-line-badge` | — | AccessibilityStatus, Alert, LineChip, LineStatus, *Patterns/All Alerts* |
 | LineChip | `ttc-line-chip` | LineBadge, Icon | *Patterns/All Alerts* |
-| LineStatus | `ttc-line-status` | LineBadge, StatusPill | LineStatusBoard, *Patterns/Line Status* |
+| LineStatus | `ttc-line-status` | LineBadge, StatusPill | LineStatusBoard, *Patterns/Line Status*, *Patterns/Union Station* |
 | LineStatusBoard | `ttc-line-status-board` | LineStatus (projected) | *Patterns/Line Status* |
-| Link | `a[ttcLink]` | Icon | *Patterns/All Alerts* |
+| Link | `a[ttcLink]` | Icon | *Patterns/All Alerts*, *Patterns/Union Station* |
 | Radio | `ttc-radio` | — | — |
-| RouteTrack | `ttc-route-track` | — | StatusSummary, *Patterns/All Alerts*, *Patterns/Line Status* |
+| RouteTrack | `ttc-route-track` | — | StatusSummary, *Patterns/All Alerts*, *Patterns/Line Status*, *Patterns/Union Station* |
 | Segment | `ttc-segment` | — | SegmentedControl, *Patterns/All Alerts* |
 | SegmentedControl | `ttc-segmented-control` | Segment (projected) | *Patterns/All Alerts* |
 | StatusPill | `ttc-status-pill` | Icon | AccessibilityStatus, Alert, LineStatus, StatusSummary |
-| StatusSummary | `ttc-status-summary` | StatusPill, RouteTrack | *Patterns/All Alerts*, *Patterns/Line Status* |
+| StatusSummary | `ttc-status-summary` | StatusPill, RouteTrack | *Patterns/All Alerts*, *Patterns/Line Status*, *Patterns/Union Station* |
 | TextField | `ttc-text-field` | Icon | — |
 
 ## Directives
@@ -48,6 +48,7 @@ What is connected to what, right now. *Why* it is that way lives in the [decisio
 |---|---|
 | Patterns/All Alerts | Hero, Button, Link, StatusSummary, LineBadge, LineChip, LineChipInput, SegmentedControl, Segment, SegmentInput, CountBadge, Alert, AccessibilityStatus, RouteTrack |
 | Patterns/Line Status | Hero, Button, StatusSummary, Alert, RouteTrack, LineStatusBoard, LineStatus |
+| Patterns/Union Station | Hero, Button, Link, StatusSummary, LineStatus, CountBadge, AccessibilityStatus, Card, CardDetail, Accordion, AccordionItem, RouteTrack |
 
 ## Shared tokens
 

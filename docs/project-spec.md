@@ -211,12 +211,17 @@ doesn't turn into speculative tokens.
   documentation page with Themes & tones) and `Count Badge` (component set
   + documentation page) and `Accessibility Status` (component set +
   documentation page) and `Segmented Control` (`Segment` set +
-  `Segmented control` component + documentation page), §9 step 9
+  `Segmented control` component + documentation page) and `Link`
+  (component set + documentation page) and `Accordion` (`Accordion item`
+  set + documentation page) and `Card` (`Card` + `Card detail`
+  components + documentation page with Themes & tones), §9 step 9
 - `::Patterns::` — documented recipes that compose components; no
   component of their own. `Line Status` (Hero → Status Summary → Plain
   alerts beside Route Track stations → Line Status Board) and `All Alerts`
   (Hero → Status Summary → My lines chips + Step-free → Group by → groups,
-  each a station on the Route Track). Pattern pages:
+  each a station on the Route Track) and `Union Station` (Hero →
+  step-free Status Summary → elevators and escalators → lines → entrance
+  Cards → Accordion; the first station page). Pattern pages:
   **Examples · Anatomy · Usage · Accessibility · Code**
 - `::Explorations::` — each page has a two-letter code and every
   option carries a unique ID (`code-option`), on its label and its layer:
@@ -730,9 +735,17 @@ US spelling in code). Agents load it automatically whenever they write.
    with the line colour when open. **Card** done (Figma + Angular): a
    white card with a heading, one to three `Card detail`s (icon + one
    line, read as a list) and optional content; a 4px top edge in
-   `theme/accent` (decorative). Used for the entrances. Next: the Union
-   station screen as a pattern (Figma *US — Union station* has the grey
-   boxes).
+   `theme/accent` (decorative). Used for the entrances.
+   **Union Station pattern** done (Figma + Storybook *Patterns/Union
+   Station*): Elevator out of service and All working. The summary shows
+   the station's step-free status (the pill reads "Out of service" or "In
+   service"); when every elevator and escalator works, the list folds
+   into one Accordion row. Step 2 now has three screens (Line page, All
+   alerts, Union station). **Step 2 done (2026-10-06):** what the system
+   was missing is in the Notion Component Roadmap (Step 2) — top gap: a
+   section on the route track is rebuilt by hand on every screen. Next:
+   **Track section** (heading + count or link, content, a station on the
+   track), then the **Route diagram**.
    **Status summary band (decided):** a thin `theme/subtle` band
    joined to the Hero, on the route track — AC-2c with active alerts
    below it, AC-2b (one calm row) when all is good. **Active alerts

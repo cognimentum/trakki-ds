@@ -15,6 +15,27 @@ originally logged.
 
 ---
 
+### 2026-10-06 — Union Station pattern: step-free words in the summary pill
+
+**Decided:** the `Union Station` pattern (Figma `::Patterns::` +
+Storybook *Patterns/Union Station*), built from the US structure in two
+states: Elevator out of service and All working.
+
+- **Summary pill speaks step-free:** "Out of service" (No service look)
+  or "In service" (Normal look) — the Accessibility status words, not
+  line service names, since the band is about the station's elevators.
+- **All working folds the list** into one Accordion row ("3 elevators
+  and escalators · All in service"); one out keeps every row open.
+- **Lines at this station:** a heading with a Link to the line page and
+  one Line status row per line, in a list.
+- Entrances: Cards in a grid, step-free first.
+
+**Why:** a wheelchair user reads the answer before anything else, in the
+same words the rows below use. No new components were needed — Card and
+Accordion filled the gaps found in the grey boxes.
+
+---
+
 ### 2026-10-06 — Card: short details and a top edge in the line's colour
 
 **Decided:** `Card` and `Card detail` (Figma single components) and
