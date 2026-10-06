@@ -74,7 +74,7 @@ const shared = [...consumers].filter(([, us]) => us.length >= 2).sort((a, b) => 
 const EVERYWHERE = 5;
 const wide = shared.filter(([, us]) => us.length >= EVERYWHERE);
 const narrow = shared.filter(([, us]) => us.length < EVERYWHERE);
-const tokenCell = (css) => `\`${figmaName.get(css) ?? '?'}\` (\`${css}\`)`;
+const tokenCells = (css) => `\`${figmaName.get(css) ?? '?'}\` | \`${css}\``;
 
 const components = units.filter((u) => u.kind === 'Component');
 const directives = units.filter((u) => u.kind === 'Directive');
@@ -112,17 +112,17 @@ const lines = [
   '',
   `### Shared by a few (2–${EVERYWHERE - 1} components)`,
   '',
-  '| Token | Used by |',
-  '|---|---|',
-  ...narrow.map(([t, us]) => `| ${tokenCell(t)} | ${us.join(', ')} |`),
+  '| Token | CSS variable | Used by |',
+  '|---|---|---|',
+  ...narrow.map(([t, us]) => `| ${tokenCells(t)} | ${us.join(', ')} |`),
   '',
   `### Used widely (${EVERYWHERE}+ components)`,
   '',
   'Foundations most components rely on — a change here moves the whole system.',
   '',
-  '| Token | Components |',
-  '|---|---|',
-  ...wide.map(([t, us]) => `| ${tokenCell(t)} | ${us.length} |`),
+  '| Token | CSS variable | Components |',
+  '|---|---|---|',
+  ...wide.map(([t, us]) => `| ${tokenCells(t)} | ${us.length} |`),
   '',
 ];
 const out = lines.join('\n');

@@ -1,0 +1,57 @@
+// Every value is a token. A list row like the station board's: a top
+// divider, no fill. See the Figma Accessibility Status page.
+
+:host {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ttc-space-gap-m);
+  padding: var(--ttc-space-inset-m);
+  border-top: var(--ttc-border-width-1) solid var(--ttc-color-border-default);
+  color: var(--ttc-color-text-primary);
+  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+}
+
+.ttc-accessibility-status__icon {
+  flex-shrink: 0;
+}
+
+.ttc-accessibility-status__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ttc-space-gap-xs);
+  flex: 1;
+  min-width: 0;
+}
+
+.ttc-accessibility-status__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ttc-space-gap-s);
+}
+
+// Body/M/Bold
+.ttc-accessibility-status__location {
+  flex: 1;
+  font-size: var(--ttc-font-size-16);
+  line-height: var(--ttc-line-height-24);
+  font-weight: var(--ttc-font-weight-bold);
+}
+
+// Body/M/Regular — hidden when nothing is projected (e.g. In service)
+.ttc-accessibility-status__alternative {
+  font-size: var(--ttc-font-size-16);
+  line-height: var(--ttc-line-height-24);
+  font-weight: var(--ttc-font-weight-regular);
+
+  &:empty {
+    display: none;
+  }
+}
+
+// Body/S/Regular
+.ttc-accessibility-status__meta {
+  color: var(--ttc-color-text-secondary);
+  font-size: var(--ttc-font-size-14);
+  line-height: var(--ttc-line-height-20);
+  font-weight: var(--ttc-font-weight-regular);
+}

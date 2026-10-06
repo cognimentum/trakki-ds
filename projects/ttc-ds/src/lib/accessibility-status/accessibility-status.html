@@ -1,0 +1,14 @@
+<ttc-icon class="ttc-accessibility-status__icon" [name]="device()" size="large" />
+<div class="ttc-accessibility-status__content">
+  <div class="ttc-accessibility-status__header">
+    @if (line(); as line) {
+      <ttc-line-badge [line]="line" decorative />
+    }
+    <span class="ttc-accessibility-status__location" role="heading" [attr.aria-level]="headingLevel()">{{ location() }}</span>
+    <ttc-status-pill [status]="pill().pill">{{ pill().label }}</ttc-status-pill>
+  </div>
+  <div class="ttc-accessibility-status__alternative"><ng-content /></div>
+  @if (meta()) {
+    <span class="ttc-accessibility-status__meta">{{ meta() }}</span>
+  }
+</div>

@@ -8,6 +8,12 @@ A portfolio piece by **Carlos Jovel**: a personal exploration of what
 it takes to build a design system end to end, from first token to
 working component, with every decision documented along the way.
 
+Two drivers shape every decision: a **modern, playful** look — colour
+blocks, big type and the route map as a signature shape — and
+**accessibility first**. Riders with access needs are a main journey,
+not an edge case: step-free information is never more than one step
+away.
+
 *Not an official TTC product. "TTC-Inspired Design System" is a working
 title.*
 
@@ -27,7 +33,7 @@ decisions.
 - **A token pipeline** that turns those Figma variables into CSS
   variables with one command, so design and code can't drift apart.
 - **Components designed in Figma and built in Angular**, documented the
-  same way in both places. Button is the first one, built end to end.
+  same way in both places, each with its own Accessibility section.
 - **A decision log** explaining *why* things are the way they are,
   including the choices I changed my mind about.
 
@@ -55,9 +61,10 @@ A few decisions that show how the system thinks:
 - **Voice is a foundation too.** One voice for riders and for these docs,
   with the tone changing by situation — calm and direct when your line is
   down, warm when all lines are running.
-- **Colour is never the only signal.** Every service status has a label
-  and its own icon, and every component page has an Accessibility
-  section.
+- **Accessibility first, not just AA.** Elevator outages get their own
+  filter and can be pinned first on every page; counts always add up (the
+  real TTC site shows 4 outages in one place and 22 in another); colour is
+  never the only signal — every status has a label and its own icon.
 
 The full reasoning is in the [decision log](docs/decision-log.md).
 
@@ -74,6 +81,7 @@ The full reasoning is in the [decision log](docs/decision-log.md).
 | Status Pill | Done in Figma and Angular: five service statuses, each with its own icon, so colour is never the only signal |
 | Line Status Board | Done in Figma and Angular: "is my line OK?" at a glance — every line (or every station on one line) with its status in words and when it was last updated |
 | Alert | Done in Figma and Angular: service alerts with a status pill for severity — a calm card for lists, a bold line-colour block, or plain text beside the route track on a line page |
+| Accessibility Status | Done in Figma and Angular: one elevator or escalator — where, whether it works, what to do instead and until when |
 | Count Badge | Done in Figma and Angular: a number in a lozenge — never round, because a circle with a number means a line |
 | Line Chip | Done in Figma and Angular: pick or filter lines — a row of chips becomes a strip of line colours, wayfinding and selection in one |
 | Checkbox & Radio | Done in Figma and Angular: conventional on purpose, with one signature touch — a selected radio is a station, in the line's tint |

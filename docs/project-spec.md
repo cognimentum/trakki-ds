@@ -209,7 +209,8 @@ doesn't turn into speculative tokens.
   with Themes & tones) and `Checkbox & Radio` (two component sets on one
   documentation page with Themes & tones) and `Line Chip` (component set +
   documentation page with Themes & tones) and `Count Badge` (component set
-  + documentation page), §9 step 9
+  + documentation page) and `Accessibility Status` (component set +
+  documentation page), §9 step 9
 - `::Patterns::` — documented recipes that compose components; no
   component of their own. `Line Status` (Hero → Status Summary → Plain
   alerts beside Route Track stations → Line Status Board). Pattern pages:
@@ -700,7 +701,10 @@ US spelling in code). Agents load it automatically whenever they write.
    own choice wins; subway only until the surface-routes milestone.
    **Count Badge** done (Figma + Angular): a lozenge, always wider than
    tall — circles mean lines, rectangles routes; announced with its noun.
-   Next: Accessibility status, the grouping switch, then the screen.
+   **Accessibility Status** done (Figma + Angular): one elevator or
+   escalator — what and where, a Status pill (Out of service · Planned
+   work · In service), what to do instead, until when. Plain on purpose.
+   Next: the grouping switch, then the All alerts screen.
    **Status summary band (decided):** a thin `theme/subtle` band
    joined to the Hero, on the route track — AC-2c with active alerts
    below it, AC-2b (one calm row) when all is good. **Active alerts
@@ -787,7 +791,11 @@ US spelling in code). Agents load it automatically whenever they write.
 11. Storybook or docs site — Storybook covers every built component
     (Button, Hero, Line Badge, Status Pill, Line Status Board, Alert, Status
     Summary), Foundations/Icons, Foundations/Route Track, Patterns/Line Status and
-    Foundations/Themes; a fuller docs site is still to come.
+    Foundations/Themes; a fuller docs site is still to come. Planned
+    (Notion roadmap → Docs site): a generated **Foundations → Tokens** page
+    (every token with value, theme values and description, plus a *Used by*
+    column from the system map) and a **"How it fits together"** page (the
+    system map with a generated components → patterns diagram).
 
 ---
 

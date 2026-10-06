@@ -28,6 +28,7 @@ instancing its components.
 | Checkbox & Radio | `1176:2` | `1178:6` | `Checkbox` `1176:35` · `Radio` `1176:60` |
 | Line Chip | `1183:52` | `1184:22` | `Line chip` `1183:101` |
 | Count Badge | `1208:2` | `1209:2` | `Count badge` `1208:11` |
+| Accessibility Status | `1222:2` | `1223:23` | `Accessibility status` `1222:51` |
 | Icons | `1082:5` | `1082:1225` | one set per icon (e.g. `arrow-right` Bold = `1082:158`) |
 | DT — Doc template (exploration) | `1093:2` | — | — |
 | VD — Visual direction (exploration) | `980:3` | `980:4` | — |
@@ -47,6 +48,12 @@ field's Filled and Error variants show fixed sample text ("Union",
 "Unoin") instead of the Value property — a TEXT property has one default
 for the whole set. Contrast numbers it lists must match a calculation
 (they all did on 2026-10-06).
+
+**Building a component — the trap that keeps biting:** `resize()` resets
+auto-layout sizing to FIXED. After resizing a component, set the hugging
+axis back to `AUTO` (`counterAxisSizingMode` for a horizontal row,
+`primaryAxisSizingMode` for a vertical stack) — Text Field and
+Accessibility Status both shipped clipped rows until this was fixed.
 
 **Adding a component doc page** (the template in `project-spec.md` §9):
 clone the Status Pill documentation frame onto the new page, delete the

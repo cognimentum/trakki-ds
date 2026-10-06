@@ -16,3 +16,4 @@ export * from './lib/text-field/text-field';
 export * from './lib/choice/choice';
 export * from './lib/line-chip/line-chip';
 export * from './lib/count-badge/count-badge';
+export * from './lib/accessibility-status/accessibility-status';

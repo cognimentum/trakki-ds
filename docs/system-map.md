@@ -8,19 +8,20 @@ What is connected to what, right now. *Why* it is that way lives in the [decisio
 
 | Component | Selector | Built from | Used by |
 |---|---|---|---|
+| AccessibilityStatus | `ttc-accessibility-status` | Icon, LineBadge, StatusPill | — |
 | Alert | `ttc-alert` | LineBadge, StatusPill | *Patterns/Line Status* |
 | Button | `ttc-button` | — | *Patterns/Line Status* |
 | Checkbox | `ttc-checkbox` | Icon | — |
 | CountBadge | `ttc-count-badge` | — | — |
 | Hero | `ttc-hero` | — | *Patterns/Line Status* |
-| Icon | `ttc-icon` | — | Checkbox, LineChip, StatusPill, TextField |
-| LineBadge | `ttc-line-badge` | — | Alert, LineChip, LineStatus |
+| Icon | `ttc-icon` | — | AccessibilityStatus, Checkbox, LineChip, StatusPill, TextField |
+| LineBadge | `ttc-line-badge` | — | AccessibilityStatus, Alert, LineChip, LineStatus |
 | LineChip | `ttc-line-chip` | LineBadge, Icon | — |
 | LineStatus | `ttc-line-status` | LineBadge, StatusPill | LineStatusBoard, *Patterns/Line Status* |
 | LineStatusBoard | `ttc-line-status-board` | LineStatus (projected) | *Patterns/Line Status* |
 | Radio | `ttc-radio` | — | — |
 | RouteTrack | `ttc-route-track` | — | StatusSummary, *Patterns/Line Status* |
-| StatusPill | `ttc-status-pill` | Icon | Alert, LineStatus, StatusSummary |
+| StatusPill | `ttc-status-pill` | Icon | AccessibilityStatus, Alert, LineStatus, StatusSummary |
 | StatusSummary | `ttc-status-summary` | StatusPill, RouteTrack | *Patterns/Line Status* |
 | TextField | `ttc-text-field` | Icon | — |
 
@@ -45,65 +46,65 @@ Tokens used by two or more components. Before splitting or changing one, check e
 
 ### Shared by a few (2–4 components)
 
-| Token | Used by |
-|---|---|
-| `border-width/2` (`--ttc-border-width-2`) | Checkbox, LineBadge, LineChip, Radio |
-| `action/primary` (`--ttc-color-action-primary`) | Button, Checkbox, CountBadge, Radio |
-| `border/strong` (`--ttc-color-border-strong`) | Checkbox, LineChip, Radio, TextField |
-| `typography/font-size/18` (`--ttc-font-size-18`) | Button, Hero, LineBadge, TextField |
-| `theme/station` (`--ttc-theme-station`) | Checkbox, Hero, Radio, RouteTrack |
-| `border-width/4` (`--ttc-border-width-4`) | Alert, Checkbox, Radio |
-| `feedback/error` (`--ttc-color-feedback-error`) | Alert, StatusPill, TextField |
-| `typography/font-family/heading` (`--ttc-font-family-heading`) | Hero, LineBadge, LineStatusBoard |
-| `spacing/2` (`--ttc-space-2`) | Hero, RouteTrack, TextField |
-| `gap/m` (`--ttc-space-gap-m`) | Alert, LineStatus, LineStatusBoard |
-| `theme/focus-accent` (`--ttc-theme-focus-accent`) | Checkbox, Radio, TextField |
-| `badge/size/default` (`--ttc-badge-size-default`) | CountBadge, LineBadge |
-| `badge/size/small` (`--ttc-badge-size-small`) | CountBadge, LineBadge |
-| `typography/font-size/12` (`--ttc-font-size-12`) | CountBadge, LineBadge |
-| `icon/size/default` (`--ttc-icon-size-default`) | Button, Icon |
-| `icon/size/large` (`--ttc-icon-size-large`) | Button, Icon |
-| `icon/size/small` (`--ttc-icon-size-small`) | Button, Icon |
-| `typography/line-height/16` (`--ttc-line-height-16`) | CountBadge, LineBadge |
-| `typography/line-height/28` (`--ttc-line-height-28`) | Hero, LineStatusBoard |
-| `radius/container` (`--ttc-radius-container`) | Alert, LineStatusBoard |
-| `spacing/16` (`--ttc-space-16`) | Hero, RouteTrack |
-| `spacing/20` (`--ttc-space-20`) | Checkbox, Radio |
-| `spacing/48` (`--ttc-space-48`) | Hero, RouteTrack |
-| `spacing/64` (`--ttc-space-64`) | Hero, StatusSummary |
-| `spacing/8` (`--ttc-space-8`) | Hero, RouteTrack |
-| `gap/xs` (`--ttc-space-gap-xs`) | Alert, TextField |
-| `inset/s` (`--ttc-space-inset-s`) | CountBadge, LineChip |
-| `theme/track` (`--ttc-theme-track`) | Hero, RouteTrack |
+| Token | CSS variable | Used by |
+|---|---|---|
+| `border-width/2` | `--ttc-border-width-2` | Checkbox, LineBadge, LineChip, Radio |
+| `action/primary` | `--ttc-color-action-primary` | Button, Checkbox, CountBadge, Radio |
+| `border/strong` | `--ttc-color-border-strong` | Checkbox, LineChip, Radio, TextField |
+| `typography/font-size/18` | `--ttc-font-size-18` | Button, Hero, LineBadge, TextField |
+| `gap/m` | `--ttc-space-gap-m` | AccessibilityStatus, Alert, LineStatus, LineStatusBoard |
+| `theme/station` | `--ttc-theme-station` | Checkbox, Hero, Radio, RouteTrack |
+| `border-width/4` | `--ttc-border-width-4` | Alert, Checkbox, Radio |
+| `feedback/error` | `--ttc-color-feedback-error` | Alert, StatusPill, TextField |
+| `typography/font-family/heading` | `--ttc-font-family-heading` | Hero, LineBadge, LineStatusBoard |
+| `spacing/2` | `--ttc-space-2` | Hero, RouteTrack, TextField |
+| `gap/xs` | `--ttc-space-gap-xs` | AccessibilityStatus, Alert, TextField |
+| `theme/focus-accent` | `--ttc-theme-focus-accent` | Checkbox, Radio, TextField |
+| `badge/size/default` | `--ttc-badge-size-default` | CountBadge, LineBadge |
+| `badge/size/small` | `--ttc-badge-size-small` | CountBadge, LineBadge |
+| `typography/font-size/12` | `--ttc-font-size-12` | CountBadge, LineBadge |
+| `icon/size/default` | `--ttc-icon-size-default` | Button, Icon |
+| `icon/size/large` | `--ttc-icon-size-large` | Button, Icon |
+| `icon/size/small` | `--ttc-icon-size-small` | Button, Icon |
+| `typography/line-height/16` | `--ttc-line-height-16` | CountBadge, LineBadge |
+| `typography/line-height/28` | `--ttc-line-height-28` | Hero, LineStatusBoard |
+| `radius/container` | `--ttc-radius-container` | Alert, LineStatusBoard |
+| `spacing/16` | `--ttc-space-16` | Hero, RouteTrack |
+| `spacing/20` | `--ttc-space-20` | Checkbox, Radio |
+| `spacing/48` | `--ttc-space-48` | Hero, RouteTrack |
+| `spacing/64` | `--ttc-space-64` | Hero, StatusSummary |
+| `spacing/8` | `--ttc-space-8` | Hero, RouteTrack |
+| `inset/s` | `--ttc-space-inset-s` | CountBadge, LineChip |
+| `theme/track` | `--ttc-theme-track` | Hero, RouteTrack |
 
 ### Used widely (5+ components)
 
 Foundations most components rely on — a change here moves the whole system.
 
-| Token | Components |
-|---|---|
-| `typography/font-family/body` (`--ttc-font-family-body`) | 12 |
-| `text/primary` (`--ttc-color-text-primary`) | 11 |
-| `typography/line-height/24` (`--ttc-line-height-24`) | 11 |
-| `typography/font-size/14` (`--ttc-font-size-14`) | 9 |
-| `typography/font-size/16` (`--ttc-font-size-16`) | 9 |
-| `typography/line-height/20` (`--ttc-line-height-20`) | 9 |
-| `radius/pill` (`--ttc-radius-pill`) | 8 |
-| `border/default` (`--ttc-color-border-default`) | 7 |
-| `surface/default` (`--ttc-color-surface-default`) | 7 |
-| `typography/font-weight/bold` (`--ttc-font-weight-bold`) | 7 |
-| `gap/s` (`--ttc-space-gap-s`) | 7 |
-| `border-width/1` (`--ttc-border-width-1`) | 6 |
-| `typography/font-weight/regular` (`--ttc-font-weight-regular`) | 6 |
-| `inset/m` (`--ttc-space-inset-m`) | 6 |
-| `action/disabled` (`--ttc-color-action-disabled`) | 5 |
-| `border/focus` (`--ttc-color-border-focus`) | 5 |
-| `text/disabled` (`--ttc-color-text-disabled`) | 5 |
-| `text/on-color` (`--ttc-color-text-on-color`) | 5 |
-| `text/secondary` (`--ttc-color-text-secondary`) | 5 |
-| `focus-ring/gap` (`--ttc-focus-ring-gap`) | 5 |
-| `focus-ring/width` (`--ttc-focus-ring-width`) | 5 |
-| `typography/font-weight/semibold` (`--ttc-font-weight-semibold`) | 5 |
-| `radius/control` (`--ttc-radius-control`) | 5 |
-| `theme/block` (`--ttc-theme-block`) | 5 |
-| `theme/on-block` (`--ttc-theme-on-block`) | 5 |
+| Token | CSS variable | Components |
+|---|---|---|
+| `typography/font-family/body` | `--ttc-font-family-body` | 13 |
+| `text/primary` | `--ttc-color-text-primary` | 12 |
+| `typography/line-height/24` | `--ttc-line-height-24` | 12 |
+| `typography/font-size/14` | `--ttc-font-size-14` | 10 |
+| `typography/font-size/16` | `--ttc-font-size-16` | 10 |
+| `typography/line-height/20` | `--ttc-line-height-20` | 10 |
+| `border/default` | `--ttc-color-border-default` | 8 |
+| `typography/font-weight/bold` | `--ttc-font-weight-bold` | 8 |
+| `radius/pill` | `--ttc-radius-pill` | 8 |
+| `gap/s` | `--ttc-space-gap-s` | 8 |
+| `border-width/1` | `--ttc-border-width-1` | 7 |
+| `surface/default` | `--ttc-color-surface-default` | 7 |
+| `typography/font-weight/regular` | `--ttc-font-weight-regular` | 7 |
+| `inset/m` | `--ttc-space-inset-m` | 7 |
+| `text/secondary` | `--ttc-color-text-secondary` | 6 |
+| `action/disabled` | `--ttc-color-action-disabled` | 5 |
+| `border/focus` | `--ttc-color-border-focus` | 5 |
+| `text/disabled` | `--ttc-color-text-disabled` | 5 |
+| `text/on-color` | `--ttc-color-text-on-color` | 5 |
+| `focus-ring/gap` | `--ttc-focus-ring-gap` | 5 |
+| `focus-ring/width` | `--ttc-focus-ring-width` | 5 |
+| `typography/font-weight/semibold` | `--ttc-font-weight-semibold` | 5 |
+| `radius/control` | `--ttc-radius-control` | 5 |
+| `theme/block` | `--ttc-theme-block` | 5 |
+| `theme/on-block` | `--ttc-theme-on-block` | 5 |

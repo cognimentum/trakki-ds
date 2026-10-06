@@ -40,6 +40,11 @@ respected but more formal counterpoint. Every visual proposal says in
 one line how it fits. Functional components get a functional core plus
 one playful detail.
 
+**Accessibility first** (`project-spec.md` §1) is the other driver:
+riders with access needs are a main journey. Step-free information is
+never more than one step away; AA always; colour never the only signal;
+contrast always calculated, never typed.
+
 ## Figma
 
 **File:** https://www.figma.com/design/ZxE90SVOH7BjWXhYCtJLG7/TTCDS?node-id=428-20&t=CeC3q7VdPBR7jLkV-1
