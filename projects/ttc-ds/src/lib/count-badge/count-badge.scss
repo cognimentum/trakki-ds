@@ -1,0 +1,45 @@
+// Every value is a token. A lozenge, always wider than tall — circles are
+// line badges, rectangles are route badges. Sizes reuse the Line badge's
+// height tokens. See the Figma Count Badge page.
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  height: var(--_h);
+  min-width: var(--_min);
+  padding: 0 var(--ttc-space-inset-s);
+  border-radius: var(--ttc-radius-pill);
+  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  font-weight: var(--ttc-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+// Body/XS/Bold
+:host(.ttc-count-badge--small) {
+  --_h: var(--ttc-badge-size-small);
+  --_min: var(--ttc-space-32);
+  font-size: var(--ttc-font-size-12);
+  line-height: var(--ttc-line-height-16);
+}
+
+// Body/S/Bold
+:host(.ttc-count-badge--default) {
+  --_h: var(--ttc-badge-size-default);
+  --_min: var(--ttc-space-40);
+  font-size: var(--ttc-font-size-14);
+  line-height: var(--ttc-line-height-20);
+}
+
+:host(.ttc-count-badge--neutral) {
+  background: var(--ttc-color-surface-subtle);
+  color: var(--ttc-color-text-primary);
+}
+
+:host(.ttc-count-badge--strong) {
+  background: var(--ttc-color-action-primary);
+  color: var(--ttc-color-text-on-color);
+}

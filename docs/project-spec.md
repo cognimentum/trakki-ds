@@ -69,6 +69,15 @@ visual decision:
 *Guardrail:* playful never at the cost of accessibility or the tokens —
 AA contrast always, and every value comes from a token.
 
+**Accessibility first** (2026-10-06) — more than a guardrail, a design
+driver. Riders with access needs are a primary journey, not an edge
+case: **step-free information is never more than one step away** — a
+Step-free filter wherever alerts are listed, an optional "I need
+step-free routes" preference that pins elevator and escalator alerts
+first everywhere, and elevator counts in a line's Status summary. Every
+component page keeps its Accessibility section; colour is never the only
+signal.
+
 **Direction check** (2026-10-05) — the pointer for every design path:
 - **Target feel: Helsinki** — expressive: colour blocking, big type, a
   signature shape, generous space, a friendly voice.
@@ -199,7 +208,8 @@ doesn't turn into speculative tokens.
   and `Text Field` (component set, Size × State, + documentation page
   with Themes & tones) and `Checkbox & Radio` (two component sets on one
   documentation page with Themes & tones) and `Line Chip` (component set +
-  documentation page with Themes & tones), §9 step 9
+  documentation page with Themes & tones) and `Count Badge` (component set
+  + documentation page), §9 step 9
 - `::Patterns::` — documented recipes that compose components; no
   component of their own. `Line Status` (Hero → Status Summary → Plain
   alerts beside Route Track stations → Line Status Board). Pattern pages:
@@ -210,7 +220,8 @@ doesn't turn into speculative tokens.
   Theme, VD-F…K), `DT — Doc template` (DT-A … DT-G), `AC — Alert in
   context` (AC-A … AC-D, AC-A2 … AC-D2, AC-1a … AC-2c) and `LS — Line page
   structure` (LS-A, LS-B) and `LP — Line page` (LP-1, LP-2 decided base;
-  LP-A … LP-D active-alert looks). A new exploration page gets a new code; IDs are
+  LP-A … LP-D active-alert looks) and `AA — All alerts` (AA-1 by type, AA-2 by
+  line, AA-3 all clear — grey boxes). A new exploration page gets a new code; IDs are
   never reused.
 - `::Base::` — `Base` (documentation building blocks: `Component
   Header`, used by every Foundations and Components page; `Base Swatch
@@ -616,6 +627,14 @@ None blocking. The two typography re-checks in §5 are tracked there.
   entry.
 
 
+**System map** (2026-10-06): [`system-map.md`](system-map.md) is generated
+from the code by `npm run system-map` — every component and directive,
+what it's built from and what uses it (including patterns), and every
+token used by two or more components. *What's connected* lives there;
+*why* lives in the decision log. A test fails while it's out of date.
+Components that hold others through projection say so with a
+`@contains` tag in their JSDoc.
+
 **Writing — voice and tone** (2026-10-06): the source of truth is the
 project skill [`.claude/skills/voice-and-tone/SKILL.md`](../.claude/skills/voice-and-tone/SKILL.md)
 — a **content foundation**, like colour and type. One voice (clear,
@@ -673,7 +692,16 @@ US spelling in code). Agents load it automatically whenever they write.
    badge. **Line page structure (2026-10-05):** status summary in the Hero,
    then **Now** (active alerts), Stations, **Upcoming** — see the
    `LS — Line page structure` exploration (LS-A); tabs and alert look still
-   open. **Status summary band (decided):** a thin `theme/subtle` band
+   open. **All alerts structure (2026-10-06, AA):** TTC-base Hero →
+   summary for my lines → line chips + Step-free chip → grouping switch →
+   groups with counts → alerts → links to line pages. Every count equals
+   what's shown below it; the default grouping is decided once on page
+   load (by type with saved lines, by line on a first visit), the rider's
+   own choice wins; subway only until the surface-routes milestone.
+   **Count Badge** done (Figma + Angular): a lozenge, always wider than
+   tall — circles mean lines, rectangles routes; announced with its noun.
+   Next: Accessibility status, the grouping switch, then the screen.
+   **Status summary band (decided):** a thin `theme/subtle` band
    joined to the Hero, on the route track — AC-2c with active alerts
    below it, AC-2b (one calm row) when all is good. **Active alerts
    (decided):** plain, a station each on the track (LP-A). Parked

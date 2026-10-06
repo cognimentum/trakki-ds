@@ -15,6 +15,8 @@ import { Component, input, numberAttribute } from '@angular/core';
  * The heading is a real heading (level 2 by default — set `headingLevel` to
  * fit the page outline) and the rows are a list. `updated` is plain text,
  * formatted by the page.
+ *
+ * @contains LineStatus
  */
 @Component({
   selector: 'ttc-line-status-board',

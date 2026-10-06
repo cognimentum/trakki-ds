@@ -18,6 +18,10 @@ points to.
   file programmatically.
 - [`docs/token-pipeline.md`](docs/token-pipeline.md) — how tokens get
   from Figma into CSS (pull → sync → build), step by step.
+- [`docs/system-map.md`](docs/system-map.md) — **generated**: what's
+  connected to what right now (components, patterns, shared tokens). Read
+  it before changing or splitting a shared token; run `npm run system-map`
+  after changing a component (`npm run tokens:test` fails while it's stale).
 - [`README.md`](README.md) — current status and orientation, kept in
   sync with `project-spec.md` (see that file's own "Keeping this file
   in sync" section — the same obligation applies here).

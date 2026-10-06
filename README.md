@@ -74,6 +74,7 @@ The full reasoning is in the [decision log](docs/decision-log.md).
 | Status Pill | Done in Figma and Angular: five service statuses, each with its own icon, so colour is never the only signal |
 | Line Status Board | Done in Figma and Angular: "is my line OK?" at a glance — every line (or every station on one line) with its status in words and when it was last updated |
 | Alert | Done in Figma and Angular: service alerts with a status pill for severity — a calm card for lists, a bold line-colour block, or plain text beside the route track on a line page |
+| Count Badge | Done in Figma and Angular: a number in a lozenge — never round, because a circle with a number means a line |
 | Line Chip | Done in Figma and Angular: pick or filter lines — a row of chips becomes a strip of line colours, wayfinding and selection in one |
 | Checkbox & Radio | Done in Figma and Angular: conventional on purpose, with one signature touch — a selected radio is a station, in the line's tint |
 | Text Field | Done in Figma and Angular: label, input, hint or error, in three sizes that line up with the buttons; the field picks up the line's colour on focus |

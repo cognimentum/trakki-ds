@@ -27,12 +27,14 @@ instancing its components.
 | Text Field | `1170:2` | `1171:5` | `Text field` `1170:201` |
 | Checkbox & Radio | `1176:2` | `1178:6` | `Checkbox` `1176:35` · `Radio` `1176:60` |
 | Line Chip | `1183:52` | `1184:22` | `Line chip` `1183:101` |
+| Count Badge | `1208:2` | `1209:2` | `Count badge` `1208:11` |
 | Icons | `1082:5` | `1082:1225` | one set per icon (e.g. `arrow-right` Bold = `1082:158`) |
 | DT — Doc template (exploration) | `1093:2` | — | — |
 | VD — Visual direction (exploration) | `980:3` | `980:4` | — |
 | AC — Alert in context (exploration) | `1130:2` | `1130:3` | — |
 | LS — Line page structure (exploration) | `1140:2` | `1140:3` | — |
 | LP — Line page (exploration) | `1149:2` | `1149:3` | — |
+| AA — All alerts (exploration) | `1201:2` | `1201:3` | — |
 | Base (`Component Header` `946:84`) | `450:418` | — | — |
 | Foundations: Colour · Typography · Spacing & Radius | `428:20` · `625:808` · `933:37` | | |
 
