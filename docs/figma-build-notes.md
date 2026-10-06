@@ -31,6 +31,7 @@ instancing its components.
 | Count Badge | `1208:2` | `1209:2` | `Count badge` `1208:11` |
 | Accessibility Status | `1222:2` | `1223:23` | `Accessibility status` `1222:51` |
 | Accordion | `1328:2` | `1329:4732` | `Accordion item` `1328:51` |
+| Card | `1335:2` | `1338:12` | `Card` `1335:7` · `Card detail` `1335:3` (single components) |
 | Link | `1320:2` | `1320:40` | `Link` `1320:39` |
 | Segmented Control | `1228:2` | `1230:4` | `Segment` `1228:19` · `Segmented control` `1228:20` |
 | Icons | `1082:5` | `1082:1225` | one set per icon (e.g. `arrow-right` Bold = `1082:158`) |
@@ -74,6 +75,16 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 (neutral-400, same style) + title text.
 
 ---
+
+### 2026-10-06 — Card build
+
+- **A different colour on one side needs a child, not a stroke.** Figma
+  strokes take one colour per node, so the Card's top edge is an `Edge`
+  rectangle (`theme/accent`, height bound to `border-width/4`) inside a
+  clipping frame, with the frame's own stroke on the sides and bottom
+  only (`strokeTopWeight` 0). In CSS it's simply `border-top`.
+- **A label template inside a frame you delete is gone for later
+  clones.** Clone it to the page first, remove it at the end.
 
 ### 2026-10-05 — Line Chip build
 

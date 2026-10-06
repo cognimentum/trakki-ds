@@ -13,10 +13,12 @@ What is connected to what, right now. *Why* it is that way lives in the [decisio
 | AccordionItem | `ttc-accordion-item` | Icon | Accordion |
 | Alert | `ttc-alert` | LineBadge, StatusPill | *Patterns/All Alerts*, *Patterns/Line Status* |
 | Button | `ttc-button` | — | *Patterns/All Alerts*, *Patterns/Line Status* |
+| Card | `ttc-card` | CardDetail (projected) | — |
+| CardDetail | `ttc-card-detail` | Icon | Card |
 | Checkbox | `ttc-checkbox` | Icon | — |
 | CountBadge | `ttc-count-badge` | — | *Patterns/All Alerts* |
 | Hero | `ttc-hero` | — | *Patterns/All Alerts*, *Patterns/Line Status* |
-| Icon | `ttc-icon` | — | AccessibilityStatus, AccordionItem, Checkbox, LineChip, Link, StatusPill, TextField |
+| Icon | `ttc-icon` | — | AccessibilityStatus, AccordionItem, CardDetail, Checkbox, LineChip, Link, StatusPill, TextField |
 | LineBadge | `ttc-line-badge` | — | AccessibilityStatus, Alert, LineChip, LineStatus, *Patterns/All Alerts* |
 | LineChip | `ttc-line-chip` | LineBadge, Icon | *Patterns/All Alerts* |
 | LineStatus | `ttc-line-status` | LineBadge, StatusPill | LineStatusBoard, *Patterns/Line Status* |
@@ -55,13 +57,14 @@ Tokens used by two or more components. Before splitting or changing one, check e
 
 | Token | CSS variable | Used by |
 |---|---|---|
+| `border-width/4` | `--ttc-border-width-4` | Alert, Card, Checkbox, Radio |
+| `typography/font-family/heading` | `--ttc-font-family-heading` | Card, Hero, LineBadge, LineStatusBoard |
 | `typography/font-size/18` | `--ttc-font-size-18` | Button, Hero, LineBadge, TextField |
-| `gap/m` | `--ttc-space-gap-m` | AccessibilityStatus, Alert, LineStatus, LineStatusBoard |
 | `theme/station` | `--ttc-theme-station` | Checkbox, Hero, Radio, RouteTrack |
 | `badge/size/default` | `--ttc-badge-size-default` | AccordionItem, CountBadge, LineBadge |
-| `border-width/4` | `--ttc-border-width-4` | Alert, Checkbox, Radio |
 | `feedback/error` | `--ttc-color-feedback-error` | Alert, StatusPill, TextField |
-| `typography/font-family/heading` | `--ttc-font-family-heading` | Hero, LineBadge, LineStatusBoard |
+| `typography/line-height/28` | `--ttc-line-height-28` | Card, Hero, LineStatusBoard |
+| `radius/container` | `--ttc-radius-container` | Alert, Card, LineStatusBoard |
 | `spacing/2` | `--ttc-space-2` | Hero, RouteTrack, TextField |
 | `spacing/4` | `--ttc-space-4` | AccordionItem, Link, SegmentedControl |
 | `gap/xs` | `--ttc-space-gap-xs` | AccessibilityStatus, Alert, TextField |
@@ -70,17 +73,17 @@ Tokens used by two or more components. Before splitting or changing one, check e
 | `badge/size/small` | `--ttc-badge-size-small` | CountBadge, LineBadge |
 | `overlay/hover` | `--ttc-color-overlay-hover` | AccordionItem, SegmentedControl |
 | `typography/font-size/12` | `--ttc-font-size-12` | CountBadge, LineBadge |
+| `typography/font-size/20` | `--ttc-font-size-20` | Card, LineStatusBoard |
 | `icon/size/default` | `--ttc-icon-size-default` | Button, Icon |
 | `icon/size/large` | `--ttc-icon-size-large` | Button, Icon |
 | `icon/size/small` | `--ttc-icon-size-small` | Button, Icon |
 | `typography/line-height/16` | `--ttc-line-height-16` | CountBadge, LineBadge |
-| `typography/line-height/28` | `--ttc-line-height-28` | Hero, LineStatusBoard |
-| `radius/container` | `--ttc-radius-container` | Alert, LineStatusBoard |
 | `spacing/16` | `--ttc-space-16` | Hero, RouteTrack |
 | `spacing/20` | `--ttc-space-20` | Checkbox, Radio |
 | `spacing/48` | `--ttc-space-48` | Hero, RouteTrack |
 | `spacing/64` | `--ttc-space-64` | Hero, StatusSummary |
 | `spacing/8` | `--ttc-space-8` | Hero, RouteTrack |
+| `inset/l` | `--ttc-space-inset-l` | Alert, Card |
 | `theme/track` | `--ttc-theme-track` | Hero, RouteTrack |
 
 ### Used widely (5+ components)
@@ -89,23 +92,23 @@ Foundations most components rely on — a change here moves the whole system.
 
 | Token | CSS variable | Components |
 |---|---|---|
-| `typography/font-family/body` | `--ttc-font-family-body` | 16 |
-| `typography/line-height/24` | `--ttc-line-height-24` | 15 |
-| `text/primary` | `--ttc-color-text-primary` | 14 |
-| `typography/font-size/16` | `--ttc-font-size-16` | 13 |
+| `typography/font-family/body` | `--ttc-font-family-body` | 17 |
+| `typography/line-height/24` | `--ttc-line-height-24` | 16 |
+| `text/primary` | `--ttc-color-text-primary` | 15 |
+| `typography/font-size/16` | `--ttc-font-size-16` | 14 |
 | `typography/font-size/14` | `--ttc-font-size-14` | 12 |
 | `typography/line-height/20` | `--ttc-line-height-20` | 12 |
-| `border-width/1` | `--ttc-border-width-1` | 10 |
-| `border/default` | `--ttc-color-border-default` | 10 |
-| `surface/default` | `--ttc-color-surface-default` | 10 |
-| `gap/s` | `--ttc-space-gap-s` | 10 |
+| `border-width/1` | `--ttc-border-width-1` | 11 |
+| `border/default` | `--ttc-color-border-default` | 11 |
+| `surface/default` | `--ttc-color-surface-default` | 11 |
+| `gap/s` | `--ttc-space-gap-s` | 11 |
+| `typography/font-weight/bold` | `--ttc-font-weight-bold` | 9 |
+| `typography/font-weight/regular` | `--ttc-font-weight-regular` | 9 |
 | `radius/pill` | `--ttc-radius-pill` | 9 |
 | `inset/m` | `--ttc-space-inset-m` | 9 |
 | `border/focus` | `--ttc-color-border-focus` | 8 |
 | `focus-ring/gap` | `--ttc-focus-ring-gap` | 8 |
 | `focus-ring/width` | `--ttc-focus-ring-width` | 8 |
-| `typography/font-weight/bold` | `--ttc-font-weight-bold` | 8 |
-| `typography/font-weight/regular` | `--ttc-font-weight-regular` | 8 |
 | `typography/font-weight/semibold` | `--ttc-font-weight-semibold` | 8 |
 | `text/secondary` | `--ttc-color-text-secondary` | 7 |
 | `radius/control` | `--ttc-radius-control` | 7 |
@@ -117,3 +120,4 @@ Foundations most components rely on — a change here moves the whole system.
 | `action/disabled` | `--ttc-color-action-disabled` | 5 |
 | `action/primary` | `--ttc-color-action-primary` | 5 |
 | `border/strong` | `--ttc-color-border-strong` | 5 |
+| `gap/m` | `--ttc-space-gap-m` | 5 |

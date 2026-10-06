@@ -15,6 +15,34 @@ originally logged.
 
 ---
 
+### 2026-10-06 — Card: short details and a top edge in the line's colour
+
+**Decided:** `Card` and `Card detail` (Figma single components) and
+`<ttc-card heading headingLevel>` with `<ttc-card-detail icon>`. Built
+for the Union entrances; generic, so news can use it later.
+
+- **Details:** one to three, each an icon and one short line, in the
+  order riders decide: access, hours, where. Read as a list; the icons
+  are hidden and the words carry them ("Step-free", "Stairs only").
+- **Playful detail:** a 4px top edge in `theme/accent` — TTC red on
+  network-wide pages, the line's colour on a line or station page.
+  Decorative, so it needs no contrast (Line 1 yellow is 1.6:1 on white).
+- **On top, not the left:** the Alert's left edge means severity; the
+  card's top edge only says whose station it is.
+- Heading/S, `inset/l`, `radius/container`, `border/default` — the
+  Visual direction cards, so nothing new.
+- Step-free entrances come first: a rule for the screen, not the card.
+
+**Why:** the TTC's Union page gives entrances as long paragraphs; riders
+need to pick one at a glance, and a wheelchair user needs the step-free
+ones first (accessibility first).
+
+**Explored and rejected:** a plain card with no edge (no tie to the
+line); an `entrance` component with a `stepFree` input (one use so far —
+a generic card with details covers it).
+
+---
+
 ### 2026-10-06 — Accordion: native details, a station that fills when open
 
 **Decided:** `Accordion item` (Figma set, Open × State) and

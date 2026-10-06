@@ -1,0 +1,55 @@
+// Card and Card detail. Every value is a token. Unscoped
+// (ViewEncapsulation.None) so the card can style its details; every
+// selector is prefixed .ttc-card. See the Figma Card page.
+
+// The top edge is the border-top in theme/accent: decorative, so it
+// needs no contrast. Sides and bottom are border/default.
+.ttc-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ttc-space-gap-m);
+  padding: var(--ttc-space-inset-l);
+  border: var(--ttc-border-width-1) solid var(--ttc-color-border-default);
+  border-top: var(--ttc-border-width-4) solid var(--ttc-theme-accent);
+  border-radius: var(--ttc-radius-container);
+  background: var(--ttc-color-surface-default);
+  color: var(--ttc-color-text-primary);
+  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  font-size: var(--ttc-font-size-16);
+  line-height: var(--ttc-line-height-24);
+  font-weight: var(--ttc-font-weight-regular);
+
+  // Body content: no stray margins from <p>
+  > :not(.ttc-card__heading, .ttc-card__details) {
+    margin: 0;
+  }
+}
+
+// Heading/S
+.ttc-card__heading {
+  font-family: var(--ttc-font-family-heading), system-ui, sans-serif;
+  font-size: var(--ttc-font-size-20);
+  line-height: var(--ttc-line-height-28);
+  font-weight: var(--ttc-font-weight-bold);
+}
+
+.ttc-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ttc-space-gap-s);
+
+  &:empty {
+    display: none;
+  }
+}
+
+// Body/M/Regular; the icon sits at the top when the text wraps
+.ttc-card-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ttc-space-gap-s);
+}
+
+.ttc-card-detail__icon {
+  flex-shrink: 0;
+}

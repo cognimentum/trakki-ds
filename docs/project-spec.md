@@ -727,9 +727,12 @@ US spelling in code). Agents load it automatically whenever they write.
    escalators → lines at this station → entrances (Card) → more info
    (Accordion). No tabs. **Accordion** done (Figma + Angular): native
    `<details>`/`<summary>`; the caret sits in a ringed station that fills
-   with the line colour when open. Next: **Card** (entrances), then the
-   Union station screen as a pattern (Figma *US — Union station* has the
-   grey boxes).
+   with the line colour when open. **Card** done (Figma + Angular): a
+   white card with a heading, one to three `Card detail`s (icon + one
+   line, read as a list) and optional content; a 4px top edge in
+   `theme/accent` (decorative). Used for the entrances. Next: the Union
+   station screen as a pattern (Figma *US — Union station* has the grey
+   boxes).
    **Status summary band (decided):** a thin `theme/subtle` band
    joined to the Hero, on the route track — AC-2c with active alerts
    below it, AC-2b (one calm row) when all is good. **Active alerts
