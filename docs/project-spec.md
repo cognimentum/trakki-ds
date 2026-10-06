@@ -616,22 +616,14 @@ None blocking. The two typography re-checks in §5 are tracked there.
   entry.
 
 
-**Writing** (README, docs, Storybook descriptions; to grow into a UI
-content foundation later):
-
-1. **Lead with what and why, then how.** Assume the reader is new to
-   the project.
-2. **Plain words.** Explain jargon the first time it appears, or link
-   to an explanation.
-3. **Scannable.** Short paragraphs, lists and tables, one idea per
-   bullet.
-4. **Friendly and direct.** The README speaks as the author ("I"); how-to
-   guides speak to the reader ("you"). Reference docs (this spec, the
-   decision log) stay neutral.
-5. **Honest about status.** Say what's done and what isn't; no hype.
-6. **Canadian spelling in prose** ("colour", "organised"), **US spelling
-   in code and CSS** (`color`), matching the TTC theme and the code
-   naming rule above.
+**Writing — voice and tone** (2026-10-06): the source of truth is the
+project skill [`.claude/skills/voice-and-tone/SKILL.md`](../.claude/skills/voice-and-tone/SKILL.md)
+— a **content foundation**, like colour and type. One voice (clear,
+direct, calm, local), with the tone changing by the reader's situation.
+It covers rider-facing copy (tone by situation, rider-copy rules, the
+transit word list) and every project document (tone by document, the
+decision log template, mechanics such as Canadian spelling in prose and
+US spelling in code). Agents load it automatically whenever they write.
 
 ---
 

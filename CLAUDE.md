@@ -22,6 +22,12 @@ points to.
   sync with `project-spec.md` (see that file's own "Keeping this file
   in sync" section — the same obligation applies here).
 
+## Voice and tone
+
+Every word — rider copy and docs alike — follows the project skill
+`.claude/skills/voice-and-tone` (tone by situation, the transit word list,
+the decision log template). CLAUDE.md itself stays imperative and terse.
+
 ## Design direction
 
 **Modern and playful** (`project-spec.md` §1, *Direction check*): Helsinki's

@@ -52,6 +52,9 @@ A few decisions that show how the system thinks:
 - **The visual identity borrows from transit maps:** route lines and
   stations appear on the cover and on every component page — each doc
   page reads like a line, with one station per section.
+- **Voice is a foundation too.** One voice for riders and for these docs,
+  with the tone changing by situation — calm and direct when your line is
+  down, warm when all lines are running.
 - **Colour is never the only signal.** Every service status has a label
   and its own icon, and every component page has an Accessibility
   section.

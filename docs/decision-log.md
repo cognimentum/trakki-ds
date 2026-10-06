@@ -15,6 +15,36 @@ originally logged.
 
 ---
 
+### 2026-10-06 — Voice and tone: a content foundation, as a project skill
+
+**Decided:** one voice for everything the project writes — **clear,
+direct, calm, local** — with the tone changing by the reader's
+situation. It lives in a project skill,
+`.claude/skills/voice-and-tone/SKILL.md`, so every agent loads it when
+it writes; spec §8 and `CLAUDE.md` point to it.
+
+- **Rider voice first** (the showcase): tone by rider situation, rider-copy
+  rules, the transit word list (one term, one meaning — "station" vs
+  "stop", the five status names), before/after examples.
+- **Documentation voice** (house rules): tone by document — README in
+  first person, decision log and spec neutral, how-tos in "you",
+  `CLAUDE.md` imperative — and a decision log template.
+
+**Why:** principle 6 ("a local, human voice") had no rules behind it, and
+the next screen (All alerts) is mostly words. Voice is a design system
+foundation, like colour and type; writing for a stressed rider is real
+UX content work and a strong portfolio piece.
+
+**Borrowed from:** Mailchimp (voice vs tone, tone by emotional state),
+GOV.UK (plain English for public services), ASD-STE100 Simplified
+Technical English (short sentences, one instruction each, one term one
+meaning — for rider copy and instructions only), Strunk (concision). Our
+own guide, under 200 lines, describing habits you can check rather than
+a mood — not an adopted skill.
+
+**Later:** a Figma Foundations → Content page; Vale with `alex` and our
+word list as house rules, to check the docs automatically.
+
 ### 2026-10-06 — Doc sync rule and a read-only doc audit
 
 **Decided:** after changing a component in Figma, its doc page is
