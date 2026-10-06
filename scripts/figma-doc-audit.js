@@ -127,13 +127,13 @@ for (const n of ringed) {
 
 // 7. Header, 8. Code row
 const header = doc.findOne((n) => n.type === 'INSTANCE' && n.name === 'Component Header');
-const headerProps = header ? Object.fromEntries(Object.entries(header.componentProperties).filter(([, v]) => v.type === 'TEXT').map(([k, v]) => [k.split('#')[0], v.value])) : {};
+const headerProps = header ? Object.fromEntries(Object.entries(header.componentProperties).filter(([, v]) => v.type === 'TEXT' || v.type === 'BOOLEAN').map(([k, v]) => [k.split('#')[0], v.value])) : {};
 const selectors = [...new Set([...specs.matchAll(/<(ttc-[a-z-]+)/g)].map((m) => m[1]))];
 const directives = [...new Set([...specs.matchAll(/\b(ttc[A-Z][A-Za-z]+)\b/g)].map((m) => m[1]))];
 
 return {
   page: page.name,
   findings: findings.length ? findings : ['no findings'],
-  header: { Title: headerProps.Title, Status: headerProps.Status, 'Figma status': headerProps['Figma status'], 'Code status': headerProps['Code status'] },
+  header: { Title: headerProps.Title, Status: headerProps.Status, 'Figma status': headerProps['Figma status'], 'Code status': headerProps['Code status'], 'Code done': headerProps['Code done'] },
   code: { selectors, directives },
 };

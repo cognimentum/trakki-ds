@@ -210,7 +210,8 @@ doesn't turn into speculative tokens.
   documentation page with Themes & tones) and `Line Chip` (component set +
   documentation page with Themes & tones) and `Count Badge` (component set
   + documentation page) and `Accessibility Status` (component set +
-  documentation page), §9 step 9
+  documentation page) and `Segmented Control` (`Segment` set +
+  `Segmented control` component + documentation page), §9 step 9
 - `::Patterns::` — documented recipes that compose components; no
   component of their own. `Line Status` (Hero → Status Summary → Plain
   alerts beside Route Track stations → Line Status Board). Pattern pages:
@@ -704,7 +705,11 @@ US spelling in code). Agents load it automatically whenever they write.
    **Accessibility Status** done (Figma + Angular): one elevator or
    escalator — what and where, a Status pill (Out of service · Planned
    work · In service), what to do instead, until when. Plain on purpose.
-   Next: the grouping switch, then the All alerts screen.
+   **Segmented Control** done (Figma + Angular): the grouping switch —
+   2–4 options, exactly one chosen; selected is TTC black, like a checked
+   checkbox; a radio group of native radios (`ttcSegment`). Changes how
+   content is shown, never what — filters are Line chips.
+   Next: the All alerts screen.
    **Status summary band (decided):** a thin `theme/subtle` band
    joined to the Hero, on the route track — AC-2c with active alerts
    below it, AC-2b (one calm row) when all is good. **Active alerts
@@ -746,7 +751,10 @@ US spelling in code). Agents load it automatically whenever they write.
    same text style, in neutral-400, unpadded ("1 Variants"); the body is
    inset 128px to clear it. Exploration: `DT — Doc template` page
    (DT-A numbered rules vs DT-D stations). The header's code badge reads
-   "Code ✓" (not "Angular") — framework-neutral, like the Code row.
+   "Code" (not "Angular") — framework-neutral, like the Code row.
+   Header badges: Draft on `colour/neutral/100`; done badges (Figma,
+   Code) on `colour/green/200` with the Phosphor `check` icon (Bold,
+   16px) — never a ✓ glyph; Code — not started on `colour/neutral/700`.
    **Variant grid rule:** every component page shows its component
    set inside a `Variant grid` — the set keeps Figma's own dashed
    component-set outline (`#9747FF`, 6/4 dash, radius 8), property

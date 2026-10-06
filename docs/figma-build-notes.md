@@ -29,6 +29,7 @@ instancing its components.
 | Line Chip | `1183:52` | `1184:22` | `Line chip` `1183:101` |
 | Count Badge | `1208:2` | `1209:2` | `Count badge` `1208:11` |
 | Accessibility Status | `1222:2` | `1223:23` | `Accessibility status` `1222:51` |
+| Segmented Control | `1228:2` | `1230:4` | `Segment` `1228:19` · `Segmented control` `1228:20` |
 | Icons | `1082:5` | `1082:1225` | one set per icon (e.g. `arrow-right` Bold = `1082:158`) |
 | DT — Doc template (exploration) | `1093:2` | — | — |
 | VD — Visual direction (exploration) | `980:3` | `980:4` | — |
@@ -61,7 +62,8 @@ cloned component set (cloning duplicates components), move the real set
 into a `Variant grid` (labels + `Property summary`), fill the sections
 in order (Variants · Anatomy? · Themes & tones? · Examples · Usage ·
 Accessibility · Specs ending in a `Code` row), set the header props
-(`Title`, `Description`, `Status`, `Code status` "Code ✓"), then
+(`Title`, `Description`, `Status`, `Code status` "Code" with
+`Code done` on), then
 re-run the station step last — stations are absolute children whose y
 comes from each section title's `absoluteTransform` (see the rollout
 notes below). Section heading = a `Heading` auto-layout row: `Number`
@@ -146,9 +148,10 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
   child of the documentation frame — look it up with
   `doc.children.find(…)`. It has vertical constraint STRETCH, so it
   follows the frame's height without a resize.
-- A cloned doc frame keeps the source page's **green "Code ✓" badge
-  style** even after the label changes to "Code — not started" — copy
-  the master badge's fills back (and the reverse for a finished page).
+- A cloned doc frame keeps the source page's **green "Code" badge
+  style** (a `colour/green/200` fill override) even after the label
+  changes to "Code — not started" — copy the master badge's fills back
+  and turn `Code done` off (and the reverse for a finished page).
 - The board's rows are **exposed instances**, and so are the badge and
   pill inside each row, so Line / Status / Name / Detail are all
   editable from the board instance's properties panel.
@@ -196,7 +199,8 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
   variant's colour (including Disabled).
 - A fresh `Component Header` instance shows the code badge in its
   default dark style; the other pages override it to the green "done"
-  style — copy the `Figma ✓` badge's fills onto it.
+  style — copy the `Figma` badge's fills onto it and turn `Code done` on
+  (the Phosphor check, Bold, 16px).
 
 ### 2026-10-05 — Status Pill build
 

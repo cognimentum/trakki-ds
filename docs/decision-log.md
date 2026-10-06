@@ -15,6 +15,50 @@ originally logged.
 
 ---
 
+### 2026-10-06 — Segmented Control: the grouping switch is a radio group
+
+**Decided:** `Segment` (Figma set, Selected × State) inside `Segmented
+control` (legend + 40px track), and `<ttc-segmented-control label>` with
+`<ttc-segment>` projecting `<input type="radio" ttcSegment>`. All alerts
+uses it for Group by: By type · By line.
+
+- **Selected is TTC black with white text** (`action/primary`,
+  `text/on-color`), like a checked checkbox — no line colour, because the
+  choice isn't about a line.
+- **32px segments in a 40px track** (`spacing/4` inset), so the control
+  lines up with Buttons and Text fields.
+- **Native radios**: Tab enters the group, arrow keys move and select;
+  `role="radiogroup"` named by the label.
+- **2–4 options.** It changes how content is shown (grouping, sorting),
+  never what — filtering is the Line chips' job.
+
+**Why:** a grouping switch is one choice out of a few, always visible —
+the textbook segmented control. Native radios give keyboard and form
+behaviour for free, as on Checkbox & Radio and Line chips.
+
+**Explored and rejected:** tabs (they switch panels of different content,
+not the order of the same content); a select (hides two options behind
+a click).
+
+---
+
+### 2026-10-06 — Component Header badges: neutral draft, light green done, icon check
+
+**Decided:** the `Component Header` Draft badge uses `colour/neutral/100`;
+done badges (Figma, Code) use `colour/green/200` with the Phosphor `check`
+icon (Bold, 16px) instead of a ✓ glyph. A new `Code done` boolean shows
+the code badge's check. Applied to all 30 instances.
+
+- Labels drop the glyph: "Figma", "Code", "CSS tokens", "Angular".
+- Code — not started keeps `colour/neutral/700`.
+
+**Why:** the yellow Draft badge competed with the done badges; a light
+neutral reads as "not final" without alarm. Green 500 was loud on the
+black header; green 200 is calmer. The icon matches the rest of the
+system, which uses Phosphor icons, not text glyphs.
+
+---
+
 ### 2026-10-06 — Accessibility Status: what to do instead comes first
 
 **Decided:** `Accessibility status` (Figma set, Status = Out of service ·

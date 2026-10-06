@@ -21,6 +21,8 @@ What is connected to what, right now. *Why* it is that way lives in the [decisio
 | LineStatusBoard | `ttc-line-status-board` | LineStatus (projected) | *Patterns/Line Status* |
 | Radio | `ttc-radio` | — | — |
 | RouteTrack | `ttc-route-track` | — | StatusSummary, *Patterns/Line Status* |
+| Segment | `ttc-segment` | — | SegmentedControl |
+| SegmentedControl | `ttc-segmented-control` | Segment (projected) | — |
 | StatusPill | `ttc-status-pill` | Icon | AccessibilityStatus, Alert, LineStatus, StatusSummary |
 | StatusSummary | `ttc-status-summary` | StatusPill, RouteTrack | *Patterns/Line Status* |
 | TextField | `ttc-text-field` | Icon | — |
@@ -32,6 +34,7 @@ What is connected to what, right now. *Why* it is that way lives in the [decisio
 | CheckboxInput | `input[type=checkbox][ttcCheckbox]` | Checkbox |
 | LineChipInput | `input[type=checkbox][ttcLineChip], input[type=radio][ttcLineChip]` | LineChip |
 | RadioInput | `input[type=radio][ttcRadio]` | Radio |
+| SegmentInput | `input[type=radio][ttcSegment]` | Segment |
 | TextFieldInput | `input[ttcInput], textarea[ttcInput]` | TextField |
 
 ## Patterns
@@ -49,7 +52,6 @@ Tokens used by two or more components. Before splitting or changing one, check e
 | Token | CSS variable | Used by |
 |---|---|---|
 | `border-width/2` | `--ttc-border-width-2` | Checkbox, LineBadge, LineChip, Radio |
-| `action/primary` | `--ttc-color-action-primary` | Button, Checkbox, CountBadge, Radio |
 | `border/strong` | `--ttc-color-border-strong` | Checkbox, LineChip, Radio, TextField |
 | `typography/font-size/18` | `--ttc-font-size-18` | Button, Hero, LineBadge, TextField |
 | `gap/m` | `--ttc-space-gap-m` | AccessibilityStatus, Alert, LineStatus, LineStatusBoard |
@@ -83,28 +85,29 @@ Foundations most components rely on — a change here moves the whole system.
 
 | Token | CSS variable | Components |
 |---|---|---|
-| `typography/font-family/body` | `--ttc-font-family-body` | 13 |
-| `text/primary` | `--ttc-color-text-primary` | 12 |
-| `typography/line-height/24` | `--ttc-line-height-24` | 12 |
-| `typography/font-size/14` | `--ttc-font-size-14` | 10 |
-| `typography/font-size/16` | `--ttc-font-size-16` | 10 |
-| `typography/line-height/20` | `--ttc-line-height-20` | 10 |
-| `border/default` | `--ttc-color-border-default` | 8 |
+| `typography/font-family/body` | `--ttc-font-family-body` | 14 |
+| `text/primary` | `--ttc-color-text-primary` | 13 |
+| `typography/line-height/24` | `--ttc-line-height-24` | 13 |
+| `typography/font-size/14` | `--ttc-font-size-14` | 11 |
+| `typography/font-size/16` | `--ttc-font-size-16` | 11 |
+| `typography/line-height/20` | `--ttc-line-height-20` | 11 |
+| `border/default` | `--ttc-color-border-default` | 9 |
+| `gap/s` | `--ttc-space-gap-s` | 9 |
+| `border-width/1` | `--ttc-border-width-1` | 8 |
+| `surface/default` | `--ttc-color-surface-default` | 8 |
 | `typography/font-weight/bold` | `--ttc-font-weight-bold` | 8 |
 | `radius/pill` | `--ttc-radius-pill` | 8 |
-| `gap/s` | `--ttc-space-gap-s` | 8 |
-| `border-width/1` | `--ttc-border-width-1` | 7 |
-| `surface/default` | `--ttc-color-surface-default` | 7 |
+| `inset/m` | `--ttc-space-inset-m` | 8 |
 | `typography/font-weight/regular` | `--ttc-font-weight-regular` | 7 |
-| `inset/m` | `--ttc-space-inset-m` | 7 |
+| `border/focus` | `--ttc-color-border-focus` | 6 |
+| `text/disabled` | `--ttc-color-text-disabled` | 6 |
+| `text/on-color` | `--ttc-color-text-on-color` | 6 |
 | `text/secondary` | `--ttc-color-text-secondary` | 6 |
+| `focus-ring/gap` | `--ttc-focus-ring-gap` | 6 |
+| `focus-ring/width` | `--ttc-focus-ring-width` | 6 |
+| `typography/font-weight/semibold` | `--ttc-font-weight-semibold` | 6 |
+| `radius/control` | `--ttc-radius-control` | 6 |
 | `action/disabled` | `--ttc-color-action-disabled` | 5 |
-| `border/focus` | `--ttc-color-border-focus` | 5 |
-| `text/disabled` | `--ttc-color-text-disabled` | 5 |
-| `text/on-color` | `--ttc-color-text-on-color` | 5 |
-| `focus-ring/gap` | `--ttc-focus-ring-gap` | 5 |
-| `focus-ring/width` | `--ttc-focus-ring-width` | 5 |
-| `typography/font-weight/semibold` | `--ttc-font-weight-semibold` | 5 |
-| `radius/control` | `--ttc-radius-control` | 5 |
+| `action/primary` | `--ttc-color-action-primary` | 5 |
 | `theme/block` | `--ttc-theme-block` | 5 |
 | `theme/on-block` | `--ttc-theme-on-block` | 5 |
