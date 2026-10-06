@@ -120,6 +120,18 @@
         }
       }
     },
+    "focus-accent": {
+      "$value": "{colour.orange.500}",
+      "$type": "color",
+      "$description": "A text field’s border on focus — the line’s colour on line themes, TTC black on the base theme (not red, which would read as an error). An extra signal; the focus ring stays the accessible indicator.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-theme-focus-accent"
+          }
+        }
+      }
+    },
     "on-block": {
       "$value": "{colour.neutral.900}",
       "$type": "color",

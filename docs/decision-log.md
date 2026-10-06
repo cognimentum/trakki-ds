@@ -15,6 +15,51 @@ originally logged.
 
 ---
 
+### 2026-10-05 — Text Field: functional core, line colour on focus
+
+**Decided:** the first form element. `Text field` (Figma set, Size ×
+State = 3 × 6) and `<ttc-text-field label hint error size icon>` wrapping
+a projected native `<input ttcInput>`.
+
+- **Sizes line up with the Button** (28 / 40 / 56) via new
+  `input/padding-x|y/*` tokens; Large uses 18/24 text like the Large
+  button.
+- **Always a label**; the hint or the error sits below. The error has a
+  warning icon and a message, a `feedback/error` border, and sets
+  `aria-invalid` — never colour alone.
+- **The one playful detail** (Direction check): on focus the border
+  takes the line's colour — new `theme/focus-accent`, TTC black on the
+  base theme, because the base accent is red and would read as an
+  error. The two-layer focus ring (as on the Button) stays the
+  accessible indicator; yellow on white is only ~1.6:1, so the colour
+  alone couldn't be.
+- **Native input projected, not wrapped:** forms (`formControl`,
+  `ngModel`) work unchanged, and the field wires `for`/`id`,
+  `aria-describedby` and `aria-invalid` through a small `ttcInput`
+  directive (the Angular Material `matInput` approach). Styles are
+  unscoped and prefixed `.ttc-text-field`, so the projected input can be
+  styled without `::ng-deep`.
+
+**Later, on purpose:** Combobox (station search with suggestions) and
+custom Select menus trigger the deferred headless-library decision.
+
+**Found and fixed:** all 15 Large `Button` variants had lost their Label
+property link (cloned variants drop it), so Large buttons always said
+"Button".
+
+### 2026-10-05 — Direction check: Helsinki as target feel, Atlassian as counterpoint
+
+**Decided:** "modern and playful" gets an explicit pointer for every
+design path (spec §1, *Direction check*; `CLAUDE.md`): **Helsinki** is
+the target feel (expressive), **Atlassian** the formal counterpoint
+(productive). Every visual proposal states how it fits; functional
+components get a functional core plus one playful detail.
+
+**Why:** the owner's own read of the two systems — Helsinki feels modern
+and playful, Atlassian well made but formal. It maps onto the existing
+expression axis (Bold ≈ expressive, Default ≈ productive), so it's a
+lens, not a new rule set.
+
 ### 2026-10-05 — Route Track motif, Status Summary, Alert Plain, Line Status pattern
 
 **Decided:** the line page decisions became real pieces.

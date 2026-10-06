@@ -24,6 +24,7 @@ instancing its components.
 | Status Summary | `1158:10` | `1163:8` | `Status summary` component `1158:11` |
 | Route Track (Foundations, motif) | `1158:2` | `1161:3882` | `Route track` component `1158:7` |
 | Line Status (Patterns) | `1161:3` | `1161:4` | — (pattern) |
+| Text Field | `1170:2` | `1171:5` | `Text field` `1170:201` |
 | Icons | `1082:5` | `1082:1225` | one set per icon (e.g. `arrow-right` Bold = `1082:158`) |
 | DT — Doc template (exploration) | `1093:2` | — | — |
 | VD — Visual direction (exploration) | `980:3` | `980:4` | — |
@@ -46,6 +47,25 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 (neutral-400, same style) + title text.
 
 ---
+
+### 2026-10-05 — Text Field build
+
+- **`resize()` after `primaryAxisSizingMode = 'AUTO'` fixes the height
+  again** — the variants came out 80px tall and clipped their error
+  messages. Set hug *after* resizing (or set `primaryAxisSizingMode`
+  back to `AUTO` once the width is set).
+- **Audit property links after any variant cloning:** the Large `Button`
+  variants (added by cloning, long ago) had no Label link — 15 fixed.
+  Quick check: every variant's text node has
+  `componentPropertyReferences.characters`.
+- **New auto-layout frames clip their content by default** — a focus
+  ring (drop shadow outside the field) got cut by the hugging wrapper
+  frames and doc sections. Wherever a focused control sits, set
+  `clipsContent = false` on its wrappers.
+- Focus effects are copied from the Button's Focus variant (two drop
+  shadows bound to `focus-ring/width` + `border/focus` and
+  `focus-ring/gap` + `surface/default`); the border is 2px
+  `theme/focus-accent`.
 
 ### 2026-10-05 — Route Track, Status Summary, Plain alerts, Line Status pattern
 

@@ -22,6 +22,14 @@ points to.
   sync with `project-spec.md` (see that file's own "Keeping this file
   in sync" section — the same obligation applies here).
 
+## Design direction
+
+**Modern and playful** (`project-spec.md` §1, *Direction check*): Helsinki's
+design system is the target feel (expressive); Atlassian is the
+respected but more formal counterpoint. Every visual proposal says in
+one line how it fits. Functional components get a functional core plus
+one playful detail.
+
 ## Figma
 
 **File:** https://www.figma.com/design/ZxE90SVOH7BjWXhYCtJLG7/TTCDS?node-id=428-20&t=CeC3q7VdPBR7jLkV-1

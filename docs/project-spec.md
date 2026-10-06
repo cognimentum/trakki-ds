@@ -69,6 +69,17 @@ visual decision:
 *Guardrail:* playful never at the cost of accessibility or the tokens —
 AA contrast always, and every value comes from a token.
 
+**Direction check** (2026-10-05) — the pointer for every design path:
+- **Target feel: Helsinki** — expressive: colour blocking, big type, a
+  signature shape, generous space, a friendly voice.
+- **Counterpoint: Atlassian** — productive: calm, systematic, dense,
+  neutral. Respected, but a more formal path than ours.
+- This is the same split as our **expression axis** (Bold ≈ expressive,
+  Default ≈ productive); even Default keeps some Helsinki warmth.
+- Every visual proposal says in one line how it is modern and playful.
+  Functional components (forms, tables) get **a functional core plus one
+  playful detail** — never more.
+
 **Two axes: expression × theme** (agreed direction from the
 `Visual direction` exploration, 2026-10-04 — not yet built as tokens):
 
@@ -117,6 +128,9 @@ AA contrast always, and every value comes from a token.
   reads as see-through white while staying a flat colour). On a block
   the focus ring uses `theme/block` for the gap and `theme/on-block` for
   the ring, so it never disappears on the black TTC-base block.
+  `theme/focus-accent` (2026-10-05): a text field's border on focus —
+  the line's `{hue}-500`, TTC black on the base theme (not red, which
+  would read as an error). An extra signal; the ring stays the indicator.
 
 **Ideas parked for later:** a **pastel direction** — line blocks at the
 `300` step with black text everywhere (exploration J) felt friendly and
@@ -181,8 +195,9 @@ doesn't turn into speculative tokens.
   `Line Status Board` (component set `Line status row` + component
   `Line status board` + documentation page) and `Alert` (component set,
   Expression × Status — Default, Bold, Plain — + documentation page with
-  Themes & tones) and `Status Summary` (component + documentation page),
-  §9 step 9
+  Themes & tones) and `Status Summary` (component + documentation page)
+  and `Text Field` (component set, Size × State, + documentation page
+  with Themes & tones), §9 step 9
 - `::Patterns::` — documented recipes that compose components; no
   component of their own. `Line Status` (Hero → Status Summary → Plain
   alerts beside Route Track stations → Line Status Board). Pattern pages:
@@ -531,6 +546,8 @@ aliasing a primitive and carrying a one-line "use for…" description):
 | `badge/padding-x/small` · `default` · `large` | `spacing/4` · `4` · `8` | Route badge side padding |
 | `icon/size/small` · `default` · `large` | `spacing/16` · `20` · `24` | Icon sizes; Button binds them per size (Small · Default · Large) |
 | `status-pill/padding-x` · `padding-y` · `gap` | `spacing/12` · `spacing/4` · `gap/s` | Status pill layout (28px tall with Body/S) |
+| `input/padding-x/small` · `default` · `large` | `spacing/8` · `12` · `16` | Text field side padding |
+| `input/padding-y/small` · `default` · `large` | `spacing/4` · `8` · `16` | Text field vertical padding — 28 / 40 / 56px tall, like the Button |
 
 **Gap vs. Inset, not "padding":** *gap* is the space between items in
 a container, *inset* the space inside one — mapping directly onto
@@ -672,8 +689,13 @@ content foundation later):
    Storybook Patterns/Line Status). **Components vs patterns:** a
    component when it's reused with its own logic; a pattern (documented
    recipe) when it's a page-level arrangement.
-   **Next up:** the next Step 2 screen (All alerts, or the Union station
-   page), then Input, Accessibility status, Tabs/Accordion, Card and the Route
+   **Form elements (2026-10-05):** **Text Field** done (Figma + Angular) —
+   label, input, hint or error; sizes line up with the Button; focus = the
+   two-layer ring plus `theme/focus-accent` on the border (the one
+   playful detail). Native `<input ttcInput>` projected, so Angular forms
+   work unchanged. **Next up:** Checkbox and Radio, then the next Step 2
+   screen (All alerts, or the Union station page); Combobox / custom
+   Select later, with the headless-library decision. Then Accessibility status, Tabs/Accordion, Card and the Route
    diagram. Open follow-ups: Line 6
    (Finch West) colour + Theme mode; the Hero eyebrow bullet could use
    `<ttc-line-badge>`; an Anatomy section for Button and Hero; Dark mode

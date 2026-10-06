@@ -178,6 +178,12 @@
   --ttc-icon-size-default: var(--ttc-space-20); /** Icon size, default (20px). Pair small with Body/S, default with Body/M, large with Label/L and headings. */
   --ttc-icon-size-large: var(--ttc-space-24); /** Icon size, large (24px). Pair small with Body/S, default with Body/M, large with Label/L and headings. */
   --ttc-icon-size-small: var(--ttc-space-16); /** Icon size, small (16px). Pair small with Body/S, default with Body/M, large with Label/L and headings. */
+  --ttc-input-padding-x-default: var(--ttc-space-12); /** Horizontal padding of a default text field. */
+  --ttc-input-padding-x-large: var(--ttc-space-16); /** Horizontal padding of a large text field (hero forms). */
+  --ttc-input-padding-x-small: var(--ttc-space-8); /** Horizontal padding of a small text field (28px tall with Body/S). */
+  --ttc-input-padding-y-default: var(--ttc-space-8); /** Vertical padding of a default text field — 40px tall, like the default button. */
+  --ttc-input-padding-y-large: var(--ttc-space-16); /** Vertical padding of a large text field — 56px tall with 18/24 text, like the large button. */
+  --ttc-input-padding-y-small: var(--ttc-space-4); /** Vertical padding of a small text field — 28px tall, like the small button. */
   --ttc-space-inset-l: var(--ttc-space-24); /** Space inside a container (padding). Roomy containers: dialogs, panels. */
   --ttc-space-inset-m: var(--ttc-space-16); /** Space inside a container (padding). Default: inputs, cards. */
   --ttc-space-inset-s: var(--ttc-space-8); /** Space inside a container (padding). Small controls. */

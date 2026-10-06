@@ -307,6 +307,84 @@
       }
     }
   },
+  "input": {
+    "padding-x": {
+      "default": {
+        "$value": "{spacing.12}",
+        "$type": "dimension",
+        "$description": "Horizontal padding of a default text field.",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-input-padding-x-default"
+            }
+          }
+        }
+      },
+      "large": {
+        "$value": "{spacing.16}",
+        "$type": "dimension",
+        "$description": "Horizontal padding of a large text field (hero forms).",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-input-padding-x-large"
+            }
+          }
+        }
+      },
+      "small": {
+        "$value": "{spacing.8}",
+        "$type": "dimension",
+        "$description": "Horizontal padding of a small text field (28px tall with Body/S).",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-input-padding-x-small"
+            }
+          }
+        }
+      }
+    },
+    "padding-y": {
+      "default": {
+        "$value": "{spacing.8}",
+        "$type": "dimension",
+        "$description": "Vertical padding of a default text field — 40px tall, like the default button.",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-input-padding-y-default"
+            }
+          }
+        }
+      },
+      "large": {
+        "$value": "{spacing.16}",
+        "$type": "dimension",
+        "$description": "Vertical padding of a large text field — 56px tall with 18/24 text, like the large button.",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-input-padding-y-large"
+            }
+          }
+        }
+      },
+      "small": {
+        "$value": "{spacing.4}",
+        "$type": "dimension",
+        "$description": "Vertical padding of a small text field — 28px tall, like the small button.",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "web": "--ttc-input-padding-y-small"
+            }
+          }
+        }
+      }
+    }
+  },
   "inset": {
     "l": {
       "$value": "{spacing.24}",

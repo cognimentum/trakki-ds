@@ -1,0 +1,141 @@
+// Every value is a token. The field is a 1px-bordered box whose padding
+// gives that pixel back, so heights match the Button (28 / 40 / 56). Focus
+// and error thicken the border to 2px with an inset shadow, so nothing
+// shifts. See the Figma Text Field page.
+//
+// Unscoped (ViewEncapsulation.None) so the projected native input can be
+// styled; every selector is prefixed .ttc-text-field.
+
+.ttc-text-field {
+  --_px: var(--ttc-input-padding-x-default);
+  --_py: var(--ttc-input-padding-y-default);
+  --_border: var(--ttc-color-border-default);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--ttc-space-gap-xs);
+  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  color: var(--ttc-color-text-primary);
+  // Body/M/Regular
+  font-size: var(--ttc-font-size-16);
+  line-height: var(--ttc-line-height-24);
+}
+
+.ttc-text-field--small {
+  --_px: var(--ttc-input-padding-x-small);
+  --_py: var(--ttc-input-padding-y-small);
+  // Body/S/Regular
+  font-size: var(--ttc-font-size-14);
+  line-height: var(--ttc-line-height-20);
+}
+
+.ttc-text-field--large {
+  --_px: var(--ttc-input-padding-x-large);
+  --_py: var(--ttc-input-padding-y-large);
+  // 18/24 — a tighter line than Body/L keeps it at 56px, like the Button
+  font-size: var(--ttc-font-size-18);
+  line-height: var(--ttc-line-height-24);
+}
+
+// Body/S/SemiBold
+.ttc-text-field__label {
+  font-size: var(--ttc-font-size-14);
+  line-height: var(--ttc-line-height-20);
+  font-weight: var(--ttc-font-weight-semibold);
+}
+
+.ttc-text-field__field {
+  display: flex;
+  align-items: center;
+  gap: var(--ttc-space-gap-s);
+  padding: calc(var(--_py) - var(--ttc-border-width-1)) calc(var(--_px) - var(--ttc-border-width-1));
+  background: var(--ttc-color-surface-default);
+  border: var(--ttc-border-width-1) solid var(--_border);
+  border-radius: var(--ttc-radius-control);
+
+  &:hover {
+    --_border: var(--ttc-color-border-strong);
+  }
+
+  // The playful detail: the line's colour on the border (TTC black on the
+  // base theme). The two-layer ring, as on the Button, is the indicator.
+  &:focus-within {
+    --_border: var(--ttc-theme-focus-accent);
+    box-shadow:
+      inset 0 0 0 var(--ttc-border-width-1) var(--_border),
+      0 0 0 var(--ttc-focus-ring-gap) var(--ttc-color-surface-default),
+      0 0 0 var(--ttc-focus-ring-width) var(--ttc-color-border-focus);
+  }
+
+  &:has(.ttc-text-field__input:disabled) {
+    --_border: var(--ttc-color-border-default);
+    background: var(--ttc-color-action-disabled);
+    color: var(--ttc-color-text-disabled);
+  }
+}
+
+.ttc-text-field--error .ttc-text-field__field {
+  --_border: var(--ttc-color-feedback-error);
+  box-shadow: inset 0 0 0 var(--ttc-border-width-1) var(--_border);
+
+  &:focus-within {
+    --_border: var(--ttc-color-feedback-error);
+    box-shadow:
+      inset 0 0 0 var(--ttc-border-width-1) var(--_border),
+      0 0 0 var(--ttc-focus-ring-gap) var(--ttc-color-surface-default),
+      0 0 0 var(--ttc-focus-ring-width) var(--ttc-color-border-focus);
+  }
+}
+
+// The projected native input: no chrome of its own.
+.ttc-text-field__input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+
+  &::placeholder {
+    color: var(--ttc-color-text-secondary);
+    opacity: 1;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.ttc-text-field__icon {
+  flex-shrink: 0;
+  color: var(--ttc-color-text-secondary);
+}
+
+// Body/S/Regular
+.ttc-text-field__hint,
+.ttc-text-field__error {
+  margin: 0;
+  font-size: var(--ttc-font-size-14);
+  line-height: var(--ttc-line-height-20);
+  font-weight: var(--ttc-font-weight-regular);
+}
+
+.ttc-text-field__hint {
+  color: var(--ttc-color-text-secondary);
+}
+
+.ttc-text-field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ttc-space-gap-xs);
+  color: var(--ttc-color-feedback-error);
+
+  .ttc-icon {
+    flex-shrink: 0;
+    // Centre the 16px icon on the 20px line
+    margin-top: var(--ttc-space-2);
+  }
+}

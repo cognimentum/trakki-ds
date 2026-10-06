@@ -1,0 +1,15 @@
+<label class="ttc-text-field__label" [for]="inputId">{{ label() }}</label>
+<div class="ttc-text-field__field">
+  @if (icon(); as icon) {
+    <ttc-icon class="ttc-text-field__icon" [name]="icon" [size]="size()" />
+  }
+  <ng-content />
+</div>
+@if (error(); as error) {
+  <p class="ttc-text-field__error" [id]="messageId">
+    <ttc-icon name="warning-circle" size="small" />
+    {{ error }}
+  </p>
+} @else if (hint(); as hint) {
+  <p class="ttc-text-field__hint" [id]="messageId">{{ hint }}</p>
+}
