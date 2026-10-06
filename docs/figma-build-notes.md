@@ -26,6 +26,7 @@ instancing its components.
 | Line Status (Patterns) | `1161:3` | `1161:4` | — (pattern) |
 | Text Field | `1170:2` | `1171:5` | `Text field` `1170:201` |
 | Checkbox & Radio | `1176:2` | `1178:6` | `Checkbox` `1176:35` · `Radio` `1176:60` |
+| Line Chip | `1183:52` | `1184:22` | `Line chip` `1183:101` |
 | Icons | `1082:5` | `1082:1225` | one set per icon (e.g. `arrow-right` Bold = `1082:158`) |
 | DT — Doc template (exploration) | `1093:2` | — | — |
 | VD — Visual direction (exploration) | `980:3` | `980:4` | — |
@@ -34,6 +35,16 @@ instancing its components.
 | LP — Line page (exploration) | `1149:2` | `1149:3` | — |
 | Base (`Component Header` `946:84`) | `450:418` | — | — |
 | Foundations: Colour · Typography · Spacing & Radius | `428:20` · `625:808` · `933:37` | | |
+
+**Doc audit** — `scripts/figma-doc-audit.js`, read-only. Set `PAGE_ID`,
+paste into `use_figma`, run per page (pages can run in parallel). It
+checks property links, Specs/Accessibility token names, tokens used but
+undocumented, lists contrast numbers for review, and flags misaligned
+stations and clipped focus rings. **Known, accepted findings:** Text
+field's Filled and Error variants show fixed sample text ("Union",
+"Unoin") instead of the Value property — a TEXT property has one default
+for the whole set. Contrast numbers it lists must match a calculation
+(they all did on 2026-10-06).
 
 **Adding a component doc page** (the template in `project-spec.md` §9):
 clone the Status Pill documentation frame onto the new page, delete the
@@ -48,6 +59,17 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 (neutral-400, same style) + title text.
 
 ---
+
+### 2026-10-05 — Line Chip build
+
+- **`findOne(name)` reaches into instances:** looking up the chip's
+  `Label` text found a layer inside the Line badge instance, and setting
+  property links on an instance sublayer throws. Use
+  `children.find(...)` for the component's own layers.
+- In code, `ttc-icon`'s host `display` beats a single-class
+  `display: none` — the hidden check showed on unselected chips. Give
+  the hiding rule more specificity (or use `visibility`, as Checkbox
+  does).
 
 ### 2026-10-05 — Text Field build
 

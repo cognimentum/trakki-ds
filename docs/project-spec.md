@@ -198,6 +198,7 @@ doesn't turn into speculative tokens.
   Themes & tones) and `Status Summary` (component + documentation page)
   and `Text Field` (component set, Size × State, + documentation page
   with Themes & tones) and `Checkbox & Radio` (two component sets on one
+  documentation page with Themes & tones) and `Line Chip` (component set +
   documentation page with Themes & tones), §9 step 9
 - `::Patterns::` — documented recipes that compose components; no
   component of their own. `Line Status` (Hero → Status Summary → Plain
@@ -697,8 +698,10 @@ content foundation later):
    work unchanged. **Checkbox & Radio** done (Figma + Angular) — conventional
    on purpose; the selected radio is a station (4px TTC-black ring, the
    line's tint inside). Creativity for selection goes to **line filter
-   chips** later. **Next up:** the next Step 2
-   screen (All alerts, or the Union station page); Combobox / custom
+   chips**: **Line Chip** done (Figma + Angular) — a pill with the line
+   badge and name; selected fills with the line's colour, rings the badge
+   and adds a check; checkbox or radio inside. **Next up:** the next Step 2
+   screen — **All alerts** (uses the chips), then the Union station page; (All alerts, or the Union station page); Combobox / custom
    Select later, with the headless-library decision. Then Accessibility status, Tabs/Accordion, Card and the Route
    diagram. Open follow-ups: Line 6
    (Finch West) colour + Theme mode; the Hero eyebrow bullet could use
@@ -730,6 +733,11 @@ content foundation later):
    **Template rule:** everything below the header — including
    full-width components like `Hero` — sits inside the page padding
    (60px each side); examples never bleed edge to edge.
+   **Doc sync rule (2026-10-06):** a doc page follows its component.
+   After any component change, its page is re-checked — property
+   summary, Specs tokens, Accessibility numbers (calculated, never
+   typed), Code row, stations, header badges — with the read-only
+   `scripts/figma-doc-audit.js`; before a commit, every component page.
    **Decisions only:** a doc page shows the decided component.
    Side-by-side option comparisons live on an `::Explorations::` page.
    An alternative that should stay available becomes a **variant**

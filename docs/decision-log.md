@@ -15,6 +15,45 @@ originally logged.
 
 ---
 
+### 2026-10-06 — Doc sync rule and a read-only doc audit
+
+**Decided:** after changing a component in Figma, its doc page is
+re-checked, and every component page is checked before a commit, with a
+read-only audit script (`scripts/figma-doc-audit.js`). Rule in
+`CLAUDE.md` and spec §9.
+
+**Why:** drift happened silently this week — a contrast range typed from
+memory (Status Summary, 13–16:1 instead of 8.9–16.1), docs updated by
+hand after a new variant (Alert Plain), and 15 Large Button variants
+that had lost their Label link long ago. A script catches these the
+moment they happen, for every future component, at almost no cost.
+
+**First run (all 12 pages):** fixed undocumented tokens on Button
+(on-colour set), Line Badge (route number colours), Text Field (hover
+border), Checkbox & Radio (ring and label colours), Line Chip (focus and
+disabled), Hero (`gap/s`) and Route Track (`spacing/48`). Every contrast
+number on every page matched a fresh calculation; every selector and
+directive in the Code rows exists in the library.
+
+### 2026-10-05 — Line Chip: where selection gets personality
+
+**Decided:** `Line chip` (Figma set, Selected × State) and
+`<ttc-line-chip line>` around a projected native checkbox or radio
+(`ttcLineChip`). A 40px pill with the line badge and the line's name.
+
+- **Selected = the line's colour** (`theme/block`, `theme/on-block` text
+  — 4.7–12:1), the badge's ring (so it stays visible on its own colour)
+  and a check — the state never rests on colour alone.
+- **Each chip carries its own line's theme** (`data-line`), like the
+  Line badge: a row of chips is a strip of line colours — wayfinding and
+  selection in one. This is the forms' personality piece; Checkbox and
+  Radio stay conventional (see their entry).
+- Checkbox for "show alerts for any of these lines", radio for "pick one
+  line"; the badge is decorative inside (the name is the label).
+
+**Built from:** Line badge, the Checkbox/Radio approach (native input
+over the drawn control), the shared focus ring. No new tokens.
+
 ### 2026-10-05 — Checkbox & Radio: conventional, with a station
 
 **Decided:** `Checkbox` and `Radio` (two Figma sets on one page — a

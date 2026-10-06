@@ -70,6 +70,13 @@ once led to a design that missed existing work):
    first.
 4. Build the doc page from the recipe in `figma-build-notes.md`.
 
+**After changing a component in Figma** (a rule, not a suggestion): run
+`scripts/figma-doc-audit.js` (read-only, via `use_figma`) on its page and
+fix what it finds — property links, Specs/Accessibility token names,
+tokens used but undocumented, contrast numbers (always calculated, never
+typed from memory), stations, clipped focus rings. Before a commit, run it
+on every component page.
+
 ## Commands
 
 ```bash
