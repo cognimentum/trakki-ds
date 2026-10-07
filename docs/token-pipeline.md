@@ -10,7 +10,7 @@ Figma variables
 tokens/.figma-raw.json
    │  2. Sync       npm run tokens:sync   (scripts/sync-tokens.mjs)
    ▼
-tokens/primitives.json · tokens.json · tokens.dark.json · sizing.json
+tokens/primitives.json · tokens.json · tokens.dark.json · sizing.json · theme.*.json · layout.*.json
    │  3. Build      npm run tokens:build  (Style Dictionary)
    ▼
 projects/ttc-ds/tokens/variables.css · theme-dark.css
@@ -43,12 +43,12 @@ What the agent does:
 
 1. Runs the script below with `use_figma` **twice** — Figma truncates
    responses at 20KB — once with `['Primitives']`, once with
-   `['Tokens', 'Sizing']`.
+   `['Tokens', 'Sizing', 'Theme', 'Layout']`.
 2. Merges both results into `tokens/.figma-raw.json` as
    `{ "collections": [...], "variables": [...] }`.
 
 ```js
-const COLLECTIONS = ['Primitives']; // second run: ['Tokens', 'Sizing']
+const COLLECTIONS = ['Primitives']; // second run: ['Tokens', 'Sizing', 'Theme', 'Layout']
 const cols = await figma.variables.getLocalVariableCollectionsAsync();
 const all = await figma.variables.getLocalVariablesAsync();
 const byId = new Map(all.map(v => [v.id, v]));
@@ -87,6 +87,7 @@ collection and mode:
 | Tokens / Dark | `tokens/tokens.dark.json` |
 | Sizing | `tokens/sizing.json` |
 | Theme / TTC base, Line 1 … Line 5 | `tokens/theme.base.json`, `theme.line-1.json` … `theme.line-5.json` |
+| Layout / Phone, Wide | `tokens/layout.phone.json`, `tokens/layout.wide.json` |
 
 Aliases stay as references (`{colour.neutral.900}`), and each token
 keeps its description and Figma code syntax. Curly braces inside a
@@ -110,6 +111,10 @@ Tests: `npm run tokens:test`.
 - `themes.css` — the contextual line themes: TTC base on `:root` (and
   `[data-line='base']`), then `[data-line='1']` … `[data-line='5']`. Built
   in memory per Theme mode and concatenated by `scripts/build-tokens.mjs`
+- `layout.css` — the responsive layout, mobile-first: Phone values on
+  `:root`, Wide values inside `@media (min-width: 768px)`. The breakpoint
+  lives in `tokens/style-dictionary.config.mjs` (`WIDE_FROM`), because CSS
+  custom properties can't be used inside a media query
 
 CSS variable names come straight from each variable's Figma code syntax,
 so Dev Mode and the CSS always match. Dimensions are emitted in px, and
@@ -118,7 +123,8 @@ semi-transparent colours as `rgba()`.
 Both files are build output inside the library
 (`projects/ttc-ds/tokens/`), because ng-packagr only ships files from
 within the library folder. They're published as
-`ttc-ds/styles/variables.css` and `ttc-ds/styles/theme-dark.css`.
+`ttc-ds/styles/variables.css`, `theme-dark.css`, `themes.css` and
+`layout.css`.
 
 ## 4. Check and commit
 
@@ -140,6 +146,7 @@ Import the stylesheets once, globally — components never import them:
 @import 'ttc-ds/styles/variables.css';
 @import 'ttc-ds/styles/theme-dark.css'; /* optional: enables data-theme="dark" */
 @import 'ttc-ds/styles/themes.css';     /* line themes: data-line="1" … "5" */
+@import 'ttc-ds/styles/layout.css';     /* phone first, Wide from 768px */
 ```
 
 Fonts are an optional peer dependency (`@fontsource/radio-canada`);

@@ -82,9 +82,11 @@ signal.
 accessibility first. Riders check their line on a phone, before leaving
 and on the platform, so every component and screen is designed at
 phone width first, then widened. A screen isn't done until its phone
-layout is; every pattern page shows one. The three Step 2 screens are
-desktop only today — making them mobile-ready is the next priority after
-the Track section.
+layout is; every pattern page shows one (the doc audit checks). Design
+at 375px, check reflow at 320px (WCAG 1.4.10 — nothing scrolls
+sideways). The three Step 2 screens are mobile-ready (2026-10-07): the
+`Layout` collection (§2), phone frames on every pattern page, phone
+stories in Storybook.
 
 **Direction check** (2026-10-05) — the pointer for every design path:
 - **Target feel: Helsinki** — expressive: colour blocking, big type, a
@@ -288,7 +290,21 @@ and radius role tokens (§6). See the 2026-08-30 decision log entry.
 `Theme` (added 2026-10-04) holds the contextual line themes — one mode
 per theme (TTC base, Line 1–5; Figma allows 10 modes per collection on
 this account), separate from `Tokens` so line theme and Light/Dark
-combine freely (§1).
+combine freely (§1). `Layout` (added 2026-10-07, mobile-first) holds the
+responsive layout tokens — modes `Phone` (the default, as in code) and
+`Wide`: `layout/gutter` (16 / 64), `layout/track-gap` (16 / 48),
+`layout/title-min` (160), `track/size` (32 / 48), `track/line` (8 / 16),
+`track/ring` (8 / 10), `track/station-offset-body` (12 / 4) and
+`-heading` (16 / 8), `hero/padding-block` (48 / 80),
+`hero/station-offset` (46 / 70), `hero/title-size` and
+`-line-height` (48/56 / 64/72). In Figma a frame picks a mode (every
+existing doc frame is pinned to Wide; phone frames set Phone); in code
+`layout.css` puts Phone on `:root` and Wide inside one
+`min-width: 768px` media query. **Wrap, don't break:** a title beside a
+pill or link starts at `layout/title-min` and the pill wraps below it
+when there's no room — no breakpoint, so it also works in a narrow
+column. Positions can't be bound in Figma, so station offsets are tokens
+set as auto-layout padding.
 
 **When to tokenize (the recurring test):** before adding a token or
 promoting a raw value to one, ask whether this value would ever need to
@@ -761,8 +777,15 @@ US spelling in code). Agents load it automatically whenever they write.
    Count badge and `[action]` (a Link), the content, a Route track
    station centred on the heading. With no heading the content is the
    row (no top padding) and the station meets its first line. All three
-   patterns are rebuilt with it, in code and Figma. Next: **mobile-ready
-   screens** (mobile-first, §1), then the **Route diagram**.
+   patterns are rebuilt with it, in code and Figma.
+   **Mobile-ready screens** done (2026-10-07): `Layout` tokens (Phone /
+   Wide, §2) drive the Route track, Track section, Hero and Status
+   summary; title rows wrap instead of squeezing (Alert, Accessibility
+   status, Line status row and board, Track section heading); Line,
+   All alerts and Union station checked at 375 and 320 with no sideways
+   scroll, with phone frames in Figma and phone stories in Storybook.
+   Next: **Step 4 — the showcase app**, starting with the name; the
+   Route diagram is built inside it.
    **Status summary band (decided):** a thin `theme/subtle` band
    joined to the Hero, on the route track — AC-2c with active alerts
    below it, AC-2b (one calm row) when all is good. **Active alerts

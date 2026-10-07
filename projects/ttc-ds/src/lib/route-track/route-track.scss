@@ -1,13 +1,14 @@
-// Every value is a token; colours follow the Theme (data-line). Same
-// geometry as the Hero's track: a 48px column, a 16px line, a 48px station
-// with a 10px ring. See the Figma Route Track page.
+// Every value is a token; colours follow the Theme (data-line), sizes the
+// Layout tokens (layout.css): phone first — a 32px column, an 8px line, a
+// 32px station with an 8px ring — and 48 / 16 / 48 / 10 from the Wide
+// breakpoint, the Hero's geometry. See the Figma Route Track page.
 
 :host {
   position: relative;
   display: block;
   flex-shrink: 0;
   align-self: stretch;
-  width: var(--ttc-space-48);
+  width: var(--ttc-track-size);
 
   &::before {
     content: '';
@@ -15,7 +16,7 @@
     top: 0;
     bottom: 0;
     left: 50%;
-    width: var(--ttc-space-16);
+    width: var(--ttc-track-line);
     transform: translateX(-50%);
     background: var(--ttc-theme-track);
   }
@@ -23,16 +24,16 @@
 
 .ttc-route-track__station {
   position: absolute;
-  // Centred on the first line of a row with inset/m top padding:
-  // 16 + half the 24px line − half the 48px station = 4. A Track section
-  // with a heading sets --_station-line to its 32px heading line (8).
-  top: calc(var(--ttc-space-inset-m) + var(--_station-line, var(--ttc-line-height-24)) / 2 - var(--ttc-space-48) / 2);
+  // Centred on the first line of a row with inset/m top padding (a 24px
+  // body line). A Track section with a heading sets --_station-offset to
+  // the heading offset (a 32px Heading/M line). Same tokens as Figma's
+  // Align = Body | Heading.
+  top: var(--_station-offset, var(--ttc-track-station-offset-body));
   left: 0;
   box-sizing: border-box;
-  width: var(--ttc-space-48);
-  height: var(--ttc-space-48);
+  width: var(--ttc-track-size);
+  height: var(--ttc-track-size);
   border-radius: var(--ttc-radius-pill);
   background: var(--ttc-theme-station);
-  // 10px ring, from the spacing scale (as the Hero's station)
-  border: calc(var(--ttc-space-8) + var(--ttc-space-2)) solid var(--ttc-theme-track);
+  border: var(--ttc-track-ring) solid var(--ttc-theme-track);
 }

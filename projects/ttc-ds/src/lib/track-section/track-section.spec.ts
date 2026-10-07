@@ -45,7 +45,8 @@ describe('TrackSection', () => {
 
   it('puts lead before the heading and the action after it, the rest below', () => {
     const head = q('#lines .ttc-track-section__head');
-    expect(head.firstElementChild?.hasAttribute('lead')).toBe(true);
+    // lead, heading and count sit together in the title group, so they wrap as one
+    expect(q('#lines .ttc-track-section__title').firstElementChild?.hasAttribute('lead')).toBe(true);
     expect(q('#lines a[action]').closest('.ttc-track-section__head')).toBe(head);
     expect(q('#lines p').closest('.ttc-track-section__head')).toBeNull();
   });

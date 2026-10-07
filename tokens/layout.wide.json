@@ -1,0 +1,152 @@
+{
+  "hero": {
+    "padding-block": {
+      "$value": "{spacing.80}",
+      "$type": "dimension",
+      "$description": "Hero top and bottom padding.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-hero-padding-block"
+          }
+        }
+      }
+    },
+    "station-offset": {
+      "$value": "70px",
+      "$type": "dimension",
+      "$description": "Hero station top, centred on the 28px eyebrow row: hero/padding-block + 14 − track/size ÷ 2.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-hero-station-offset"
+          }
+        }
+      }
+    },
+    "title-line-height": {
+      "$value": "{typography.line-height.72}",
+      "$type": "dimension",
+      "$description": "Hero title line height, paired with hero/title-size.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-hero-title-line-height"
+          }
+        }
+      }
+    },
+    "title-size": {
+      "$value": "{typography.font-size.64}",
+      "$type": "dimension",
+      "$description": "Hero title size: Heading/XL on a phone, Heading/XXL wide.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-hero-title-size"
+          }
+        }
+      }
+    }
+  },
+  "layout": {
+    "gutter": {
+      "$value": "{spacing.64}",
+      "$type": "dimension",
+      "$description": "Page gutter: left and right of every section, the Hero and the summary band.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-layout-gutter"
+          }
+        }
+      }
+    },
+    "title-min": {
+      "$value": "160px",
+      "$type": "dimension",
+      "$description": "Narrowest a title gets beside a pill or link; below it, the pill wraps onto the next line.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-layout-title-min"
+          }
+        }
+      }
+    },
+    "track-gap": {
+      "$value": "{spacing.48}",
+      "$type": "dimension",
+      "$description": "Space between a section’s content and the route track.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-layout-track-gap"
+          }
+        }
+      }
+    }
+  },
+  "track": {
+    "line": {
+      "$value": "{spacing.16}",
+      "$type": "dimension",
+      "$description": "Width of the track line.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-track-line"
+          }
+        }
+      }
+    },
+    "ring": {
+      "$value": "10px",
+      "$type": "dimension",
+      "$description": "Station ring, in theme/track. 10 is the motif’s own measure, not on the spacing scale.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-track-ring"
+          }
+        }
+      }
+    },
+    "size": {
+      "$value": "{spacing.48}",
+      "$type": "dimension",
+      "$description": "Route track column width and station diameter.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-track-size"
+          }
+        }
+      }
+    },
+    "station-offset-body": {
+      "$value": "4px",
+      "$type": "dimension",
+      "$description": "Station top, centred on a 24px first line after inset/m: inset/m + 12 − track/size ÷ 2.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-track-station-offset-body"
+          }
+        }
+      }
+    },
+    "station-offset-heading": {
+      "$value": "8px",
+      "$type": "dimension",
+      "$description": "Station top, centred on a 32px Heading/M line after inset/m: inset/m + 16 − track/size ÷ 2.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-track-station-offset-heading"
+          }
+        }
+      }
+    }
+  }
+}

@@ -86,6 +86,30 @@ export const themes = [
   },
 }));
 
+// Responsive layout (mobile-first): Phone values on :root, Wide values
+// from this breakpoint up. scripts/build-tokens.mjs wraps the Wide block in
+// the media query and writes both into layout.css. CSS custom properties
+// can't be used inside a media query, so the breakpoint lives here.
+export const WIDE_FROM = '768px';
+export const layout = ['phone', 'wide'].map((mode) => ({
+  source: ['tokens/primitives.json', `tokens/layout.${mode}.json`],
+  hooks,
+  log: { warnings: 'disabled' },
+  platforms: {
+    css: {
+      transforms: cssTransforms,
+      files: [
+        {
+          destination: 'layout.css',
+          format: 'css/variables',
+          filter: (token) => token.filePath.endsWith(`layout.${mode}.json`),
+          options: { outputReferences: true, selector: ':root' },
+        },
+      ],
+    },
+  },
+}));
+
 // Dark theme: same primitives/sizing for reference resolution, Dark
 // semantic values, and only the semantic tokens are emitted.
 export const dark = {

@@ -66,3 +66,17 @@ test('braces in descriptions are neutralised so Style Dictionary does not read t
   const token = tokenFor({ n: 'theme/x', t: 'COLOR', s: ['ALL_FILLS'], w: 'var(--ttc-theme-x)', d: 'Use {hue}-100 on light blocks' }, '#FFFFFF');
   assert.equal(token.$description, 'Use ‹hue›-100 on light blocks');
 });
+
+test('the Layout collection writes Phone and Wide files', () => {
+  const raw = {
+    collections: [{ name: 'Primitives', modes: ['Mode 1'] }, { name: 'Layout', modes: ['Phone', 'Wide'] }],
+    variables: [
+      prim('spacing/16', 'FLOAT', 16, ['GAP'], 'space-16'),
+      prim('spacing/64', 'FLOAT', 64, ['GAP'], 'space-64'),
+      { n: 'layout/gutter', c: 'Layout', t: 'FLOAT', v: ['{spacing/16}', '{spacing/64}'], s: ['GAP'], w: 'var(--ttc-layout-gutter)' },
+    ],
+  };
+  const files = transform(raw);
+  assert.equal(files['layout.phone.json'].layout.gutter.$value, '{spacing.16}');
+  assert.equal(files['layout.wide.json'].layout.gutter.$value, '{spacing.64}');
+});

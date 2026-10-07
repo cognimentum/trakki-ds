@@ -6,6 +6,7 @@ import docJson from '../documentation.json';
 import '../tokens/variables.css';
 import '../tokens/theme-dark.css';
 import '../tokens/themes.css';
+import '../tokens/layout.css';
 // Self-hosted fonts. Not bundled with the library — @fontsource/radio-canada
 // is an optional peer dependency; components fall back to system-ui.
 import '@fontsource/radio-canada/400.css';
@@ -45,6 +46,15 @@ const preview: Preview = {
   ],
   parameters: {
     controls: { matchers: { color: /(background|color)$/i } },
+    // Mobile-first (project-spec §1): design at 375, check reflow at 320
+    // (WCAG 1.4.10); Wide starts at 768 (layout.css).
+    viewport: {
+      options: {
+        reflow: { name: 'Reflow — 320', styles: { width: '320px', height: '640px' }, type: 'mobile' },
+        phone: { name: 'Phone — 375', styles: { width: '375px', height: '812px' }, type: 'mobile' },
+        wide: { name: 'Wide — 1280', styles: { width: '1280px', height: '900px' }, type: 'desktop' },
+      },
+    },
     a11y: { test: 'todo' },
   },
 };

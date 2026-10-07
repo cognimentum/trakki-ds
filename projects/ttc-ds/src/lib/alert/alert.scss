@@ -57,15 +57,18 @@
   min-width: 0;
 }
 
+// The pill wraps below the title when the title would get narrower than
+// layout/title-min (a phone, a narrow column) — the title never gets squeezed.
 .ttc-alert__header {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: var(--ttc-space-gap-s);
 }
 
 // Body/M/Bold
 .ttc-alert__heading {
-  flex: 1;
+  flex: 1 1 var(--ttc-layout-title-min);
   font-family: var(--ttc-font-family-body), system-ui, sans-serif;
   font-size: var(--ttc-font-size-16);
   line-height: var(--ttc-line-height-24);

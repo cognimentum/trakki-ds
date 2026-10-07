@@ -35,7 +35,7 @@ export default meta;
 type Story = StoryObj;
 
 const BOARD = `
-  <div style="padding: var(--ttc-space-gap-xl) var(--ttc-space-64);">
+  <div style="padding: var(--ttc-space-gap-xl) var(--ttc-layout-gutter);">
     <ttc-line-status-board heading="Line 2 stations" updated="Updated 7:48 am">
       <ttc-line-status line="2" name="Kipling" status="delays" label="Delays up to 10 min">Signal problem · until 9 am</ttc-line-status>
       <ttc-line-status line="2" name="Jane" status="delays" label="Delays up to 10 min" />
@@ -78,7 +78,7 @@ export const AllGood: Story = {
       <div data-line="2">
         ${HERO}
         <ttc-status-summary status="normal" stretch="All 31 stations" updated="Updated 7:48 am" />
-        <div style="padding: var(--ttc-space-gap-xl) var(--ttc-space-64);">
+        <div style="padding: var(--ttc-space-gap-xl) var(--ttc-layout-gutter);">
           <ttc-line-status-board heading="Line 2 stations" updated="Updated 7:48 am">
             <ttc-line-status line="2" name="Kipling" />
             <ttc-line-status line="2" name="Jane" />
@@ -89,3 +89,9 @@ export const AllGood: Story = {
       </div>`,
   }),
 };
+
+/** The same screen at phone width (375). */
+export const WithActiveAlertsPhone: Story = { ...WithActiveAlerts, globals: { viewport: { value: 'phone', isRotated: false } } };
+
+/** The same screen at phone width (375). */
+export const AllGoodPhone: Story = { ...AllGood, globals: { viewport: { value: 'phone', isRotated: false } } };

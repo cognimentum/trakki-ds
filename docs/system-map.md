@@ -64,11 +64,11 @@ Tokens used by two or more components. Before splitting or changing one, check e
 | `theme/station` | `--ttc-theme-station` | Checkbox, Hero, Radio, RouteTrack |
 | `badge/size/default` | `--ttc-badge-size-default` | AccordionItem, CountBadge, LineBadge |
 | `feedback/error` | `--ttc-color-feedback-error` | Alert, StatusPill, TextField |
+| `layout/gutter` | `--ttc-layout-gutter` | Hero, StatusSummary, TrackSection |
+| `layout/track-gap` | `--ttc-layout-track-gap` | Hero, StatusSummary, TrackSection |
 | `typography/line-height/28` | `--ttc-line-height-28` | Card, Hero, LineStatusBoard |
 | `radius/container` | `--ttc-radius-container` | Alert, Card, LineStatusBoard |
-| `spacing/2` | `--ttc-space-2` | Hero, RouteTrack, TextField |
 | `spacing/4` | `--ttc-space-4` | AccordionItem, Link, SegmentedControl |
-| `spacing/64` | `--ttc-space-64` | Hero, StatusSummary, TrackSection |
 | `gap/xs` | `--ttc-space-gap-xs` | AccessibilityStatus, Alert, TextField |
 | `inset/s` | `--ttc-space-inset-s` | AccordionItem, CountBadge, LineChip |
 | `theme/focus-accent` | `--ttc-theme-focus-accent` | Checkbox, Radio, TextField |
@@ -80,14 +80,14 @@ Tokens used by two or more components. Before splitting or changing one, check e
 | `icon/size/large` | `--ttc-icon-size-large` | Button, Icon |
 | `icon/size/small` | `--ttc-icon-size-small` | Button, Icon |
 | `typography/line-height/16` | `--ttc-line-height-16` | CountBadge, LineBadge |
-| `spacing/16` | `--ttc-space-16` | Hero, RouteTrack |
+| `spacing/2` | `--ttc-space-2` | Hero, TextField |
 | `spacing/20` | `--ttc-space-20` | Checkbox, Radio |
-| `spacing/48` | `--ttc-space-48` | Hero, RouteTrack |
-| `spacing/8` | `--ttc-space-8` | Hero, RouteTrack |
-| `gap/2xl` | `--ttc-space-gap-2xl` | StatusSummary, TrackSection |
 | `gap/l` | `--ttc-space-gap-l` | Hero, TrackSection |
 | `inset/l` | `--ttc-space-inset-l` | Alert, Card |
 | `theme/track` | `--ttc-theme-track` | Hero, RouteTrack |
+| `track/line` | `--ttc-track-line` | Hero, RouteTrack |
+| `track/ring` | `--ttc-track-ring` | Hero, RouteTrack |
+| `track/size` | `--ttc-track-size` | Hero, RouteTrack |
 
 ### Used widely (5+ components)
 
@@ -97,7 +97,7 @@ Foundations most components rely on — a change here moves the whole system.
 |---|---|---|
 | `typography/font-family/body` | `--ttc-font-family-body` | 18 |
 | `text/primary` | `--ttc-color-text-primary` | 16 |
-| `typography/line-height/24` | `--ttc-line-height-24` | 16 |
+| `typography/line-height/24` | `--ttc-line-height-24` | 15 |
 | `typography/font-size/16` | `--ttc-font-size-16` | 14 |
 | `typography/font-size/14` | `--ttc-font-size-14` | 12 |
 | `typography/line-height/20` | `--ttc-line-height-20` | 12 |
@@ -106,9 +106,9 @@ Foundations most components rely on — a change here moves the whole system.
 | `border/default` | `--ttc-color-border-default` | 11 |
 | `surface/default` | `--ttc-color-surface-default` | 11 |
 | `typography/font-weight/bold` | `--ttc-font-weight-bold` | 10 |
-| `inset/m` | `--ttc-space-inset-m` | 10 |
 | `typography/font-weight/regular` | `--ttc-font-weight-regular` | 9 |
 | `radius/pill` | `--ttc-radius-pill` | 9 |
+| `inset/m` | `--ttc-space-inset-m` | 9 |
 | `border/focus` | `--ttc-color-border-focus` | 8 |
 | `focus-ring/gap` | `--ttc-focus-ring-gap` | 8 |
 | `focus-ring/width` | `--ttc-focus-ring-width` | 8 |
@@ -124,4 +124,5 @@ Foundations most components rely on — a change here moves the whole system.
 | `action/primary` | `--ttc-color-action-primary` | 5 |
 | `border/strong` | `--ttc-color-border-strong` | 5 |
 | `typography/font-family/heading` | `--ttc-font-family-heading` | 5 |
+| `layout/title-min` | `--ttc-layout-title-min` | 5 |
 | `gap/m` | `--ttc-space-gap-m` | 5 |

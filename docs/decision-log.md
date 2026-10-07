@@ -15,6 +15,39 @@ originally logged.
 
 ---
 
+### 2026-10-07 — Mobile-ready: Layout tokens with Phone and Wide modes
+
+**Decided:** a `Layout` variable collection with modes `Phone` (the
+default) and `Wide`, built into `layout.css` — Phone on `:root`, Wide
+from one breakpoint at **768px**. The Route track, Track section, Hero
+and Status summary use it; the three screens are checked at 375 and 320.
+
+- **The motif shrinks but stays:** track 32px (line 8, station ring 8) on
+  a phone, 48 / 16 / 10 wide. Gutters 16 / 64, track gap 16 / 48.
+- **Hero:** title Heading/XL on a phone, XXL wide; actions wrap. In Figma
+  the Hero is now a row (content + track column), because a pinned
+  position can't follow a token.
+- **Wrap, don't break:** titles beside a pill or link start at
+  `layout/title-min` (160) and the pill wraps below — Alert,
+  Accessibility status, Line status row and board, Track section. No
+  breakpoint, so it works in any column width. Badges stay with their
+  title.
+- **Status summary:** the text fills the row, so "Updated" sits at the
+  end on a wide screen and below on a phone (a small change to the wide
+  look).
+- **Figma:** every existing doc frame is pinned to Wide; pattern pages
+  get a Phone row (Layout = Phone). Station offsets are tokens used as
+  auto-layout padding, since positions can't be bound.
+- **Checks:** Storybook viewports (320 · 375 · 1280) and phone stories;
+  the doc audit flags a pattern page without a Phone frame.
+- Rejected: full-width stacked buttons in the Hero on a phone — Figma
+  can't switch layout by mode, so code and design would differ.
+
+**Why:** mobile-first is a driver (2026-10-06). Modes mirror how themes
+already work, so one switch resizes a whole screen in both tools.
+
+---
+
 ### 2026-10-06 — Track Section: every page section on the route track
 
 **Decided:** `Track section` (Figma component with a native Content

@@ -12,9 +12,12 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--ttc-space-gap-l);
-  // Generous whitespace: 80 top/bottom, 64 left (matching the track's
-  // 64 from the right). Right padding keeps text clear of the track.
-  padding: var(--ttc-space-80) calc(var(--ttc-space-80) * 2) var(--ttc-space-80) var(--ttc-space-64);
+  // Layout tokens, phone first: the gutter on the left (matching the
+  // track's gutter on the right); the right padding keeps text clear of the
+  // track (gutter + track + gap — 64 on a phone, 160 wide).
+  padding: var(--ttc-hero-padding-block)
+    calc(var(--ttc-layout-gutter) + var(--ttc-track-size) + var(--ttc-layout-track-gap))
+    var(--ttc-hero-padding-block) var(--ttc-layout-gutter);
   background: var(--ttc-theme-block);
   color: var(--ttc-theme-on-block);
   font-family: var(--ttc-font-family-body), system-ui, sans-serif;
@@ -49,10 +52,10 @@
 
 .ttc-hero__heading {
   margin: 0;
-  // Heading/XXL
+  // Heading/XL on a phone, Heading/XXL wide (Layout tokens)
   font-family: var(--ttc-font-family-heading), system-ui, sans-serif;
-  font-size: var(--ttc-font-size-64);
-  line-height: var(--ttc-line-height-72);
+  font-size: var(--ttc-hero-title-size);
+  line-height: var(--ttc-hero-title-line-height);
   font-weight: var(--ttc-font-weight-bold);
 }
 
@@ -80,8 +83,8 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  right: var(--ttc-space-64);
-  width: var(--ttc-space-48);
+  right: var(--ttc-layout-gutter);
+  width: var(--ttc-track-size);
 
   &::before {
     content: '';
@@ -89,7 +92,7 @@
     top: 0;
     bottom: 0;
     left: 50%;
-    width: var(--ttc-space-16);
+    width: var(--ttc-track-line);
     transform: translateX(-50%);
     background: var(--ttc-theme-track);
   }
@@ -97,15 +100,13 @@
 
 .ttc-hero__station {
   position: absolute;
-  // Centred on the eyebrow line: 80 top padding + half the 28px eyebrow
-  // row (14) − half the 48px station (24) = 70.
-  top: calc(var(--ttc-space-80) - var(--ttc-space-8) - var(--ttc-space-2));
+  // Centred on the eyebrow row: 46 on a phone, 70 wide (Layout token).
+  top: var(--ttc-hero-station-offset);
   left: 0;
   box-sizing: border-box;
-  width: var(--ttc-space-48);
-  height: var(--ttc-space-48);
+  width: var(--ttc-track-size);
+  height: var(--ttc-track-size);
   border-radius: var(--ttc-radius-pill);
   background: var(--ttc-theme-station);
-  // 10px ring, from the spacing scale
-  border: calc(var(--ttc-space-8) + var(--ttc-space-2)) solid var(--ttc-theme-track);
+  border: var(--ttc-track-ring) solid var(--ttc-theme-track);
 }

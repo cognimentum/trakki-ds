@@ -15,6 +15,7 @@
 //     calculation, never be typed from memory.
 //  5. Stations — each section's station is centred on its heading.
 //  6. Clipping — focus rings (drop-shadow spread) cut by a clipping parent.
+//  6b. Mobile-first — every pattern page shows a Phone frame.
 //  7. Header — title and status badges, to compare with the code.
 //  8. Code row — the selectors and inputs it names, to grep in the repo.
 
@@ -133,6 +134,15 @@ for (const n of ringed) {
       break;
     }
   }
+}
+
+// 6b. Mobile-first — a pattern page (Code section, no Specs) shows at
+// least one frame in Layout = Phone mode
+if (sections.some((s) => s.name === 'Code') && !sections.some((s) => s.name === 'Specs')) {
+  const layout = (await figma.variables.getLocalVariableCollectionsAsync()).find((c) => c.name === 'Layout');
+  const phone = layout?.modes.find((m) => m.name === 'Phone')?.modeId;
+  const hasPhone = phone && doc.findOne((n) => n.explicitVariableModes?.[layout.id] === phone);
+  if (!hasPhone) add('mobile', 'pattern page has no Phone frame (Layout = Phone)');
 }
 
 // 7. Header, 8. Code row

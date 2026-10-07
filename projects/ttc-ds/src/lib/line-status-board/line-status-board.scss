@@ -11,6 +11,7 @@
 
 .ttc-line-status-board__header {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--ttc-space-gap-m);
@@ -19,6 +20,8 @@
 
 // Heading/S
 .ttc-line-status-board__heading {
+  // "Updated" wraps below on a narrow board instead of squeezing the heading
+  flex: 1 1 var(--ttc-layout-title-min);
   color: var(--ttc-color-text-primary);
   font-family: var(--ttc-font-family-heading), system-ui, sans-serif;
   font-size: var(--ttc-font-size-20);

@@ -1,10 +1,11 @@
-// Every value is a token. The Hero's gutters and track: 64px each side,
-// gap/2xl before a 48px Route track. See the Figma Track Section page.
+// Every value is a token. The Hero's gutters and track, from the Layout
+// tokens (phone first, Wide from the breakpoint). See the Figma Track
+// Section page.
 
 :host {
   display: flex;
-  gap: var(--ttc-space-gap-2xl);
-  padding: 0 var(--ttc-space-64);
+  gap: var(--ttc-layout-track-gap);
+  padding: 0 var(--ttc-layout-gutter);
   color: var(--ttc-color-text-primary);
   font-family: var(--ttc-font-family-body), system-ui, sans-serif;
 }
@@ -12,7 +13,7 @@
 // With a heading, the station centres on its 32px line (Heading/M), not
 // the 24px body line the Route track assumes.
 :host(.ttc-track-section--heading) {
-  --_station-line: var(--ttc-line-height-32);
+  --_station-offset: var(--ttc-track-station-offset-heading);
 }
 
 .ttc-track-section__content {
@@ -30,8 +31,10 @@
   padding-top: 0;
 }
 
+// The action wraps onto its own line when the heading needs the room.
 .ttc-track-section__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--ttc-space-gap-s);
 }
@@ -44,8 +47,16 @@
   font-weight: var(--ttc-font-weight-bold);
 }
 
+// Lead, heading and count wrap together, as one unit
+.ttc-track-section__title {
+  display: flex;
+  align-items: center;
+  gap: var(--ttc-space-gap-s);
+}
+
 .ttc-track-section__action {
   margin-left: auto;
+  white-space: nowrap;
 
   &:empty {
     display: none;

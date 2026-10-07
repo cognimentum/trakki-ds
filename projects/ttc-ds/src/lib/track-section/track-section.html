@@ -1,11 +1,13 @@
 <div class="ttc-track-section__content">
   @if (heading()) {
     <div class="ttc-track-section__head">
-      <ng-content select="[lead]" />
-      <span class="ttc-track-section__heading" role="heading" [attr.aria-level]="headingLevel()">{{ heading() }}</span>
-      @if (count() !== undefined) {
-        <ttc-count-badge [count]="count()!" [label]="countLabel()" />
-      }
+      <span class="ttc-track-section__title">
+        <ng-content select="[lead]" />
+        <span class="ttc-track-section__heading" role="heading" [attr.aria-level]="headingLevel()">{{ heading() }}</span>
+        @if (count() !== undefined) {
+          <ttc-count-badge [count]="count()!" [label]="countLabel()" />
+        }
+      </span>
       <div class="ttc-track-section__action"><ng-content select="[action]" /></div>
     </div>
   }

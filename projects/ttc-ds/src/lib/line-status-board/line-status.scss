@@ -1,8 +1,11 @@
 // Every value is a token. No fill — the board's surface shows through; each
 // row brings its own top divider. See the Figma Line Status Board page.
 
+// The pill wraps below the name when the name would get narrower than
+// layout/title-min (a phone, a narrow column) — the name never gets squeezed.
 :host {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--ttc-space-gap-m);
   padding: var(--ttc-space-inset-m);
@@ -14,7 +17,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--ttc-space-gap-m);
-  flex: 1;
+  flex: 1 1 var(--ttc-layout-title-min);
   min-width: 0;
 }
 

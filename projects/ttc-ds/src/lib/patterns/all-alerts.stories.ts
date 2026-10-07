@@ -146,3 +146,12 @@ export const AllClear: Story = {
       </div>`,
   }),
 };
+
+/** The same screen at phone width (375). */
+export const ByTypePhone: Story = { ...ByType, globals: { viewport: { value: 'phone', isRotated: false } } };
+
+/** The same screen at phone width (375). */
+export const ByLinePhone: Story = { ...ByLine, globals: { viewport: { value: 'phone', isRotated: false } } };
+
+/** The same screen at phone width (375). */
+export const AllClearPhone: Story = { ...AllClear, globals: { viewport: { value: 'phone', isRotated: false } } };

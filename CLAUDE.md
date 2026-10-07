@@ -120,7 +120,8 @@ until the project has a real name (`project-spec.md` §8).
 
 - `tokens/` — token **sources**, generated, never hand-edited:
   `primitives.json`, `tokens.json` (Light), `tokens.dark.json` (Dark),
-  `sizing.json`, `theme.{base,line-1…line-5}.json` — 1:1 with the Figma
+  `sizing.json`, `theme.{base,line-1…line-5}.json`,
+  `layout.{phone,wide}.json` — 1:1 with the Figma
   collections/modes.
   `.figma-raw.json` (gitignored) is the raw Figma pull.
   `style-dictionary.config.mjs` builds them.
@@ -128,13 +129,14 @@ until the project has a real name (`project-spec.md` §8).
   guesses on anything unknown (collection, mode, FLOAT scope, missing
   code syntax, dangling alias). Tests in `sync-tokens.test.mjs`.
 - `scripts/build-tokens.mjs` — runs every Style Dictionary build (light,
-  dark, line themes).
+  dark, line themes, layout).
 - `icons/icons.json` — the curated Phosphor icon list (the only icons
   that ship). `scripts/build-icons.mjs` generates `icons.generated.ts`
   (never hand-edit) and `icons/.figma-icons.json` (gitignored, path data
   for importing icons into Figma).
 - `projects/ttc-ds/tokens/variables.css` (`:root`), `theme-dark.css`
-  (`[data-theme='dark']`) and `themes.css` (`[data-line='1']` …) —
+  (`[data-theme='dark']`), `themes.css` (`[data-line='1']` …) and
+  `layout.css` (Phone on `:root`, Wide from 768px) —
   **build output**, inside the library because ng-packagr only ships
   assets from within the project root.
 - `projects/ttc-ds/src/lib/<component>/` — `.ts` (standalone, signal

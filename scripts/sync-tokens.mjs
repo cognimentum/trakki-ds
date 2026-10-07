@@ -11,6 +11,8 @@
 //                 tokens/tokens.dark.json   (Dark mode)
 //   Sizing     -> tokens/sizing.json
 //   Theme      -> tokens/theme.<mode>.json   (TTC base, line-1 … line-5)
+//   Layout     -> tokens/layout.phone.json  (Phone, the default)
+//                 tokens/layout.wide.json   (Wide, from the breakpoint up)
 //
 // Every token keeps its Figma code syntax under
 // $extensions["com.figma"].codeSyntax.web, and Style Dictionary names CSS
@@ -42,6 +44,9 @@ const OUTPUTS = {
     'Line 4': 'theme.line-4.json',
     'Line 5': 'theme.line-5.json',
   },
+  // Responsive layout (project-spec §1, mobile-first): Phone on :root,
+  // Wide inside one min-width media query. Built into layout.css.
+  Layout: { Phone: 'layout.phone.json', Wide: 'layout.wide.json' },
 };
 
 // FLOAT scopes that mean "a pixel dimension".

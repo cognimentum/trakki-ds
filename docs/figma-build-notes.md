@@ -79,6 +79,25 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 
 ---
 
+### 2026-10-07 — Mobile-ready (Layout modes)
+
+- **Pin existing frames before binding new mode tokens.** The new
+  `Layout` collection defaults to Phone, so every top-level frame on every
+  page was set to `Wide` first — otherwise binding the Hero would have
+  shrunk every desktop page.
+- **Positions can't be bound, padding can.** The Route track and Hero
+  stations sit in a `Stop` frame whose top padding is the offset token;
+  the track line sits in a `Line` frame that centres it at any width.
+- **Text can't bind a min width** (frames can): wrap the title in a
+  frame and bind that (`Title` in Accessibility status), or type the
+  value and note it (Alert title: 160 = `layout/title-min`).
+- **Min size can't be overridden in an instance** — set it on the master.
+- **A Fill text in a wrapping row starts at zero width** and stacks one
+  letter per line: give it a min width in the master.
+- **Headless Chrome won't go below ~500px wide** with `--window-size`;
+  phone screenshots need DevTools emulation
+  (`Emulation.setDeviceMetricsOverride`).
+
 ### 2026-10-06 — Track Section build
 
 - **Instances can't move a child** (`relative-transform` can't be

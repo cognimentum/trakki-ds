@@ -18,6 +18,7 @@
   "exports": {
     "./styles/variables.css": "./styles/variables.css",
     "./styles/theme-dark.css": "./styles/theme-dark.css",
-    "./styles/themes.css": "./styles/themes.css"
+    "./styles/themes.css": "./styles/themes.css",
+    "./styles/layout.css": "./styles/layout.css"
   }
 }

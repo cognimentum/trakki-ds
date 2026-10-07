@@ -146,3 +146,9 @@ export const AllWorking: Story = {
       </div>`,
   }),
 };
+
+/** The same screen at phone width (375). */
+export const ElevatorOutOfServicePhone: Story = { ...ElevatorOutOfService, globals: { viewport: { value: 'phone', isRotated: false } } };
+
+/** The same screen at phone width (375). */
+export const AllWorkingPhone: Story = { ...AllWorking, globals: { viewport: { value: 'phone', isRotated: false } } };
