@@ -82,6 +82,26 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 
 ---
 
+### 2026-10-07 — App file screens from the published library
+
+- **Import, don't copy:** `importComponentSetByKeyAsync` for a set,
+  `importComponentByKeyAsync` for a single component (a set's key fails
+  with the single-component call). Keys come from the design system file.
+- **Library modes:** import any one variable of the collection
+  (`teamLibrary.getVariablesInLibraryCollectionAsync` →
+  `importVariableByKeyAsync`); its collection then takes
+  `setExplicitVariableModeForCollection`.
+- **Masters with an explicit Theme mode** (Hero, Status summary) pass it to
+  instances — set the screen's theme on each instance (parked: clear it
+  on the masters).
+- **Fill after the parent has a width:** a Track section appended to a
+  screen stays 1152 wide until set to Fill; its slot content lays out at
+  that width and gets cropped. Set Fill top-down.
+- **Icon colours reset on swap** (Nav link Icon, or a Current switch):
+  re-bind the glyph to the library's `theme/on-block` (parked).
+- App file pages: Read me · Screens — Phone (375) · Screens — Wide (1280)
+  · Flows (journey prototypes, from M2).
+
 ### 2026-10-07 — App bar, Message, Loading; the app file
 
 - **Swapping an icon resets its colour override.** After setting a Nav

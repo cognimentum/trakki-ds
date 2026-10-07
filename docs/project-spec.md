@@ -808,9 +808,10 @@ US spelling in code). Agents load it automatically whenever they write.
    `headingLevel` (an app page's title is its `h1`). The breakpoint ships
    as `ttc-ds/styles/_breakpoints.scss` for components and consumers.
    Figma: App Bar and Message & Loading pages; a separate **app file**
-   (team Playground) waits for the library to be published. Deploy: a
-   manual-only GitHub Pages workflow. Next: the app file's screens (after
-   publishing), then **M2 — Home / My lines**.
+   (team Playground) holds the app's screens, built from the published
+library (phone and wide: All alerts, Line 2, Union). Deploy: a
+   manual-only GitHub Pages workflow. **M1 done.** Next: **M2 — Home /
+   My lines**.
    **Status summary band (decided):** a thin `theme/subtle` band
    joined to the Hero, on the route track — AC-2c with active alerts
    below it, AC-2b (one calm row) when all is good. **Active alerts
