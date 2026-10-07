@@ -1,5 +1,14 @@
 @if (line.hasValue() && line.value(); as l) {
-  <ttc-hero [line]="l.id" [eyebrow]="'Line ' + l.id" [heading]="l.name" headingLevel="1" [description]="l.description" />
+  <ttc-hero [line]="l.id" [eyebrow]="'Line ' + l.id" [heading]="l.name" headingLevel="1" [description]="l.description">
+    <!-- A toggle button: the label changes with the state, aria-pressed carries it -->
+    <ttc-button actions tone="on-colour" variant="secondary" [pressed]="prefs.has(l.id)" (click)="prefs.toggleLine(l.id, !prefs.has(l.id))">
+      @if (prefs.has(l.id)) {
+        <ttc-icon name="check" weight="bold" /> In My lines
+      } @else {
+        Add to My lines
+      }
+    </ttc-button>
+  </ttc-hero>
 
   @if (snapshot.hasValue()) {
     @let snap = snapshot.value();

@@ -1,7 +1,7 @@
-// Every value is a token. A calm block on the page surface; the error tone
-// changes only the icon (warning-circle in feedback/error) — the heading
-// says what happened, so colour is never the only signal. See the Figma
-// Message page.
+// Every value is a token. A calm block on the page surface; the tone
+// changes only the icon (check-circle in feedback/success, warning-circle in
+// feedback/error) — the heading says what happened, so colour is never the
+// only signal. See the Figma Message page.
 
 :host {
   display: flex;
@@ -20,6 +20,10 @@
 
 :host(.ttc-message--error) .ttc-message__icon {
   color: var(--ttc-color-feedback-error);
+}
+
+:host(.ttc-message--success) .ttc-message__icon {
+  color: var(--ttc-color-feedback-success);
 }
 
 .ttc-message__content {

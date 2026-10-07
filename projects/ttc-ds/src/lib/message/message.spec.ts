@@ -12,6 +12,7 @@ import { Message } from './message';
       Try again in a minute.
       <button actions type="button">Try again</button>
     </ttc-message>
+    <ttc-message id="ok" tone="success" heading="All your lines are running normally." />
     <ttc-loading id="loading" label="Loading live times" />`,
 })
 class Host {}
@@ -52,5 +53,10 @@ describe('Message and Loading', () => {
     expect(q('#loading').getAttribute('role')).toBe('status');
     expect(q('#loading .ttc-loading__label').textContent).toBe('Loading live times');
     expect(q('#loading .ttc-loading__track').getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('has a calm success tone, not announced', () => {
+    expect(q('#ok').classList).toContain('ttc-message--success');
+    expect(q('#ok').getAttribute('role')).toBeNull();
   });
 });

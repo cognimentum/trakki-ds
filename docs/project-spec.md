@@ -820,8 +820,19 @@ US spelling in code). Agents load it automatically whenever they write.
    Figma: App Bar and Message & Loading pages; a separate **app file**
    (team Playground) holds the app's screens, built from the published
 library (phone and wide: All alerts, Line 2, Union). Deploy: a
-   manual-only GitHub Pages workflow. **M1 done.** Next: **M2 — Home /
-   My lines**.
+   manual-only GitHub Pages workflow. **M1 done.**
+   **M2 — Home / My lines (2026-10-07):** `/` is the rider's own lines.
+   First visit: pick them (Line chips, saved at once) and an "I need
+   step-free routes" checkbox. Then: summary for their lines; with the
+   step-free preference, Elevators come **first**; "Now on your lines"
+   shows the alerts or a warm all-clear (Message **Success**); a "Your
+   lines" board; Edit my lines. Line pages get an **"Add to My lines"**
+   toggle (Button `pressed` → `aria-pressed`). Preferences are their own
+   store (`Preferences`, localStorage behind an injection token; works
+   when storage is blocked, just forgets on reload). Figma: Message
+   Success variant and an Icon colour Success mode. Next: the app file's
+   Home screens and the first journey prototype, then **M3 — Route
+   diagram**.
    **Status summary band (decided):** a thin `theme/subtle` band
    joined to the Hero, on the route track — AC-2c with active alerts
    below it, AC-2b (one calm row) when all is good. **Active alerts

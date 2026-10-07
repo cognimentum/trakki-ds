@@ -15,6 +15,31 @@ originally logged.
 
 ---
 
+### 2026-10-07 — M2: Home is the rider's own lines
+
+**Decided:** `/` shows only the lines the rider picked. First visit: pick
+them with Line chips (saved at once, no Save button) plus an "I need
+step-free routes" preference. Line pages get an "Add to My lines" toggle.
+
+- **Step-free first:** with the preference on, elevator and escalator
+  outages lead the page (accessibility first, "pinned first").
+- **One "Now on your lines" section:** the alerts, or a warm all-clear
+  (new Message tone **Success**) — the page keeps its shape.
+- **Toggle button:** Button gained `pressed` (`aria-pressed`); the label
+  changes too ("In My lines"), so the state isn't only announced.
+- **Preferences are their own store**, separate from transit data;
+  localStorage behind an injection token; a blocked storage still works
+  for the visit.
+
+**Why:** the daily commuter's question is "is *my* line OK?" — answered
+in five seconds when the page only shows their lines (HSL's
+personalised-by-default).
+
+**Explored and rejected:** a Save button (one more step for no gain);
+the all-clear as its own section (left the page without a heading).
+
+---
+
 ### 2026-10-07 — Icon colour as a mode; master themes follow the code
 
 **Decided:** a Figma-only `Icon colour` collection — `icon/colour` with

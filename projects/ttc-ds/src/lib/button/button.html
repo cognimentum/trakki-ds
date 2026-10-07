@@ -4,6 +4,7 @@
   [class.ttc-button--on-colour]="tone() === 'on-colour'"
   [type]="type()"
   [disabled]="disabled()"
+  [attr.aria-pressed]="pressed() ?? null"
 >
   <ng-content></ng-content>
 </button>

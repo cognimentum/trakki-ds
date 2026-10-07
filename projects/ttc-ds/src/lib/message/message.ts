@@ -2,14 +2,14 @@ import { Component, computed, input, numberAttribute } from '@angular/core';
 
 import { Icon, IconName } from '../icon/icon';
 
-export type MessageTone = 'info' | 'error';
+export type MessageTone = 'info' | 'success' | 'error';
 
-const ICONS: Record<MessageTone, IconName> = { info: 'info', error: 'warning-circle' };
+const ICONS: Record<MessageTone, IconName> = { info: 'info', success: 'check-circle', error: 'warning-circle' };
 
 /**
  * Message — a calm block that stands in for content: an error ("We can't
  * load live times right now"), a page that's coming soon, later an empty
- * state. Matches the Figma `Message` set.
+ * state, or a warm all-clear (success). Matches the Figma `Message` set.
  *
  * An icon, a heading, then projected text and an optional `[actions]` slot
  * (a Button to try again). Error messages are announced (role="alert");

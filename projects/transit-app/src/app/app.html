@@ -2,7 +2,7 @@
 
 <ttc-app-bar>
   <a brand routerLink="/" queryParamsHandling="preserve">Transit</a>
-  <a ttcNavLink icon="subway" routerLink="/my-lines" queryParamsHandling="preserve" routerLinkActive ariaCurrentWhenActive="page">My lines</a>
+  <a ttcNavLink icon="subway" routerLink="/" queryParamsHandling="preserve" routerLinkActive [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' }" ariaCurrentWhenActive="page">My lines</a>
   <a ttcNavLink icon="warning" routerLink="/alerts" queryParamsHandling="preserve" routerLinkActive ariaCurrentWhenActive="page">Alerts</a>
   <a ttcNavLink icon="map-pin" routerLink="/stations" queryParamsHandling="preserve" routerLinkActive ariaCurrentWhenActive="page">Stations</a>
   <a ttcNavLink icon="path" routerLink="/plan" queryParamsHandling="preserve" routerLinkActive ariaCurrentWhenActive="page">Plan</a>

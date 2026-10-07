@@ -1,11 +1,12 @@
 import { Component, computed, effect, inject, input, resource } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { Alert as AlertCard, Button, Hero, LineStatus, LineStatusBoard, Loading, Message, StatusSummary, TrackSection } from 'ttc-ds';
+import { Alert as AlertCard, Button, Hero, Icon, LineStatus, LineStatusBoard, Loading, Message, StatusSummary, TrackSection } from 'ttc-ds';
 
 import type { LineNumber } from '../data/model';
 import { ScenarioService } from '../data/scenario.service';
 import { count, worstNow } from '../data/status';
 import { TransitDataSource } from '../data/transit-data-source';
+import { Preferences } from '../preferences/preferences';
 
 /**
  * A line page (pattern: Line Status): the line's status in the summary,
@@ -13,7 +14,7 @@ import { TransitDataSource } from '../data/transit-data-source';
  */
 @Component({
   selector: 'app-line-page',
-  imports: [Hero, StatusSummary, TrackSection, AlertCard, LineStatusBoard, LineStatus, Loading, Message, Button],
+  imports: [Hero, StatusSummary, TrackSection, AlertCard, LineStatusBoard, LineStatus, Loading, Message, Button, Icon],
   templateUrl: './line-page.html',
   styleUrl: './page.scss',
   host: { '[attr.data-line]': 'id()' },
@@ -21,6 +22,7 @@ import { TransitDataSource } from '../data/transit-data-source';
 export class LinePage {
   private readonly data = inject(TransitDataSource);
   private readonly scenario = inject(ScenarioService);
+  protected readonly prefs = inject(Preferences);
 
   /** From the route: /lines/:id */
   readonly id = input.required<LineNumber>();

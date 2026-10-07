@@ -41,6 +41,13 @@ export class Button {
   /** Disables the native `<button>` and applies the disabled style. */
   readonly disabled = input(false);
 
+  /**
+   * Makes it a toggle button (`aria-pressed`): set true or false for an on/off
+   * action like "Add to My lines". Leave unset for an ordinary button. Change
+   * the label with it ("In My lines") so the state isn't only announced.
+   */
+  readonly pressed = input<boolean>();
+
   /** Native button type. Defaults to `button` so it never submits a form by accident. */
   readonly type = input<'button' | 'submit' | 'reset'>('button');
 }

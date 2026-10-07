@@ -81,6 +81,7 @@ Tokens used by two or more components. Before splitting or changing one, check e
 | `inset/l` | `--ttc-space-inset-l` | Alert, Card, Message |
 | `theme/focus-accent` | `--ttc-theme-focus-accent` | Checkbox, Radio, TextField |
 | `badge/size/small` | `--ttc-badge-size-small` | CountBadge, LineBadge |
+| `feedback/success` | `--ttc-color-feedback-success` | Alert, Message |
 | `surface/subtle` | `--ttc-color-surface-subtle` | CountBadge, Message |
 | `icon/size/large` | `--ttc-icon-size-large` | Button, Icon |
 | `icon/size/small` | `--ttc-icon-size-small` | Button, Icon |

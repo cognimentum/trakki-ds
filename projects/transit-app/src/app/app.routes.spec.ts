@@ -20,9 +20,9 @@ describe('routes', () => {
     await harness.fixture.whenStable();
   };
 
-  it('sends / to All alerts until My lines exists', async () => {
-    await harness.navigateByUrl('/');
-    expect(TestBed.inject(Router).url).toBe('/alerts');
+  it('sends the old /my-lines address to Home', async () => {
+    await harness.navigateByUrl('/my-lines');
+    expect(TestBed.inject(Router).url).toBe('/');
   });
 
   it('renders a line page with the line name as the h1', async () => {

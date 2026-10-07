@@ -70,4 +70,16 @@ describe('Button', () => {
     await fixture.whenStable();
     expect(button().type).toBe('submit');
   });
+
+  it('is a toggle button only when pressed is set', async () => {
+    expect(button().hasAttribute('aria-pressed')).toBe(false);
+    const toggle = TestBed.createComponent(Button);
+    toggle.componentRef.setInput('pressed', true);
+    await toggle.whenStable();
+    const b = toggle.nativeElement.querySelector('button') as HTMLButtonElement;
+    expect(b.getAttribute('aria-pressed')).toBe('true');
+    toggle.componentRef.setInput('pressed', false);
+    await toggle.whenStable();
+    expect(b.getAttribute('aria-pressed')).toBe('false');
+  });
 });
