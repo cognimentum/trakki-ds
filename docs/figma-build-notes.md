@@ -82,6 +82,21 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 
 ---
 
+### 2026-10-07 — Moving a consumer file to a new library version
+
+- After republishing, the app file showed **no update notice**, and
+  removing and re-adding the library didn't move existing instances
+  either (likely because a script had already imported the new version
+  alongside the old one).
+- Fix by script: `swapComponent()` each top-level instance (App bar, Tab
+  bar) to the freshly imported variant, after saving the nested Nav links'
+  Label / Icon / Current and restoring them.
+- **Changing a variant property after a swap can resolve to the old copy
+  of the set** — 6 of 24 Nav links went back to the old version. Swap
+  those directly to the new variant instead of setting `Current`.
+- Check: every Nav link's main component carries the Icon colour mode
+  (24/24).
+
 ### 2026-10-07 — Library fixes: Icon colour mode, master themes
 
 - **Overrides don't survive a swap; modes do.** Glyph colour is now the
