@@ -116,6 +116,8 @@ npm run build-storybook            # static Storybook → storybook-static/
 
 npm run app                        # build the library (watching) and serve the showcase app
 npm run app:test                   # build the library, then the app's tests
+npm run app:share                  # production build, served on :4400 — then `ngrok http 4400`
+                                   # for a temporary public link (owner's say-so first; no deploy)
 ```
 
 ## Repo layout

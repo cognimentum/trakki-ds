@@ -16,7 +16,8 @@
     "icons:build": "node scripts/build-icons.mjs",
     "system-map": "node scripts/system-map.mjs",
     "app": "ng build ttc-ds && (ng build ttc-ds --watch & ng serve transit-app)",
-    "app:test": "ng build ttc-ds && ng test transit-app --watch=false"
+    "app:test": "ng build ttc-ds && ng test transit-app --watch=false",
+    "app:share": "ng build ttc-ds && ng build transit-app && node scripts/serve-app.mjs"
   },
   "private": true,
   "packageManager": "npm@11.19.0",
