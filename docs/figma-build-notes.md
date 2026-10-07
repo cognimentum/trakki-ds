@@ -32,6 +32,7 @@ instancing its components.
 | Count Badge | `1208:2` | `1209:2` | `Count badge` `1208:11` |
 | Accessibility Status | `1222:2` | `1223:23` | `Accessibility status` `1222:51` |
 | Accordion | `1328:2` | `1329:4732` | `Accordion item` `1328:51` |
+| Track Section | `1348:4` | `1349:60` | `Track section` `1348:5` (native slot) |
 | Card | `1335:2` | `1338:12` | `Card` `1335:7` · `Card detail` `1335:3` (single components) |
 | Link | `1320:2` | `1320:40` | `Link` `1320:39` |
 | Segmented Control | `1228:2` | `1230:4` | `Segment` `1228:19` · `Segmented control` `1228:20` |
@@ -48,7 +49,8 @@ instancing its components.
 
 **Doc audit** — `scripts/figma-doc-audit.js`, read-only. Set `PAGE_ID`,
 paste into `use_figma`, run per page (pages can run in parallel). It
-checks property links, Specs/Accessibility token names, tokens used but
+checks property links, component and slot descriptions (Figma only lets
+slots carry a per-property description), Specs/Accessibility token names, tokens used but
 undocumented, lists contrast numbers for review, and flags misaligned
 stations and clipped focus rings. **Known, accepted findings:** Text
 field's Filled and Error variants show fixed sample text ("Union",
@@ -76,6 +78,23 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 (neutral-400, same style) + title text.
 
 ---
+
+### 2026-10-06 — Track Section build
+
+- **Instances can't move a child** (`relative-transform` can't be
+  overridden): the station's 4px vs 8px offset became a variant —
+  `Route track` is now a set, `Align = Body | Heading`.
+- **`combineAsVariants` keeps instances and values, but renames
+  properties:** `Station#1158:0` became `Station#1346:0`; all 40 instances
+  kept their Station on/off. Scripts that look up a key by its full name
+  break — match by prefix.
+- **Native slots work:** `component.createSlot()`, and the slot can be
+  moved into a nested auto-layout frame. Fill it by appending to the
+  instance's `SLOT` node.
+- **Frames moved into a slot came in with vertical FILL** and collapsed
+  (the slot hugs): set `layoutSizingVertical = 'HUG'` after the move.
+- Top padding sits on the heading row, not the content column, so hiding
+  the heading also drops the padding — the same rule as the code.
 
 ### 2026-10-06 — Union Station pattern build
 

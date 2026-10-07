@@ -24,8 +24,9 @@
 .ttc-route-track__station {
   position: absolute;
   // Centred on the first line of a row with inset/m top padding:
-  // 16 + half the 24px line − half the 48px station = 4.
-  top: calc(var(--ttc-space-inset-m) + var(--ttc-line-height-24) / 2 - var(--ttc-space-48) / 2);
+  // 16 + half the 24px line − half the 48px station = 4. A Track section
+  // with a heading sets --_station-line to its 32px heading line (8).
+  top: calc(var(--ttc-space-inset-m) + var(--_station-line, var(--ttc-line-height-24)) / 2 - var(--ttc-space-48) / 2);
   left: 0;
   box-sizing: border-box;
   width: var(--ttc-space-48);

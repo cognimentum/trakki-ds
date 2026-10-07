@@ -6,7 +6,7 @@ import { Button } from '../button/button';
 import { Hero } from '../hero/hero';
 import { LineStatus } from '../line-status-board/line-status';
 import { LineStatusBoard } from '../line-status-board/line-status-board';
-import { RouteTrack } from '../route-track/route-track';
+import { TrackSection } from '../track-section/track-section';
 import { StatusSummary } from '../status-summary/status-summary';
 
 /**
@@ -19,7 +19,7 @@ import { StatusSummary } from '../status-summary/status-summary';
 const meta: Meta = {
   title: 'Patterns/Line Status',
   tags: ['autodocs'],
-  decorators: [moduleMetadata({ imports: [Hero, Button, StatusSummary, Alert, RouteTrack, LineStatusBoard, LineStatus] })],
+  decorators: [moduleMetadata({ imports: [Hero, Button, StatusSummary, Alert, TrackSection, LineStatusBoard, LineStatus] })],
   parameters: {
     layout: 'fullscreen',
     docs: {
@@ -34,7 +34,6 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
-const ROW = 'display: flex; gap: var(--ttc-space-gap-2xl); padding: 0 var(--ttc-space-64);';
 const BOARD = `
   <div style="padding: var(--ttc-space-gap-xl) var(--ttc-space-64);">
     <ttc-line-status-board heading="Line 2 stations" updated="Updated 7:48 am">
@@ -57,18 +56,16 @@ export const WithActiveAlerts: Story = {
       <div data-line="2">
         ${HERO}
         <ttc-status-summary status="major-delays" stretch="2 alerts · Kipling → Jane · Main Street" updated="Updated 7:48 am" />
-        <div style="${ROW}">
-          <ttc-alert expression="plain" status="delays" heading="Signal problem at Kipling" meta="Posted 7:42 am · until 9 am" style="flex: 1;">
+        <ttc-track-section>
+          <ttc-alert expression="plain" status="delays" heading="Signal problem at Kipling" meta="Posted 7:42 am · until 9 am">
             Trains are moving slowly between Kipling and Jane. Allow an extra 10 minutes.
           </ttc-alert>
-          <ttc-route-track station />
-        </div>
-        <div style="${ROW}">
-          <ttc-alert expression="plain" status="major-delays" heading="Trains not stopping at Main Street" meta="Posted 7:30 am · until 10 am" style="flex: 1;">
+        </ttc-track-section>
+        <ttc-track-section>
+          <ttc-alert expression="plain" status="major-delays" heading="Trains not stopping at Main Street" meta="Posted 7:30 am · until 10 am">
             Use Victoria Park or Woodbine instead. Shuttle buses run between them.
           </ttc-alert>
-          <ttc-route-track station />
-        </div>
+        </ttc-track-section>
         ${BOARD}
       </div>`,
   }),

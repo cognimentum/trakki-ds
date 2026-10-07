@@ -5,12 +5,11 @@ import { AccessibilityStatus } from '../accessibility-status/accessibility-statu
 import { Accordion, AccordionItem } from '../accordion/accordion';
 import { Button } from '../button/button';
 import { Card, CardDetail } from '../card/card';
-import { CountBadge } from '../count-badge/count-badge';
 import { Hero } from '../hero/hero';
 import { LineStatus } from '../line-status-board/line-status';
 import { Link } from '../link/link';
-import { RouteTrack } from '../route-track/route-track';
 import { StatusSummary } from '../status-summary/status-summary';
+import { TrackSection } from '../track-section/track-section';
 
 /**
  * Union station — a pattern, not a component: the first station page,
@@ -31,13 +30,12 @@ const meta: Meta = {
         Link,
         StatusSummary,
         LineStatus,
-        CountBadge,
         AccessibilityStatus,
         Card,
         CardDetail,
         Accordion,
         AccordionItem,
-        RouteTrack,
+        TrackSection,
       ],
     }),
   ],
@@ -56,34 +54,24 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
-const ROW = 'display: flex; gap: var(--ttc-space-gap-2xl); padding: 0 var(--ttc-space-64);';
-const GROUP =
-  'flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ttc-space-gap-s); padding: var(--ttc-space-inset-m) 0 var(--ttc-space-gap-l);';
-const HEAD = 'display: flex; align-items: center; gap: var(--ttc-space-gap-s); margin: 0;';
-// Heading/M
-const H2 =
-  'margin: 0; font: var(--ttc-font-weight-bold) var(--ttc-font-size-24) / var(--ttc-line-height-32) var(--ttc-font-family-heading), system-ui, sans-serif;';
 const CARDS = 'display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--ttc-space-gap-l);';
 
-const section = (content: string, gap = '') => `
-  <section style="${ROW}">
-    <div style="${GROUP} ${gap}">${content}</div>
-    <ttc-route-track station />
-  </section>`;
-const head = (name: string, count?: number, noun?: string) =>
-  `<div style="${HEAD}"><h2 style="${H2}">${name}</h2>${count ? `<ttc-count-badge count="${count}" label="${noun}" />` : ''}</div>`;
+const section = (content: string, attrs = '') => `<ttc-track-section ${attrs}>${content}</ttc-track-section>`;
 
 const HERO = `
   <ttc-hero line="1" eyebrow="Line 1" heading="Union" description="Line 1 Yonge-University. Connects to GO Transit and UP Express.">
     <ttc-button actions tone="on-colour" size="large">Plan trip</ttc-button>
   </ttc-hero>`;
 
-const LINES = section(`
-  <div style="${HEAD}"><h2 style="${H2}">Lines at this station</h2><a ttcLink variant="standalone" href="#" style="margin-left: auto;">Line 1 page</a></div>
-  <div role="list"><ttc-line-status line="1" name="Yonge-University" status="delays">Slow trains near St Clair · until 9 am</ttc-line-status></div>`);
+const LINES = section(
+  `
+  <a action ttcLink variant="standalone" href="#">Line 1 page</a>
+  <div role="list"><ttc-line-status line="1" name="Yonge-University" status="delays">Slow trains near St Clair · until 9 am</ttc-line-status></div>`,
+  'heading="Lines at this station"',
+);
 
-const ENTRANCES = section(`
-  ${head('Entrances', 3, 'entrances')}
+const ENTRANCES = section(
+  `
   <div style="${CARDS}">
     <ttc-card heading="Front Street">
       <ttc-card-detail icon="elevator">Step-free</ttc-card-detail>
@@ -100,15 +88,19 @@ const ENTRANCES = section(`
       <ttc-card-detail icon="clock">6 am – 10 pm</ttc-card-detail>
       <ttc-card-detail icon="map-pin">Bay and Front</ttc-card-detail>
     </ttc-card>
-  </div>`);
+  </div>`,
+  'heading="Entrances" count="3" countLabel="entrances"',
+);
 
-const MORE = section(`
-  ${head('More about Union')}
+const MORE = section(
+  `
   <ttc-accordion>
     <ttc-accordion-item label="Hours" meta="Open today">Open daily, 6 am – 1:30 am. Sundays from 8 am.</ttc-accordion-item>
     <ttc-accordion-item label="Connections" meta="GO Transit · UP Express">Connect to GO Transit and UP Express inside the station, through the GO concourse.</ttc-accordion-item>
     <ttc-accordion-item label="Facilities">Washrooms on the concourse. Bike racks at the York Street entrance.</ttc-accordion-item>
-  </ttc-accordion>`);
+  </ttc-accordion>`,
+  'heading="More about Union"',
+);
 
 const ELEVATOR_OUT = `<ttc-accessibility-status status="out-of-service" location="Elevator to the Line 1 platform" until="Oct 12" updated="Updated 7:48 am">Use the elevator at the Front Street entrance.</ttc-accessibility-status>`;
 
@@ -119,11 +111,13 @@ export const ElevatorOutOfService: Story = {
       <div data-line="1" style="padding-bottom: var(--ttc-space-48);">
         ${HERO}
         <ttc-status-summary status="no-service" label="Out of service" stretch="1 elevator out of service · use Front Street" updated="Updated 7:48 am" />
-        ${section(`
-          ${head('Elevators and escalators', 3, 'elevators and escalators')}
+        ${section(
+          `
           ${ELEVATOR_OUT}
           <ttc-accessibility-status device="escalator-up" status="planned" location="Escalator up from the Line 1 platform" until="Sun close">Use the elevator or the stairs beside it.</ttc-accessibility-status>
-          <ttc-accessibility-status status="in-service" location="Elevator from Front Street to the concourse" />`)}
+          <ttc-accessibility-status status="in-service" location="Elevator from Front Street to the concourse" />`,
+          'heading="Elevators and escalators" count="3" countLabel="elevators and escalators"',
+        )}
         ${LINES}
         ${ENTRANCES}
         ${MORE}

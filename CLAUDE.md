@@ -40,10 +40,14 @@ respected but more formal counterpoint. Every visual proposal says in
 one line how it fits. Functional components get a functional core plus
 one playful detail.
 
-**Accessibility first** (`project-spec.md` §1) is the other driver:
+**Accessibility first** (`project-spec.md` §1) is the second driver:
 riders with access needs are a main journey. Step-free information is
 never more than one step away; AA always; colour never the only signal;
 contrast always calculated, never typed.
+
+**Mobile-first** (`project-spec.md` §1) is a driver at the same level:
+design every component and screen at phone width first, then widen.
+Every pattern shows a phone layout; no screen is done desktop-only.
 
 ## Figma
 
@@ -87,9 +91,10 @@ once led to a design that missed existing work):
 
 **After changing a component in Figma** (a rule, not a suggestion): run
 `scripts/figma-doc-audit.js` (read-only, via `use_figma`) on its page and
-fix what it finds — property links, Specs/Accessibility token names,
-tokens used but undocumented, contrast numbers (always calculated, never
-typed from memory), stations, clipped focus rings. Before a commit, run it
+fix what it finds — property links, component and slot descriptions,
+Specs/Accessibility token names, tokens used but undocumented, contrast
+numbers (always calculated, never typed from memory), stations, clipped
+focus rings. Before a commit, run it
 on every component page.
 
 ## Commands

@@ -78,6 +78,14 @@ first everywhere, and elevator counts in a line's Status summary. Every
 component page keeps its Accessibility section; colour is never the only
 signal.
 
+**Mobile-first** (2026-10-06) — a design driver at the same level as
+accessibility first. Riders check their line on a phone, before leaving
+and on the platform, so every component and screen is designed at
+phone width first, then widened. A screen isn't done until its phone
+layout is; every pattern page shows one. The three Step 2 screens are
+desktop only today — making them mobile-ready is the next priority after
+the Track section.
+
 **Direction check** (2026-10-05) — the pointer for every design path:
 - **Target feel: Helsinki** — expressive: colour blocking, big type, a
   signature shape, generous space, a friendly voice.
@@ -195,7 +203,9 @@ doesn't turn into speculative tokens.
   `Weight = Regular | Bold`). The Status Pill uses them too: one icon
   per status (check-circle, clock, warning, x-circle, calendar-blank),
   and `Route Track` — the motif (track + optional station) as a small
-  decorative component with a light motif page, not a full doc page
+  decorative component set (`Align = Body | Heading`: the station centres
+  on a 24px body line or a 32px Heading/M line) with a light motif page,
+  not a full doc page
 - `::Components::` — `Button` (component sets `Button` and `Button / On
   colour` + documentation page) and `Hero` (component +
   documentation page showing all six themes) and `Line Badge`
@@ -214,7 +224,9 @@ doesn't turn into speculative tokens.
   `Segmented control` component + documentation page) and `Link`
   (component set + documentation page) and `Accordion` (`Accordion item`
   set + documentation page) and `Card` (`Card` + `Card detail`
-  components + documentation page with Themes & tones), §9 step 9
+  components + documentation page with Themes & tones) and `Track
+  Section` (component with a native Content slot + documentation page
+  with Themes & tones), §9 step 9
 - `::Patterns::` — documented recipes that compose components; no
   component of their own. `Line Status` (Hero → Status Summary → Plain
   alerts beside Route Track stations → Line Status Board) and `All Alerts`
@@ -743,9 +755,14 @@ US spelling in code). Agents load it automatically whenever they write.
    into one Accordion row. Step 2 now has three screens (Line page, All
    alerts, Union station). **Step 2 done (2026-10-06):** what the system
    was missing is in the Notion Component Roadmap (Step 2) — top gap: a
-   section on the route track is rebuilt by hand on every screen. Next:
-   **Track section** (heading + count or link, content, a station on the
-   track), then the **Route diagram**.
+   section on the route track is rebuilt by hand on every screen.
+   **Track Section** done (Figma + Angular): `<ttc-track-section heading
+   count countLabel>` — Heading/M with optional `[lead]` (a Line badge),
+   Count badge and `[action]` (a Link), the content, a Route track
+   station centred on the heading. With no heading the content is the
+   row (no top padding) and the station meets its first line. All three
+   patterns are rebuilt with it, in code and Figma. Next: **mobile-ready
+   screens** (mobile-first, §1), then the **Route diagram**.
    **Status summary band (decided):** a thin `theme/subtle` band
    joined to the Hero, on the route track — AC-2c with active alerts
    below it, AC-2b (one calm row) when all is good. **Active alerts

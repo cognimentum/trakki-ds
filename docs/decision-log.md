@@ -15,6 +15,50 @@ originally logged.
 
 ---
 
+### 2026-10-06 — Track Section: every page section on the route track
+
+**Decided:** `Track section` (Figma component with a native Content
+slot) and `<ttc-track-section heading headingLevel count countLabel
+[station]>` with `[lead]` and `[action]` slots. The Line Status, All
+Alerts and Union Station patterns are rebuilt with it.
+
+- **Station centred on the heading:** sections have a 32px Heading/M
+  line, so the station sits 8px down, not 4px. Code: the section sets
+  `--_station-line`, which the Route track reads. Figma: `Route track`
+  became a set, `Align = Body | Heading`.
+- **No heading, no top padding:** the content is the row (a plain Alert,
+  an Accordion row) and brings its own, so its first line meets the
+  station. The bottom `gap/l` stays.
+- `lead` exists for By line in All alerts (a Line badge before the
+  heading); `action` for a Link at the end of the heading row.
+
+**Why:** Step 2's top gap — the same row was rebuilt by hand on three
+screens (27 inline styles in code, cloned frames in Figma). One
+component keeps the gutters and stations in line with the Hero, and
+gives the mobile pass one place to change.
+
+**Explored and rejected:** a `<section>` + `<h2>` recipe documented on
+each pattern (still copied, still drifts).
+
+---
+
+### 2026-10-06 — Mobile-first is a design driver, next to accessibility first
+
+**Decided:** mobile-first joins modern and playful and accessibility
+first as a driver (spec §1). Every component and screen is designed at
+phone width first; a screen isn't done until its phone layout is.
+
+- Next priority after the Track section: make the three Step 2 screens
+  (Line page, All alerts, Union station) mobile-ready.
+- Phone layouts parked so far (Hero, All alerts, station page) move from
+  parked to planned.
+
+**Why:** riders check their line on a phone — before leaving and on the
+platform. Step 2 built every screen desktop only, and phone layouts were
+parked three times: the gap needs a rule, not a reminder.
+
+---
+
 ### 2026-10-06 — Union Station pattern: step-free words in the summary pill
 
 **Decided:** the `Union Station` pattern (Figma `::Patterns::` +

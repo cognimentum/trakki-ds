@@ -4,14 +4,13 @@ import { moduleMetadata } from '@storybook/angular-vite';
 import { AccessibilityStatus } from '../accessibility-status/accessibility-status';
 import { Alert } from '../alert/alert';
 import { Button } from '../button/button';
-import { CountBadge } from '../count-badge/count-badge';
 import { Hero } from '../hero/hero';
 import { LineBadge } from '../line-badge/line-badge';
 import { LineChip, LineChipInput } from '../line-chip/line-chip';
 import { Link } from '../link/link';
-import { RouteTrack } from '../route-track/route-track';
 import { Segment, SegmentedControl, SegmentInput } from '../segmented-control/segmented-control';
 import { StatusSummary } from '../status-summary/status-summary';
+import { TrackSection } from '../track-section/track-section';
 
 /**
  * All alerts — a pattern, not a component: every subway alert in one place,
@@ -37,10 +36,9 @@ const meta: Meta = {
         SegmentedControl,
         Segment,
         SegmentInput,
-        CountBadge,
         Alert,
         AccessibilityStatus,
-        RouteTrack,
+        TrackSection,
       ],
     }),
   ],
@@ -59,22 +57,15 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
-const ROW = 'display: flex; gap: var(--ttc-space-gap-2xl); padding: 0 var(--ttc-space-64);';
-const COLUMN = 'flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ttc-space-gap-s);';
-const GROUP = `${COLUMN} padding: var(--ttc-space-inset-m) 0 var(--ttc-space-gap-l);`;
-const HEAD = 'display: flex; align-items: center; gap: var(--ttc-space-gap-s); margin: 0;';
-// Heading/M
-const H2 =
-  'margin: 0; font: var(--ttc-font-weight-bold) var(--ttc-font-size-24) / var(--ttc-line-height-32) var(--ttc-font-family-heading), system-ui, sans-serif;';
+const COLUMN = 'display: flex; flex-direction: column;';
 const LEGEND =
   'padding: 0; margin-bottom: var(--ttc-space-gap-s); font: var(--ttc-font-weight-semibold) var(--ttc-font-size-14) / var(--ttc-line-height-20) var(--ttc-font-family-body), system-ui, sans-serif;';
-const LINK = 'margin-left: auto;';
 
 const HERO = `<ttc-hero line="base" heading="Service alerts" description="Every subway line, right now. Choose your lines to see only what affects you." />`;
 const SUMMARY = `<ttc-status-summary line="base" status="major-delays" stretch="5 alerts on your lines · 2 delays, 2 elevators, 1 closure" updated="Updated 7:48 am" />`;
 
 const filters = (by?: 'type' | 'line') => `
-  <div style="${ROW}">
+  <ttc-track-section [station]="false">
     <div style="${COLUMN} gap: var(--ttc-space-gap-l); padding: var(--ttc-space-gap-xl) 0 var(--ttc-space-gap-m);">
       <fieldset style="display: flex; flex-wrap: wrap; gap: var(--ttc-space-gap-s); border: none; margin: 0; padding: 0;">
         <legend style="${LEGEND}">My lines</legend>
@@ -93,23 +84,16 @@ const filters = (by?: 'type' | 'line') => `
           : ''
       }
     </div>
-    <ttc-route-track />
-  </div>`;
+  </ttc-track-section>`;
 
-const group = (heading: string, items: string) => `
-  <section style="${ROW}">
-    <div style="${GROUP}">
-      ${heading}
-      ${items}
-    </div>
-    <ttc-route-track station />
-  </section>`;
+const group = (attrs: string, items: string) => `<ttc-track-section ${attrs}>${items}</ttc-track-section>`;
 
-const typeHead = (name: string, count: number, noun: string) =>
-  `<div style="${HEAD}"><h2 style="${H2}">${name}</h2><ttc-count-badge count="${count}" label="${noun}" /></div>`;
-const lineHead = (line: string, name: string, count: number) =>
-  `<div style="${HEAD}"><ttc-line-badge line="${line}" decorative /><h2 style="${H2}">${name}</h2><ttc-count-badge count="${count}" label="alerts" />` +
-  `<a ttcLink variant="standalone" href="#" style="${LINK}">Line ${line} page</a></div>`;
+const typeHead = (name: string, count: number, noun: string) => `heading="${name}" count="${count}" countLabel="${noun}"`;
+const lineGroup = (line: string, name: string, count: number, items: string) =>
+  group(
+    `heading="${name}" count="${count}" countLabel="alerts"`,
+    `<ttc-line-badge lead line="${line}" decorative /><a action ttcLink variant="standalone" href="#">Line ${line} page</a>${items}`,
+  );
 
 const MAIN = `<ttc-alert line="2" status="major-delays" heading="Trains not stopping at Main Street" meta="Posted 7:30 am · until 10 am">Use Victoria Park or Woodbine instead. Shuttle buses run between them.</ttc-alert>`;
 const ST_CLAIR = `<ttc-alert line="1" status="delays" heading="Slow trains near St Clair" meta="Posted 7:10 am · until 9 am">Track work is slowing trains between St Clair and Summerhill. Allow an extra 5 minutes.</ttc-alert>`;
@@ -140,8 +124,8 @@ export const ByLine: Story = {
         ${HERO}
         ${SUMMARY}
         ${filters('line')}
-        ${group(lineHead('1', 'Yonge-University', 2), ST_CLAIR + UNION)}
-        ${group(lineHead('2', 'Bloor-Danforth', 3), MAIN + BLOOR_YONGE + WEEKEND)}
+        ${lineGroup('1', 'Yonge-University', 2, ST_CLAIR + UNION)}
+        ${lineGroup('2', 'Bloor-Danforth', 3, MAIN + BLOOR_YONGE + WEEKEND)}
       </div>`,
   }),
 };
@@ -155,7 +139,7 @@ export const AllClear: Story = {
         <ttc-status-summary line="base" status="normal" stretch="Yonge-University and Bloor-Danforth" updated="Updated 7:48 am" />
         ${filters()}
         ${group(
-          `<h2 style="${H2}">No alerts on your lines.</h2>`,
+          `heading="No alerts on your lines."`,
           `<p style="margin: 0; font: var(--ttc-font-weight-regular) var(--ttc-font-size-16) / var(--ttc-line-height-24) var(--ttc-font-family-body), system-ui, sans-serif;">Line 4 Sheppard has 1 alert.</p>
            <div><ttc-button variant="secondary">Show all lines</ttc-button></div>`,
         )}

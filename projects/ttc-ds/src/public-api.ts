@@ -21,3 +21,4 @@ export * from './lib/segmented-control/segmented-control';
 export * from './lib/link/link';
 export * from './lib/accordion/accordion';
 export * from './lib/card/card';
+export * from './lib/track-section/track-section';

@@ -8,11 +8,13 @@ A portfolio piece by **Carlos Jovel**: a personal exploration of what
 it takes to build a design system end to end, from first token to
 working component, with every decision documented along the way.
 
-Two drivers shape every decision: a **modern, playful** look — colour
-blocks, big type and the route map as a signature shape — and
-**accessibility first**. Riders with access needs are a main journey,
-not an edge case: step-free information is never more than one step
-away.
+Three drivers shape every decision: a **modern, playful** look — colour
+blocks, big type and the route map as a signature shape —
+**accessibility first** and **mobile-first**. Riders with access needs
+are a main journey, not an edge case: step-free information is never
+more than one step away. And riders check on a phone, often on a
+platform, so every component and screen is designed for the phone
+first.
 
 *Not an official TTC product. "TTC-Inspired Design System" is a working
 title.*
@@ -65,6 +67,9 @@ A few decisions that show how the system thinks:
   filter and can be pinned first on every page; counts always add up (the
   real TTC site shows 4 outages in one place and 22 in another); colour is
   never the only signal — every status has a label and its own icon.
+- **Mobile-first.** Riders check their line on a phone before they
+  leave and on the platform. Every screen is designed narrow first, then
+  widened.
 
 The full reasoning is in the [decision log](docs/decision-log.md).
 
@@ -86,6 +91,7 @@ The full reasoning is in the [decision log](docs/decision-log.md).
 | Link | Done in Figma and Angular: body text colour with an underline, inline or standalone with an arrow that slides on hover |
 | Accordion | Done in Figma and Angular: folds hours, connections or a list that's all fine; the caret sits in a station that fills with the line colour when open |
 | Card | Done in Figma and Angular: one thing riders pick between, like an entrance — a heading and short details (step-free, hours, where); a top edge in the line's colour |
+| Track Section | Done in Figma and Angular: one section of a page on the route track — heading, content, and a station; every screen is built from it, so the track runs straight down from the Hero |
 | Count Badge | Done in Figma and Angular: a number in a lozenge — never round, because a circle with a number means a line |
 | Line Chip | Done in Figma and Angular: pick or filter lines — a row of chips becomes a strip of line colours, wayfinding and selection in one; a Step-free chip (elevator icon) sits at the end of the row |
 | Checkbox & Radio | Done in Figma and Angular: conventional on purpose, with one signature touch — a selected radio is a station, in the line's tint |

@@ -6,6 +6,7 @@
 // Checks:
 //  1. Property links — every variant links the set's TEXT properties
 //     (cloned variants silently drop them).
+//  1b. Descriptions — every component has one, and so does every slot.
 //  2. Specs tokens — every token name written in Specs / Accessibility
 //     exists as a variable (or text style).
 //  3. Bound but undocumented — variables the components use that Specs
@@ -40,6 +41,15 @@ for (const set of sets) {
     const refs = new Set(v.findAll((n) => n.type === 'TEXT' && !n.id.startsWith('I')).map((t) => t.componentPropertyReferences?.characters).filter(Boolean));
     const missing = textProps.filter((p) => !refs.has(p));
     if (missing.length) add('links', `${set.name} / ${v.name}: not linked to ${missing.map((m) => m.split('#')[0]).join(', ')}`);
+  }
+}
+
+// 1b. Descriptions — every component (set) has one; every slot has one
+// (Figma only lets slots carry a per-property description)
+for (const c of [...sets, ...singles]) {
+  if (!c.description?.trim()) add('description', `${c.name}: no component description`);
+  for (const [k, d] of Object.entries(c.componentPropertyDefinitions)) {
+    if (d.type === 'SLOT' && !d.description?.trim()) add('description', `${c.name} / ${k.split('#')[0]}: slot has no description`);
   }
 }
 
