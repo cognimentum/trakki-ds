@@ -115,6 +115,9 @@ Tests: `npm run tokens:test`.
   `:root`, Wide values inside `@media (min-width: 768px)`. The breakpoint
   lives in `tokens/style-dictionary.config.mjs` (`WIDE_FROM`), because CSS
   custom properties can't be used inside a media query
+- `_breakpoints.scss` — the same breakpoint as a Sass variable
+  (`$wide-from`), for component styles and consumers' media queries;
+  shipped as `ttc-ds/styles/_breakpoints.scss`
 
 CSS variable names come straight from each variable's Figma code syntax,
 so Dev Mode and the CSS always match. Dimensions are emitted in px, and

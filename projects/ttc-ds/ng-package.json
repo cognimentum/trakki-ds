@@ -9,6 +9,11 @@
       "glob": "*.css",
       "input": "tokens",
       "output": "/styles"
+    },
+    {
+      "glob": "_breakpoints.scss",
+      "input": "tokens",
+      "output": "/styles"
     }
   ]
 }

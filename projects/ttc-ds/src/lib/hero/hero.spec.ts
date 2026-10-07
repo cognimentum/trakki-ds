@@ -64,4 +64,12 @@ describe('Hero', () => {
     await fixture.whenStable();
     expect(q('.ttc-hero__track')).toBeNull();
   });
+  it('can be the page title, an h1', async () => {
+    const page = TestBed.createComponent(Hero);
+    page.componentRef.setInput('heading', 'Union');
+    page.componentRef.setInput('headingLevel', 1);
+    await page.whenStable();
+    expect(page.nativeElement.querySelector('h1')?.textContent?.trim()).toBe('Union');
+    expect(page.nativeElement.querySelector('h2')).toBeNull();
+  });
 });

@@ -1,0 +1,95 @@
+// The shell. Every value is a token; the one breakpoint comes from the
+// library's generated _breakpoints.scss (shipped in ttc-ds/styles).
+@use 'breakpoints' as bp;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: var(--ttc-space-inset-s);
+  left: var(--ttc-space-inset-s);
+  padding: var(--ttc-space-inset-s) var(--ttc-space-inset-m);
+  border-radius: var(--ttc-radius-control);
+  background: var(--ttc-color-surface-default);
+  color: var(--ttc-color-text-primary);
+  font-weight: var(--ttc-font-weight-semibold);
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+    outline: none;
+    box-shadow:
+      0 0 0 var(--ttc-focus-ring-gap) var(--ttc-color-surface-default),
+      0 0 0 var(--ttc-focus-ring-width) var(--ttc-color-border-focus);
+  }
+}
+
+main {
+  flex: 1;
+  outline: none;
+}
+
+.footer {
+  padding: var(--ttc-space-gap-xl) var(--ttc-layout-gutter);
+  // Room for the phone tab bar, which sits over the bottom of the page
+  padding-bottom: calc(var(--ttc-space-80) + env(safe-area-inset-bottom));
+  color: var(--ttc-color-text-secondary);
+  // Body/S/Regular
+  font-size: var(--ttc-font-size-14);
+  line-height: var(--ttc-line-height-20);
+
+  p {
+    margin: 0;
+    max-width: 60ch;
+  }
+
+  @media (min-width: bp.$wide-from) {
+    padding-bottom: var(--ttc-space-gap-xl);
+  }
+}
+
+// Demo dialog: native <dialog>, so focus is trapped and Esc closes it
+.demo {
+  box-sizing: border-box;
+  width: min(100% - var(--ttc-space-32), var(--ttc-space-80) * 6);
+  padding: var(--ttc-space-inset-l);
+  border: none;
+  border-radius: var(--ttc-radius-container);
+  background: var(--ttc-color-surface-default);
+  color: var(--ttc-color-text-primary);
+
+  &::backdrop {
+    background: var(--ttc-color-overlay-scrim);
+  }
+}
+
+// Heading/M
+.demo__title {
+  margin: 0 0 var(--ttc-space-gap-s);
+  font-family: var(--ttc-font-family-heading), system-ui, sans-serif;
+  font-size: var(--ttc-font-size-24);
+  line-height: var(--ttc-line-height-32);
+}
+
+.demo__intro {
+  margin: 0 0 var(--ttc-space-gap-m);
+  color: var(--ttc-color-text-secondary);
+}
+
+.demo__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ttc-space-gap-m);
+  margin: 0 0 var(--ttc-space-gap-l);
+  padding: 0;
+  border: none;
+}
+
+.demo__option strong {
+  display: block;
+}

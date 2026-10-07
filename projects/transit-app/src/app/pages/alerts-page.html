@@ -1,0 +1,74 @@
+<ttc-hero line="base" heading="Service alerts" headingLevel="1" description="Every subway line, right now. Choose your lines to see only what affects you." />
+
+@if (snapshot.hasValue()) {
+  @let snap = snapshot.value();
+  @if (snap.closed; as closed) {
+    <ttc-status-summary line="base" status="no-service" label="Closed" stretch="Subway closed for the night" [updated]="snap.updated" />
+    <ttc-track-section>
+      <ttc-message [heading]="closed.heading">{{ closed.body }}</ttc-message>
+    </ttc-track-section>
+  } @else {
+    <ttc-status-summary line="base" [status]="summary().status" [stretch]="summary().stretch" [updated]="snap.updated" />
+
+    <ttc-track-section [station]="false">
+      <div class="filters">
+        <fieldset class="chips">
+          <legend class="legend">My lines</legend>
+          @for (l of lines; track l.id) {
+            <ttc-line-chip [line]="l.id">
+              <input type="checkbox" ttcLineChip [checked]="myLines().has(l.id)" (change)="toggleLine(l.id, $any($event.target).checked)" />
+              {{ l.name }}
+            </ttc-line-chip>
+          }
+          <ttc-line-chip icon="elevator">
+            <input type="checkbox" ttcLineChip [checked]="stepFree()" (change)="stepFree.set($any($event.target).checked)" />
+            Step-free
+          </ttc-line-chip>
+        </fieldset>
+        <ttc-segmented-control label="Group by">
+          <ttc-segment><input type="radio" ttcSegment name="group" value="type" [checked]="groupBy() === 'type'" (change)="groupBy.set('type')" /> By type</ttc-segment>
+          <ttc-segment><input type="radio" ttcSegment name="group" value="line" [checked]="groupBy() === 'line'" (change)="groupBy.set('line')" /> By line</ttc-segment>
+        </ttc-segmented-control>
+      </div>
+    </ttc-track-section>
+
+    @for (g of groups(); track g.key) {
+      <ttc-track-section [heading]="g.heading" [count]="g.alerts.length + g.elevators.length" [countLabel]="g.noun">
+        @if (g.line; as line) {
+          <ttc-line-badge lead [line]="line" decorative />
+        }
+        @if (g.line; as line) {
+          <a action ttcLink variant="standalone" [routerLink]="['/lines', line]" queryParamsHandling="preserve">Line {{ line }} page</a>
+        }
+        @for (a of g.alerts; track a.id) {
+          <ttc-alert [line]="a.line" [status]="a.status" [heading]="a.heading" [meta]="a.meta" headingLevel="3">{{ a.body }}</ttc-alert>
+        }
+        @for (e of g.elevators; track e.id) {
+          <ttc-accessibility-status [device]="e.device" [status]="e.status" [location]="e.location" [until]="e.until" [updated]="snap.updated" [line]="e.line">
+            {{ e.alternative }}
+          </ttc-accessibility-status>
+        }
+      </ttc-track-section>
+    } @empty {
+      <ttc-track-section heading="No alerts on your lines.">
+        @if (otherLines().length) {
+          <p class="calm">Other lines have alerts: {{ otherLines().join(', ') }}.</p>
+          <div><ttc-button variant="secondary" (click)="showAll()">Show all lines</ttc-button></div>
+        } @else {
+          <p class="calm">Every line is running normally.</p>
+        }
+      </ttc-track-section>
+    }
+  }
+} @else if (snapshot.error()) {
+  <ttc-track-section>
+    <ttc-message tone="error" heading="We can't load live alerts right now.">
+      Try again in a minute. Planned closures and station information still work.
+      <ttc-button actions variant="secondary" (click)="snapshot.reload()">Try again</ttc-button>
+    </ttc-message>
+  </ttc-track-section>
+} @else {
+  <ttc-track-section [station]="false">
+    <ttc-loading label="Loading live alerts" />
+  </ttc-track-section>
+}

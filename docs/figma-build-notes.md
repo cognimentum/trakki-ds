@@ -33,6 +33,8 @@ instancing its components.
 | Accessibility Status | `1222:2` | `1223:23` | `Accessibility status` `1222:51` |
 | Accordion | `1328:2` | `1329:4732` | `Accordion item` `1328:51` |
 | Track Section | `1348:4` | `1349:60` | `Track section` `1348:5` (native slot) |
+| App Bar | `1407:2` | `1409:42` | `App bar` `1407:68` · `Nav link` `1407:23` · `Tab bar` `1407:69` |
+| Message & Loading | `1407:7240` | `1409:7336` | `Message` `1407:7264` · `Loading` `1407:7265` |
 | Card | `1335:2` | `1338:12` | `Card` `1335:7` · `Card detail` `1335:3` (single components) |
 | Link | `1320:2` | `1320:40` | `Link` `1320:39` |
 | Segmented Control | `1228:2` | `1230:4` | `Segment` `1228:19` · `Segmented control` `1228:20` |
@@ -44,6 +46,7 @@ instancing its components.
 | LP — Line page (exploration) | `1149:2` | `1149:3` | — |
 | AA — All alerts (exploration) | `1201:2` | `1201:3` | — |
 | US — Union station (exploration) | `1324:873` | `1324:874` | — |
+| NM — Naming (exploration) | `1402:2` | `1402:3` | — |
 | Base (`Component Header` `946:84`) | `450:418` | — | — |
 | Foundations: Colour · Typography · Spacing & Radius | `428:20` · `625:808` · `933:37` | | |
 
@@ -78,6 +81,17 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 (neutral-400, same style) + title text.
 
 ---
+
+### 2026-10-07 — App bar, Message, Loading; the app file
+
+- **Swapping an icon resets its colour override.** After setting a Nav
+  link's Icon property, set the glyph's fill again on the instance.
+- **The On-colour Button has no Small size** — the app's Demo button
+  uses Default rather than adding a size for one use.
+- A layout that changes structure between Phone and Wide (tabs at the
+  bottom vs links in the bar) can't be a mode: it's a `Width` variant.
+- The app file (`2oz9sKbl4Iz2BeTEaTJjM8`, team Playground) can only
+  instance components once the library is published — a Figma UI step.
 
 ### 2026-10-07 — Mobile-ready (Layout modes)
 

@@ -5,7 +5,11 @@
       {{ text }}
     </p>
   }
-  <h2 class="ttc-hero__heading">{{ heading() }}</h2>
+  @if (headingLevel() === 1) {
+    <h1 class="ttc-hero__heading">{{ heading() }}</h1>
+  } @else {
+    <h2 class="ttc-hero__heading">{{ heading() }}</h2>
+  }
   @if (description(); as text) {
     <p class="ttc-hero__description">{{ text }}</p>
   }

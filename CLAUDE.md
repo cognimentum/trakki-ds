@@ -54,6 +54,9 @@ Every pattern shows a phone layout; no screen is done desktop-only.
 **File:** https://www.figma.com/design/ZxE90SVOH7BjWXhYCtJLG7/TTCDS?node-id=428-20&t=CeC3q7VdPBR7jLkV-1
 (fileKey `ZxE90SVOH7BjWXhYCtJLG7`) — needed for every `use_figma` /
 `get_variable_defs` / `get_metadata` call against this project.
+**App file:** https://www.figma.com/design/2oz9sKbl4Iz2BeTEaTJjM8 (fileKey
+`2oz9sKbl4Iz2BeTEaTJjM8`, team Playground) — the showcase app's screens,
+built only from the *published* design system library, never local copies.
 
 ## Notion
 
@@ -110,12 +113,16 @@ npx ng test ttc-ds --watch=false   # component unit tests (Vitest)
 npx ng build ttc-ds                # build the library to dist/ttc-ds
 npm run storybook                  # Storybook dev server, port 6006
 npm run build-storybook            # static Storybook → storybook-static/
+
+npm run app                        # build the library (watching) and serve the showcase app
+npm run app:test                   # build the library, then the app's tests
 ```
 
 ## Repo layout
 
-Angular 21 CLI workspace with no app — one library, `ttc-ds`, plus its
-Storybook. `ttc-ds` and the `--ttc-` CSS prefix are **placeholders**
+Angular 21 CLI workspace: one library, `ttc-ds`, its Storybook, and the
+showcase app `transit-app` (Step 4), which imports the library from its
+build (`dist/ttc-ds`) like any consumer. `ttc-ds` and the `--ttc-` CSS prefix are **placeholders**
 until the project has a real name (`project-spec.md` §8).
 
 - `tokens/` — token **sources**, generated, never hand-edited:
@@ -139,6 +146,10 @@ until the project has a real name (`project-spec.md` §8).
   `layout.css` (Phone on `:root`, Wide from 768px) —
   **build output**, inside the library because ng-packagr only ships
   assets from within the project root.
+- `projects/transit-app/` — the showcase app. Screens inject
+  `TransitDataSource` (`src/app/data/`) and never see where data comes
+  from: typed fixtures + demo scenarios (`?scenario=…`) today, a live TTC
+  feed at M6. `provideTransitData()` in `app.config.ts` is the one switch.
 - `projects/ttc-ds/src/lib/<component>/` — `.ts` (standalone, signal
   `input()`s), `.html`, `.scss`, `.spec.ts`, `.stories.ts`.
 - `projects/ttc-ds/.storybook/` — Storybook 10 (`@storybook/angular-vite`),

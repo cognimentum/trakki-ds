@@ -15,9 +15,7 @@
     "target": "ES2022",
     "module": "preserve",
     "paths": {
-      "ttc-ds": [
-        "./dist/ttc-ds"
-      ]
+      "ttc-ds": ["./dist/ttc-ds"]
     }
   },
   "angularCompilerOptions": {
@@ -33,6 +31,12 @@
     },
     {
       "path": "./projects/ttc-ds/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/transit-app/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/transit-app/tsconfig.spec.json"
     }
   ]
 }

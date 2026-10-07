@@ -1,0 +1,23 @@
+// The app's global styles. The design system's token CSS (variables,
+// themes, layout) and fonts are loaded once in angular.json — exactly what
+// any consumer of the library does. Components only use var(--ttc-…).
+
+html {
+  background: var(--ttc-color-surface-default);
+  color: var(--ttc-color-text-primary);
+  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+// Visible only to screen readers (the route announcer)
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

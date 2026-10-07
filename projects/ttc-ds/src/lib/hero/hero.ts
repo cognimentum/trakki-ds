@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, numberAttribute } from '@angular/core';
 
 export type LineTheme = 'base' | '1' | '2' | '3' | '4' | '5';
 
@@ -35,6 +35,9 @@ export class Hero {
 
   /** Shows the decorative route track on the right. */
   readonly showTrack = input(true);
+
+  /** 1 when the Hero is the page's title (an app page); 2 inside a larger page. */
+  readonly headingLevel = input(2, { transform: numberAttribute });
 
   protected readonly lineNumber = computed(() => (this.line() === 'base' ? '' : this.line()));
 }

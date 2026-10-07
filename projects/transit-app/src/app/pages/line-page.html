@@ -1,0 +1,48 @@
+@if (line.hasValue() && line.value(); as l) {
+  <ttc-hero [line]="l.id" [eyebrow]="'Line ' + l.id" [heading]="l.name" headingLevel="1" [description]="l.description" />
+
+  @if (snapshot.hasValue()) {
+    @let snap = snapshot.value();
+    @if (snap.closed; as closed) {
+      <ttc-status-summary status="no-service" label="Closed" stretch="Closed for the night" [updated]="snap.updated" />
+      <ttc-track-section><ttc-message [heading]="closed.heading">{{ closed.body }}</ttc-message></ttc-track-section>
+    } @else {
+      <ttc-status-summary [status]="summary().status" [stretch]="summary().stretch" [updated]="snap.updated" />
+      @for (a of now(); track a.id) {
+        <ttc-track-section>
+          <ttc-alert expression="plain" [status]="a.status" [heading]="a.heading" [meta]="a.meta" headingLevel="2">{{ a.body }}</ttc-alert>
+        </ttc-track-section>
+      }
+      @if (upcoming().length) {
+        <ttc-track-section heading="Coming up" [count]="upcoming().length" countLabel="planned closures">
+          @for (a of upcoming(); track a.id) {
+            <ttc-alert [line]="a.line" [status]="a.status" [heading]="a.heading" [meta]="a.meta" headingLevel="3">{{ a.body }}</ttc-alert>
+          }
+        </ttc-track-section>
+      }
+    }
+  } @else if (snapshot.error()) {
+    <ttc-track-section>
+      <ttc-message tone="error" heading="We can't load live status right now.">
+        Try again in a minute. The station list below still works.
+        <ttc-button actions variant="secondary" (click)="snapshot.reload()">Try again</ttc-button>
+      </ttc-message>
+    </ttc-track-section>
+  } @else {
+    <ttc-track-section [station]="false"><ttc-loading label="Loading live status" /></ttc-track-section>
+  }
+
+  <div class="board">
+    <ttc-line-status-board [heading]="'Line ' + l.id + ' stations'" [updated]="snapshot.value()?.updated">
+      @for (s of stops(); track s.name) {
+        <ttc-line-status [line]="l.id" [name]="s.name" [status]="s.status" [label]="s.label">{{ s.detail }}</ttc-line-status>
+      }
+    </ttc-line-status-board>
+  </div>
+} @else if (line.isLoading()) {
+  <ttc-track-section [station]="false"><ttc-loading label="Loading the line" /></ttc-track-section>
+} @else {
+  <ttc-track-section>
+    <ttc-message heading="There's no line with that number.">Lines 1, 2, 4 and 5 run today. Line 3 Scarborough is retired.</ttc-message>
+  </ttc-track-section>
+}

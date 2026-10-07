@@ -1,0 +1,45 @@
+import { Component, computed, input, numberAttribute } from '@angular/core';
+
+import { Icon, IconName } from '../icon/icon';
+
+export type MessageTone = 'info' | 'error';
+
+const ICONS: Record<MessageTone, IconName> = { info: 'info', error: 'warning-circle' };
+
+/**
+ * Message — a calm block that stands in for content: an error ("We can't
+ * load live times right now"), a page that's coming soon, later an empty
+ * state. Matches the Figma `Message` set.
+ *
+ * An icon, a heading, then projected text and an optional `[actions]` slot
+ * (a Button to try again). Error messages are announced (role="alert");
+ * info messages are not. Write it in the rider voice: what happened, then
+ * what to do.
+ */
+@Component({
+  selector: 'ttc-message',
+  imports: [Icon],
+  template: `
+    <ttc-icon class="ttc-message__icon" [name]="icon()" size="large" />
+    <div class="ttc-message__content">
+      <div class="ttc-message__heading" role="heading" [attr.aria-level]="headingLevel()">{{ heading() }}</div>
+      <div class="ttc-message__body"><ng-content /></div>
+      <div class="ttc-message__actions"><ng-content select="[actions]" /></div>
+    </div>
+  `,
+  styleUrl: './message.scss',
+  host: {
+    '[class]': "'ttc-message ttc-message--' + tone()",
+    '[attr.role]': "tone() === 'error' ? 'alert' : null",
+  },
+})
+export class Message {
+  readonly tone = input<MessageTone>('info');
+
+  /** The point first: "We can't load live times right now." */
+  readonly heading = input.required<string>();
+
+  readonly headingLevel = input(2, { transform: numberAttribute });
+
+  protected readonly icon = computed(() => ICONS[this.tone()]);
+}

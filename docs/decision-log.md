@@ -15,6 +15,39 @@ originally logged.
 
 ---
 
+### 2026-10-07 — Showcase app M1: a data interface, bottom tabs, a second Figma file
+
+**Decided:** the showcase app `projects/transit-app` lives in this
+workspace and imports `ttc-ds` from its build. Screens depend on a
+`TransitDataSource` interface; typed fixtures implement it now, a live TTC
+feed at M6 (ports and adapters). New components: App bar with a bottom
+tab bar on a phone, Message, Loading.
+
+- **Data:** async from day one (fixtures answer after a short delay), so
+  loading and error states exist; our own domain types, translated at the
+  edge. Scenarios live in the URL so any state is one link away.
+- **Navigation:** bottom tabs on a phone (My lines · Alerts · Stations ·
+  Plan) — in thumb reach, four destinations; the same `<nav>` sits in the
+  top bar wide. The current tab gets a station.
+- **Accessibility in the shell:** skip link; focus moves to the page `h1`
+  and the page title is announced after each navigation; `aria-current`.
+- **Found by the real app:** the Hero's title was always an `h2` — it now
+  takes `headingLevel`; control flow with two elements can't project into
+  named slots — one element per `@if`.
+- **Figma:** a separate app file uses the published library, mirroring
+  how the app imports the package.
+- **Not yet:** deploying (waits for the name and a GitHub repo) and real
+  data (M6).
+
+**Why:** a real product shows the system working, and surfaces what's
+missing. The interface keeps a real backend a one-line swap.
+
+**Explored and rejected:** a menu button with a full-screen menu (hides
+the four destinations behind a tap); JSON fixtures (a typo would only
+show at runtime).
+
+---
+
 ### 2026-10-07 — Mobile-ready: Layout tokens with Phone and Wide modes
 
 **Decided:** a `Layout` variable collection with modes `Phone` (the

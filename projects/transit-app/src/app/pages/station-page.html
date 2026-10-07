@@ -1,0 +1,80 @@
+@if (station.hasValue() && station.value(); as s) {
+  <ttc-hero [line]="s.lines[0]" [eyebrow]="'Line ' + s.lines[0]" [heading]="s.name" headingLevel="1" [description]="s.description" />
+
+  @if (snapshot.hasValue()) {
+    @let snap = snapshot.value();
+    @if (out().length) {
+      <ttc-status-summary status="no-service" label="Out of service" [stretch]="count(out().length, 'elevator') + ' out of service · use ' + entrances()[0].name" [updated]="snap.updated" />
+    } @else {
+      <ttc-status-summary status="normal" label="In service" stretch="All elevators and escalators working" [updated]="snap.updated" />
+    }
+
+    @if (allWorking()) {
+      <ttc-track-section>
+        <ttc-accordion>
+          <ttc-accordion-item [label]="count(elevators().length, 'elevator and escalator', 'elevators and escalators')" meta="All in service">
+            @for (e of elevators(); track e.id) {
+              <ttc-accessibility-status [device]="e.device" [status]="e.status" [location]="e.location" />
+            }
+          </ttc-accordion-item>
+        </ttc-accordion>
+      </ttc-track-section>
+    } @else {
+      <ttc-track-section heading="Elevators and escalators" [count]="elevators().length" countLabel="elevators and escalators">
+        @for (e of elevators(); track e.id) {
+          <ttc-accessibility-status [device]="e.device" [status]="e.status" [location]="e.location" [until]="e.until" [updated]="e.status === 'out-of-service' ? snap.updated : undefined">
+            {{ e.alternative }}
+          </ttc-accessibility-status>
+        }
+      </ttc-track-section>
+    }
+
+    <ttc-track-section heading="Lines at this station">
+      @for (l of lines(); track l.id) {
+        <a action ttcLink variant="standalone" [routerLink]="lineLink(l.id)" queryParamsHandling="preserve">Line {{ l.id }} page</a>
+      }
+      <div role="list">
+        @for (l of lines(); track l.id) {
+          <ttc-line-status [line]="l.id" [name]="l.name" [status]="l.status">{{ l.detail }}</ttc-line-status>
+        }
+      </div>
+    </ttc-track-section>
+  } @else if (snapshot.error()) {
+    <ttc-track-section>
+      <ttc-message tone="error" heading="We can't load live elevator status right now.">
+        Try again in a minute. Entrances and station information below still work.
+        <ttc-button actions variant="secondary" (click)="snapshot.reload()">Try again</ttc-button>
+      </ttc-message>
+    </ttc-track-section>
+  } @else {
+    <ttc-track-section [station]="false"><ttc-loading label="Loading elevator status" /></ttc-track-section>
+  }
+
+  <ttc-track-section heading="Entrances" [count]="entrances().length" countLabel="entrances">
+    <div class="cards">
+      @for (e of entrances(); track e.name) {
+        <ttc-card [heading]="e.name">
+          <ttc-card-detail [icon]="e.stepFree ? 'elevator' : 'stairs'">{{ e.stepFree ? 'Step-free' : 'Stairs only' }}</ttc-card-detail>
+          <ttc-card-detail icon="clock">{{ e.hours }}</ttc-card-detail>
+          <ttc-card-detail icon="map-pin">{{ e.where }}</ttc-card-detail>
+        </ttc-card>
+      }
+    </div>
+  </ttc-track-section>
+
+  <ttc-track-section [heading]="'More about ' + s.name">
+    <ttc-accordion>
+      <ttc-accordion-item label="Hours" meta="Open today">{{ s.hours }}</ttc-accordion-item>
+      @if (s.connections; as c) {
+        <ttc-accordion-item label="Connections" meta="GO Transit · UP Express">{{ c }}</ttc-accordion-item>
+      }
+      <ttc-accordion-item label="Facilities">{{ s.facilities }}</ttc-accordion-item>
+    </ttc-accordion>
+  </ttc-track-section>
+} @else if (station.isLoading()) {
+  <ttc-track-section [station]="false"><ttc-loading label="Loading the station" /></ttc-track-section>
+} @else {
+  <ttc-track-section>
+    <ttc-message heading="We don't have that station yet.">Union is the first station page. More stations come with station search.</ttc-message>
+  </ttc-track-section>
+}

@@ -41,3 +41,12 @@ writeFileSync(
     `\n\n@media (min-width: ${WIDE_FROM}) {\n${indent(layoutBlocks[1])}\n}\n`,
 );
 console.log(`✔︎ ${layoutOut}`);
+
+// The breakpoint for component styles: CSS custom properties can't be used
+// in a media query, so components @use this Sass variable instead.
+const breakpointOut = 'projects/ttc-ds/tokens/_breakpoints.scss';
+writeFileSync(
+  breakpointOut,
+  `// Do not edit directly, this file was auto-generated (scripts/build-tokens.mjs).\n// Wide layout from here up; phone styles are the default (mobile-first).\n$wide-from: ${WIDE_FROM};\n`,
+);
+console.log(`✔︎ ${breakpointOut}`);

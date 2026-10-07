@@ -22,3 +22,6 @@ export * from './lib/link/link';
 export * from './lib/accordion/accordion';
 export * from './lib/card/card';
 export * from './lib/track-section/track-section';
+export * from './lib/app-bar/app-bar';
+export * from './lib/message/message';
+export * from './lib/loading/loading';

@@ -93,6 +93,7 @@ The full reasoning is in the [decision log](docs/decision-log.md).
 | Card | Done in Figma and Angular: one thing riders pick between, like an entrance — a heading and short details (step-free, hours, where); a top edge in the line's colour |
 | Track Section | Done in Figma and Angular: one section of a page on the route track — heading, content, and a station; every screen is built from it, so the track runs straight down from the Hero |
 | Mobile-ready screens | Done: phone first — layout tokens with Phone and Wide modes, one breakpoint at 768px; titles wrap instead of squeezing; every screen checked at 375px and at 320px (no sideways scrolling) |
+| Showcase app (M1) | Built: a mobile-first Angular app on the library — All alerts, line and station pages from typed fake data, five demo scenarios one click away, App bar with bottom tabs on a phone; not deployed until the project has a name |
 | Count Badge | Done in Figma and Angular: a number in a lozenge — never round, because a circle with a number means a line |
 | Line Chip | Done in Figma and Angular: pick or filter lines — a row of chips becomes a strip of line colours, wayfinding and selection in one; a Step-free chip (elevator icon) sits at the end of the row |
 | Checkbox & Radio | Done in Figma and Angular: conventional on purpose, with one signature touch — a selected radio is a station, in the line's tint |

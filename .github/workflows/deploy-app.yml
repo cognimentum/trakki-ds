@@ -1,0 +1,50 @@
+# Deploys the showcase app to GitHub Pages.
+#
+# Manual only for now (workflow_dispatch): publishing waits for the project
+# name and a GitHub repo (Notion: Parked Refinements → Name). When both
+# exist, add `push: branches: [main]` under `on:` and enable Pages
+# (Settings → Pages → Source: GitHub Actions).
+name: Deploy app
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run tokens:test
+      - run: npx ng test ttc-ds --watch=false
+      - run: npm run app:test
+      # Pages serves the repo under /<repo-name>/
+      - run: npx ng build transit-app --base-href "/${{ github.event.repository.name }}/"
+      # Client-side routes: unknown paths load the app, which shows its own page
+      - run: cp dist/transit-app/browser/index.html dist/transit-app/browser/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/transit-app/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

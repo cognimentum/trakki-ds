@@ -48,6 +48,86 @@
           }
         }
       }
+    },
+    "transit-app": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/transit-app",
+      "sourceRoot": "projects/transit-app/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/transit-app/src/main.ts",
+            "tsConfig": "projects/transit-app/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/transit-app/public"
+              }
+            ],
+            "styles": [
+              "dist/ttc-ds/styles/variables.css",
+              "dist/ttc-ds/styles/themes.css",
+              "dist/ttc-ds/styles/layout.css",
+              "@fontsource/radio-canada/400.css",
+              "@fontsource/radio-canada/600.css",
+              "@fontsource/radio-canada/700.css",
+              "@fontsource/radio-canada-big/700.css",
+              "projects/transit-app/src/styles.scss"
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "dist/ttc-ds/styles"
+              ]
+            }
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "transit-app:build:production"
+            },
+            "development": {
+              "buildTarget": "transit-app:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        }
+      }
     }
   }
 }

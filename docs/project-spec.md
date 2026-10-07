@@ -182,6 +182,13 @@ brand), plain "Junction" (taken on npm, too generic to own), "Traki"
 (easier to spell, but its pronunciation drifts away from "track").
 To be decided before publishing; the chosen name replaces
 `ttc-ds`, the `--ttc-` CSS prefix (§8) and the repo name together.
+**Parked 2026-10-07, to decide before the showcase app is deployed**
+(Figma *NM — Naming* shows the shortlist in context). Added since:
+**Trax** (current lean — "tracks", nothing to misspell, `--trax-`;
+plain `trax` is taken on npm, so `trax-ds`), **Traksi** (reads like
+*taksi*, taxi), **Trackie** (an everyday word for track pants), **Trakii**
+(the double-letter trap of Trakki/Trakkii). Full notes: Notion *Parked
+Refinements → Name*.
 
 **Guiding principle — explore, don't just document.** This is a
 portfolio piece, so the goal is to show what's *possible*, not only to
@@ -245,7 +252,8 @@ doesn't turn into speculative tokens.
   structure` (LS-A, LS-B) and `LP — Line page` (LP-1, LP-2 decided base;
   LP-A … LP-D active-alert looks) and `AA — All alerts` (AA-1 by type, AA-2 by
   line, AA-3 all clear — grey boxes) and `US — Union station` (US-1
-  elevator out of service, US-2 all working — grey boxes). A new exploration page gets a new code; IDs are
+  elevator out of service, US-2 all working — grey boxes) and `NM — Naming`
+  (NM-A … NM-D: the name shortlist as wordmarks, on a phone, in code). A new exploration page gets a new code; IDs are
   never reused.
 - `::Base::` — `Base` (documentation building blocks: `Component
   Header`, used by every Foundations and Components page; `Base Swatch
@@ -784,8 +792,25 @@ US spelling in code). Agents load it automatically whenever they write.
    status, Line status row and board, Track section heading); Line,
    All alerts and Union station checked at 375 and 320 with no sideways
    scroll, with phone frames in Figma and phone stories in Storybook.
-   Next: **Step 4 — the showcase app**, starting with the name; the
-   Route diagram is built inside it.
+   **Step 4 — showcase app.** M0 (name) parked — decide before deploy.
+   **M1 built (2026-10-07):** `projects/transit-app` (Angular, zoneless,
+   standalone) imports `ttc-ds` from its build. Data: domain types →
+   `TransitDataSource` → `FixtureDataSource` (typed fixtures, async with a
+   short delay), chosen once by `provideTransitData()`; five demo
+   scenarios in the URL (normal morning · Line 2 disruption · elevator out
+   at Union · after 1:30 am · connection problem). Routes `/alerts`,
+   `/lines/:id`, `/stations/:id` (data-driven versions of the three
+   patterns), `/my-lines` and `/plan` (Coming soon until M2 / M4). Shell:
+   skip link, focus to the page `h1` and an announcement on navigation,
+   Demo `<dialog>`, a "not affiliated with the TTC" footer. New library
+   components: **App bar** (+ `Nav link`, and a bottom **Tab bar** on a
+   phone), **Message** (Info · Error) and **Loading**; the Hero gained
+   `headingLevel` (an app page's title is its `h1`). The breakpoint ships
+   as `ttc-ds/styles/_breakpoints.scss` for components and consumers.
+   Figma: App Bar and Message & Loading pages; a separate **app file**
+   (team Playground) waits for the library to be published. Deploy: a
+   manual-only GitHub Pages workflow. Next: the app file's screens (after
+   publishing), then **M2 — Home / My lines**.
    **Status summary band (decided):** a thin `theme/subtle` band
    joined to the Hero, on the route track — AC-2c with active alerts
    below it, AC-2b (one calm row) when all is good. **Active alerts
