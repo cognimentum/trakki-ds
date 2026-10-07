@@ -15,6 +15,29 @@ originally logged.
 
 ---
 
+### 2026-10-07 — Icon colour as a mode; master themes follow the code
+
+**Decided:** a Figma-only `Icon colour` collection — `icon/colour` with
+modes Primary, Secondary, On block and Error — bound to every icon glyph.
+Components set the mode (Nav link, Message) instead of overriding the
+glyph. Masters set a Theme mode only when the code component sets its
+own `data-line`.
+
+- Hero and Bold Alert masters default to TTC base (their code default);
+  Status summary, Button / On colour and Loading lost theirs and follow
+  their section; Line badge, Line chip and App bar keep theirs.
+- Code is unchanged: icons already use `currentColor`.
+
+**Why:** building the app file from the published library showed both
+problems — a swapped icon lost its colour override, and instances
+inherited a master's demo theme (a green summary band on a black
+screen). A mode is inherited, not overridden, so it survives swaps.
+
+**Explored and rejected:** re-colouring icons by hand in every consumer
+file (fragile, and every product team would hit it).
+
+---
+
 ### 2026-10-07 — Showcase app M1: a data interface, bottom tabs, a second Figma file
 
 **Decided:** the showcase app `projects/transit-app` lives in this

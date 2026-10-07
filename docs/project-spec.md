@@ -312,7 +312,17 @@ existing doc frame is pinned to Wide; phone frames set Phone); in code
 pill or link starts at `layout/title-min` and the pill wraps below it
 when there's no room — no breakpoint, so it also works in a narrow
 column. Positions can't be bound in Figma, so station offsets are tokens
-set as auto-layout padding.
+set as auto-layout padding. `Icon colour` (added 2026-10-07, **Figma
+only**, not pulled into code): one variable, `icon/colour`, with modes
+`Primary` (text/primary), `Secondary`, `On block` (theme/on-block) and
+`Error` (feedback/error). Every icon glyph is bound to it — Figma's
+stand-in for CSS `currentColor`, which is what code already uses.
+Components set the mode (Nav link, Message), so the colour survives an
+icon swap; never override a glyph fill by hand. **Master theme rule:**
+a component's master sets a Theme mode only when the code component
+sets its own `data-line` — Hero and Bold Alert default to TTC base, Line
+badge and Line chip per line, App bar always TTC base; everything else
+(Status summary, On-colour button, Loading…) follows its section.
 
 **When to tokenize (the recurring test):** before adding a token or
 promoting a raw value to one, ask whether this value would ever need to

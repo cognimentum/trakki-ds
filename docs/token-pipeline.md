@@ -89,6 +89,10 @@ collection and mode:
 | Theme / TTC base, Line 1 … Line 5 | `tokens/theme.base.json`, `theme.line-1.json` … `theme.line-5.json` |
 | Layout / Phone, Wide | `tokens/layout.phone.json`, `tokens/layout.wide.json` |
 
+`Icon colour` is **not pulled**: it's Figma's stand-in for CSS
+`currentColor` (icons in code take the text colour), so there is nothing
+to build.
+
 Aliases stay as references (`{colour.neutral.900}`), and each token
 keeps its description and Figma code syntax. Curly braces inside a
 description are swapped for `‹ ›`, because Style Dictionary would read

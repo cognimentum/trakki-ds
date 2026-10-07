@@ -82,6 +82,16 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 
 ---
 
+### 2026-10-07 — Library fixes: Icon colour mode, master themes
+
+- **Overrides don't survive a swap; modes do.** Glyph colour is now the
+  `icon/colour` variable (all 58 glyphs); a component sets the `Icon
+  colour` mode on its variant. Tested: swapping a wide Nav link's icon
+  keeps it white.
+- Masters checked for explicit modes across all pages; the rule is in the
+  spec (§2). Doc pages re-checked: Bold Alerts and the Status summary
+  master now show TTC base.
+
 ### 2026-10-07 — App file screens from the published library
 
 - **Import, don't copy:** `importComponentSetByKeyAsync` for a set,
