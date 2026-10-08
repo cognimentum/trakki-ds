@@ -13,7 +13,8 @@ import { LineChip, LineChipInput } from './line-chip';
     </fieldset>
     <ttc-line-chip id="sf" icon="elevator"><input type="checkbox" ttcLineChip /> Step-free</ttc-line-chip>
     <ttc-line-chip id="r4" line="4"><input type="radio" ttcLineChip name="line" checked /> Sheppard</ttc-line-chip>
-    <ttc-line-chip id="r5" line="5"><input type="radio" ttcLineChip name="line" /> Eglinton</ttc-line-chip>`,
+    <ttc-line-chip id="r5" line="5"><input type="radio" ttcLineChip name="line" /> Eglinton</ttc-line-chip>
+    <ttc-line-chip id="c1" line="1" size="compact"><input type="checkbox" ttcLineChip /> Yonge-University</ttc-line-chip>`,
 })
 class Host {}
 
@@ -64,5 +65,11 @@ describe('LineChip', () => {
     expect(q('#sf .ttc-line-chip__icon')).not.toBeNull();
     expect(q('#sf .ttc-line-chip__icon').getAttribute('aria-hidden')).toBe('true');
     expect(q('#sf .ttc-line-chip__label').textContent?.trim()).toBe('Step-free');
+  });
+
+  it('has a compact size with a small badge, for filter rows on a phone', () => {
+    expect(q('#c1').classList).toContain('ttc-line-chip--compact');
+    expect(q('#c1 ttc-line-badge').classList).toContain('ttc-line-badge--small');
+    expect(q('#l1').classList).not.toContain('ttc-line-chip--compact');
   });
 });

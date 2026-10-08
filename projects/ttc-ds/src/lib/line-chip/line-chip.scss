@@ -77,6 +77,22 @@
     0 0 0 var(--ttc-focus-ring-width) var(--ttc-color-border-focus);
 }
 
+// Compact: 32px tall (min-height; the 20px small badge centred), Body/S —
+// the same tokens as the Figma Size=Compact variants.
+.ttc-line-chip--compact .ttc-line-chip__pill {
+  box-sizing: border-box;
+  min-height: var(--ttc-space-32);
+  gap: var(--ttc-space-gap-xs);
+  padding: calc(var(--ttc-space-inset-xs) - var(--ttc-border-width-1)) calc(var(--ttc-space-12) - var(--ttc-border-width-1))
+    calc(var(--ttc-space-inset-xs) - var(--ttc-border-width-1)) calc(var(--ttc-space-inset-xs) - var(--ttc-border-width-1));
+  font-size: var(--ttc-font-size-14);
+  line-height: var(--ttc-line-height-20);
+
+  .ttc-line-chip__check {
+    --_icon-size: var(--ttc-icon-size-small);
+  }
+}
+
 .ttc-line-chip .ttc-line-chip__input:disabled + .ttc-line-chip__pill {
   background: var(--ttc-color-action-disabled);
   border-color: var(--ttc-color-border-default);

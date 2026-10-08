@@ -300,11 +300,11 @@ per theme (TTC base, Line 1–5; Figma allows 10 modes per collection on
 this account), separate from `Tokens` so line theme and Light/Dark
 combine freely (§1). `Layout` (added 2026-10-07, mobile-first) holds the
 responsive layout tokens — modes `Phone` (the default, as in code) and
-`Wide`: `layout/gutter` (16 / 64), `layout/track-gap` (16 / 48),
-`layout/title-min` (160), `track/size` (32 / 48), `track/line` (8 / 16),
-`track/ring` (8 / 10), `track/station-offset-body` (12 / 4) and
-`-heading` (16 / 8), `hero/padding-block` (48 / 80),
-`hero/station-offset` (46 / 70), `hero/title-size` and
+`Wide`: `layout/gutter` (16 / 64),
+`layout/title-min` (160), `track/size` (24 / 48), `track/line` (8 / 16),
+`track/ring` (4 / 10), `track/station-offset-body` (16 / 4) and
+`-heading` (20 / 8), `hero/padding-block` (48 / 80),
+`hero/station-offset` (50 / 70), `layout/track-gap` (12 / 48), `hero/title-size` and
 `-line-height` (48/56 / 64/72). In Figma a frame picks a mode (every
 existing doc frame is pinned to Wide; phone frames set Phone); in code
 `layout.css` puts Phone on `:root` and Wide inside one

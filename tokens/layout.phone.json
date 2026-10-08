@@ -13,7 +13,7 @@
       }
     },
     "station-offset": {
-      "$value": "46px",
+      "$value": "50px",
       "$type": "dimension",
       "$description": "Hero station top, centred on the 28px eyebrow row: hero/padding-block + 14 − track/size ÷ 2.",
       "$extensions": {
@@ -75,7 +75,7 @@
       }
     },
     "track-gap": {
-      "$value": "{spacing.16}",
+      "$value": "{spacing.12}",
       "$type": "dimension",
       "$description": "Space between a section’s content and the route track.",
       "$extensions": {
@@ -101,7 +101,7 @@
       }
     },
     "ring": {
-      "$value": "{spacing.8}",
+      "$value": "{spacing.4}",
       "$type": "dimension",
       "$description": "Station ring, in theme/track. 10 is the motif’s own measure, not on the spacing scale.",
       "$extensions": {
@@ -113,7 +113,7 @@
       }
     },
     "size": {
-      "$value": "{spacing.32}",
+      "$value": "{spacing.24}",
       "$type": "dimension",
       "$description": "Route track column width and station diameter.",
       "$extensions": {
@@ -125,7 +125,7 @@
       }
     },
     "station-offset-body": {
-      "$value": "12px",
+      "$value": "16px",
       "$type": "dimension",
       "$description": "Station top, centred on a 24px first line after inset/m: inset/m + 12 − track/size ÷ 2.",
       "$extensions": {
@@ -137,7 +137,7 @@
       }
     },
     "station-offset-heading": {
-      "$value": "16px",
+      "$value": "20px",
       "$type": "dimension",
       "$description": "Station top, centred on a 32px Heading/M line after inset/m: inset/m + 16 − track/size ÷ 2.",
       "$extensions": {

@@ -1,9 +1,12 @@
-@if (line(); as line) {
-  <ttc-line-badge class="ttc-alert__badge" [line]="line" [ring]="isBold()" />
-}
 <div class="ttc-alert__content">
   <div class="ttc-alert__header">
-    <span class="ttc-alert__heading" role="heading" [attr.aria-level]="headingLevel()">{{ heading() }}</span>
+    <!-- Badge and title wrap together; the body below gets the full width -->
+    <span class="ttc-alert__title">
+      @if (line(); as line) {
+        <ttc-line-badge class="ttc-alert__badge" [line]="line" [ring]="isBold()" />
+      }
+      <span class="ttc-alert__heading" role="heading" [attr.aria-level]="headingLevel()">{{ heading() }}</span>
+    </span>
     @if (label(); as label) {
       <ttc-status-pill [status]="status()">{{ label }}</ttc-status-pill>
     } @else {

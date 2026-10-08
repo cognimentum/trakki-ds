@@ -15,6 +15,32 @@ originally logged.
 
 ---
 
+### 2026-10-07 — Phone pass from real use: more room for text
+
+**Decided:** after using the app on a phone (owner's review), four
+changes.
+
+- **Slimmer phone track:** `track/size` 24 (was 32), `layout/track-gap`
+  12 (was 16), ring 4; station offsets recalculated. Wide unchanged.
+- **Alert badge in the title row**, everywhere — body and meta take the
+  full card width (≈ 40px more text on a phone). A title group keeps the
+  badge with the title when it wraps.
+- **Status summary stacks on a phone:** pill, then the text, then
+  "Updated". Figma: `Width = Phone | Wide` variant (a change of direction
+  can't be a mode).
+- **Compact Line chip** (`size="compact"`, Figma `Size = Compact`): 32px,
+  small badge, Body/S. Filter rows use it, and on a phone they're one
+  row you swipe sideways (a soft fade at the edge; focus rings kept).
+
+**Why:** on a 375px phone the track, gutters and card padding left about
+223px for text; chips took three rows. Now ≈ 275px, and the chips take
+one.
+
+**Parked:** the look of the "In My lines" toggle (owner: "we'll work on
+that later").
+
+---
+
 ### 2026-10-07 — M2: Home is the rider's own lines
 
 **Decided:** `/` shows only the lines the rider picked. First visit: pick

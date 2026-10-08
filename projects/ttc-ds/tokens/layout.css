@@ -5,18 +5,18 @@
  */
 
 :root {
-  --ttc-hero-station-offset: 46px; /** Hero station top, centred on the 28px eyebrow row: hero/padding-block + 14 − track/size ÷ 2. */
+  --ttc-hero-station-offset: 50px; /** Hero station top, centred on the 28px eyebrow row: hero/padding-block + 14 − track/size ÷ 2. */
   --ttc-layout-title-min: 160px; /** Narrowest a title gets beside a pill or link; below it, the pill wraps onto the next line. */
-  --ttc-track-station-offset-body: 12px; /** Station top, centred on a 24px first line after inset/m: inset/m + 12 − track/size ÷ 2. */
-  --ttc-track-station-offset-heading: 16px; /** Station top, centred on a 32px Heading/M line after inset/m: inset/m + 16 − track/size ÷ 2. */
+  --ttc-track-station-offset-body: 16px; /** Station top, centred on a 24px first line after inset/m: inset/m + 12 − track/size ÷ 2. */
+  --ttc-track-station-offset-heading: 20px; /** Station top, centred on a 32px Heading/M line after inset/m: inset/m + 16 − track/size ÷ 2. */
   --ttc-hero-padding-block: var(--ttc-space-48); /** Hero top and bottom padding. */
   --ttc-hero-title-line-height: var(--ttc-line-height-56); /** Hero title line height, paired with hero/title-size. */
   --ttc-hero-title-size: var(--ttc-font-size-48); /** Hero title size: Heading/XL on a phone, Heading/XXL wide. */
   --ttc-layout-gutter: var(--ttc-space-16); /** Page gutter: left and right of every section, the Hero and the summary band. */
-  --ttc-layout-track-gap: var(--ttc-space-16); /** Space between a section’s content and the route track. */
+  --ttc-layout-track-gap: var(--ttc-space-12); /** Space between a section’s content and the route track. */
   --ttc-track-line: var(--ttc-space-8); /** Width of the track line. */
-  --ttc-track-ring: var(--ttc-space-8); /** Station ring, in theme/track. 10 is the motif’s own measure, not on the spacing scale. */
-  --ttc-track-size: var(--ttc-space-32); /** Route track column width and station diameter. */
+  --ttc-track-ring: var(--ttc-space-4); /** Station ring, in theme/track. 10 is the motif’s own measure, not on the spacing scale. */
+  --ttc-track-size: var(--ttc-space-24); /** Route track column width and station diameter. */
 }
 
 @media (min-width: 768px) {

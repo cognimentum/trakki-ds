@@ -82,6 +82,22 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 
 ---
 
+### 2026-10-07 — Phone pass: Alert title group, Status summary and Line chip variants
+
+- **Status summary** became a set (`Width = Phone | Wide`) with
+  `combineAsVariants` — the 22 existing instances stayed (Wide); the 7
+  inside frames whose Layout mode is Phone were switched to Phone by
+  walking up to the nearest explicit Layout mode.
+- **Line chip** `Size = Compact`: cloned the 8 variants, re-linked Label,
+  Badge, Icon and Icon glyph (clones drop links), laid them out as two
+  more grid rows with "Compact ·" row labels. 32px via a `spacing/32`
+  min height with the content centred — Figma can't do the code's
+  border-subtracting `calc()`.
+- **A `<fieldset>` won't shrink below its content** (browser default
+  `min-width: min-content`) — a swiping chip row inside one made the
+  whole page scroll sideways until `min-width: 0`. And a scrolling
+  fieldset clips its own `<legend>`: scroll an inner row instead.
+
 ### 2026-10-07 — Moving a consumer file to a new library version
 
 - After republishing, the app file showed **no update notice**, and

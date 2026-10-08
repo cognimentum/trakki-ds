@@ -66,9 +66,22 @@
   gap: var(--ttc-space-gap-s);
 }
 
+// The line badge sits in the title row (not its own column), so on a phone
+// the body and meta use the card's full width.
+.ttc-alert__title {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ttc-space-gap-s);
+  flex: 1 1 var(--ttc-layout-title-min);
+}
+
+.ttc-alert__badge {
+  flex-shrink: 0;
+}
+
 // Body/M/Bold
 .ttc-alert__heading {
-  flex: 1 1 var(--ttc-layout-title-min);
+  flex: 1;
   font-family: var(--ttc-font-family-body), system-ui, sans-serif;
   font-size: var(--ttc-font-size-16);
   line-height: var(--ttc-line-height-24);

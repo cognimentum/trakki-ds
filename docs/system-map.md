@@ -75,6 +75,7 @@ Tokens used by two or more components. Before splitting or changing one, check e
 | `overlay/hover` | `--ttc-color-overlay-hover` | AccordionItem, AppBar, SegmentedControl |
 | `typography/font-size/12` | `--ttc-font-size-12` | AppBar, CountBadge, LineBadge |
 | `icon/size/default` | `--ttc-icon-size-default` | AppBar, Button, Icon |
+| `icon/size/small` | `--ttc-icon-size-small` | Button, Icon, LineChip |
 | `layout/track-gap` | `--ttc-layout-track-gap` | Hero, StatusSummary, TrackSection |
 | `typography/line-height/16` | `--ttc-line-height-16` | AppBar, CountBadge, LineBadge |
 | `spacing/20` | `--ttc-space-20` | Checkbox, Loading, Radio |
@@ -84,10 +85,11 @@ Tokens used by two or more components. Before splitting or changing one, check e
 | `feedback/success` | `--ttc-color-feedback-success` | Alert, Message |
 | `surface/subtle` | `--ttc-color-surface-subtle` | CountBadge, Message |
 | `icon/size/large` | `--ttc-icon-size-large` | Button, Icon |
-| `icon/size/small` | `--ttc-icon-size-small` | Button, Icon |
 | `spacing/2` | `--ttc-space-2` | Hero, TextField |
+| `spacing/32` | `--ttc-space-32` | CountBadge, LineChip |
 | `spacing/8` | `--ttc-space-8` | AppBar, Loading |
 | `gap/l` | `--ttc-space-gap-l` | Hero, TrackSection |
+| `inset/xs` | `--ttc-space-inset-xs` | AppBar, LineChip |
 | `track/line` | `--ttc-track-line` | Hero, RouteTrack |
 | `track/ring` | `--ttc-track-ring` | Hero, RouteTrack |
 | `track/size` | `--ttc-track-size` | Hero, RouteTrack |
@@ -103,12 +105,12 @@ Foundations most components rely on — a change here moves the whole system.
 | `typography/line-height/24` | `--ttc-line-height-24` | 18 |
 | `typography/font-size/16` | `--ttc-font-size-16` | 17 |
 | `gap/s` | `--ttc-space-gap-s` | 14 |
+| `typography/font-size/14` | `--ttc-font-size-14` | 13 |
+| `typography/line-height/20` | `--ttc-line-height-20` | 13 |
 | `border-width/1` | `--ttc-border-width-1` | 12 |
 | `border/default` | `--ttc-color-border-default` | 12 |
 | `surface/default` | `--ttc-color-surface-default` | 12 |
-| `typography/font-size/14` | `--ttc-font-size-14` | 12 |
 | `typography/font-weight/bold` | `--ttc-font-weight-bold` | 12 |
-| `typography/line-height/20` | `--ttc-line-height-20` | 12 |
 | `radius/pill` | `--ttc-radius-pill` | 11 |
 | `inset/m` | `--ttc-space-inset-m` | 10 |
 | `border/focus` | `--ttc-color-border-focus` | 9 |
@@ -122,6 +124,7 @@ Foundations most components rely on — a change here moves the whole system.
 | `theme/block` | `--ttc-theme-block` | 8 |
 | `theme/on-block` | `--ttc-theme-on-block` | 8 |
 | `typography/font-family/heading` | `--ttc-font-family-heading` | 7 |
+| `gap/xs` | `--ttc-space-gap-xs` | 7 |
 | `border-width/2` | `--ttc-border-width-2` | 6 |
 | `text/disabled` | `--ttc-color-text-disabled` | 6 |
 | `text/on-color` | `--ttc-color-text-on-color` | 6 |
@@ -131,5 +134,4 @@ Foundations most components rely on — a change here moves the whole system.
 | `layout/title-min` | `--ttc-layout-title-min` | 5 |
 | `typography/line-height/28` | `--ttc-line-height-28` | 5 |
 | `spacing/4` | `--ttc-space-4` | 5 |
-| `gap/xs` | `--ttc-space-gap-xs` | 5 |
 | `theme/station` | `--ttc-theme-station` | 5 |

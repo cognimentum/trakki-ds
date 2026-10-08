@@ -30,9 +30,9 @@ import { LineBadge, LineNumber } from '../line-badge/line-badge';
       <ng-content select="input" />
       <span class="ttc-line-chip__pill">
         @if (line(); as line) {
-          <ttc-line-badge class="ttc-line-chip__badge" [line]="line" decorative />
+          <ttc-line-badge class="ttc-line-chip__badge" [line]="line" [size]="size() === 'compact' ? 'small' : 'default'" decorative />
         } @else if (icon(); as icon) {
-          <ttc-icon class="ttc-line-chip__icon" [name]="icon" size="large" />
+          <ttc-icon class="ttc-line-chip__icon" [name]="icon" [size]="size() === 'compact' ? 'default' : 'large'" />
         }
         <span class="ttc-line-chip__label"><ng-content /></span>
         <ttc-icon class="ttc-line-chip__check" name="check" weight="bold" />
@@ -43,6 +43,7 @@ import { LineBadge, LineNumber } from '../line-badge/line-badge';
   encapsulation: ViewEncapsulation.None,
   host: {
     class: 'ttc-line-chip',
+    '[class.ttc-line-chip--compact]': "size() === 'compact'",
     '[attr.data-line]': "line() ?? 'base'",
   },
 })
@@ -52,6 +53,12 @@ export class LineChip {
 
   /** An icon in place of the badge, for the one chip that isn't a line (Step-free). */
   readonly icon = input<IconName>();
+
+  /**
+   * `compact` is 32px tall with a small badge and Body/S — for filter rows
+   * on a phone, where a row of chips should fit (or swipe) on one line.
+   */
+  readonly size = input<'default' | 'compact'>('default');
 }
 
 /** Marks the native checkbox or radio inside a `<ttc-line-chip>`. */

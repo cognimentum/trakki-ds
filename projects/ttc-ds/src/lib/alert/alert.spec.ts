@@ -55,6 +55,12 @@ describe('Alert', () => {
     expect(el('alert').querySelector('ttc-line-badge')?.getAttribute('aria-label')).toBe('Line 2');
   });
 
+  it('puts the badge in the title row, so body text gets the full width', () => {
+    const badge = el('alert').querySelector('ttc-line-badge')!;
+    expect(badge.closest('.ttc-alert__title')).not.toBeNull();
+    expect(el('alert').querySelector('.ttc-alert__title .ttc-alert__heading')).not.toBeNull();
+  });
+
   it('drops the badge for a network-wide alert', () => {
     expect(el('network').querySelector('ttc-line-badge')).toBeNull();
   });

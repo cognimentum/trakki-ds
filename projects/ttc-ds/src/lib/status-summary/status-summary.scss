@@ -1,6 +1,8 @@
 // Every value is a token. The line's tint, and the Hero's gutters and
-// track gap (Layout tokens), so the track lines up with the Hero's. The row
-// wraps on a phone. See the Figma Status Summary page.
+// track gap (Layout tokens), so the track lines up with the Hero's. Phone
+// first: badge, text and "Updated" stacked; one row from the Wide
+// breakpoint. See the Figma Status Summary page.
+@use '../../../tokens/breakpoints' as bp;
 
 :host {
   display: flex;
@@ -15,19 +17,28 @@
 
 .ttc-status-summary__content {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ttc-space-gap-s);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ttc-space-gap-xs);
   flex: 1;
   min-width: 0;
   padding: var(--ttc-space-inset-m) 0;
+
+  @media (min-width: bp.$wide-from) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ttc-space-gap-s);
+  }
 }
 
-// Body/M/Bold. Fills the row from layout/title-min, so "Updated" sits at the
-// end on a wide screen and wraps below it on a phone.
+// Body/M/Bold. Wide: fills the row, so "Updated" sits at the end.
 .ttc-status-summary__stretch {
-  flex: 1 1 var(--ttc-layout-title-min);
   font-weight: var(--ttc-font-weight-bold);
+
+  @media (min-width: bp.$wide-from) {
+    flex: 1 1 var(--ttc-layout-title-min);
+  }
 }
 
 // Body/M/Regular
