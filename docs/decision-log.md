@@ -15,6 +15,35 @@ originally logged.
 
 ---
 
+### 2026-10-15 — Change cycle: a `ds-change` skill and an app-file audit
+
+**Decided:** every design system change runs the project skill
+`ds-change`: brief → build → review by type → close the loop. A new
+read-only `scripts/figma-app-audit.js` checks how the app file uses the
+library.
+
+- **Brief:** what changes, why, what stays fixed, which driver it serves,
+  where it lands, which shared parts it touches. Fixed and Shared are
+  always filled in, even for a one-line fix.
+- **Review by type:** colour, layout, type, component, token, app
+  screens, each with its own checks and commands.
+- **Close the loop:** system map, spec and decision log, README, publish
+  → app file accepted → app audit, Notion, Learning Log, summary.
+- **App audit:** non-Phone `Width` variants on phone screens, local
+  copies instead of library components, collapsed text.
+
+**Why:** from "Repeatable AI design system workflows" (Design Systems
+Surf): context, a bounded task, review criteria per kind of work, and
+every decision returned to the system. Context and the doc audit already
+existed. What was missing showed in real sessions: phone screens kept the
+Wide variant, the library needed a second publish, and a Phone variant's
+text collapsed to 1px unnoticed.
+
+**Explored and rejected:** a Polaris-style codemod for now — parked until
+the rename, where it pays off.
+
+---
+
 ### 2026-10-07 — Phone pass, round 2: device icon in the title row, space above boxed messages
 
 **Decided:** two more changes from the owner's phone review.

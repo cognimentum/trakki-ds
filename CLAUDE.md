@@ -100,6 +100,14 @@ numbers (always calculated, never typed from memory), stations, clipped
 focus rings. Before a commit, run it
 on every component page.
 
+**Any design system change** — component, token, layout rule, doc page,
+even a one-line review fix — runs the project skill
+`.claude/skills/ds-change`: brief (what's fixed, what's shared) → build →
+review by type → close the loop. After the owner publishes the library and
+the app file accepts the update, run `scripts/figma-app-audit.js` (read-only)
+on the app file: phone screens on phone variants, library-only instances,
+no collapsed text.
+
 ## Commands
 
 ```bash

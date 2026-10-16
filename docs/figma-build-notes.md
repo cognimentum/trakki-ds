@@ -50,6 +50,11 @@ instancing its components.
 | Base (`Component Header` `946:84`) | `450:418` | — | — |
 | Foundations: Colour · Typography · Spacing & Radius | `428:20` · `625:808` · `933:37` | | |
 
+**App audit** — `scripts/figma-app-audit.js`, read-only, against the app
+file (no setup). Flags `Width` variants other than Phone on phone-width
+screens (≤ 430px), local (non-library) instances, and text squashed below
+4px. Run it after the app file accepts a library update.
+
 **Doc audit** — `scripts/figma-doc-audit.js`, read-only. Set `PAGE_ID`,
 paste into `use_figma`, run per page (pages can run in parallel). It
 checks property links, component and slot descriptions (Figma only lets

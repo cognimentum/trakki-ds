@@ -895,6 +895,11 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    summary, Specs tokens, Accessibility numbers (calculated, never
    typed), Code row, stations, header badges — with the read-only
    `scripts/figma-doc-audit.js`; before a commit, every component page.
+   **Change cycle (2026-10-15):** every design system change runs the
+   project skill `ds-change` — a written brief (what changes, what stays
+   fixed, which shared parts it touches), checks by type of change, and
+   a close-the-loop list (docs, system map, publish → app file accepted →
+   `scripts/figma-app-audit.js`, Notion).
    **Decisions only:** a doc page shows the decided component.
    Side-by-side option comparisons live on an `::Explorations::` page.
    An alternative that should stay available becomes a **variant**
