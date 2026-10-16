@@ -794,7 +794,9 @@ US spelling in code). Agents load it automatically whenever they write.
    count countLabel>` — Heading/M with optional `[lead]` (a Line badge),
    Count badge and `[action]` (a Link), the content, a Route track
    station centred on the heading. With no heading the content is the
-   row (no top padding) and the station meets its first line. All three
+   row (no top padding) and the station meets its first line — except a
+   boxed Message or Loading, which gets `inset/m` above it, and the
+   station meets the Message heading. All three
    patterns are rebuilt with it, in code and Figma.
    **Mobile-ready screens** done (2026-10-07): `Layout` tokens (Phone /
    Wide, §2) drive the Route track, Track section, Hero and Status

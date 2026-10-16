@@ -69,6 +69,7 @@ Tokens used by two or more components. Before splitting or changing one, check e
 | `typography/font-size/20` | `--ttc-font-size-20` | AppBar, Card, LineStatusBoard, Message |
 | `layout/gutter` | `--ttc-layout-gutter` | AppBar, Hero, StatusSummary, TrackSection |
 | `radius/container` | `--ttc-radius-container` | Alert, Card, LineStatusBoard, Message |
+| `inset/l` | `--ttc-space-inset-l` | Alert, Card, Message, TrackSection |
 | `inset/s` | `--ttc-space-inset-s` | AccordionItem, AppBar, CountBadge, LineChip |
 | `theme/track` | `--ttc-theme-track` | AppBar, Hero, Loading, RouteTrack |
 | `badge/size/default` | `--ttc-badge-size-default` | AccordionItem, CountBadge, LineBadge |
@@ -79,7 +80,6 @@ Tokens used by two or more components. Before splitting or changing one, check e
 | `layout/track-gap` | `--ttc-layout-track-gap` | Hero, StatusSummary, TrackSection |
 | `typography/line-height/16` | `--ttc-line-height-16` | AppBar, CountBadge, LineBadge |
 | `spacing/20` | `--ttc-space-20` | Checkbox, Loading, Radio |
-| `inset/l` | `--ttc-space-inset-l` | Alert, Card, Message |
 | `theme/focus-accent` | `--ttc-theme-focus-accent` | Checkbox, Radio, TextField |
 | `badge/size/small` | `--ttc-badge-size-small` | CountBadge, LineBadge |
 | `feedback/success` | `--ttc-color-feedback-success` | Alert, Message |
@@ -120,18 +120,18 @@ Foundations most components rely on — a change here moves the whole system.
 | `typography/font-weight/regular` | `--ttc-font-weight-regular` | 9 |
 | `typography/font-weight/semibold` | `--ttc-font-weight-semibold` | 9 |
 | `radius/control` | `--ttc-radius-control` | 8 |
-| `gap/m` | `--ttc-space-gap-m` | 8 |
 | `theme/block` | `--ttc-theme-block` | 8 |
 | `theme/on-block` | `--ttc-theme-on-block` | 8 |
 | `typography/font-family/heading` | `--ttc-font-family-heading` | 7 |
+| `gap/m` | `--ttc-space-gap-m` | 7 |
 | `gap/xs` | `--ttc-space-gap-xs` | 7 |
 | `border-width/2` | `--ttc-border-width-2` | 6 |
 | `text/disabled` | `--ttc-color-text-disabled` | 6 |
 | `text/on-color` | `--ttc-color-text-on-color` | 6 |
+| `typography/line-height/28` | `--ttc-line-height-28` | 6 |
 | `action/disabled` | `--ttc-color-action-disabled` | 5 |
 | `action/primary` | `--ttc-color-action-primary` | 5 |
 | `border/strong` | `--ttc-color-border-strong` | 5 |
 | `layout/title-min` | `--ttc-layout-title-min` | 5 |
-| `typography/line-height/28` | `--ttc-line-height-28` | 5 |
 | `spacing/4` | `--ttc-space-4` | 5 |
 | `theme/station` | `--ttc-theme-station` | 5 |

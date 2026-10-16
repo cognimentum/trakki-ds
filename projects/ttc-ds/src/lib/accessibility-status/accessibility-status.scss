@@ -2,9 +2,7 @@
 // divider, no fill. See the Figma Accessibility Status page.
 
 :host {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--ttc-space-gap-m);
+  display: block;
   padding: var(--ttc-space-inset-m);
   border-top: var(--ttc-border-width-1) solid var(--ttc-color-border-default);
   color: var(--ttc-color-text-primary);

@@ -1,7 +1,8 @@
-<ttc-icon class="ttc-accessibility-status__icon" [name]="device()" size="large" />
 <div class="ttc-accessibility-status__content">
   <div class="ttc-accessibility-status__header">
+    <!-- Device icon, line badge and location wrap together; the text below gets the full width -->
     <span class="ttc-accessibility-status__title">
+      <ttc-icon class="ttc-accessibility-status__icon" [name]="device()" size="large" />
       @if (line(); as line) {
         <ttc-line-badge [line]="line" decorative />
       }

@@ -31,6 +31,17 @@
   padding-top: 0;
 }
 
+// …except a boxed block (a Message, Loading) that stands in for the content:
+// it has no row padding of its own, so it would touch the band above.
+:host(:not(.ttc-track-section--heading)) .ttc-track-section__content:has(> .ttc-message, > .ttc-loading) {
+  padding-top: var(--ttc-space-inset-m);
+}
+
+// …and the station meets the Message heading (Heading/S, a 28px line)
+:host(:not(.ttc-track-section--heading):has(.ttc-message)) {
+  --_station-offset: calc(var(--ttc-space-inset-m) + var(--ttc-space-inset-l) + var(--ttc-line-height-28) / 2);
+}
+
 // The action wraps onto its own line when the heading needs the room.
 .ttc-track-section__head {
   display: flex;

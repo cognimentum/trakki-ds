@@ -15,6 +15,29 @@ originally logged.
 
 ---
 
+### 2026-10-07 — Phone pass, round 2: device icon in the title row, space above boxed messages
+
+**Decided:** two more changes from the owner's phone review.
+
+- **Accessibility status:** the device icon (elevator, escalator) moves
+  from its own column into the title row, before the line badge — the
+  same move as the Alert badge. The pill, alternative and meta get the
+  full width. Code and Figma (all three variants).
+- **Track section with no heading:** a boxed Message or Loading gets
+  `inset/m` of top padding, so it no longer touches the band above (the
+  closed subway, the error states). With a Message, the station meets
+  its heading: `inset/m + inset/l + line-height/28 ÷ 2`, from tokens.
+
+**Why:** the icon column took about 40px on every row for one 24px
+icon. A plain row brings its own top padding; a boxed block doesn't, so
+the no-heading rule needed an exception for it.
+
+**Explored and rejected:** moving the closed message under a heading
+("Tonight") — it adds a heading the page doesn't need, and the error
+states would still touch the band.
+
+---
+
 ### 2026-10-07 — Phone pass from real use: more room for text
 
 **Decided:** after using the app on a phone (owner's review), four
