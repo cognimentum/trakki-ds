@@ -87,6 +87,28 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 
 ---
 
+### 2026-10-28 — App file: Home screens
+
+- Six screens: first visit, normal (Line 2) and step-free first (Lines 1
+  and 2), on Screens — Phone and Screens — Wide. Built by cloning a
+  screen (App bar, Hero, Footer, Tab bar come along), then setting the
+  **screen's** Theme mode to TTC base — the clone keeps the source's
+  Line 2 mode and every section under it turns green.
+- **Slot content renders clipped after text overrides.** Instances
+  appended to a Track section's slot showed one line of each text and
+  no pill, though the nodes were right. Fix: set each slot child to
+  Fixed, resize by 1px, back to Fill — Figma relays it out.
+- **Hidden rows don't come along in a clone.** A Line status board with
+  rows hidden had no `Row Line 1` in its clone to show again. Place a
+  fresh board instead and hide the rows you don't need.
+- Wide from phone: Layout mode Wide, resize 1280, swap the App bar to
+  `Width=Wide`, drop the Tab bar, Status summary `Width=Wide`. The Wide
+  App bar comes with Alerts current: swap it to `Current=Off`.
+- Home's Alerts use **Expression=Default** (the card with the coloured
+  edge), as in code; Plain is the Line page's.
+- The Checkbox master's label hugs: a long label runs off a phone
+  screen. Set on the instance for now (label Fill, height auto).
+
 ### 2026-10-27 — Button Tertiary variant
 
 - **Text decoration syncs across the Button set's labels.** Setting
