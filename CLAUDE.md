@@ -93,8 +93,14 @@ tick items and add findings there as work progresses.
 [Parked Refinements](https://app.notion.com/p/3f1ad8c9fe9f81a09807eb18b89645fd)
 (under Transit) — note where each came from; tick when done or dropped.
 
-Starting a session? Read the spec's §9 *Next up* line and the Notion
-Component Roadmap's Log for where work stopped;
+**The owner follows the work on one page:** the
+[📍 Now](https://app.notion.com/p/407ad8c9fe9f8122bdd4ced0a6f5eeae) page (linked
+from the banner at the top of Transit). Starting a session? Read it (then the spec's §9
+*Next up* line and the Component Roadmap's Log for detail), and open with
+the same card in chat: you are here · next 3 actions · other options.
+Ending a session, or when the position changes: update Now (you are
+here, next 3 actions, last session, the date). When citing a repo doc,
+quote the 2–3 lines that matter in chat.
 [`docs/figma-build-notes.md`](docs/figma-build-notes.md) opens with a
 quick reference of Figma node IDs and the recipe for a new component
 doc page.

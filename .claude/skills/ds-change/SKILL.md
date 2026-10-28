@@ -48,7 +48,7 @@ a Layout mode value → a `Width` variant (structure only).
 - [ ] `docs/project-spec.md` describes the new state; `docs/decision-log.md` has an entry at the top (voice-and-tone template)
 - [ ] README still true (spec's "Keeping this file in sync")
 - [ ] Figma library changed → ask the owner to **publish**; after they accept the update in the app file → run `figma-app-audit.js` there
-- [ ] Notion: Component Roadmap ticked or logged; anything "good enough for now" → Parked Refinements, with where it came from
+- [ ] Notion: **📍 Now** page updated (you are here, next 3 actions, last session); Component Roadmap ticked or logged; anything "good enough for now" → Parked Refinements, with where it came from
 - [ ] A concept new to the owner → Learning Log entry
 - [ ] Summary to the owner: what changed, checks run with results, what's waiting on them
 
