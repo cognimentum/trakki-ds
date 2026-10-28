@@ -893,8 +893,13 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    toggle (Button `pressed` → `aria-pressed`). Preferences are their own
    store (`Preferences`, localStorage behind an injection token; works
    when storage is blocked, just forgets on reload). Figma: Message
-   Success variant and an Icon colour Success mode. Next: the app file's
-   Home screens and the first journey prototype, then **M3 — Route
+   Success variant and an Icon colour Success mode. **Home journey
+   reviewed (2026-10-27)** — two gaps, both in M2: a **Coming up**
+   section at the bottom of Home (planned closures on the rider's lines,
+   with dates, as on the Line page), and a **tertiary Button** (underlined
+   label, no fill) for quiet actions like "Edit my lines", replacing a
+   hand-styled button. Next: build those two, then the app file's Home
+   screens and the first journey prototype, then **M3 — Route
    diagram**.
    **Status summary band (decided):** a thin `theme/subtle` band
    joined to the Hero, on the route track — AC-2c with active alerts
@@ -915,8 +920,8 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    line's tint inside). Creativity for selection goes to **line filter
    chips**: **Line Chip** done (Figma + Angular) — a pill with the line
    badge and name; selected fills with the line's colour, rings the badge
-   and adds a check; checkbox or radio inside. **Next up:** close M2 (the Home journey and stories, the
-   app file's Home screens, the *Journey — Daily commuter* prototype),
+   and adds a check; checkbox or radio inside. **Next up:** close M2 (the Coming up section and the
+   tertiary Button, the app file's Home screens, the *Journey — Daily commuter* prototype),
    then **M3 — Route diagram**. Combobox waits for M4, with the
    headless-library decision. Open follow-ups: Line 6 (Finch West)
    colour + Theme mode; the Hero eyebrow bullet could use

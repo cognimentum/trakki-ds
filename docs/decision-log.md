@@ -15,6 +15,27 @@ originally logged.
 
 ---
 
+### 2026-10-27 — Home gaps: a Coming up section and a tertiary Button
+
+**Decided:** two gaps from the reviewed Home / My lines journey join M2.
+
+- **Coming up on Home:** planned closures on the rider's lines, with
+  their dates, in a section at the bottom of Home — the same Coming up
+  section the Line page has. Today Home filters planned closures out, so
+  a commuter can't see this weekend's closure on their own line.
+- **Button `tertiary`:** an underlined label with no fill, for quiet
+  actions. "Edit my lines" uses it instead of the app's hand-styled
+  button. Built through `ds-change`.
+
+**Why:** both came from unmet acceptance criteria in the journey (steps 6
+and 9). Coming up reuses an existing pattern, so no new component. The
+tertiary Button moves a one-off style into the library, where the next
+quiet action can use it.
+
+**Explored and rejected:** one link from Home to All alerts filtered to
+Planned — one more tap, and the closure stays out of sight on the page
+riders check every morning.
+
 ### 2026-10-27 — Name: Trakki
 
 **Decided:** the project is called **Trakki**. It replaces the working
