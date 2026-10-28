@@ -29,7 +29,8 @@ import { Preferences } from '../preferences/preferences';
  * Home / My lines — only the lines the rider picked. First visit: pick them
  * (saved at once). Then: a summary, step-free outages first when the
  * preference is on, what's happening now, and a board of their lines. All
- * running: a warm all-clear.
+ * running: a warm all-clear. Planned closures on their lines come last, in
+ * Coming up.
  */
 @Component({
   selector: 'app-home-page',
@@ -71,6 +72,10 @@ export class HomePage {
   private readonly mine = computed(() => new Set(this.prefs.myLines()));
   protected readonly now = computed(() =>
     (this.snapshot.value()?.alerts ?? []).filter((a) => this.mine().has(a.line) && a.status !== 'planned'),
+  );
+  /** Planned closures on the rider's lines, kept apart from what's happening now. */
+  protected readonly upcoming = computed(() =>
+    (this.snapshot.value()?.alerts ?? []).filter((a) => this.mine().has(a.line) && a.status === 'planned'),
   );
   protected readonly elevatorsOut = computed(() =>
     (this.snapshot.value()?.elevators ?? []).filter((e) => e.status !== 'in-service' && e.line && this.mine().has(e.line)),

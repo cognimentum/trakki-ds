@@ -67,6 +67,21 @@ describe('Home / My lines', () => {
     expect(el.textContent).toContain('All your lines are running normally.');
   });
 
+  it('shows planned closures on the rider\'s lines last, in Coming up', async () => {
+    await start({ lines: ['2'], stepFree: false });
+    const el = await go('/?scenario=normal');
+    const headings = sectionHeadings(el);
+    expect(headings.at(-1)).toBe('Coming up');
+    expect(el.textContent).toContain('Sat–Sun: no trains Broadview to Warden');
+    expect(el.textContent).toContain('All your lines are running normally.');
+  });
+
+  it('leaves out planned closures on other lines', async () => {
+    await start({ lines: ['1'], stepFree: false });
+    const el = await go('/?scenario=normal');
+    expect(sectionHeadings(el)).not.toContain('Coming up');
+  });
+
   it('puts elevator outages first when the rider needs step-free routes', async () => {
     await start({ lines: ['1'], stepFree: true });
     const el = await go('/?scenario=elevator-out');

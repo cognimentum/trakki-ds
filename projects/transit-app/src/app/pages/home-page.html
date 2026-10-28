@@ -78,6 +78,15 @@
         <button type="button" class="edit" (click)="editing.set(true)">Edit my lines</button>
       </p>
     </div>
+
+    <!-- Last: planned closures on the rider's lines, as on the Line page -->
+    @if (upcoming().length) {
+      <ttc-track-section heading="Coming up" [count]="upcoming().length" countLabel="planned closures">
+        @for (a of upcoming(); track a.id) {
+          <ttc-alert [line]="a.line" [status]="a.status" [heading]="a.heading" [meta]="a.meta" headingLevel="3">{{ a.body }}</ttc-alert>
+        }
+      </ttc-track-section>
+    }
   } @else if (snapshot.error()) {
     <ttc-track-section>
       <ttc-message tone="error" heading="We can't load live status right now.">
