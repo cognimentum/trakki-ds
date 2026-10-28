@@ -15,6 +15,33 @@ originally logged.
 
 ---
 
+### 2026-10-27 — Name: Trakki
+
+**Decided:** the project is called **Trakki**. It replaces the working
+title and the `ttc` placeholder in code, Figma and the repo name.
+
+- "Track" with a playful spelling; the double *k* keeps the "track-ee"
+  sound. `trakki` and `trakki-ds` are both free on npm.
+- The rename itself is M0 and waits until before deploy. Until then,
+  `ttc-ds` and `--ttc-` stay. The exact package name, CSS prefix and
+  selector spelling are set at the rename.
+- Known trade-off: the double *k* invites misspellings (Traki, Trakkii).
+
+**Why:** the owner's pick after comparing the candidates as wordmarks in
+Figma (*NM — Naming*). Trakki sounds like the name the owner wanted and
+is easy to own.
+
+**Explored and rejected:**
+
+- Trax: nothing to misspell, but plain `trax` is taken on npm and many
+  things are already called Trax.
+- Trakkii, Trakii: the same idea with an even easier misspelling.
+- Traksi: reads like *taksi* (taxi); pronunciation wavers.
+- Trackie: an everyday word (track pants), hard to own.
+- Tranzi, Junxion: the earlier shortlist.
+
+**Supersedes:** the working title "TTC-Inspired Design System" from the 2026-10-03 entry (its explore principle stands).
+
 ### 2026-10-16 — Scope and decision rights written down in spec §1
 
 **Decided:** spec §1 gains a *Scope and decision rights* block: what the

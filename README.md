@@ -156,8 +156,8 @@ npm run icons:build                # regenerate icons after editing icons/icons.
   the icons the system uses are generated into the library.
 - **Docs and tests:** Storybook 10 and Vitest.
 
-`ttc-ds` and the `--ttc-` prefix are placeholders that will change once
-the project has a real name.
+`ttc-ds` and the `--ttc-` prefix are placeholders: the project will be
+called **Trakki**, and the code is renamed before the app goes live.
 
 ## Inspiration
 

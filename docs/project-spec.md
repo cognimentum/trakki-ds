@@ -173,22 +173,13 @@ On-colour buttons rely on their label to identify them (white on
 boundary isn't needed to recognise the control); they must not be used
 on light surfaces, where a white borderless button would disappear.
 
-**Name: still a working title.** Shortlist as of 2026-10-05 (all free
-on npm): **Trakki** — "track" with a playful spelling (the double *k*
-keeps the "track-ee" sound); **Trakkii** — the same, more distinctive but
-easier to misspell; **Tranzi** — from "transit"; **Junxion** — "junction",
-where design meets code. Dropped: "Tracki" (an existing GPS-tracker
-brand), plain "Junction" (taken on npm, too generic to own), "Traki"
-(easier to spell, but its pronunciation drifts away from "track").
-To be decided before publishing; the chosen name replaces
-`ttc-ds`, the `--ttc-` CSS prefix (§8) and the repo name together.
-**Parked 2026-10-07, to decide before the showcase app is deployed**
-(Figma *NM — Naming* shows the shortlist in context). Added since:
-**Trax** (current lean — "tracks", nothing to misspell, `--trax-`;
-plain `trax` is taken on npm, so `trax-ds`), **Traksi** (reads like
-*taksi*, taxi), **Trackie** (an everyday word for track pants), **Trakii**
-(the double-letter trap of Trakki/Trakkii). Full notes: Notion *Parked
-Refinements → Name*.
+**Name: Trakki** (decided 2026-10-27). "Track" with a playful
+spelling; the double *k* keeps the "track-ee" sound. Free on npm (`trakki`
+and `trakki-ds`). It replaces `ttc-ds`, the `--ttc-` CSS prefix (§8), the
+`ttc-` selectors and the repo name together, in the rename (M0, before
+deploy); the exact package name, prefix and selector spelling are set
+then. Until the rename, `ttc` stays in code. The other candidates and why
+they lost are in the decision log (2026-10-27).
 
 **Guiding principle — explore, don't just document.** This is a
 portfolio piece, so the goal is to show what's *possible*, not only to
@@ -224,7 +215,7 @@ declined, with the reason, and nothing gets built.
 | Route diagram | M3 |
 | Trip planner and its forms | M4 |
 | Live TTC data | M6, behind `TransitDataSource` |
-| The real name and the `--ttc-` prefix | Before deploy (above) |
+| The rename to Trakki (`ttc` → `trakki` in code, Figma and the repo) | M0, before deploy (above) |
 | Line 6 Finch West: colour and Theme mode | An open follow-up (§9) |
 | Pages for bus and streetcar routes (Route 504 King and others) | After M6. The app covers the subway first. Route badges already exist for routes named in alerts |
 | Code Connect, voice checks, release notes | The AI-Readiness Roadmap in Notion, phase by phase |
@@ -742,8 +733,7 @@ None blocking. The two typography re-checks in §5 are tracked there.
   | `button/padding-x/default` | `--ttc-button-padding-x-default` | |
 
 - **⚠️ The `--ttc-` prefix is temporary.** It's a placeholder until the
-  project has a real name (see §1 and the 2026-10-04 naming entry);
-  when it does, change the prefix in the code-syntax script and the
+  rename to Trakki (see §1 and the 2026-10-27 naming entry); then change the prefix in the code-syntax script and the
   Style Dictionary config together and re-run both.
 - Naming should stay consistent and predictable across all layers.
 - When a value is computed rather than chosen directly (e.g. a
@@ -875,7 +865,7 @@ US spelling in code). Agents load it automatically whenever they write.
    status, Line status row and board, Track section heading); Line,
    All alerts and Union station checked at 375 and 320 with no sideways
    scroll, with phone frames in Figma and phone stories in Storybook.
-   **Step 4 — showcase app.** M0 (name) parked — decide before deploy.
+   **Step 4 — showcase app.** M0: name decided (Trakki, 2026-10-27); the rename waits until before deploy.
    **M1 built (2026-10-07):** `projects/transit-app` (Angular, zoneless,
    standalone) imports `ttc-ds` from its build. Data: domain types →
    `TransitDataSource` → `FixtureDataSource` (typed fixtures, async with a
