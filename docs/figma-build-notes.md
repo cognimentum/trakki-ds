@@ -87,6 +87,24 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 
 ---
 
+### 2026-10-27 — Button Tertiary variant
+
+- **Text decoration syncs across the Button set's labels.** Setting
+  `textDecoration` (or range decoration) on one variant's Label changed
+  all 60 labels in `Button`, though the text style kept `NONE` and a
+  scratch text with the same style took the override fine. Cause not
+  found. Fix: Tertiary's underline is its own layer — the Label sits in a
+  `Label wrap` (vertical auto layout, hug) with an absolute `Underline`
+  rectangle (1px, Hover 2px; stretch horizontally) bound to
+  `text/primary` (Disabled: `text/disabled`). It follows the label's
+  width and leaves the icon un-underlined, like the code.
+- **A drop shadow on a frame with no fill renders nothing**, so a
+  transparent Tertiary showed no focus ring. The Focus variants fill with
+  `surface/default`; the ring then shows.
+- Tertiary variants were cloned from Secondary (15), so their property
+  links were re-set from the source's children; the doc audit confirmed
+  none missing. Danger rows moved down 206px to make room.
+
 ### 2026-10-07 — Phone pass: Alert title group, Status summary and Line chip variants
 
 - **Status summary** became a set (`Width = Phone | Wide`) with

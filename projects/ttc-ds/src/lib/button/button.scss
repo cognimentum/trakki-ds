@@ -98,6 +98,26 @@
   }
 }
 
+// Tertiary — a quiet action: the label underlined like a Link, no fill or
+// border. Keeps the button's padding, so the target stays 40px tall.
+.ttc-button--tertiary {
+  background: transparent;
+  color: var(--ttc-color-text-primary);
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--ttc-border-width-1);
+  text-underline-offset: var(--ttc-space-4);
+
+  &:hover:not(:disabled) {
+    text-decoration-thickness: var(--ttc-border-width-2);
+  }
+  &:active:not(:disabled) {
+    background: var(--ttc-color-action-secondary-active);
+  }
+  &:disabled {
+    background: transparent;
+  }
+}
+
 .ttc-button--danger {
   background: var(--ttc-color-action-danger);
   color: var(--ttc-color-text-on-color);
@@ -145,6 +165,10 @@
     &:active:not(:disabled) {
       background: var(--ttc-theme-block-action-secondary-active);
     }
+  }
+
+  &.ttc-button--tertiary {
+    color: var(--ttc-theme-on-block);
   }
 
   &:disabled {

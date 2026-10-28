@@ -75,7 +75,7 @@
         @for (l of board(); track l.id) {
           <a ttcLink variant="standalone" [routerLink]="['/lines', l.id]" queryParamsHandling="preserve">Line {{ l.id }} page</a>
         }
-        <button type="button" class="edit" (click)="editing.set(true)">Edit my lines</button>
+        <ttc-button class="edit" variant="tertiary" (click)="editing.set(true)">Edit my lines</ttc-button>
       </p>
     </div>
 

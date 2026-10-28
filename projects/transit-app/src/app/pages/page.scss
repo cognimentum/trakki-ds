@@ -78,24 +78,8 @@
   margin: var(--ttc-space-gap-m) 0 0;
 }
 
-// "Edit my lines" is an action, so a button — styled like the inline links
+// "Edit my lines": a tertiary Button, pushed to the end of the row
 .edit {
   margin-left: auto;
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--ttc-color-text-primary);
-  font: inherit;
-  font-weight: var(--ttc-font-weight-semibold);
-  text-decoration: underline;
-  text-underline-offset: var(--ttc-space-4);
-  cursor: pointer;
-  border-radius: var(--ttc-radius-control);
-
-  &:focus-visible {
-    outline: none;
-    box-shadow:
-      0 0 0 var(--ttc-focus-ring-gap) var(--ttc-color-surface-default),
-      0 0 0 var(--ttc-focus-ring-width) var(--ttc-color-border-focus);
-  }
 }
+

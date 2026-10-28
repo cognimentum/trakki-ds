@@ -13,12 +13,13 @@ const meta: Meta<Args> = {
         component:
           'Mirrors the Figma **Button** component set (Components ▸ Button page): `variant` × `size`, with hover, ' +
           'active, focus and disabled states driven by CSS and design tokens. Primary is black — red is reserved for ' +
-          'Danger. Use one Primary per view; put Danger behind a confirmation step.',
+          'Danger. Use one Primary per view; put Danger behind a confirmation step. Tertiary is a quiet action: an ' +
+          'underlined label, no fill — a button, so use a Link when it goes somewhere.',
       },
     },
   },
   argTypes: {
-    variant: { control: 'inline-radio', options: ['primary', 'secondary', 'danger'] },
+    variant: { control: 'inline-radio', options: ['primary', 'secondary', 'tertiary', 'danger'] },
     size: { control: 'inline-radio', options: ['large', 'default', 'small'] },
     tone: { control: 'inline-radio', options: ['default', 'on-colour'] },
     disabled: { control: 'boolean' },
@@ -37,7 +38,7 @@ type Story = StoryObj<Args>;
 
 export const Playground: Story = {};
 
-const variants: ButtonVariant[] = ['primary', 'secondary', 'danger'];
+const variants: ButtonVariant[] = ['primary', 'secondary', 'tertiary', 'danger'];
 const sizes: ButtonSize[] = ['large', 'default', 'small'];
 const states = ['default', 'hover', 'active', 'focus', 'disabled'] as const;
 
@@ -82,6 +83,13 @@ export const Examples: Story = {
   render: () => ({
     template: `
       <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: stretch;">
+        ${card(
+          'Quiet action beside content',
+          `<div style="display: flex; align-items: center; justify-content: space-between; gap: var(--ttc-space-gap-s);">
+             <span style="font: 16px/24px var(--ttc-font-family-body), sans-serif; color: var(--ttc-color-text-primary);">Line 2 Bloor-Danforth</span>
+             <ttc-button variant="tertiary">Edit my lines</ttc-button>
+           </div>`,
+        )}
         ${card('Trip actions', `<div style="display: flex; gap: var(--ttc-space-gap-s);"><ttc-button>Plan trip</ttc-button><ttc-button variant="secondary">Save route</ttc-button></div>`)}
         ${card(
           'Search row',
@@ -113,7 +121,7 @@ export const OnColour: Story = {
   render: () => ({
     template: `
       <div style="display: inline-grid; grid-template-columns: repeat(5, auto); gap: 24px; padding: 32px; background: var(--ttc-theme-block);">
-        ${['primary', 'secondary']
+        ${['primary', 'secondary', 'tertiary']
           .map((v) =>
             ['default', 'hover', 'active', 'focus', 'disabled']
               .map(

@@ -32,7 +32,7 @@ describe('Button', () => {
     expect(button().type).toBe('button');
   });
 
-  it.each<ButtonVariant>(['primary', 'secondary', 'danger'])('applies the %s variant class', async (variant) => {
+  it.each<ButtonVariant>(['primary', 'secondary', 'tertiary', 'danger'])('applies the %s variant class', async (variant) => {
     fixture.componentInstance.variant.set(variant);
     await fixture.whenStable();
     expect(button().classList).toContain(`ttc-button--${variant}`);

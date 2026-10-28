@@ -901,8 +901,12 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    hand-styled button. **Coming up built (2026-10-27):** last on Home,
    planned closures on the rider's lines only, the Line page's section
    as it is (Track section + Count badge + Alert); checked at 320, 375
-   and 1280. Next: the tertiary Button, then the app file's Home
-   screens and the first journey prototype, then **M3 — Route
+   and 1280. **Button `tertiary` built (2026-10-27):** an underlined
+   label (1px, 2px on hover, 4px offset), no fill or border, the full
+   button padding; pressed uses `action/secondary-active`; on colour the
+   label is `theme/on-block` (code only for now). Figma: 15 Tertiary
+   variants in `Button`, documented. "Edit my lines" uses it. Next: the
+   app file's Home screens and the first journey prototype, then **M3 — Route
    diagram**.
    **Status summary band (decided):** a thin `theme/subtle` band
    joined to the Hero, on the route track — AC-2c with active alerts
@@ -923,7 +927,7 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    line's tint inside). Creativity for selection goes to **line filter
    chips**: **Line Chip** done (Figma + Angular) — a pill with the line
    badge and name; selected fills with the line's colour, rings the badge
-   and adds a check; checkbox or radio inside. **Next up:** close M2 (the tertiary Button, the app file's Home screens, the *Journey — Daily commuter* prototype),
+   and adds a check; checkbox or radio inside. **Next up:** close M2 (the app file's Home screens, the *Journey — Daily commuter* prototype),
    then **M3 — Route diagram**. Combobox waits for M4, with the
    headless-library decision. Open follow-ups: Line 6 (Finch West)
    colour + Theme mode; the Hero eyebrow bullet could use

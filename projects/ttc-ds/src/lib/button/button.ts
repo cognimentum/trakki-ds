@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'danger';
+export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'danger';
 export type ButtonSize = 'large' | 'default' | 'small';
 export type ButtonTone = 'default' | 'on-colour';
 
@@ -12,6 +12,9 @@ export type ButtonTone = 'default' | 'on-colour';
  * - **primary** — the main action on a view (one per view). Black: red is
  *   reserved for danger.
  * - **secondary** — supporting actions; outlined.
+ * - **tertiary** — quiet actions next to content ("Edit my lines"): an
+ *   underlined label, no fill or border. Still a button: use a Link when it
+ *   goes somewhere.
  * - **danger** — destructive actions (Delete, Remove). Pair with a
  *   confirmation step; colour alone is a weak signal.
  */
