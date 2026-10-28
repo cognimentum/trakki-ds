@@ -915,11 +915,11 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    line's tint inside). Creativity for selection goes to **line filter
    chips**: **Line Chip** done (Figma + Angular) — a pill with the line
    badge and name; selected fills with the line's colour, rings the badge
-   and adds a check; checkbox or radio inside. **Next up:** the next Step 2
-   screen — **All alerts** (uses the chips), then the Union station page; (All alerts, or the Union station page); Combobox / custom
-   Select later, with the headless-library decision. Then Accessibility status, Tabs/Accordion, Card and the Route
-   diagram. Open follow-ups: Line 6
-   (Finch West) colour + Theme mode; the Hero eyebrow bullet could use
+   and adds a check; checkbox or radio inside. **Next up:** close M2 (the Home journey and stories, the
+   app file's Home screens, the *Journey — Daily commuter* prototype),
+   then **M3 — Route diagram**. Combobox waits for M4, with the
+   headless-library decision. Open follow-ups: Line 6 (Finch West)
+   colour + Theme mode; the Hero eyebrow bullet could use
    `<ttc-line-badge>`; an Anatomy section for Button and Hero; Dark mode
    values (step 7).
    **Doc page structure (2026-10-05)** — every component page, in this
