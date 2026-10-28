@@ -200,6 +200,77 @@ revisited: pick a path, try it, change it if it doesn't hold up. §2's
 recurring test still applies to token *structure*, so exploration
 doesn't turn into speculative tokens.
 
+**Scope and decision rights** (2026-10-16). Use this to decide whether a
+request belongs in the system, and who decides it. An agent applies this
+scope and never widens it: a request that doesn't fit is deferred or
+declined, with the reason, and nothing gets built.
+
+*Covered now, and how deep:*
+
+| Area | Depth |
+|---|---|
+| Foundations: tokens, colour, type, spacing and radius, icons, layout, voice and tone | Figma variables and code from one pipeline; Light mode; the TTC base theme and the Line 1–5 themes |
+| Components (the `::Components::` pages) | All four: Figma component set, doc page, Angular component with tests, Storybook stories |
+| Patterns (`::Patterns::`) | A Figma doc page and a Storybook story; no component of their own |
+| Showcase app (§9 Step 4) | The one consumer. Its screens use the published library only, with fixture data and demo scenarios |
+| Platforms | The web (Angular 21), Figma, Storybook. Designed for phones first, then widened |
+| Network | Subway Lines 1–5, their stations, and alerts about them |
+
+*Deferred: planned, but not yet:*
+
+| Work | Waits on |
+|---|---|
+| Dark mode values (the mode exists, still a copy of Light) | §9 step 7 |
+| Route diagram | M3 |
+| Trip planner and its forms | M4 |
+| Live TTC data | M6, behind `TransitDataSource` |
+| The real name and the `--ttc-` prefix | Before deploy (above) |
+| Line 6 Finch West: colour and Theme mode | An open follow-up (§9) |
+| Pages for bus and streetcar routes (Route 504 King and others) | After M6. The app covers the subway first. Route badges already exist for routes named in alerts |
+| Code Connect, voice checks, release notes | The AI-Readiness Roadmap in Notion, phase by phase |
+| Combobox / custom Select | The headless-library decision |
+| Anything in Notion *Parked Refinements* | Its own note there |
+
+*Out of scope, and why:*
+
+- **Native iOS or Android apps, and other frameworks.** One web library in
+  Angular is the whole demonstration.
+- **Official TTC branding.** It's inspired by the TTC, not an official
+  product: no logo, no claim to be the TTC.
+- **Accounts, sign-in, fares and payments.** It's a portfolio demo, so it
+  keeps no rider data beyond preferences in the browser.
+- **Other cities and agencies.** The system speaks Toronto's transit language.
+- **Other teams or products.** It has one owner, and the showcase app is
+  its only consumer.
+
+*Who decides:*
+
+- **The owner** (designer and developer, one person) is accountable for
+  everything, and has the final say on direction, principles, scope,
+  names, tokens and components. Only the owner publishes the Figma
+  library and approves anything public: a deploy, a shared link, a post.
+- **An agent may do these without asking:** read anything in scope; run
+  tests, builds and the read-only audits; make the change it was asked
+  for; fix what the audits find within that change; update the docs to
+  match. Every change runs the `ds-change` skill.
+- **An agent asks first before:** adding a token, component, variant or
+  pattern; renaming anything published; changing a principle, a driver or
+  this scope; changing rider copy rules or the five status names;
+  committing; and anything outward-facing. It recommends one option and
+  says why.
+- **An agent never:** handles secrets, such as the ngrok token; edits
+  generated files by hand; copies library components locally into the
+  app file; counts a suggestion as a decision until the owner agrees.
+- **Review:** the owner reviews every change. The automated checks run
+  first: unit tests, `tokens:test`, the doc audit and the app audit.
+- **When a request is unclear:** ask the owner and name what's missing.
+  **When it keeps going round in circles:** park it in *Parked
+  Refinements*.
+- **Capacity:** one person, part-time. One app milestone at a time;
+  system work goes alongside it and never blocks screens.
+- **Continuity:** with one owner, knowledge lives in the docs, not in
+  memory: this spec, the decision log, the skills, the Notion roadmaps.
+
 **Figma pages,** in order, with `::Name::` pages as section dividers
 (empty pages used only as labels in the page list):
 

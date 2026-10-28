@@ -9,7 +9,9 @@ points to.
 
 - [`docs/project-spec.md`](docs/project-spec.md) — the living source of
   truth for the current architecture and design decisions. Read this
-  before making or suggesting any architecture/token decision.
+  before making or suggesting any architecture/token decision. Its §1
+  *Scope and decision rights* says what's in, deferred or out, and what
+  you may do without asking. Apply it; never widen it.
 - [`docs/decision-log.md`](docs/decision-log.md) — *why* each choice
   was made, newest first. New decisions get an entry at the top, in
   the same change that updates `project-spec.md`.
@@ -25,6 +27,21 @@ points to.
 - [`README.md`](README.md) — current status and orientation, kept in
   sync with `project-spec.md` (see that file's own "Keeping this file
   in sync" section — the same obligation applies here).
+
+## Shorthand: always link it
+
+When a reply names one of these, link it the first time: a file path with
+the current line (`docs/project-spec.md:776`, found with grep at that
+moment, since lines move) or the Notion page. Never a bare "§9" or "M2".
+
+| Term | Where it lives |
+|---|---|
+| Spec §1–§10 | `docs/project-spec.md`, its `## N.` headings |
+| Spec §9 step N (e.g. step 7, Dark mode) | the numbered list in spec §9 |
+| M0–M6 (app milestones) | spec §9, Step 4; Component Roadmap → *Step 4 — Showcase app* |
+| Step 0–4 (audit → reimagine → invent → app) | Component Roadmap |
+| Phase 1–4, readiness tests | AI-Readiness Roadmap (Notion); tests in the AI Readiness Report |
+| AC-2b, LP-A, US-1, AA-1… | Figma exploration frames (named on the Component Roadmap Log) |
 
 ## Voice and tone
 

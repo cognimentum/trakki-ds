@@ -15,6 +15,32 @@ originally logged.
 
 ---
 
+### 2026-10-16 — Scope and decision rights written down in spec §1
+
+**Decided:** spec §1 gains a *Scope and decision rights* block: what the
+system covers and how deep, what's deferred and what it waits on, what's
+out of scope and why, and who decides what. It's the first item of the
+AI-Readiness Roadmap's Phase 1 (Readable).
+
+- **Covered:** foundations, components (Figma, doc page, Angular, tests,
+  stories), patterns, the showcase app as the one consumer, the web,
+  subway Lines 1–5.
+- **Deferred, each with what it waits on:** Dark mode values, Route
+  diagram (M3), Trip planner (M4), live data (M6), the name, Line 6,
+  bus and streetcar route pages (after M6).
+- **Out of scope:** native apps and other frameworks, official TTC
+  branding, accounts and payments, other cities, other teams.
+- **Decision rights:** the owner decides and publishes; an agent may
+  build, test, audit and update docs within the change it was asked
+  for; it asks before adding or renaming anything, changing scope or
+  principles, committing, or anything outward-facing; it never handles
+  secrets.
+
+**Why:** the AI readiness report rated Scope and Ownership as partial.
+The boundaries existed, but spread across §9, Notion and memory, so an
+agent had to guess. Readiness test 3 ("Add a page for Route 504 King")
+needs a written answer to defer to.
+
 ### 2026-10-15 — Change cycle: a `ds-change` skill and an app-file audit
 
 **Decided:** every design system change runs the project skill
