@@ -177,8 +177,10 @@ on light surfaces, where a white borderless button would disappear.
 spelling; the double *k* keeps the "track-ee" sound. Free on npm (`trakki`
 and `trakki-ds`). It replaces `ttc-ds`, the `--ttc-` CSS prefix (§8), the
 `ttc-` selectors and the repo name together, in the rename (M0, before
-deploy); the exact package name, prefix and selector spelling are set
-then. Until the rename, `ttc` stays in code. **Figma already uses the
+deploy). **Spelling decided (2026-11-20):** the full word as the prefix —
+package `trakki-ds`, CSS variables `--trakki-`, selectors `trakki-`, repo
+and library folder `trakki-ds`. The app keeps its `app-` prefix. Until the
+rename, `ttc` stays in code. **Figma already uses the
 name (2026-10-29):** the files are *Trakki DS* (the library) and *Trakki
 app*, the library cover says Trakki, and the App bar wordmark is
 "Trakki". Variable code syntax keeps `--ttc-` until the code rename. The

@@ -15,6 +15,35 @@ originally logged.
 
 ---
 
+### 2026-11-20 — The prefix is the full word: trakki
+
+**Decided:** the rename uses the whole name, not a few letters. It still
+waits until before deploy (M0).
+
+| Thing | Now | After the rename |
+|---|---|---|
+| Package | `ttc-ds` | `trakki-ds` |
+| CSS variables | `--ttc-` | `--trakki-` |
+| Component selectors | `ttc-` | `trakki-` |
+| Library folder and repo | `ttc-ds` | `trakki-ds` |
+
+- The app keeps its `app-` prefix.
+- "TTC" stays where it means the agency: the TTC base theme,
+  "TTC-inspired", "Not affiliated with the TTC".
+
+**Why:** the prefix names the system for readers and for AI agents; short
+forms (`trk`, `tk`) mean nothing. Nobody types the variables by hand
+(Figma, the sync script and Style Dictionary generate them), so the extra
+three characters cost almost nothing. The rename is scripted, so it can
+change again later.
+
+**Explored and rejected:** a short prefix such as `trk` — ambiguous, and
+no easier to maintain.
+
+**Supersedes:** in part, the 2026-10-27 naming entry's "the exact package
+name, prefix and selector spelling are set then".
+
+
 ### 2026-10-29 — Trakki in Figma before the code rename
 
 **Decided:** Figma uses the name Trakki now, ahead of the code rename
