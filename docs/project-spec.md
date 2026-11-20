@@ -223,7 +223,7 @@ declined, with the reason, and nothing gets built.
 | Pages for bus and streetcar routes (Route 504 King and others) | After M6. The app covers the subway first. Route badges already exist for routes named in alerts |
 | Code Connect, voice checks, release notes | The AI-Readiness Roadmap in Notion, phase by phase |
 | Combobox / custom Select | The headless-library decision |
-| Anything in Notion *Parked Refinements* | Its own note there |
+| Anything in the Notion *Ideas* database (Parked) | Its own note there |
 
 *Out of scope, and why:*
 
@@ -258,8 +258,8 @@ declined, with the reason, and nothing gets built.
 - **Review:** the owner reviews every change. The automated checks run
   first: unit tests, `tokens:test`, the doc audit and the app audit.
 - **When a request is unclear:** ask the owner and name what's missing.
-  **When it keeps going round in circles:** park it in *Parked
-  Refinements*.
+  **When it keeps going round in circles:** park it in the Notion
+  *Ideas* database.
 - **Capacity:** one person, part-time. One app milestone at a time;
   system work goes alongside it and never blocks screens.
 - **Continuity:** with one owner, knowledge lives in the docs, not in
@@ -919,7 +919,7 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    joined to the Hero, on the route track — AC-2c with active alerts
    below it, AC-2b (one calm row) when all is good. **Active alerts
    (decided):** plain, a station each on the track (LP-A). Parked
-   refinements live on their own Notion page, *Parked Refinements*. **Built as real pieces
+   refinements live in the Notion *Ideas* database. **Built as real pieces
    (2026-10-05):** `Route Track` (motif), `Status Summary`, Alert
    `Plain`, and the **Line Status** pattern (Figma `::Patterns::`,
    Storybook Patterns/Line Status). **Components vs patterns:** a

@@ -89,17 +89,22 @@ not in this repo.
 The component plan (audit → reimagine → invent, build order, findings)
 lives in [Component Roadmap](https://app.notion.com/p/3f0ad8c9fe9f81fda3a6f874ded4340f) —
 tick items and add findings there as work progresses.
-"Good enough for now" ideas go to
+Every new idea, "good enough for now" item or stray thought goes to the
+[Ideas](https://app.notion.com/p/41ead8c9fe9f81138106e5d1eb1f7824) database
+(under Transit) — status Inbox, a title and where it came from; the owner
+triages it later (Track, Size, Energy, Trigger). Never triage for them.
 [Parked Refinements](https://app.notion.com/p/3f1ad8c9fe9f81a09807eb18b89645fd)
-(under Transit) — note where each came from; tick when done or dropped.
+is the old list, kept as a record.
 
 **The owner follows the work on one page:** the
 [📍 Now](https://app.notion.com/p/407ad8c9fe9f8122bdd4ced0a6f5eeae) page (linked
 from the banner at the top of Transit). Starting a session? Read it (then the spec's §9
 *Next up* line and the Component Roadmap's Log for detail), and open with
-the same card in chat: you are here · next 3 actions · other options.
+the same card in chat: you are here · next (one per track; MAIN is the
+next, side tracks are options) · other options. Never list several "next"
+items on one track.
 Ending a session, or when the position changes: update Now (you are
-here, next 3 actions, last session, the date). When citing a repo doc,
+here, next per track, last session, the date). When citing a repo doc,
 quote the 2–3 lines that matter in chat.
 [`docs/figma-build-notes.md`](docs/figma-build-notes.md) opens with a
 quick reference of Figma node IDs and the recipe for a new component
