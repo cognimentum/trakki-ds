@@ -28,7 +28,7 @@ points at this doc and `README.md` rather than duplicating their
 content — except the Figma file URL, which all three currently repeat;
 update it in all three if it ever changes.
 
-**Figma file:** https://www.figma.com/design/ZxE90SVOH7BjWXhYCtJLG7/TTCDS?node-id=428-20&t=CeC3q7VdPBR7jLkV-1
+**Figma file:** https://www.figma.com/design/ZxE90SVOH7BjWXhYCtJLG7/Trakki-DS?node-id=428-20
 
 ---
 
@@ -178,8 +178,11 @@ spelling; the double *k* keeps the "track-ee" sound. Free on npm (`trakki`
 and `trakki-ds`). It replaces `ttc-ds`, the `--ttc-` CSS prefix (§8), the
 `ttc-` selectors and the repo name together, in the rename (M0, before
 deploy); the exact package name, prefix and selector spelling are set
-then. Until the rename, `ttc` stays in code. The other candidates and why
-they lost are in the decision log (2026-10-27).
+then. Until the rename, `ttc` stays in code. **Figma already uses the
+name (2026-10-29):** the files are *Trakki DS* (the library) and *Trakki
+app*, the library cover says Trakki, and the App bar wordmark is
+"Trakki". Variable code syntax keeps `--ttc-` until the code rename. The
+other candidates and why they lost are in the decision log (2026-10-27).
 
 **Guiding principle — explore, don't just document.** This is a
 portfolio piece, so the goal is to show what's *possible*, not only to
@@ -215,7 +218,7 @@ declined, with the reason, and nothing gets built.
 | Route diagram | M3 |
 | Trip planner and its forms | M4 |
 | Live TTC data | M6, behind `TransitDataSource` |
-| The rename to Trakki (`ttc` → `trakki` in code, Figma and the repo) | M0, before deploy (above) |
+| The rename to Trakki in code and the repo (`ttc` → `trakki`, and Figma code syntax with it). Figma names done 2026-10-29 | M0, before deploy (above) |
 | Line 6 Finch West: colour and Theme mode | An open follow-up (§9) |
 | Pages for bus and streetcar routes (Route 504 King and others) | After M6. The app covers the subway first. Route badges already exist for routes named in alerts |
 | Code Connect, voice checks, release notes | The AI-Readiness Roadmap in Notion, phase by phase |
@@ -908,8 +911,10 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    variants in `Button`, documented. "Edit my lines" uses it. **App file
    Home screens built (2026-10-28):** first visit, normal (Line 2, with
    Coming up) and step-free first (Lines 1 and 2), phone and wide, from
-   the published library; app audit clean. Next: the first journey
-   prototype, then **M3 — Route diagram**.
+   the published library; app audit clean. **Journey — Daily commuter
+   prototype built (2026-10-29):** on the app file's Flows page, phone
+   only — first visit (pick Line 2) → Home in the Line 2 disruption
+   scenario → Line 2 page, as in the Notion journey. **M2 done.**
    **Status summary band (decided):** a thin `theme/subtle` band
    joined to the Hero, on the route track — AC-2c with active alerts
    below it, AC-2b (one calm row) when all is good. **Active alerts
@@ -929,8 +934,7 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    line's tint inside). Creativity for selection goes to **line filter
    chips**: **Line Chip** done (Figma + Angular) — a pill with the line
    badge and name; selected fills with the line's colour, rings the badge
-   and adds a check; checkbox or radio inside. **Next up:** close M2 (the *Journey — Daily commuter* prototype),
-   then **M3 — Route diagram**. Combobox waits for M4, with the
+   and adds a check; checkbox or radio inside. **Next up:** **M3 — Route diagram**. Combobox waits for M4, with the
    headless-library decision. Open follow-ups: Line 6 (Finch West)
    colour + Theme mode; the Hero eyebrow bullet could use
    `<ttc-line-badge>`; an Anatomy section for Button and Hero; Dark mode

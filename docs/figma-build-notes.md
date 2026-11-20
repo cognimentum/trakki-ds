@@ -87,6 +87,30 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 
 ---
 
+### 2026-10-29 — App file: Journey — Daily commuter prototype
+
+- The flow follows the Notion journey *The commuter on the Line 2 page*:
+  first visit (tap Line 2) → Home in the Line 2 disruption scenario →
+  Line 2 page. Three new phone screens on Screens — Phone: Line 2 —
+  normal (in My lines), Home — Line 2 disruption, Line 2 — disruption
+  (in My lines). The M1 screen is kept as "Line 2 — disruption (old, M1)".
+- **Prototype links only work on one page.** The flow's frames are
+  clones in a `Journey — Daily commuter` section on Flows; the Screens
+  pages stay the source. Re-clone after changing a screen.
+- **A fresh clone's nested instances aren't found in the same call.**
+  After cloning a screen whose nested instances have overrides (the Tab
+  bar's Nav links, a board row), `findAll` in that call misses them.
+  Clone in one `use_figma` call, wire reactions in the next.
+- **Theme mode sits on more than the screen.** The Hero, the App bar,
+  the Tab bar and an alert's Line badge can carry their own explicit
+  mode. On a line screen: Hero and badges on the line's mode, App bar and
+  Tab bar on TTC base.
+- Wiring: `setReactionsAsync` on the Line chip, the board row and the
+  "Line 2 page" Link (Move in, left, 300 ms), the My lines Nav link back
+  (Move out, right); `page.flowStartingPoints` names the flow.
+- The Line status board has four fixed rows (Lines 1, 2, 4, 5), so the
+  Line page's station list (six stations) isn't on these screens.
+
 ### 2026-10-28 — App file: Home screens
 
 - Six screens: first visit, normal (Line 2) and step-free first (Lines 1

@@ -68,7 +68,7 @@ Every pattern shows a phone layout; no screen is done desktop-only.
 
 ## Figma
 
-**File:** https://www.figma.com/design/ZxE90SVOH7BjWXhYCtJLG7/TTCDS?node-id=428-20&t=CeC3q7VdPBR7jLkV-1
+**File:** https://www.figma.com/design/ZxE90SVOH7BjWXhYCtJLG7/Trakki-DS?node-id=428-20
 (fileKey `ZxE90SVOH7BjWXhYCtJLG7`) — needed for every `use_figma` /
 `get_variable_defs` / `get_metadata` call against this project.
 **App file:** https://www.figma.com/design/2oz9sKbl4Iz2BeTEaTJjM8 (fileKey

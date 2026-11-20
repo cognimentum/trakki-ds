@@ -15,6 +15,26 @@ originally logged.
 
 ---
 
+### 2026-10-29 — Trakki in Figma before the code rename
+
+**Decided:** Figma uses the name Trakki now, ahead of the code rename
+(M0). The library file is *Trakki DS*, the app file *Trakki app*; the
+library cover says Trakki, and the App bar wordmark is "Trakki" (its
+default in the library and on every app-file screen).
+
+- Unchanged until M0: `ttc-ds`, the `--ttc-` prefix, `ttc-` selectors
+  and the variables' code syntax, which must match the code.
+- "TTC" stays where it means the transit agency: the TTC base theme,
+  "TTC-inspired", "Not affiliated with the TTC".
+
+**Why:** the owner asked for the Figma files to show the chosen name.
+Names people see can change now; names code depends on change together,
+in one scripted rename.
+
+**Supersedes:** in part, the 2026-10-27 naming entry's "the rename itself
+waits until before deploy", for Figma's visible names only.
+
+
 ### 2026-10-27 — Home gaps: a Coming up section and a tertiary Button
 
 **Decided:** two gaps from the reviewed Home / My lines journey join M2.
