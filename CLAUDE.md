@@ -93,6 +93,8 @@ Every new idea, "good enough for now" item or stray thought goes to the
 [Ideas](https://app.notion.com/p/41ead8c9fe9f81138106e5d1eb1f7824) database
 (under Transit) — status Inbox, a title and where it came from; the owner
 triages it later (Track, Size, Energy, Trigger). Never triage for them.
+If Notion isn't connected in a session, say so and ask where to hold the
+idea; never drop it silently.
 [Parked Refinements](https://app.notion.com/p/3f1ad8c9fe9f81a09807eb18b89645fd)
 is the old list, kept as a record.
 
