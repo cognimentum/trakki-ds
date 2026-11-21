@@ -92,7 +92,8 @@ tick items and add findings there as work progresses.
 Every new idea, "good enough for now" item or stray thought goes to the
 [Ideas](https://app.notion.com/p/41ead8c9fe9f81138106e5d1eb1f7824) database
 (under Transit) — status Inbox, a title and where it came from; the owner
-triages it later (Track, Size, Energy, Trigger). Never triage for them.
+triages it later (Track, Size, Energy, Trigger). You may propose values for
+a small batch and write only what they confirm; never set them unprompted.
 If Notion isn't connected in a session, say so and ask where to hold the
 idea; never drop it silently.
 [Parked Refinements](https://app.notion.com/p/3f1ad8c9fe9f81a09807eb18b89645fd)
@@ -100,11 +101,18 @@ is the old list, kept as a record.
 
 **The owner follows the work on one page:** the
 [📍 Now](https://app.notion.com/p/407ad8c9fe9f8122bdd4ced0a6f5eeae) page (linked
-from the banner at the top of Transit). Starting a session? Read it (then the spec's §9
+from the banner at the top of Transit). Starting a session? Run the project
+skill `.claude/skills/pickup` (it builds the card below and one choice), or
+read it (then the spec's §9
 *Next up* line and the Component Roadmap's Log for detail), and open with
 the same card in chat: you are here · next (one per track; MAIN is the
 next, side tracks are options) · other options. Never list several "next"
-items on one track.
+items on one track. Each track's home page opens with a four-line state
+card (see [Tracks](https://app.notion.com/p/41ead8c9fe9f81f0afe4dee630e253c1));
+refresh the cards and Now's route map with the project skill
+`.claude/skills/track-state`, from evidence, never from memory. At the end
+of a session, offer the three Housekeeping steps on the Now page (refresh the
+tracks · triage 5 Inbox items, proposed by you and confirmed by the owner · commit).
 Ending a session, or when the position changes: update Now (you are
 here, next per track, last session, the date). When citing a repo doc,
 quote the 2–3 lines that matter in chat.
