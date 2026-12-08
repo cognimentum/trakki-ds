@@ -19,8 +19,8 @@ What is connected to what, right now. *Why* it is that way lives in the [decisio
 | Checkbox | `ttc-checkbox` | Icon | — |
 | CountBadge | `ttc-count-badge` | — | TrackSection, TrackSection |
 | Hero | `ttc-hero` | — | *Patterns/All Alerts*, *Patterns/Line Status*, *Patterns/Union Station* |
-| Icon | `ttc-icon` | — | AccessibilityStatus, AccordionItem, CardDetail, Checkbox, LineChip, Link, Message, NavLink, StatusPill, TextField |
-| LineBadge | `ttc-line-badge` | — | AccessibilityStatus, Alert, LineChip, LineStatus, *Patterns/All Alerts* |
+| Icon | `ttc-icon` | — | AccessibilityStatus, AccordionItem, CardDetail, Checkbox, LineChip, Link, Message, NavLink, RouteDiagram, StatusPill, TextField |
+| LineBadge | `ttc-line-badge` | — | AccessibilityStatus, Alert, LineChip, LineStatus, RouteDiagram, *Patterns/All Alerts* |
 | LineChip | `ttc-line-chip` | LineBadge, Icon | *Patterns/All Alerts* |
 | LineStatus | `ttc-line-status` | LineBadge, StatusPill | LineStatusBoard, *Patterns/Line Status*, *Patterns/Union Station* |
 | LineStatusBoard | `ttc-line-status-board` | LineStatus (projected) | *Patterns/Line Status* |
@@ -29,10 +29,11 @@ What is connected to what, right now. *Why* it is that way lives in the [decisio
 | Message | `ttc-message` | Icon | — |
 | NavLink | `a[ttcNavLink]` | Icon | AppBar |
 | Radio | `ttc-radio` | — | — |
+| RouteDiagram | `ttc-route-diagram` | Icon, LineBadge, StatusPill | — |
 | RouteTrack | `ttc-route-track` | — | StatusSummary, TrackSection, TrackSection |
 | Segment | `ttc-segment` | — | SegmentedControl, *Patterns/All Alerts* |
 | SegmentedControl | `ttc-segmented-control` | Segment (projected) | *Patterns/All Alerts* |
-| StatusPill | `ttc-status-pill` | Icon | AccessibilityStatus, Alert, LineStatus, StatusSummary |
+| StatusPill | `ttc-status-pill` | Icon | AccessibilityStatus, Alert, LineStatus, RouteDiagram, StatusSummary |
 | StatusSummary | `ttc-status-summary` | StatusPill, RouteTrack | *Patterns/All Alerts*, *Patterns/Line Status*, *Patterns/Union Station* |
 | TextField | `ttc-text-field` | Icon | — |
 | TrackSection | `ttc-track-section` | CountBadge (projected), RouteTrack (projected), CountBadge (projected), RouteTrack (projected) | *Patterns/All Alerts*, *Patterns/Line Status*, *Patterns/Union Station* |
@@ -65,34 +66,35 @@ Tokens used by two or more components. Before splitting or changing one, check e
 |---|---|---|
 | `border-width/4` | `--ttc-border-width-4` | Alert, Card, Checkbox, Radio |
 | `feedback/error` | `--ttc-color-feedback-error` | Alert, Message, StatusPill, TextField |
+| `overlay/hover` | `--ttc-color-overlay-hover` | AccordionItem, AppBar, RouteDiagram, SegmentedControl |
 | `typography/font-size/18` | `--ttc-font-size-18` | Button, Hero, LineBadge, TextField |
 | `typography/font-size/20` | `--ttc-font-size-20` | AppBar, Card, LineStatusBoard, Message |
 | `layout/gutter` | `--ttc-layout-gutter` | AppBar, Hero, StatusSummary, TrackSection |
-| `radius/container` | `--ttc-radius-container` | Alert, Card, LineStatusBoard, Message |
+| `layout/track-gap` | `--ttc-layout-track-gap` | Hero, RouteDiagram, StatusSummary, TrackSection |
 | `inset/l` | `--ttc-space-inset-l` | Alert, Card, Message, TrackSection |
-| `inset/s` | `--ttc-space-inset-s` | AccordionItem, AppBar, CountBadge, LineChip |
-| `theme/track` | `--ttc-theme-track` | AppBar, Hero, Loading, RouteTrack |
 | `badge/size/default` | `--ttc-badge-size-default` | AccordionItem, CountBadge, LineBadge |
-| `overlay/hover` | `--ttc-color-overlay-hover` | AccordionItem, AppBar, SegmentedControl |
+| `surface/subtle` | `--ttc-color-surface-subtle` | CountBadge, Message, RouteDiagram |
 | `typography/font-size/12` | `--ttc-font-size-12` | AppBar, CountBadge, LineBadge |
 | `icon/size/default` | `--ttc-icon-size-default` | AppBar, Button, Icon |
 | `icon/size/small` | `--ttc-icon-size-small` | Button, Icon, LineChip |
-| `layout/track-gap` | `--ttc-layout-track-gap` | Hero, StatusSummary, TrackSection |
 | `typography/line-height/16` | `--ttc-line-height-16` | AppBar, CountBadge, LineBadge |
 | `spacing/20` | `--ttc-space-20` | Checkbox, Loading, Radio |
+| `spacing/8` | `--ttc-space-8` | AppBar, Loading, RouteDiagram |
 | `theme/focus-accent` | `--ttc-theme-focus-accent` | Checkbox, Radio, TextField |
+| `track/line` | `--ttc-track-line` | Hero, RouteDiagram, RouteTrack |
+| `track/size` | `--ttc-track-size` | Hero, RouteDiagram, RouteTrack |
 | `badge/size/small` | `--ttc-badge-size-small` | CountBadge, LineBadge |
 | `feedback/success` | `--ttc-color-feedback-success` | Alert, Message |
-| `surface/subtle` | `--ttc-color-surface-subtle` | CountBadge, Message |
+| `typography/font-size/24` | `--ttc-font-size-24` | RouteDiagram, TrackSection |
 | `icon/size/large` | `--ttc-icon-size-large` | Button, Icon |
+| `typography/line-height/32` | `--ttc-line-height-32` | RouteDiagram, TrackSection |
+| `spacing/12` | `--ttc-space-12` | LineChip, RouteDiagram |
 | `spacing/2` | `--ttc-space-2` | Hero, TextField |
 | `spacing/32` | `--ttc-space-32` | CountBadge, LineChip |
-| `spacing/8` | `--ttc-space-8` | AppBar, Loading |
+| `spacing/48` | `--ttc-space-48` | AppBar, RouteDiagram |
 | `gap/l` | `--ttc-space-gap-l` | Hero, TrackSection |
 | `inset/xs` | `--ttc-space-inset-xs` | AppBar, LineChip |
-| `track/line` | `--ttc-track-line` | Hero, RouteTrack |
 | `track/ring` | `--ttc-track-ring` | Hero, RouteTrack |
-| `track/size` | `--ttc-track-size` | Hero, RouteTrack |
 
 ### Used widely (5+ components)
 
@@ -100,38 +102,41 @@ Foundations most components rely on — a change here moves the whole system.
 
 | Token | CSS variable | Components |
 |---|---|---|
-| `typography/font-family/body` | `--ttc-font-family-body` | 21 |
-| `text/primary` | `--ttc-color-text-primary` | 18 |
-| `typography/line-height/24` | `--ttc-line-height-24` | 18 |
-| `typography/font-size/16` | `--ttc-font-size-16` | 17 |
-| `gap/s` | `--ttc-space-gap-s` | 14 |
-| `typography/font-size/14` | `--ttc-font-size-14` | 13 |
-| `typography/line-height/20` | `--ttc-line-height-20` | 13 |
+| `typography/font-family/body` | `--ttc-font-family-body` | 22 |
+| `text/primary` | `--ttc-color-text-primary` | 19 |
+| `typography/line-height/24` | `--ttc-line-height-24` | 19 |
+| `typography/font-size/16` | `--ttc-font-size-16` | 18 |
+| `gap/s` | `--ttc-space-gap-s` | 15 |
+| `typography/font-size/14` | `--ttc-font-size-14` | 14 |
+| `typography/line-height/20` | `--ttc-line-height-20` | 14 |
+| `surface/default` | `--ttc-color-surface-default` | 13 |
+| `typography/font-weight/bold` | `--ttc-font-weight-bold` | 13 |
 | `border-width/1` | `--ttc-border-width-1` | 12 |
 | `border/default` | `--ttc-color-border-default` | 12 |
-| `surface/default` | `--ttc-color-surface-default` | 12 |
-| `typography/font-weight/bold` | `--ttc-font-weight-bold` | 12 |
-| `radius/pill` | `--ttc-radius-pill` | 11 |
+| `radius/pill` | `--ttc-radius-pill` | 12 |
+| `border/focus` | `--ttc-color-border-focus` | 10 |
+| `text/secondary` | `--ttc-color-text-secondary` | 10 |
+| `focus-ring/gap` | `--ttc-focus-ring-gap` | 10 |
+| `focus-ring/width` | `--ttc-focus-ring-width` | 10 |
+| `typography/font-weight/semibold` | `--ttc-font-weight-semibold` | 10 |
 | `inset/m` | `--ttc-space-inset-m` | 10 |
-| `border/focus` | `--ttc-color-border-focus` | 9 |
-| `text/secondary` | `--ttc-color-text-secondary` | 9 |
-| `focus-ring/gap` | `--ttc-focus-ring-gap` | 9 |
-| `focus-ring/width` | `--ttc-focus-ring-width` | 9 |
 | `typography/font-weight/regular` | `--ttc-font-weight-regular` | 9 |
-| `typography/font-weight/semibold` | `--ttc-font-weight-semibold` | 9 |
-| `radius/control` | `--ttc-radius-control` | 8 |
+| `radius/control` | `--ttc-radius-control` | 9 |
+| `typography/font-family/heading` | `--ttc-font-family-heading` | 8 |
+| `gap/m` | `--ttc-space-gap-m` | 8 |
+| `gap/xs` | `--ttc-space-gap-xs` | 8 |
 | `theme/block` | `--ttc-theme-block` | 8 |
 | `theme/on-block` | `--ttc-theme-on-block` | 8 |
 | `border-width/2` | `--ttc-border-width-2` | 7 |
-| `typography/font-family/heading` | `--ttc-font-family-heading` | 7 |
-| `gap/m` | `--ttc-space-gap-m` | 7 |
-| `gap/xs` | `--ttc-space-gap-xs` | 7 |
+| `border/strong` | `--ttc-color-border-strong` | 6 |
 | `text/disabled` | `--ttc-color-text-disabled` | 6 |
 | `text/on-color` | `--ttc-color-text-on-color` | 6 |
 | `typography/line-height/28` | `--ttc-line-height-28` | 6 |
 | `spacing/4` | `--ttc-space-4` | 6 |
 | `action/disabled` | `--ttc-color-action-disabled` | 5 |
 | `action/primary` | `--ttc-color-action-primary` | 5 |
-| `border/strong` | `--ttc-color-border-strong` | 5 |
 | `layout/title-min` | `--ttc-layout-title-min` | 5 |
+| `radius/container` | `--ttc-radius-container` | 5 |
+| `inset/s` | `--ttc-space-inset-s` | 5 |
 | `theme/station` | `--ttc-theme-station` | 5 |
+| `theme/track` | `--ttc-theme-track` | 5 |
