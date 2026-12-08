@@ -941,7 +941,8 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    badge and name; selected fills with the line's colour, rings the badge
    and adds a check; checkbox or radio inside. **Next up:** **M3 — Route diagram** (look decided 2026-12-08: folded,
    the affected stretch as one neutral block; not yet built; design in
-   `docs/superpowers/specs/2026-12-08-route-diagram-design.md`). Combobox waits for M4, with the
+   `docs/superpowers/specs/2026-12-08-route-diagram-design.md`, build plan
+   in `docs/superpowers/plans/2026-12-08-route-diagram.md`). Combobox waits for M4, with the
    headless-library decision. Open follow-ups: Line 6 (Finch West)
    colour + Theme mode; the Hero eyebrow bullet could use
    `<ttc-line-badge>`; an Anatomy section for Button and Hero; Dark mode
