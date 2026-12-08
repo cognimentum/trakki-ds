@@ -15,6 +15,21 @@ originally logged.
 
 ---
 
+### 2026-12-08 — Contrast exceptions are listed in one place
+
+**Decided:** accepted contrast exceptions are listed in one table in
+`project-spec.md` §1, *Accepted contrast exceptions*. It starts with the
+`Alert` warning edge, the on-colour button edge and the `Route diagram`
+track on Lines 1 and 5.
+
+- Each row gives the calculated ratio and why nothing depends on the graphic.
+- A real failure is fixed, not added to the list.
+
+**Why:** the exceptions were recorded where each was decided, so there was
+no way to see them together or to tell an accepted one from a missed one.
+
+---
+
 ### 2026-12-08 — Route diagram: folded, with the affected stretch as one block
 
 **Decided:** the M3 route diagram shows the whole line with quiet stretches

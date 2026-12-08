@@ -78,6 +78,18 @@ first everywhere, and elevator counts in a line's Status summary. Every
 component page keeps its Accessibility section; colour is never the only
 signal.
 
+**Accepted contrast exceptions** — graphics under 3:1 (WCAG 1.4.11) that
+are kept because nothing depends on seeing them. This list holds accepted
+exceptions only: a real failure is fixed, not listed. Ratios are
+calculated from the tokens.
+
+| What | Ratio | Why it's accepted |
+|---|---|---|
+| `Alert`, Default: warning edge (`yellow-600` on white) | 2.30:1 | The Status pill carries the severity in words and an icon |
+| `Button / On colour`: edge of the white button on `yellow-500` | 1.64:1 | The label identifies the button |
+| `Route diagram`: track and station rings, Line 1 (`yellow-600`) | 2.30:1 on white · 1.84:1 in a stretch block | Station names, transfers and statuses are all written out |
+| `Route diagram`: track and station rings, Line 5 (`orange-600`) | 2.70:1 in a stretch block (3.37:1 on white) | The same |
+
 **Mobile-first** (2026-10-06) — a design driver at the same level as
 accessibility first. Riders check their line on a phone, before leaving
 and on the platform, so every component and screen is designed at
