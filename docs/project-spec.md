@@ -320,7 +320,10 @@ declined, with the reason, and nothing gets built.
   LP-A … LP-D active-alert looks) and `AA — All alerts` (AA-1 by type, AA-2 by
   line, AA-3 all clear — grey boxes) and `US — Union station` (US-1
   elevator out of service, US-2 all working — grey boxes) and `NM — Naming`
-  (NM-A … NM-D: the name shortlist as wordmarks, on a phone, in code). A new exploration page gets a new code; IDs are
+  (NM-A … NM-D: the name shortlist as wordmarks, on a phone, in code) and `RD —
+  Route diagram` (RD-1 … RD-3: three folded looks for the M3 route
+  diagram on a phone; **RD-2 decided**, with a neutral tint; RD-4, elevator
+  outages as their own rows for step-free riders, also decided). A new exploration page gets a new code; IDs are
   never reused.
 - `::Base::` — `Base` (documentation building blocks: `Component
   Header`, used by every Foundations and Components page; `Base Swatch
@@ -936,7 +939,9 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    line's tint inside). Creativity for selection goes to **line filter
    chips**: **Line Chip** done (Figma + Angular) — a pill with the line
    badge and name; selected fills with the line's colour, rings the badge
-   and adds a check; checkbox or radio inside. **Next up:** **M3 — Route diagram**. Combobox waits for M4, with the
+   and adds a check; checkbox or radio inside. **Next up:** **M3 — Route diagram** (look decided 2026-12-08: folded,
+   the affected stretch as one neutral block; not yet built; design in
+   `docs/superpowers/specs/2026-12-08-route-diagram-design.md`). Combobox waits for M4, with the
    headless-library decision. Open follow-ups: Line 6 (Finch West)
    colour + Theme mode; the Hero eyebrow bullet could use
    `<ttc-line-badge>`; an Anatomy section for Button and Hero; Dark mode

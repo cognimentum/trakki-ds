@@ -15,6 +15,27 @@ originally logged.
 
 ---
 
+### 2026-12-08 — Route diagram: folded, with the affected stretch as one block
+
+**Decided:** the M3 route diagram shows the whole line with quiet stretches
+folded, and groups an affected stretch into one block with one message
+(RD-2 on `RD — Route diagram`). The block uses a neutral tint.
+
+- Ends, transfer stations and affected stations stay visible.
+- A folded row says how many stations it holds and how many have no elevator.
+- For a rider who needs step-free routes, a station with an elevator out of
+  service gets its own row (RD-4). For others it stays folded, and the row
+  counts it.
+
+**Why:** a rider asks which stretch is affected, and one block answers it
+without repeating the message on every row. A tint in the line's own green
+could read as "all good" behind a delay.
+
+**Explored and rejected:** every station listed; key stations only; a row
+for each affected station (RD-1); a tick for each hidden station (RD-3).
+
+---
+
 ### 2026-11-20 — The prefix is the full word: trakki
 
 **Decided:** the rename uses the whole name, not a few letters. It still
