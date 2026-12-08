@@ -3,6 +3,7 @@ import { Title } from '@angular/platform-browser';
 import { Alert as AlertCard, Button, Hero, Icon, LineStatus, LineStatusBoard, Loading, Message, StatusSummary, TrackSection } from 'ttc-ds';
 
 import type { LineNumber } from '../data/model';
+import { alertPlaces, toRouteDiagram } from '../data/route-diagram';
 import { ScenarioService } from '../data/scenario.service';
 import { count, worstNow } from '../data/status';
 import { TransitDataSource } from '../data/transit-data-source';
@@ -33,23 +34,23 @@ export class LinePage {
     loader: () => this.data.snapshot(),
   });
 
-  private readonly alerts = computed(() => (this.snapshot.value()?.alerts ?? []).filter((a) => a.line === this.id()));
+  private readonly live = computed(() => (this.snapshot.hasValue() ? this.snapshot.value() : undefined));
+  private readonly alerts = computed(() => (this.live()?.alerts ?? []).filter((a) => a.line === this.id()));
   protected readonly now = computed(() => this.alerts().filter((a) => a.status !== 'planned'));
   protected readonly upcoming = computed(() => this.alerts().filter((a) => a.status === 'planned'));
 
   protected readonly summary = computed(() => {
     const now = this.now();
-    if (!now.length) return { status: 'normal' as const, stretch: 'Every station on the line' };
-    const stretches = now.map((a) => (a.stations && a.stations.length > 1 ? `${a.stations[0]} → ${a.stations.at(-1)}` : (a.stations?.[0] ?? a.heading)));
-    return { status: worstNow(now), stretch: `${count(now.length, 'alert')} · ${stretches.join(' · ')}` };
+    const line = this.line.value();
+    if (!now.length || !line) return { status: 'normal' as const, stretch: 'Every station on the line' };
+    return { status: worstNow(now), stretch: `${count(now.length, 'alert')} · ${now.map((a) => alertPlaces(line, a)).join(' · ')}` };
   });
 
-  protected readonly stops = computed(() =>
-    (this.line.value()?.stops ?? []).map((name) => {
-      const alert = this.now().find((a) => a.stations?.includes(name));
-      return { name, status: alert?.status ?? 'normal', label: alert?.stationLabel, detail: alert?.heading };
-    }),
-  );
+  protected readonly stops = computed(() => {
+    const line = this.line.value();
+    if (!line) return [];
+    return toRouteDiagram(line, this.alerts(), []).stations.map((s) => ({ name: s.name, status: s.status ?? 'normal', label: s.label, detail: '' }));
+  });
 
   constructor() {
     const title = inject(Title);

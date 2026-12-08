@@ -4,14 +4,22 @@ import type { AccessibilityDevice, AccessibilityState, LineNumber, ServiceStatus
 
 export type { LineNumber, ServiceStatus };
 
+export interface LineStation {
+  /** "main-street" — what alerts and elevator records point at. */
+  id: string;
+  name: string;
+  transfers: LineNumber[];
+  hasElevator: boolean;
+}
+
 export interface Line {
   id: LineNumber;
   /** "Yonge-University" — the badge says "Line 1". */
   name: string;
   /** "38 stations from Finch to Vaughan Metropolitan Centre, via Union." */
   description: string;
-  /** Stations shown on the line page, in order. */
-  stops: string[];
+  /** Every station, in line order. */
+  stations: LineStation[];
 }
 
 export type AlertType = 'delay' | 'closure' | 'elevator' | 'escalator';
@@ -25,8 +33,12 @@ export interface Alert {
   body: string;
   /** "Posted 7:42 am · until 9 am" */
   meta: string;
-  /** Stations this alert affects, for the line page. */
+  /** An affected section of the line, by station id. */
+  stretch?: { from: string; to: string };
+  /** Single affected stations, by id. */
   stations?: string[];
+  /** Stations to use instead, by id. */
+  useInstead?: string[];
   /** Short pill text for affected stations: "Delays up to 10 min", "Not stopping". */
   stationLabel?: string;
 }

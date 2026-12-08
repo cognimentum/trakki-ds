@@ -2,32 +2,54 @@
 // return. Real line and station names, our own copy (voice-and-tone skill).
 // Typed, so a typo is a build error. Static network data first, then one
 // Snapshot per scenario.
-import type { Elevator, Line, Snapshot, Station } from './model';
+import type { Elevator, Line, LineNumber, LineStation, Snapshot, Station } from './model';
+
+/** "Spadina|1" transfers to Line 1; a trailing * means no elevator (demo data). */
+function stationsOf(list: string): LineStation[] {
+  return list.split(',').map((entry) => {
+    const [name, transfers = ''] = entry.trim().replace(/\*$/, '').split('|');
+    return {
+      id: name.toLowerCase().replace(/&/g, 'and').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-'),
+      name,
+      transfers: [...transfers] as LineNumber[],
+      hasElevator: !entry.trim().endsWith('*'),
+    };
+  });
+}
 
 export const LINES: Line[] = [
   {
     id: '1',
     name: 'Yonge-University',
     description: '38 stations from Finch to Vaughan Metropolitan Centre, via Union.',
-    stops: ['Finch', 'Eglinton', 'St Clair', 'Bloor-Yonge', 'Union', 'St George'],
+    stations: stationsOf(`Finch, North York Centre, Sheppard-Yonge|4, York Mills, Lawrence, Eglinton|5, Davisville, St Clair,
+      Summerhill*, Rosedale*, Bloor-Yonge|2, Wellesley, College, TMU, Queen, King, Union, St Andrew, Osgoode, St Patrick,
+      Queen's Park, Museum, St George|2, Spadina|2, Dupont, St Clair West, Cedarvale|5, Glencairn*, Lawrence West, Yorkdale,
+      Wilson, Sheppard West, Downsview Park, Finch West, York University, Pioneer Village, Highway 407,
+      Vaughan Metropolitan Centre`),
   },
   {
     id: '2',
     name: 'Bloor-Danforth',
     description: '31 stations from Kipling to Kennedy, via St George and Bloor-Yonge.',
-    stops: ['Kipling', 'Jane', 'St George', 'Bloor-Yonge', 'Main Street', 'Kennedy'],
+    stations: stationsOf(`Kipling, Islington, Royal York, Old Mill*, Jane, Runnymede, High Park*, Keele, Dundas West,
+      Lansdowne, Dufferin, Ossington, Christie*, Bathurst, Spadina|1, St George|1, Bay, Bloor-Yonge|1, Sherbourne,
+      Castle Frank*, Broadview, Chester*, Pape, Donlands, Greenwood*, Coxwell, Woodbine, Main Street, Victoria Park,
+      Warden*, Kennedy|5`),
   },
   {
     id: '4',
     name: 'Sheppard',
     description: '5 stations from Sheppard-Yonge to Don Mills.',
-    stops: ['Sheppard-Yonge', 'Bayview', 'Bessarion', 'Leslie', 'Don Mills'],
+    stations: stationsOf(`Sheppard-Yonge|1, Bayview, Bessarion, Leslie, Don Mills`),
   },
   {
     id: '5',
     name: 'Eglinton',
     description: '25 stations from Mount Dennis to Kennedy.',
-    stops: ['Mount Dennis', 'Cedarvale', 'Eglinton', 'Science Centre', 'Kennedy'],
+    stations: stationsOf(`Mount Dennis, Keelesdale, Caledonia, Fairbank, Oakwood, Cedarvale|1, Forest Hill, Chaplin, Avenue,
+      Eglinton|1, Mount Pleasant, Leaside, Laird, Sunnybrook Park, Don Valley, Aga Khan Park & Museum, Wynford, Sloane,
+      O'Connor, Pharmacy, Hakimi Lebovic, Golden Mile, Birchmount, Ionview, Kennedy|2`),
   },
 ];
 
@@ -111,7 +133,8 @@ export const SCENARIOS: Scenario[] = [
           heading: 'Trains not stopping at Main Street',
           body: 'Use Victoria Park or Woodbine instead. Shuttle buses run between them.',
           meta: 'Posted 7:30 am · until 10 am',
-          stations: ['Main Street'],
+          stations: ['main-street'],
+          useInstead: ['woodbine', 'victoria-park'],
           stationLabel: 'Not stopping',
         },
         {
@@ -122,12 +145,25 @@ export const SCENARIOS: Scenario[] = [
           heading: 'Signal problem at Kipling',
           body: 'Trains are moving slowly between Kipling and Jane. Allow an extra 10 minutes.',
           meta: 'Posted 7:42 am · until 9 am',
-          stations: ['Kipling', 'Jane'],
+          stretch: { from: 'kipling', to: 'jane' },
           stationLabel: 'Delays up to 10 min',
         },
         WEEKEND_CLOSURE,
       ],
-      elevators: [...UNION_ELEVATORS_WORKING, BLOOR_YONGE_WORKING],
+      elevators: [
+        ...UNION_ELEVATORS_WORKING,
+        BLOOR_YONGE_WORKING,
+        {
+          id: 'duf-e1',
+          stationId: 'dufferin',
+          line: '2',
+          device: 'elevator',
+          status: 'out-of-service',
+          location: 'Elevator to the Line 2 platforms · Dufferin',
+          alternative: 'Use Ossington or Lansdowne instead.',
+          until: '6 pm',
+        },
+      ],
     },
   },
   {
@@ -145,7 +181,7 @@ export const SCENARIOS: Scenario[] = [
           heading: 'Slow trains near St Clair',
           body: 'Track work is slowing trains between St Clair and Summerhill. Allow an extra 5 minutes.',
           meta: 'Posted 7:10 am · until 9 am',
-          stations: ['St Clair'],
+          stretch: { from: 'st-clair', to: 'summerhill' },
           stationLabel: 'Delays up to 5 min',
         },
       ],
