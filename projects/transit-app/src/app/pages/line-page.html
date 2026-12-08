@@ -41,13 +41,12 @@
     <ttc-track-section [station]="false"><ttc-loading label="Loading live status" /></ttc-track-section>
   }
 
-  <div class="board">
-    <ttc-line-status-board [heading]="'Line ' + l.id + ' stations'" [updated]="snapshot.value()?.updated">
-      @for (s of stops(); track s.name) {
-        <ttc-line-status [line]="l.id" [name]="s.name" [status]="s.status" [label]="s.label">{{ s.detail }}</ttc-line-status>
-      }
-    </ttc-line-status-board>
-  </div>
+  @if (diagram(); as d) {
+    <div class="board">
+      <ttc-route-diagram [line]="l.id" [heading]="'Line ' + l.id + ' stations'" [stations]="d.stations" [stretches]="d.stretches" [stepFree]="prefs.stepFree()" />
+      <p class="demo-note">Which stations have elevators is demo data.</p>
+    </div>
+  }
 } @else if (line.isLoading()) {
   <ttc-track-section [station]="false"><ttc-loading label="Loading the line" /></ttc-track-section>
 } @else {

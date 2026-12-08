@@ -1,6 +1,6 @@
 import { Component, computed, effect, inject, input, resource } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { Alert as AlertCard, Button, Hero, Icon, LineStatus, LineStatusBoard, Loading, Message, StatusSummary, TrackSection } from 'ttc-ds';
+import { Alert as AlertCard, Button, Hero, Icon, Loading, Message, RouteDiagram, StatusSummary, TrackSection } from 'ttc-ds';
 
 import type { LineNumber } from '../data/model';
 import { alertPlaces, toRouteDiagram } from '../data/route-diagram';
@@ -11,11 +11,11 @@ import { Preferences } from '../preferences/preferences';
 
 /**
  * A line page (pattern: Line Status): the line's status in the summary,
- * what's happening now on the track, what's coming up, then its stations.
+ * what's happening now on the track, what's coming up, then every station on the route diagram.
  */
 @Component({
   selector: 'app-line-page',
-  imports: [Hero, StatusSummary, TrackSection, AlertCard, LineStatusBoard, LineStatus, Loading, Message, Button, Icon],
+  imports: [Hero, StatusSummary, TrackSection, AlertCard, RouteDiagram, Loading, Message, Button, Icon],
   templateUrl: './line-page.html',
   styleUrl: './page.scss',
   host: { '[attr.data-line]': 'id()' },
@@ -46,10 +46,11 @@ export class LinePage {
     return { status: worstNow(now), stretch: `${count(now.length, 'alert')} · ${now.map((a) => alertPlaces(line, a)).join(' · ')}` };
   });
 
-  protected readonly stops = computed(() => {
+  protected readonly diagram = computed(() => {
     const line = this.line.value();
-    if (!line) return [];
-    return toRouteDiagram(line, this.alerts(), []).stations.map((s) => ({ name: s.name, status: s.status ?? 'normal', label: s.label, detail: '' }));
+    if (!line) return undefined;
+    const live = this.live();
+    return toRouteDiagram(line, live?.closed ? [] : this.alerts(), live?.elevators ?? []);
   });
 
   constructor() {

@@ -83,3 +83,11 @@
   margin-left: auto;
 }
 
+
+// Body/S/Regular
+.demo-note {
+  margin: var(--ttc-space-gap-m) 0 0;
+  color: var(--ttc-color-text-secondary);
+  font-size: var(--ttc-font-size-14);
+  line-height: var(--ttc-line-height-20);
+}
