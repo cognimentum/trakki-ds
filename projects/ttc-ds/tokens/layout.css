@@ -14,6 +14,8 @@
   --ttc-hero-title-size: var(--ttc-font-size-48); /** Hero title size: Heading/XL on a phone, Heading/XXL wide. */
   --ttc-layout-gutter: var(--ttc-space-16); /** Page gutter: left and right of every section, the Hero and the summary band. */
   --ttc-layout-track-gap: var(--ttc-space-12); /** Space between a section’s content and the route track. */
+  --ttc-track-dot: var(--ttc-space-16); /** Station dot on the Route diagram. */
+  --ttc-track-dot-transfer: var(--ttc-space-20); /** Transfer station dot on the Route diagram. */
   --ttc-track-line: var(--ttc-space-8); /** Width of the track line. */
   --ttc-track-ring: var(--ttc-space-4); /** Station ring, in theme/track. 10 is the motif’s own measure, not on the spacing scale. */
   --ttc-track-size: var(--ttc-space-24); /** Route track column width and station diameter. */
@@ -31,6 +33,8 @@
     --ttc-hero-title-size: var(--ttc-font-size-64); /** Hero title size: Heading/XL on a phone, Heading/XXL wide. */
     --ttc-layout-gutter: var(--ttc-space-64); /** Page gutter: left and right of every section, the Hero and the summary band. */
     --ttc-layout-track-gap: var(--ttc-space-48); /** Space between a section’s content and the route track. */
+    --ttc-track-dot: var(--ttc-space-32); /** Station dot on the Route diagram. */
+    --ttc-track-dot-transfer: var(--ttc-space-40); /** Transfer station dot on the Route diagram. */
     --ttc-track-line: var(--ttc-space-16); /** Width of the track line. */
     --ttc-track-size: var(--ttc-space-48); /** Route track column width and station diameter. */
   }

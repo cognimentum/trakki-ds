@@ -385,7 +385,8 @@ combine freely (§1). `Layout` (added 2026-10-07, mobile-first) holds the
 responsive layout tokens — modes `Phone` (the default, as in code) and
 `Wide`: `layout/gutter` (16 / 64),
 `layout/title-min` (160), `track/size` (24 / 48), `track/line` (8 / 16),
-`track/ring` (4 / 10), `track/station-offset-body` (16 / 4) and
+`track/ring` (4 / 10), `track/dot` (16 / 32), `track/dot-transfer`
+(20 / 40), `track/station-offset-body` (16 / 4) and
 `-heading` (20 / 8), `hero/padding-block` (48 / 80),
 `hero/station-offset` (50 / 70), `layout/track-gap` (12 / 48), `hero/title-size` and
 `-line-height` (48/56 / 64/72). In Figma a frame picks a mode (every

@@ -88,6 +88,30 @@
     }
   },
   "track": {
+    "dot": {
+      "$value": "{spacing.16}",
+      "$type": "dimension",
+      "$description": "Station dot on the Route diagram.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-track-dot"
+          }
+        }
+      }
+    },
+    "dot-transfer": {
+      "$value": "{spacing.20}",
+      "$type": "dimension",
+      "$description": "Transfer station dot on the Route diagram.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "web": "--ttc-track-dot-transfer"
+          }
+        }
+      }
+    },
     "line": {
       "$value": "{spacing.8}",
       "$type": "dimension",

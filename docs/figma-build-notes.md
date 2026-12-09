@@ -95,6 +95,11 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
   template resolved Layout = Wide (`track/line` 16, `track/ring` 10)
   against a 16px dot. Fix: set the sets, and any diagram on a wide frame,
   to Layout = Phone explicitly.
+- **A bound size grows from the top-left**, so a CENTER constraint loses
+  the dot and line on Wide. Fix: hold each in its own auto-layout frame
+  (`Dot area`, `Line area`) that stretches with the track and centres it.
+  The sets and the doc `Variant grid` stay pinned to Phone; the `stretch`
+  and `diagram` components no longer are.
 - **A nested pill's label didn't change** with
   `skipInvisibleInstanceChildren` on: `findOne` skips layers inside a
   hidden instance. Set it to `false` first.

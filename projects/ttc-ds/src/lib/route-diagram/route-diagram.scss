@@ -79,8 +79,7 @@
   }
 
   &::after {
-    // 16px on a phone, 32px from the Wide breakpoint, with the track.
-    --_dot: calc(var(--ttc-track-size) * 2 / 3);
+    --_dot: var(--ttc-track-dot);
     content: '';
     position: absolute;
     top: calc(var(--_centre) - var(--_dot) / 2);
@@ -88,14 +87,14 @@
     box-sizing: border-box;
     width: var(--_dot);
     height: var(--_dot);
-    border: calc(var(--ttc-track-line) / 2) solid var(--ttc-theme-track);
+    border: var(--ttc-track-ring) solid var(--ttc-theme-track);
     border-radius: var(--ttc-radius-pill);
     background: var(--ttc-color-surface-default);
   }
 }
 
 .ttc-route-diagram__row--transfer .ttc-route-diagram__track::after {
-  --_dot: calc(var(--ttc-track-size) * 5 / 6);
+  --_dot: var(--ttc-track-dot-transfer);
 }
 
 .ttc-route-diagram__row--alert .ttc-route-diagram__track::after {

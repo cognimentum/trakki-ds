@@ -82,6 +82,7 @@ Tokens used by two or more components. Before splitting or changing one, check e
 | `spacing/8` | `--ttc-space-8` | AppBar, Loading, RouteDiagram |
 | `theme/focus-accent` | `--ttc-theme-focus-accent` | Checkbox, Radio, TextField |
 | `track/line` | `--ttc-track-line` | Hero, RouteDiagram, RouteTrack |
+| `track/ring` | `--ttc-track-ring` | Hero, RouteDiagram, RouteTrack |
 | `track/size` | `--ttc-track-size` | Hero, RouteDiagram, RouteTrack |
 | `badge/size/small` | `--ttc-badge-size-small` | CountBadge, LineBadge |
 | `feedback/success` | `--ttc-color-feedback-success` | Alert, Message |
@@ -94,7 +95,6 @@ Tokens used by two or more components. Before splitting or changing one, check e
 | `spacing/48` | `--ttc-space-48` | AppBar, RouteDiagram |
 | `gap/l` | `--ttc-space-gap-l` | Hero, TrackSection |
 | `inset/xs` | `--ttc-space-inset-xs` | AppBar, LineChip |
-| `track/ring` | `--ttc-track-ring` | Hero, RouteTrack |
 
 ### Used widely (5+ components)
 

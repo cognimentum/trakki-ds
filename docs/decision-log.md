@@ -15,6 +15,23 @@ originally logged.
 
 ---
 
+### 2026-12-09 — Route diagram: the station dot has its own tokens
+
+**Decided:** two `Layout` tokens, `track/dot` (16 / 32) and
+`track/dot-transfer` (20 / 40), size the Route diagram's station dots in
+Figma and code. The ring uses `track/ring` in both.
+
+- Code no longer calculates the dot from `track/size`.
+- The wide ring in code goes from 8px to 10px, the same as the Route Track.
+- Figma diagrams follow their frame's Layout mode.
+
+**Why:** Figma can't calculate a size from a token, so a wide frame showed a
+different diagram from the app. Named values keep the two the same.
+
+**Supersedes:** the fixed phone-sized dot in the entry below.
+
+---
+
 ### 2026-12-09 — Route diagram in Figma: rows you assemble, a phone-sized station
 
 **Decided:** the Figma `Route diagram` is built from `Route diagram
