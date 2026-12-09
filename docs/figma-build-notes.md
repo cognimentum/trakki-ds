@@ -89,6 +89,16 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 
 ---
 
+### 2026-12-09 — App file: route diagram on Line 2
+
+- Rows come from the running app, scenario by scenario, not from the
+  exploration frame: "Not stopping" is a **Major delays** pill, while the
+  station component's default pill is No service. Set the variant first,
+  then the text.
+- Screens: Line 2 phone (normal, disruption), the Flows clone and wide;
+  Elevators section added to both Home disruption screens (cloned from
+  Home — step-free first, extra rows removed).
+
 ### 2026-12-09 — Route diagram build
 
 - **Variant dots rendered as solid blobs** on the doc page: the cloned

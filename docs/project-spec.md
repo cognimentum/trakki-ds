@@ -959,8 +959,9 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    rows for step-free riders. On the app's Line page and in the Line Status
    pattern (design in
    `docs/superpowers/specs/2026-12-08-route-diagram-design.md`).
-   **Next up:** publish the library, then update the app file's Line screens
-   to close M3; then **M4 — Trip planner**. Combobox waits for M4, with the
+   **App file updated (2026-12-09):** the diagram on the Line 2 screens and
+   the Dufferin elevator on the Home disruption screens; app audit clean.
+   **M3 done.** **Next up:** **M4 — Trip planner**. Combobox waits for M4, with the
    headless-library decision. Open follow-ups: Line 6 (Finch West)
    colour + Theme mode; the Hero eyebrow bullet could use
    `<ttc-line-badge>`; an Anatomy section for Button and Hero; Dark mode

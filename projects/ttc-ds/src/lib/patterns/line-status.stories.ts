@@ -43,7 +43,7 @@ const stations = (disrupted: boolean): RouteStation[] => [
   station('jane', 'Jane'),
   station('spadina', 'Spadina', { transfers: ['1'] }),
   station('woodbine', 'Woodbine'),
-  station('main-street', 'Main Street', disrupted ? { status: 'no-service', label: 'Not stopping' } : {}),
+  station('main-street', 'Main Street', disrupted ? { status: 'major-delays', label: 'Not stopping' } : {}),
   station('victoria-park', 'Victoria Park'),
   station('kennedy', 'Kennedy', { transfers: ['5'] }),
 ];
