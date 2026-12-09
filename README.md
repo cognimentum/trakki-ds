@@ -100,7 +100,8 @@ The full reasoning is in the [decision log](docs/decision-log.md).
 | Checkbox & Radio | Done in Figma and Angular: conventional on purpose, with one signature touch — a selected radio is a station, in the line's tint |
 | Text Field | Done in Figma and Angular: label, input, hint or error, in three sizes that line up with the buttons; the field picks up the line's colour on focus |
 | Status Summary | Done in Figma and Angular: a line's status in one row under the Hero, with the route track passing through |
-| Line Status pattern | Done: how a line page answers "is my line OK?" — Hero, status summary, active alerts as stops on the route track, every station. The first **pattern**: a recipe made of components |
+| Route Diagram | Done in Figma and Angular: a whole line on a phone — quiet stretches folded, the affected one grouped as a block, elevator outages on their own rows for step-free riders |
+| Line Status pattern | Done: how a line page answers "is my line OK?" — Hero, status summary, active alerts as stops on the route track, the route diagram. The first **pattern**: a recipe made of components |
 | All Alerts pattern | Done: every subway alert in one place — filter by your lines or Step-free, group by type or by line; every count adds up, and each group is a station on the route track |
 | Union Station pattern | Done: the first station page, step-free first — what's out and what to do instead, then lines, entrance cards and the rest folded; no tabs |
 | Icons | Done: a curated Phosphor set in Figma and `<ttc-icon>`, plus an optional icon in every Button |

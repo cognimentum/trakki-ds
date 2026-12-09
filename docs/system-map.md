@@ -22,14 +22,14 @@ What is connected to what, right now. *Why* it is that way lives in the [decisio
 | Icon | `ttc-icon` | — | AccessibilityStatus, AccordionItem, CardDetail, Checkbox, LineChip, Link, Message, NavLink, RouteDiagram, StatusPill, TextField |
 | LineBadge | `ttc-line-badge` | — | AccessibilityStatus, Alert, LineChip, LineStatus, RouteDiagram, *Patterns/All Alerts* |
 | LineChip | `ttc-line-chip` | LineBadge, Icon | *Patterns/All Alerts* |
-| LineStatus | `ttc-line-status` | LineBadge, StatusPill | LineStatusBoard, *Patterns/Line Status*, *Patterns/Union Station* |
-| LineStatusBoard | `ttc-line-status-board` | LineStatus (projected) | *Patterns/Line Status* |
+| LineStatus | `ttc-line-status` | LineBadge, StatusPill | LineStatusBoard, *Patterns/Union Station* |
+| LineStatusBoard | `ttc-line-status-board` | LineStatus (projected) | — |
 | Link | `a[ttcLink]` | Icon | *Patterns/All Alerts*, *Patterns/Union Station* |
 | Loading | `ttc-loading` | — | — |
 | Message | `ttc-message` | Icon | — |
 | NavLink | `a[ttcNavLink]` | Icon | AppBar |
 | Radio | `ttc-radio` | — | — |
-| RouteDiagram | `ttc-route-diagram` | Icon, LineBadge, StatusPill | — |
+| RouteDiagram | `ttc-route-diagram` | Icon, LineBadge, StatusPill | *Patterns/Line Status* |
 | RouteTrack | `ttc-route-track` | — | StatusSummary, TrackSection, TrackSection |
 | Segment | `ttc-segment` | — | SegmentedControl, *Patterns/All Alerts* |
 | SegmentedControl | `ttc-segmented-control` | Segment (projected) | *Patterns/All Alerts* |
@@ -53,7 +53,7 @@ What is connected to what, right now. *Why* it is that way lives in the [decisio
 | Pattern | Built from |
 |---|---|
 | Patterns/All Alerts | Hero, Button, Link, StatusSummary, LineBadge, LineChip, LineChipInput, SegmentedControl, Segment, SegmentInput, Alert, AccessibilityStatus, TrackSection |
-| Patterns/Line Status | Hero, Button, StatusSummary, Alert, TrackSection, LineStatusBoard, LineStatus |
+| Patterns/Line Status | Hero, Button, StatusSummary, Alert, TrackSection, RouteDiagram |
 | Patterns/Union Station | Hero, Button, Link, StatusSummary, LineStatus, AccessibilityStatus, Card, CardDetail, Accordion, AccordionItem, TrackSection |
 
 ## Shared tokens

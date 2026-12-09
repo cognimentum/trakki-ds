@@ -4,29 +4,29 @@ import { moduleMetadata } from '@storybook/angular-vite';
 import { Alert } from '../alert/alert';
 import { Button } from '../button/button';
 import { Hero } from '../hero/hero';
-import { LineStatus } from '../line-status-board/line-status';
-import { LineStatusBoard } from '../line-status-board/line-status-board';
+import { RouteDiagram } from '../route-diagram/route-diagram';
+import type { RouteStation, RouteStretch } from '../route-diagram/route-layout';
 import { TrackSection } from '../track-section/track-section';
 import { StatusSummary } from '../status-summary/status-summary';
 
 /**
  * Line status — a pattern, not a component: how a line page tells riders
  * "is my line OK?". Hero → Status Summary → active alerts (Plain), each in
- * a row beside a Route Track station → the station board. The rows use the
+ * a row beside a Route Track station → the Route Diagram. The rows use the
  * same 64px gutters and 48px track column as the Hero, so the track runs
  * straight down. Figma: `::Patterns::` → Line Status.
  */
 const meta: Meta = {
   title: 'Patterns/Line Status',
   tags: ['autodocs'],
-  decorators: [moduleMetadata({ imports: [Hero, Button, StatusSummary, Alert, TrackSection, LineStatusBoard, LineStatus] })],
+  decorators: [moduleMetadata({ imports: [Hero, Button, StatusSummary, Alert, TrackSection, RouteDiagram] })],
   parameters: {
     layout: 'fullscreen',
     docs: {
       description: {
         component:
           'A **pattern**: how a line page answers “is my line OK?”. Hero → Status Summary → active alerts (Alert `plain`), each beside a ' +
-          'Route Track station → the station board. Rows use the Hero’s gutters (64px) and track column (48px), so the track runs straight down.',
+          'Route Track station → the Route Diagram. Rows use the Hero’s gutters (64px) and track column (48px), so the track runs straight down.',
       },
     },
   },
@@ -34,14 +34,24 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
-const BOARD = `
+const station = (id: string, name: string, more: Partial<RouteStation> = {}): RouteStation => ({ id, name, transfers: [], hasElevator: true, ...more });
+
+const stations = (disrupted: boolean): RouteStation[] => [
+  station('kipling', 'Kipling'),
+  station('islington', 'Islington'),
+  station('old-mill', 'Old Mill', { hasElevator: false }),
+  station('jane', 'Jane'),
+  station('spadina', 'Spadina', { transfers: ['1'] }),
+  station('woodbine', 'Woodbine'),
+  station('main-street', 'Main Street', disrupted ? { status: 'no-service', label: 'Not stopping' } : {}),
+  station('victoria-park', 'Victoria Park'),
+  station('kennedy', 'Kennedy', { transfers: ['5'] }),
+];
+const stretches: RouteStretch[] = [{ from: 'kipling', to: 'jane', status: 'delays', label: 'Delays up to 10 min' }];
+
+const DIAGRAM = `
   <div style="padding: var(--ttc-space-gap-xl) var(--ttc-layout-gutter);">
-    <ttc-line-status-board heading="Line 2 stations" updated="Updated 7:48 am">
-      <ttc-line-status line="2" name="Kipling" status="delays" label="Delays up to 10 min">Signal problem · until 9 am</ttc-line-status>
-      <ttc-line-status line="2" name="Jane" status="delays" label="Delays up to 10 min" />
-      <ttc-line-status line="2" name="Main Street" status="major-delays" label="Not stopping" />
-      <ttc-line-status line="2" name="Kennedy" />
-    </ttc-line-status-board>
+    <ttc-route-diagram line="2" heading="Line 2 stations" [stations]="stations" [stretches]="stretches" />
   </div>`;
 const HERO = `
   <ttc-hero line="2" eyebrow="Line 2" heading="Bloor-Danforth" description="31 stations from Kipling to Kennedy, via St George and Bloor-Yonge.">
@@ -52,6 +62,7 @@ const HERO = `
 /** Active alerts: the summary rolls them up; each alert is a stop on the track. */
 export const WithActiveAlerts: Story = {
   render: () => ({
+    props: { stations: stations(true), stretches },
     template: `
       <div data-line="2">
         ${HERO}
@@ -66,26 +77,20 @@ export const WithActiveAlerts: Story = {
             Use Victoria Park or Woodbine instead. Shuttle buses run between them.
           </ttc-alert>
         </ttc-track-section>
-        ${BOARD}
+        ${DIAGRAM}
       </div>`,
   }),
 };
 
-/** All good: the summary is one calm row and nothing follows. */
+/** All good: the summary is one calm row; the diagram folds the quiet line. */
 export const AllGood: Story = {
   render: () => ({
+    props: { stations: stations(false), stretches: [] },
     template: `
       <div data-line="2">
         ${HERO}
         <ttc-status-summary status="normal" stretch="All 31 stations" updated="Updated 7:48 am" />
-        <div style="padding: var(--ttc-space-gap-xl) var(--ttc-layout-gutter);">
-          <ttc-line-status-board heading="Line 2 stations" updated="Updated 7:48 am">
-            <ttc-line-status line="2" name="Kipling" />
-            <ttc-line-status line="2" name="Jane" />
-            <ttc-line-status line="2" name="Main Street" />
-            <ttc-line-status line="2" name="Kennedy" />
-          </ttc-line-status-board>
-        </div>
+        ${DIAGRAM}
       </div>`,
   }),
 };

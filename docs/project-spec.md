@@ -229,7 +229,6 @@ declined, with the reason, and nothing gets built.
 | Work | Waits on |
 |---|---|
 | Dark mode values (the mode exists, still a copy of Light) | §9 step 7 |
-| Route diagram | M3 |
 | Trip planner and its forms | M4 |
 | Live TTC data | M6, behind `TransitDataSource` |
 | The rename to Trakki in code and the repo (`ttc` → `trakki`, and Figma code syntax with it). Figma names done 2026-10-29 | M0, before deploy (above) |
@@ -314,10 +313,12 @@ declined, with the reason, and nothing gets built.
   set + documentation page) and `Card` (`Card` + `Card detail`
   components + documentation page with Themes & tones) and `Track
   Section` (component with a native Content slot + documentation page
-  with Themes & tones), §9 step 9
+  with Themes & tones) and `Route Diagram` (`Route diagram station` and
+  `Route diagram fold` sets + `Route diagram stretch` and `Route diagram`
+  components with native slots + documentation page), §9 step 9
 - `::Patterns::` — documented recipes that compose components; no
   component of their own. `Line Status` (Hero → Status Summary → Plain
-  alerts beside Route Track stations → Line Status Board) and `All Alerts`
+  alerts beside Route Track stations → Route Diagram) and `All Alerts`
   (Hero → Status Summary → My lines chips + Step-free → Group by → groups,
   each a station on the Route Track) and `Union Station` (Hero →
   step-free Status Summary → elevators and escalators → lines → entrance
@@ -951,10 +952,14 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    line's tint inside). Creativity for selection goes to **line filter
    chips**: **Line Chip** done (Figma + Angular) — a pill with the line
    badge and name; selected fills with the line's colour, rings the badge
-   and adds a check; checkbox or radio inside. **Next up:** **M3 — Route diagram** (look decided 2026-12-08: folded,
-   the affected stretch as one neutral block; not yet built; design in
-   `docs/superpowers/specs/2026-12-08-route-diagram-design.md`, build plan
-   in `docs/superpowers/plans/2026-12-08-route-diagram.md`). Combobox waits for M4, with the
+   and adds a check; checkbox or radio inside. **M3 — Route diagram (2026-12-09):** `<ttc-route-diagram>` and the Figma
+   `Route Diagram` page — the whole line on a phone, quiet stretches folded,
+   each affected stretch one neutral block, elevator outages on their own
+   rows for step-free riders. On the app's Line page and in the Line Status
+   pattern (design in
+   `docs/superpowers/specs/2026-12-08-route-diagram-design.md`).
+   **Next up:** publish the library, then update the app file's Line screens
+   to close M3; then **M4 — Trip planner**. Combobox waits for M4, with the
    headless-library decision. Open follow-ups: Line 6 (Finch West)
    colour + Theme mode; the Hero eyebrow bullet could use
    `<ttc-line-badge>`; an Anatomy section for Button and Hero; Dark mode

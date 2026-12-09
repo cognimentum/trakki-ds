@@ -23,6 +23,7 @@ instancing its components.
 | Alert | `1120:2` | `1122:57` | `Alert` `1121:187` |
 | Status Summary | `1158:10` | `1163:8` | `Status summary` component `1158:11` |
 | Route Track (Foundations, motif) | `1158:2` | `1161:3882` | `Route track` component `1158:7` |
+| Route Diagram | `1599:2` | `1599:500` | `Route diagram station` `1599:202` · `Route diagram fold` `1599:287` · `Route diagram stretch` `1599:360` · `Route diagram` `1599:371` (native slots) |
 | Line Status (Patterns) | `1161:3` | `1161:4` | — (pattern) |
 | All Alerts (Patterns) | `1313:282` | `1313:283` | — (pattern) |
 | Union Station (Patterns) | `1344:371` | `1344:372` | — (pattern) |
@@ -87,6 +88,17 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 (neutral-400, same style) + title text.
 
 ---
+
+### 2026-12-09 — Route diagram build
+
+- **Variant dots rendered as solid blobs** on the doc page: the cloned
+  template resolved Layout = Wide (`track/line` 16, `track/ring` 10)
+  against a 16px dot. Fix: set the sets, and any diagram on a wide frame,
+  to Layout = Phone explicitly.
+- **A nested pill's label didn't change** with
+  `skipInvisibleInstanceChildren` on: `findOne` skips layers inside a
+  hidden instance. Set it to `false` first.
+- The Status pill has no text property; override its text layer.
 
 ### 2026-10-29 — App file: Journey — Daily commuter prototype
 

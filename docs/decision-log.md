@@ -15,6 +15,27 @@ originally logged.
 
 ---
 
+### 2026-12-09 — Route diagram in Figma: rows you assemble, a phone-sized station
+
+**Decided:** the Figma `Route diagram` is built from `Route diagram
+station`, `fold` and `stretch` placed in a slot. The track uses
+`theme/track`. The station dot is fixed at the phone size, and diagrams on
+wide frames are set to Layout = Phone.
+
+- Figma can't decide what folds, so a designer places the rows. The code
+  decides from the facts.
+- The exploration drew the track in `theme/accent`; the build uses
+  `theme/track`, the same token as the Route Track.
+- In code the dot doubles from 768px. In Figma it doesn't: there is no
+  token for the dot size.
+- The Line Status pattern shows the diagram in place of the station board.
+
+**Why:** one set of rows covers every line state without a variant per
+state. A dot-size token for one wide-screen mockup wasn't worth a pipeline
+change.
+
+---
+
 ### 2026-12-08 — Contrast exceptions are listed in one place
 
 **Decided:** accepted contrast exceptions are listed in one table in
