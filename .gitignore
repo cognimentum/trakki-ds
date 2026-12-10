@@ -52,3 +52,5 @@ debug-storybook.log
 *.swp
 projects/ttc-ds/documentation.json
 icons/.figma-icons.json
+# Session state written by the save-state skill (local only)
+docs/state/
