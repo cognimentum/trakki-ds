@@ -1,0 +1,31 @@
+@if (lines.hasValue()) {
+  <form class="plan" novalidate (submit)="submit($event)">
+    <h1 class="plan__heading">Plan a trip</h1>
+    <!-- One playful detail: a short route line joins From and To -->
+    <div class="plan__stations">
+      <div class="plan__station plan__station--from">
+        <ttc-combobox label="From" placeholder="Search stations" [noun]="{ one: 'station', other: 'stations' }"
+          [options]="options()" [error]="errors().from" [(value)]="fromId" [(text)]="fromText" />
+      </div>
+      <div class="plan__station plan__station--to">
+        <ttc-combobox label="To" placeholder="Search stations" [noun]="{ one: 'station', other: 'stations' }"
+          [options]="options()" [error]="errors().to" [(value)]="toId" [(text)]="toText" />
+      </div>
+    </div>
+    <ttc-checkbox>
+      <input type="checkbox" ttcCheckbox [checked]="needStepFree()" (change)="needStepFree.set($any($event.target).checked)" />
+      I need a step-free route
+    </ttc-checkbox>
+    <ttc-button class="plan__submit" size="large" type="submit">Plan trip</ttc-button>
+    <p class="demo-note">Which stations have elevators is demo data.</p>
+  </form>
+} @else if (lines.error()) {
+  <ttc-track-section>
+    <ttc-message tone="error" heading="We can't load the stations right now.">
+      Try again in a minute.
+      <ttc-button actions variant="secondary" (click)="lines.reload()">Try again</ttc-button>
+    </ttc-message>
+  </ttc-track-section>
+} @else {
+  <ttc-track-section [station]="false"><ttc-loading label="Loading stations" /></ttc-track-section>
+}

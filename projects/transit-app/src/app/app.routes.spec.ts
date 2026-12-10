@@ -43,10 +43,10 @@ describe('routes', () => {
     expect(harness.routeNativeElement?.textContent).toContain('1 elevator out of service');
   });
 
-  it('shows a calm page for routes that are coming soon', async () => {
-    await harness.navigateByUrl('/plan');
+  it('shows a calm page for an address that does not exist', async () => {
+    await harness.navigateByUrl('/nowhere');
     await settle();
-    expect(harness.routeNativeElement?.textContent).toContain('Trip planning is coming soon.');
+    expect(harness.routeNativeElement?.textContent).toContain('There’s no page at this address.');
   });
 
   it('shows the line as a route diagram, with the slow stretch named', async () => {

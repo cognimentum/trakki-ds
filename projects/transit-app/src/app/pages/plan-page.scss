@@ -1,0 +1,87 @@
+// Every value is a token. Phone first; the form stays a readable width on wide screens.
+:host {
+  display: block;
+  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  color: var(--ttc-color-text-primary);
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ttc-space-gap-m);
+  max-width: 480px;
+  padding: var(--ttc-space-gap-xl) var(--ttc-layout-gutter);
+}
+
+// Heading/L
+.plan__heading {
+  margin: 0;
+  font-family: var(--ttc-font-family-heading), system-ui, sans-serif;
+  font-size: var(--ttc-font-size-32);
+  line-height: var(--ttc-line-height-40);
+}
+
+.plan__station {
+  --_dot: var(--ttc-space-12);
+  // The middle of the input: label, gap, then half the field
+  --_centre: calc(var(--ttc-line-height-20) + var(--ttc-space-gap-xs) + var(--ttc-input-padding-y-default) + var(--ttc-line-height-24) / 2);
+  position: relative;
+  padding-left: var(--ttc-space-32);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: var(--ttc-space-8);
+    transform: translateX(-50%);
+  }
+
+  // The line
+  &::before {
+    width: var(--ttc-border-width-2);
+    background: var(--ttc-color-border-strong);
+  }
+
+  // The station
+  &::after {
+    box-sizing: border-box;
+    top: calc(var(--_centre) - var(--_dot) / 2);
+    width: var(--_dot);
+    height: var(--_dot);
+    border: var(--ttc-border-width-2) solid var(--ttc-color-border-strong);
+    border-radius: var(--ttc-radius-pill);
+    background: var(--ttc-color-surface-default);
+  }
+}
+
+.plan__station--from {
+  padding-bottom: var(--ttc-space-gap-m);
+
+  &::before {
+    top: var(--_centre);
+    bottom: 0;
+  }
+}
+
+.plan__station--to {
+  &::before {
+    top: 0;
+    height: var(--_centre);
+  }
+
+  &::after {
+    background: var(--ttc-color-border-strong);
+  }
+}
+
+.plan__submit ::ng-deep button {
+  width: 100%;
+}
+
+// Body/S/Regular
+.demo-note {
+  margin: 0;
+  color: var(--ttc-color-text-secondary);
+  font-size: var(--ttc-font-size-14);
+  line-height: var(--ttc-line-height-20);
+}

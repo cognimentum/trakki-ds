@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import { Hero, Message, TrackSection } from 'ttc-ds';
 
-/** A calm placeholder for pages that later milestones build (My lines: M2, Plan: M4). */
+/** A calm placeholder, now used for addresses with no page. */
 @Component({
   selector: 'app-coming-soon-page',
   imports: [Hero, Message, TrackSection],

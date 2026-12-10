@@ -10,12 +10,7 @@ export const routes: Routes = [
   { path: 'stations', pathMatch: 'full', redirectTo: 'stations/union' },
   { path: 'stations/:id', title: 'Station · Transit', loadComponent: () => import('./pages/station-page').then((m) => m.StationPage) },
   { path: 'my-lines', redirectTo: '' },
-  {
-    path: 'plan',
-    title: 'Plan a trip · Transit',
-    loadComponent: () => import('./pages/coming-soon-page').then((m) => m.ComingSoonPage),
-    data: { heading: 'Plan a trip', message: 'Trip planning is coming soon.', body: 'Search a station or a place, with a step-free option.' },
-  },
+  { path: 'plan', title: 'Plan a trip · Transit', loadComponent: () => import('./pages/plan-page').then((m) => m.PlanPage) },
   {
     path: '**',
     title: 'Page not found · Transit',
