@@ -15,6 +15,24 @@ originally logged.
 
 ---
 
+### 2026-12-10 — Trip Line: its own component on shared route rows
+
+**Decided:** one planned trip is drawn by `<ttc-trip-line>`, its own
+component, which shares the Route Diagram's row and track styles.
+
+- Start, transfers, end and any station with a problem get a row; the
+  stops between fold.
+- Each part is in its line's colour. A transfer station takes the colour of
+  the line the rider boards.
+- A ride of one stop has a plain track and nothing to open.
+- In Figma, `Trip line` is built from the Route diagram station and fold.
+
+**Why:** a trip crosses lines and has two ends the rider chose, while the
+Route Diagram describes one whole line. Sharing the row styles keeps the two
+looking like one family without adding trip rules to the diagram.
+
+**Explored and rejected:** a trip mode on `<ttc-route-diagram>`.
+
 ### 2026-12-09 — Combobox: suggestions open in the page, not over it
 
 **Decided:** `<ttc-combobox>` shows its list in the page flow, under the

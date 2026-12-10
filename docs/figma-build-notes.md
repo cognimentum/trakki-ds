@@ -24,6 +24,7 @@ instancing its components.
 | Status Summary | `1158:10` | `1163:8` | `Status summary` component `1158:11` |
 | Route Track (Foundations, motif) | `1158:2` | `1161:3882` | `Route track` component `1158:7` |
 | Route Diagram | `1599:2` | `1599:500` | `Route diagram station` `1599:202` · `Route diagram fold` `1599:287` · `Route diagram stretch` `1599:360` · `Route diagram` `1599:371` (native slots) |
+| Trip Line | `1622:2` | `1622:3` | `Trip line` `1622:1438` · `Trip line single stop` `1622:1011` · `Trip line alert` `1622:1036` |
 | Line Status (Patterns) | `1161:3` | `1161:4` | — (pattern) |
 | All Alerts (Patterns) | `1313:282` | `1313:283` | — (pattern) |
 | Union Station (Patterns) | `1344:371` | `1344:372` | — (pattern) |
@@ -90,6 +91,15 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 (neutral-400, same style) + title text.
 
 ---
+
+### 2026-12-10 — Trip Line build
+
+- The doc frame was cloned from **Route Diagram** (same five sections), then
+  its cloned components were removed from the `Variant grid`.
+- Rows are Route diagram station and fold instances, each with its own Theme
+  mode; they are exposed so a screen can edit names.
+- A one-stop ride and an alert pill have no row in Route diagram: two small
+  components hold them.
 
 ### 2026-12-09 — Combobox build
 

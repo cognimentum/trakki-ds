@@ -89,6 +89,7 @@ calculated from the tokens.
 | `Button / On colour`: edge of the white button on `yellow-500` | 1.64:1 | The label identifies the button |
 | `Route diagram`: track and station rings, Line 1 (`yellow-600`) | 2.30:1 on white · 1.84:1 in a stretch block | Station names, transfers and statuses are all written out |
 | `Route diagram`: track and station rings, Line 5 (`orange-600`) | 2.70:1 in a stretch block (3.37:1 on white) | The same |
+| `Trip line`: track and station rings, Line 1 (`yellow-600`) | 2.30:1 on white | Station names, transfers and statuses are all written out |
 
 **Mobile-first** (2026-10-06) — a design driver at the same level as
 accessibility first. Riders check their line on a phone, before leaving
@@ -315,7 +316,9 @@ declined, with the reason, and nothing gets built.
   Section` (component with a native Content slot + documentation page
   with Themes & tones) and `Route Diagram` (`Route diagram station` and
   `Route diagram fold` sets + `Route diagram stretch` and `Route diagram`
-  components with native slots + documentation page), §9 step 9
+  components with native slots + documentation page) and `Trip Line`
+  (`Trip line` set + `Trip line single stop` and `Trip line alert`
+  components + documentation page), §9 step 9
 - `::Patterns::` — documented recipes that compose components; no
   component of their own. `Line Status` (Hero → Status Summary → Plain
   alerts beside Route Track stations → Route Diagram) and `All Alerts`
@@ -966,8 +969,10 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    **M3 done.** **Combobox (M4, 2026-12-09):** `<ttc-combobox>` and the
    Figma `Combobox` page — Text Field with suggestions on Angular Aria; each
    shows its line and elevator state, and the count is announced.
-   **Next up:** **M4 — Trip planner**, plan 2: route finder, trip line and
-   the `/plan` screen (design in
+   **Trip Line (M4, 2026-12-10):** `<ttc-trip-line>` and the Figma
+   `Trip Line` page — one trip drawn as a line, built on the route diagram's
+   rows. The app's route finder and step-free check are built.
+   **Next up:** **M4 — Trip planner**, plan 2: the `/plan` screen (design in
    `docs/superpowers/specs/2026-12-09-trip-planner-design.md`). Open follow-ups: Line 6 (Finch West)
    colour + Theme mode; the Hero eyebrow bullet could use
    `<ttc-line-badge>`; an Anatomy section for Button and Hero; Dark mode
