@@ -86,4 +86,68 @@ describe('Plan a trip', () => {
     expect(url()).toContain('stepfree=0');
     expect(JSON.parse(TestBed.inject(PREFERENCES_STORAGE)!.getItem('transit.preferences')!).stepFree).toBe(true);
   });
+
+  const heading = () => page().querySelector('h1')?.textContent?.trim();
+  const BROKEN = '/plan?from=dufferin&to=union&stepfree=1&scenario=line-2-disruption';
+
+  it('answers first, with the reason and a way around', async () => {
+    await start(BROKEN);
+    expect(heading()).toBe('Not step-free today');
+    expect(text()).toContain('The elevator at Dufferin is out until 6 pm.');
+    expect(text()).toContain('Start at Ossington');
+    expect(page().querySelector('ttc-trip-line')).not.toBeNull();
+  });
+
+  it('takes the way around, and undoes it', async () => {
+    await start(BROKEN);
+    await press('Start at Ossington');
+    expect(heading()).toBe('Step-free all the way');
+    expect(text()).toContain('Changed from Dufferin');
+    await press('Undo');
+    expect(heading()).toBe('Not step-free today');
+    expect(url()).not.toContain('was=');
+  });
+
+  it('transfers elsewhere', async () => {
+    await start('/plan?from=broadview&to=college&stepfree=1&scenario=elevator-out');
+    await press('Transfer at St George');
+    expect(heading()).toBe('Step-free all the way');
+    expect(text()).toContain('Changed from Bloor-Yonge');
+  });
+
+  it('counts stops and transfers with step-free off, and still shows the broken elevator', async () => {
+    await start('/plan?from=dufferin&to=union&stepfree=0&scenario=line-2-disruption');
+    expect(heading()).toBe('11 stops · 1 transfer');
+    expect(text()).toContain('Elevator out of service');
+  });
+
+  it('goes back to the filled form to change the trip', async () => {
+    await start(BROKEN);
+    await press('Change');
+    expect(heading()).toBe('Plan a trip');
+    expect(page().querySelector<HTMLInputElement>('ttc-combobox input')!.value).toBe('Dufferin');
+  });
+
+  it('claims nothing when live status fails', async () => {
+    await start('/plan?from=dufferin&to=union&stepfree=1&scenario=offline');
+    expect(text()).toContain("We can't check this trip right now.");
+    expect(page().querySelector('ttc-trip-line')).toBeNull();
+  });
+
+  for (const scenario of ['offline', 'night']) {
+    it(`keeps a main heading and moves focus to it (${scenario})`, async () => {
+      await start(`/plan?from=dufferin&to=union&stepfree=1&scenario=${scenario}`);
+      await press('Change');
+      await press('Plan trip');
+      const main = page().querySelector('[role="heading"][aria-level="1"]');
+      expect(main).not.toBeNull();
+      expect(document.activeElement).toBe(main);
+    });
+  }
+
+  it('says the subway is closed at night', async () => {
+    await start('/plan?from=dufferin&to=union&stepfree=1&scenario=night');
+    expect(text()).toContain('The subway is closed for the night.');
+    expect(page().querySelector('ttc-trip-line')).toBeNull();
+  });
 });

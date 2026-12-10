@@ -85,3 +85,41 @@
   font-size: var(--ttc-font-size-14);
   line-height: var(--ttc-line-height-20);
 }
+
+.trip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ttc-space-gap-m);
+  padding: var(--ttc-space-inset-s) var(--ttc-layout-gutter);
+  background: var(--ttc-color-surface-subtle);
+}
+
+// Body/M/SemiBold
+.trip-bar__title {
+  font-weight: var(--ttc-font-weight-semibold);
+}
+
+// Body/S/Regular
+.trip-bar__meta {
+  font-size: var(--ttc-font-size-14);
+  line-height: var(--ttc-line-height-20);
+}
+
+.answer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ttc-space-gap-m);
+  max-width: 480px;
+  padding: var(--ttc-space-gap-xl) var(--ttc-layout-gutter);
+}
+
+.answer__reason {
+  margin: 0;
+}
+
+.answer__trip {
+  align-self: stretch;
+}

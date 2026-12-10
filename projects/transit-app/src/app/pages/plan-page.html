@@ -1,4 +1,42 @@
-@if (lines.hasValue()) {
+@if (trip() && !editing()) {
+  <div class="trip-bar">
+    <div>
+      <div class="trip-bar__title">{{ trip()!.title }}</div>
+      <div class="trip-bar__meta">{{ needStepFree() ? 'Step-free · Leaving now' : 'Leaving now' }}</div>
+    </div>
+    <ttc-button variant="tertiary" (click)="change()">Change</ttc-button>
+  </div>
+
+  @if (result(); as r) {
+    @if (r.closed) {
+      <ttc-track-section><ttc-message headingLevel="1" [heading]="r.closed.heading">{{ r.closed.body }}</ttc-message></ttc-track-section>
+    } @else {
+      <div class="answer">
+        <h1 class="plan__heading">{{ r.heading }}</h1>
+        @if (r.problem; as problem) {
+          <p class="answer__reason">{{ problem.reason }}</p>
+          @if (problem.wayAround; as way) {
+            <ttc-button (click)="useWayAround(problem)">{{ way.label }}</ttc-button>
+          }
+        }
+        @if (r.changed) {
+          <ttc-button variant="tertiary" (click)="undo()">Undo</ttc-button>
+        }
+        <ttc-trip-line class="answer__trip" [legs]="r.legs!" />
+        <p class="demo-note">Which stations have elevators is demo data.</p>
+      </div>
+    }
+  } @else if (snapshot.error()) {
+    <ttc-track-section>
+      <ttc-message tone="error" headingLevel="1" heading="We can't check this trip right now.">
+        Try again in a minute.
+        <ttc-button actions variant="secondary" (click)="snapshot.reload()">Try again</ttc-button>
+      </ttc-message>
+    </ttc-track-section>
+  } @else {
+    <ttc-track-section [station]="false"><ttc-loading label="Loading live status" /></ttc-track-section>
+  }
+} @else if (lines.hasValue()) {
   <form class="plan" novalidate (submit)="submit($event)">
     <h1 class="plan__heading">Plan a trip</h1>
     <!-- One playful detail: a short route line joins From and To -->
@@ -21,7 +59,7 @@
   </form>
 } @else if (lines.error()) {
   <ttc-track-section>
-    <ttc-message tone="error" heading="We can't load the stations right now.">
+    <ttc-message tone="error" headingLevel="1" heading="We can't load the stations right now.">
       Try again in a minute.
       <ttc-button actions variant="secondary" (click)="lines.reload()">Try again</ttc-button>
     </ttc-message>

@@ -1,16 +1,19 @@
 import { afterNextRender, Component, computed, ElementRef, inject, Injector, input, linkedSignal, resource, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { Button, Checkbox, CheckboxInput, Combobox, Loading, Message, TrackSection } from 'ttc-ds';
+import { Button, Checkbox, CheckboxInput, Combobox, Loading, Message, TrackSection, TripLine } from 'ttc-ds';
 
 import { ScenarioService } from '../data/scenario.service';
 import { TransitDataSource } from '../data/transit-data-source';
-import { stationOptions } from '../data/trip-view';
+import { checkStepFree, type Problem } from '../data/step-free';
+import { count } from '../data/status';
+import { planRoute } from '../data/trip';
+import { stationOptions, toTripLegs } from '../data/trip-view';
 import { Preferences } from '../preferences/preferences';
 
 /** Plan a trip: pick two stations, then read the step-free answer and the trip. */
 @Component({
   selector: 'app-plan-page',
-  imports: [Button, Checkbox, CheckboxInput, Combobox, Loading, Message, TrackSection],
+  imports: [Button, Checkbox, CheckboxInput, Combobox, Loading, Message, TrackSection, TripLine],
   templateUrl: './plan-page.html',
   styleUrl: './plan-page.scss',
   host: { 'data-line': 'base' },
@@ -49,6 +52,63 @@ export class PlanPage {
   protected readonly needStepFree = linkedSignal(() => (this.stepfree() ? this.stepfree() === '1' : this.prefs.stepFree()));
   protected readonly errors = signal<{ from?: string; to?: string }>({});
 
+  readonly via = input<string>();
+  readonly changed = input<'start' | 'transfer' | 'end'>();
+  readonly was = input<string>();
+
+  protected readonly editing = signal(false);
+
+  private nameOf(id: string): string {
+    return this.options().find((o) => o.id === id)?.label ?? id;
+  }
+
+  /** The planned trip, when the address names one. */
+  protected readonly trip = computed(() => {
+    const from = this.from();
+    const to = this.to();
+    if (!from || !to || !this.lines.hasValue()) return undefined;
+    const lines = this.lines.value();
+    const route = planRoute(lines, from, to, this.via()) ?? planRoute(lines, from, to);
+    return route && { route, title: `${this.nameOf(from)} → ${this.nameOf(to)}` };
+  });
+
+  protected readonly result = computed(() => {
+    const trip = this.trip();
+    if (!trip || !this.snapshot.hasValue() || !this.lines.hasValue()) return undefined;
+    const lines = this.lines.value();
+    const { alerts, elevators, closed } = this.snapshot.value();
+    if (closed) return { closed };
+
+    const problem = this.needStepFree() ? checkStepFree(lines, elevators, trip.route) : undefined;
+    const heading = !this.needStepFree()
+      ? `${count(trip.route.stops, 'stop')} · ${trip.route.transfers ? count(trip.route.transfers, 'transfer') : 'no transfers'}`
+      : problem
+        ? 'Not step-free today'
+        : 'Step-free all the way';
+
+    const was = this.was();
+    const moved = { start: this.from(), transfer: this.via(), end: this.to() }[this.changed() ?? 'start'];
+    const changed = this.changed() && was && moved ? { stationId: moved, was: this.nameOf(was) } : undefined;
+
+    return { heading, problem, changed, legs: toTripLegs(lines, trip.route, alerts, elevators, changed) };
+  });
+
+  protected change(): void {
+    this.editing.set(true);
+    this.focusHeading();
+  }
+
+  protected useWayAround(problem: Problem): void {
+    const key = { start: 'from', transfer: 'via', end: 'to' }[problem.place];
+    void this.go({ [key]: problem.wayAround!.stationId, changed: problem.place, was: problem.stationId });
+  }
+
+  protected undo(): void {
+    const changed = this.changed()!;
+    const key = { start: 'from', transfer: 'via', end: 'to' }[changed];
+    void this.go({ [key]: changed === 'transfer' ? null : this.was()!, changed: null, was: null });
+  }
+
   protected submit(event: Event): void {
     event.preventDefault();
     const from = this.resolve(this.fromId(), this.fromText());
@@ -56,7 +116,8 @@ export class PlanPage {
     const same = from.id && from.id === to.id ? 'Pick two different stations.' : undefined;
     this.errors.set({ from: from.error, to: to.error ?? same });
     if (!from.id || !to.id || same) return;
-    void this.go({ from: from.id, to: to.id, stepfree: this.needStepFree() ? '1' : '0' });
+    this.editing.set(false);
+    void this.go({ from: from.id, to: to.id, stepfree: this.needStepFree() ? '1' : '0', via: null, changed: null, was: null });
   }
 
   /** A picked suggestion, or a name typed in full. */
@@ -75,7 +136,7 @@ export class PlanPage {
   private focusHeading(): void {
     afterNextRender(
       () => {
-        const heading = this.host.nativeElement.querySelector('h1');
+        const heading = this.host.nativeElement.querySelector<HTMLElement>('h1, [role="heading"][aria-level="1"]');
         if (!heading) return;
         heading.tabIndex = -1;
         heading.focus({ preventScroll: true });
