@@ -1,1 +1,71 @@
-// Styled in Task 2 of the Combobox plan.
+:host {
+  display: block;
+  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  color: var(--ttc-color-text-primary);
+}
+
+.ttc-combobox__list {
+  margin: var(--ttc-space-gap-xs) 0 0;
+  padding: 0;
+  list-style: none;
+  background: var(--ttc-color-surface-raised);
+  border: var(--ttc-border-width-1) solid var(--ttc-color-border-default);
+  border-radius: var(--ttc-radius-control);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.ttc-combobox__option {
+  display: flex;
+  align-items: center;
+  gap: var(--ttc-space-gap-s);
+  padding: var(--ttc-input-padding-y-default) var(--ttc-input-padding-x-default);
+  cursor: pointer;
+
+  // The row under the keyboard or pointer: a fill and a bar, not fill alone.
+  &:hover,
+  &[data-active='true'] {
+    background: var(--ttc-color-surface-subtle);
+    box-shadow: inset var(--ttc-focus-ring-width) 0 0 0 var(--ttc-color-border-focus);
+  }
+}
+
+.ttc-combobox__lines {
+  display: flex;
+  gap: var(--ttc-space-gap-xs);
+}
+
+.ttc-combobox__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ttc-combobox__label {
+  font-size: var(--ttc-font-size-16);
+  line-height: var(--ttc-line-height-24);
+  font-weight: var(--ttc-font-weight-semibold);
+}
+
+.ttc-combobox__note,
+.ttc-combobox__count {
+  font-size: var(--ttc-font-size-14);
+  line-height: var(--ttc-line-height-20);
+  color: var(--ttc-color-text-secondary);
+}
+
+.ttc-combobox__note {
+  display: flex;
+  align-items: center;
+  gap: var(--ttc-space-gap-xs);
+}
+
+.ttc-combobox__count {
+  margin: var(--ttc-space-gap-xs) 0 0;
+
+  &:empty {
+    margin: 0;
+  }
+}

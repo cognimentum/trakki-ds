@@ -68,13 +68,13 @@ Tokens used by two or more components. Before splitting or changing one, check e
 | `border-width/4` | `--ttc-border-width-4` | Alert, Card, Checkbox, Radio |
 | `feedback/error` | `--ttc-color-feedback-error` | Alert, Message, StatusPill, TextField |
 | `overlay/hover` | `--ttc-color-overlay-hover` | AccordionItem, AppBar, RouteDiagram, SegmentedControl |
+| `surface/subtle` | `--ttc-color-surface-subtle` | Combobox, CountBadge, Message, RouteDiagram |
 | `typography/font-size/18` | `--ttc-font-size-18` | Button, Hero, LineBadge, TextField |
 | `typography/font-size/20` | `--ttc-font-size-20` | AppBar, Card, LineStatusBoard, Message |
 | `layout/gutter` | `--ttc-layout-gutter` | AppBar, Hero, StatusSummary, TrackSection |
 | `layout/track-gap` | `--ttc-layout-track-gap` | Hero, RouteDiagram, StatusSummary, TrackSection |
 | `inset/l` | `--ttc-space-inset-l` | Alert, Card, Message, TrackSection |
 | `badge/size/default` | `--ttc-badge-size-default` | AccordionItem, CountBadge, LineBadge |
-| `surface/subtle` | `--ttc-color-surface-subtle` | CountBadge, Message, RouteDiagram |
 | `typography/font-size/12` | `--ttc-font-size-12` | AppBar, CountBadge, LineBadge |
 | `icon/size/default` | `--ttc-icon-size-default` | AppBar, Button, Icon |
 | `icon/size/small` | `--ttc-icon-size-small` | Button, Icon, LineChip |
@@ -89,6 +89,8 @@ Tokens used by two or more components. Before splitting or changing one, check e
 | `feedback/success` | `--ttc-color-feedback-success` | Alert, Message |
 | `typography/font-size/24` | `--ttc-font-size-24` | RouteDiagram, TrackSection |
 | `icon/size/large` | `--ttc-icon-size-large` | Button, Icon |
+| `input/padding-x/default` | `--ttc-input-padding-x-default` | Combobox, TextField |
+| `input/padding-y/default` | `--ttc-input-padding-y-default` | Combobox, TextField |
 | `typography/line-height/32` | `--ttc-line-height-32` | RouteDiagram, TrackSection |
 | `spacing/12` | `--ttc-space-12` | LineChip, RouteDiagram |
 | `spacing/2` | `--ttc-space-2` | Hero, TextField |
@@ -103,29 +105,29 @@ Foundations most components rely on — a change here moves the whole system.
 
 | Token | CSS variable | Components |
 |---|---|---|
-| `typography/font-family/body` | `--ttc-font-family-body` | 22 |
-| `text/primary` | `--ttc-color-text-primary` | 19 |
-| `typography/line-height/24` | `--ttc-line-height-24` | 19 |
-| `typography/font-size/16` | `--ttc-font-size-16` | 18 |
-| `gap/s` | `--ttc-space-gap-s` | 15 |
-| `typography/font-size/14` | `--ttc-font-size-14` | 14 |
-| `typography/line-height/20` | `--ttc-line-height-20` | 14 |
+| `typography/font-family/body` | `--ttc-font-family-body` | 23 |
+| `text/primary` | `--ttc-color-text-primary` | 20 |
+| `typography/line-height/24` | `--ttc-line-height-24` | 20 |
+| `typography/font-size/16` | `--ttc-font-size-16` | 19 |
+| `gap/s` | `--ttc-space-gap-s` | 16 |
+| `typography/font-size/14` | `--ttc-font-size-14` | 15 |
+| `typography/line-height/20` | `--ttc-line-height-20` | 15 |
+| `border-width/1` | `--ttc-border-width-1` | 13 |
+| `border/default` | `--ttc-color-border-default` | 13 |
 | `surface/default` | `--ttc-color-surface-default` | 13 |
 | `typography/font-weight/bold` | `--ttc-font-weight-bold` | 13 |
-| `border-width/1` | `--ttc-border-width-1` | 12 |
-| `border/default` | `--ttc-color-border-default` | 12 |
 | `radius/pill` | `--ttc-radius-pill` | 12 |
-| `border/focus` | `--ttc-color-border-focus` | 10 |
-| `text/secondary` | `--ttc-color-text-secondary` | 10 |
+| `border/focus` | `--ttc-color-border-focus` | 11 |
+| `text/secondary` | `--ttc-color-text-secondary` | 11 |
+| `focus-ring/width` | `--ttc-focus-ring-width` | 11 |
+| `typography/font-weight/semibold` | `--ttc-font-weight-semibold` | 11 |
 | `focus-ring/gap` | `--ttc-focus-ring-gap` | 10 |
-| `focus-ring/width` | `--ttc-focus-ring-width` | 10 |
-| `typography/font-weight/semibold` | `--ttc-font-weight-semibold` | 10 |
+| `radius/control` | `--ttc-radius-control` | 10 |
 | `inset/m` | `--ttc-space-inset-m` | 10 |
 | `typography/font-weight/regular` | `--ttc-font-weight-regular` | 9 |
-| `radius/control` | `--ttc-radius-control` | 9 |
+| `gap/xs` | `--ttc-space-gap-xs` | 9 |
 | `typography/font-family/heading` | `--ttc-font-family-heading` | 8 |
 | `gap/m` | `--ttc-space-gap-m` | 8 |
-| `gap/xs` | `--ttc-space-gap-xs` | 8 |
 | `theme/block` | `--ttc-theme-block` | 8 |
 | `theme/on-block` | `--ttc-theme-on-block` | 8 |
 | `border-width/2` | `--ttc-border-width-2` | 7 |

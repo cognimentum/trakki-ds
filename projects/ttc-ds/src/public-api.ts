@@ -26,3 +26,4 @@ export * from './lib/app-bar/app-bar';
 export * from './lib/message/message';
 export * from './lib/loading/loading';
 export * from './lib/route-diagram/route-diagram';
+export * from './lib/combobox/combobox';
