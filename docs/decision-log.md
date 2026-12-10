@@ -15,6 +15,25 @@ originally logged.
 
 ---
 
+### 2026-12-09 — Headless library: Angular Aria for complex components
+
+**Decided:** components with complex keyboard and focus behaviour use
+Angular Aria (`@angular/aria`), with the Angular CDK it depends on. The
+Combobox is the first.
+
+- All styling stays hand-built on the tokens.
+- The library stays inside our components: screens use `<ttc-combobox>`,
+  never the Aria directives.
+- Aria is a developer preview in Angular 21, so check its release notes at
+  every Angular upgrade.
+
+**Why:** it's made by the Angular team, so it follows Angular releases, and
+it covers the combobox with a listbox that the Trip planner needs. Wrapping
+it keeps a later change of library inside `ttc-ds`.
+
+**Explored and rejected:** Angular Primitives and Spartan NG, both
+community-maintained.
+
 ### 2026-12-09 — Trip planner: every broken elevator gets a way around
 
 **Decided:** when the start, a transfer or the end isn't step-free, the

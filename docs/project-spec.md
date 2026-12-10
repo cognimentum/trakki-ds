@@ -235,7 +235,7 @@ declined, with the reason, and nothing gets built.
 | Line 6 Finch West: colour and Theme mode | An open follow-up (§9) |
 | Pages for bus and streetcar routes (Route 504 King and others) | After M6. The app covers the subway first. Route badges already exist for routes named in alerts |
 | Code Connect, voice checks, release notes | The AI-Readiness Roadmap in Notion, phase by phase |
-| Combobox / custom Select | The headless-library decision |
+| Custom Select | A screen that needs one |
 | Anything in the Notion *Ideas* database (Parked) | Its own note there |
 
 *Out of scope, and why:*
@@ -965,7 +965,8 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    the Dufferin elevator on the Home disruption screens; app audit clean.
    **M3 done.** **Next up:** **M4 — Trip planner**, designed
    (`docs/superpowers/specs/2026-12-09-trip-planner-design.md`): first the
-   Combobox, with the headless-library decision. Open follow-ups: Line 6 (Finch West)
+   Combobox, on Angular Aria
+   (plan: `docs/superpowers/plans/2026-12-09-combobox.md`). Open follow-ups: Line 6 (Finch West)
    colour + Theme mode; the Hero eyebrow bullet could use
    `<ttc-line-badge>`; an Anatomy section for Button and Hero; Dark mode
    values (step 7).
@@ -1027,10 +1028,9 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
     hand-built on the tokens; simple components (Button, Input, Card,
     Badge, Alert) are built entirely by hand, while complex-interaction
     components (Menu, Combobox, Tabs, Dialog, Tooltip) use a headless
-    library for keyboard/focus/ARIA behaviour. Library choice is
-    deferred to the first complex component — candidates: Angular Aria
-    (+ Angular CDK), Angular Primitives, or Spartan NG. See the 2026-10-04 decision
-    log entry. **Icons:** a curated [Phosphor](https://phosphoricons.com)
+    library for keyboard/focus/ARIA behaviour: Angular Aria
+    (+ Angular CDK), kept inside the library's own components. See the
+    2026-10-04 and 2026-12-09 decision log entries. **Icons:** a curated [Phosphor](https://phosphoricons.com)
     set (MIT) — `icons/icons.json` lists the icons we use;
     `npm run icons:build` generates `<ttc-icon>`'s data, so only those
     ship. See the 2026-10-05 decision log entry.
