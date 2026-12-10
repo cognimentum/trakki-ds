@@ -114,7 +114,10 @@ refresh the cards and Now's route map with the project skill
 of a session, offer the three Housekeeping steps on the Now page (refresh the
 tracks · triage 5 Inbox items, proposed by you and confirmed by the owner · commit).
 Ending a session, or when the position changes: update Now (you are
-here, next per track, last session, the date). When citing a repo doc,
+here, next per track, last session, the date).
+Stopping with work unfinished, or asked whether the session is safe to
+close? Run the project skill `.claude/skills/save-state` (also when the owner
+says "handoff" here); it writes `docs/state/`. When citing a repo doc,
 quote the 2–3 lines that matter in chat.
 [`docs/figma-build-notes.md`](docs/figma-build-notes.md) opens with a
 quick reference of Figma node IDs and the recipe for a new component
