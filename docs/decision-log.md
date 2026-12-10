@@ -15,6 +15,22 @@ originally logged.
 
 ---
 
+### 2026-12-09 — Combobox: suggestions open in the page, not over it
+
+**Decided:** `<ttc-combobox>` shows its list in the page flow, under the
+field, with the number of suggestions below it.
+
+- No list until the rider types.
+- Typing matches the start of any word: "west" finds Dundas West.
+- The highlighted row has a `surface/subtle` fill and a dark bar.
+- It has no playful detail of its own: it inherits the Text Field's focus.
+
+**Why:** nothing to position or cover on a phone, and the empty form stays
+short. The bar means colour isn't the only signal.
+
+**Explored and rejected:** a floating overlay; the disabled fill for the
+highlighted row, which reads as unavailable.
+
 ### 2026-12-09 — Headless library: Angular Aria for complex components
 
 **Decided:** components with complex keyboard and focus behaviour use

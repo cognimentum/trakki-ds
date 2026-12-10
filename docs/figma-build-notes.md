@@ -28,6 +28,7 @@ instancing its components.
 | All Alerts (Patterns) | `1313:282` | `1313:283` | — (pattern) |
 | Union Station (Patterns) | `1344:371` | `1344:372` | — (pattern) |
 | Text Field | `1170:2` | `1171:5` | `Text field` `1170:201` |
+| Combobox | `1619:237` | `1619:347` | `Combobox` `1619:344` · `Combobox option` `1619:258` |
 | Checkbox & Radio | `1176:2` | `1178:6` | `Checkbox` `1176:35` · `Radio` `1176:60` |
 | Line Chip | `1183:52` | `1184:22` | `Line chip` `1183:101` |
 | Count Badge | `1208:2` | `1209:2` | `Count badge` `1208:11` |
@@ -89,6 +90,18 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 (neutral-400, same style) + title text.
 
 ---
+
+### 2026-12-09 — Combobox build
+
+- **"Cannot set component property references on instance sublayer":**
+  `findOne` by name matched the Line badge's own `Label` layer. Fix: keep a
+  reference to each layer as you create it.
+- **A focus ring was cut** in a new component and its example frame:
+  both clip by default. Fix: `clipsContent = false`.
+- A TEXT property used by one variant only fails the doc audit, so the
+  suggestion count is a plain text layer.
+- Sets made with `combineAsVariants` have no outline: add the dashed
+  `#9747FF` stroke by hand.
 
 ### 2026-12-09 — App file: route diagram on Line 2
 

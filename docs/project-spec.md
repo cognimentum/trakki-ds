@@ -963,10 +963,12 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    `docs/superpowers/specs/2026-12-08-route-diagram-design.md`).
    **App file updated (2026-12-09):** the diagram on the Line 2 screens and
    the Dufferin elevator on the Home disruption screens; app audit clean.
-   **M3 done.** **Next up:** **M4 — Trip planner**, designed
-   (`docs/superpowers/specs/2026-12-09-trip-planner-design.md`): first the
-   Combobox, on Angular Aria
-   (plan: `docs/superpowers/plans/2026-12-09-combobox.md`). Open follow-ups: Line 6 (Finch West)
+   **M3 done.** **Combobox (M4, 2026-12-09):** `<ttc-combobox>` and the
+   Figma `Combobox` page — Text Field with suggestions on Angular Aria; each
+   shows its line and elevator state, and the count is announced.
+   **Next up:** **M4 — Trip planner**, plan 2: route finder, trip line and
+   the `/plan` screen (design in
+   `docs/superpowers/specs/2026-12-09-trip-planner-design.md`). Open follow-ups: Line 6 (Finch West)
    colour + Theme mode; the Hero eyebrow bullet could use
    `<ttc-line-badge>`; an Anatomy section for Button and Hero; Dark mode
    values (step 7).
