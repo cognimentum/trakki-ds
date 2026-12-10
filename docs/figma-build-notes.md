@@ -49,6 +49,7 @@ instancing its components.
 | US — Union station (exploration) | `1324:873` | `1324:874` | — |
 | NM — Naming (exploration) | `1402:2` | `1402:3` | — |
 | RD — Route diagram (exploration) | `1592:2` | `1592:3` | — |
+| TP — Trip planner (exploration) | `1614:2` | `1614:3` | — |
 | Base (`Component Header` `946:84`) | `450:418` | — | — |
 | Foundations: Colour · Typography · Spacing & Radius | `428:20` · `625:808` · `933:37` | | |
 

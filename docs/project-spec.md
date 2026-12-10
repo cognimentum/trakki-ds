@@ -336,7 +336,9 @@ declined, with the reason, and nothing gets built.
   (NM-A … NM-D: the name shortlist as wordmarks, on a phone, in code) and `RD —
   Route diagram` (RD-1 … RD-3: three folded looks for the M3 route
   diagram on a phone; **RD-2 decided**, with a neutral tint; RD-4, elevator
-  outages as their own rows for step-free riders, also decided). A new exploration page gets a new code; IDs are
+  outages as their own rows for step-free riders, also decided) and `TP — Trip
+  planner` (TP-1 … TP-3: three phone layouts for M4; **TP-3 decided**, the trip drawn as a line; TP-4 empty form and TP-5 station
+  suggestions, drafts). A new exploration page gets a new code; IDs are
   never reused.
 - `::Base::` — `Base` (documentation building blocks: `Component
   Header`, used by every Foundations and Components page; `Base Swatch
@@ -961,8 +963,9 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    `docs/superpowers/specs/2026-12-08-route-diagram-design.md`).
    **App file updated (2026-12-09):** the diagram on the Line 2 screens and
    the Dufferin elevator on the Home disruption screens; app audit clean.
-   **M3 done.** **Next up:** **M4 — Trip planner**. Combobox waits for M4, with the
-   headless-library decision. Open follow-ups: Line 6 (Finch West)
+   **M3 done.** **Next up:** **M4 — Trip planner**, designed
+   (`docs/superpowers/specs/2026-12-09-trip-planner-design.md`): first the
+   Combobox, with the headless-library decision. Open follow-ups: Line 6 (Finch West)
    colour + Theme mode; the Hero eyebrow bullet could use
    `<ttc-line-badge>`; an Anatomy section for Button and Hero; Dark mode
    values (step 7).

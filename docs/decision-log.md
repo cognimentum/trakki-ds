@@ -15,6 +15,38 @@ originally logged.
 
 ---
 
+### 2026-12-09 — Trip planner: every broken elevator gets a way around
+
+**Decided:** when the start, a transfer or the end isn't step-free, the
+answer says why and offers one button (Start at…, Transfer at…, Get off
+at…). The trip redraws, with **Undo**.
+
+- With step-free off, the top shows stops and transfers; a broken elevator
+  still shows on its station.
+- The rider word is **transfer**, not "change" (voice-and-tone word list).
+- Design: `docs/superpowers/specs/2026-12-09-trip-planner-design.md`.
+
+**Why:** one pattern for every case is easy to learn, and a way around is
+what the journey promises. "Transfer" is TTC usage and what the code says.
+
+**Explored and rejected:** both trips on one screen; advice as text only; a
+warning with no way around at a transfer.
+
+### 2026-12-09 — Trip planner: the trip is drawn as a line (TP-3)
+
+**Decided:** the Trip planner shows a trip as one vertical line in the line
+colours (exploration TP-3, Figma `TP — Trip planner`).
+
+- Once From and To are picked, the form folds into one row with a **Change** link.
+- The step-free answer comes first, in words, with the way around as a button.
+- A problem sits on the station it affects. Stations in between are folded.
+
+**Why:** the answer, the problem and the whole trip fit on a short phone
+screen, and it reuses the route diagram riders already see on line pages.
+
+**Explored and rejected:** TP-1, form and answer on one page (the trip starts
+far down the screen); TP-2, the answer as a Hero block (pushes the trip down).
+
 ### 2026-12-09 — Route diagram: the station dot has its own tokens
 
 **Decided:** two `Layout` tokens, `track/dot` (16 / 32) and

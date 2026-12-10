@@ -71,6 +71,7 @@ From ASD-STE100, adapted. Apply to everything a rider reads.
 | Route 504 King | the 504 car | Routes have numbers and names |
 | Normal service · Delays · Major delays · No service · Planned closure | Good service, OK, disruption, suspended | The five statuses — fixed names |
 | shuttle buses | replacement buses, bustitution | |
+| transfer ("Transfer at Spadina", "1 transfer") | change, connection, interchange | Moving between lines on one trip |
 | riders | customers, passengers, users | In rider copy and docs alike |
 | King Street · King and Bathurst | King St. W., King/Bathurst | Full street names in sentences; "X and Y" for an intersection |
 | step-free | accessible (meaning no stairs) | Accessible means more than stairs |
