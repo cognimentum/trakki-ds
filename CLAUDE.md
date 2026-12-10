@@ -109,7 +109,7 @@ the same card in chat: you are here · next (one per track; MAIN is the
 next, side tracks are options) · other options. Never list several "next"
 items on one track. Each track's home page opens with a four-line state
 card (see [Tracks](https://app.notion.com/p/41ead8c9fe9f81f0afe4dee630e253c1));
-refresh the cards and Now's route map with the project skill
+refresh the cards and Now's finish line with the project skill
 `.claude/skills/track-state`, from evidence, never from memory. At the end
 of a session, offer the three Housekeeping steps on the Now page (refresh the
 tracks · triage 5 Inbox items, proposed by you and confirmed by the owner · commit).

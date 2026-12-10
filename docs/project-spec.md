@@ -279,6 +279,15 @@ declined, with the reason, and nothing gets built.
 - **Continuity:** with one owner, knowledge lives in the docs, not in
   memory: this spec, the decision log, the skills, the Notion roadmaps.
 
+**Finish line for v1** (2026-12-10). The project is a portfolio piece
+reviewed in six areas: working product, front door, design system,
+accessibility, UX process and AI readiness. Each has one sentence that says
+when it's done. New work counts toward v1 only if an area's sentence would
+be false without it; anything else is parked in the Notion *Ideas*
+database. The sentences and the process are on the Notion
+[Finish line](https://app.notion.com/p/432ad8c9fe9f81279fcec001cf84dd2f)
+page; the score is on *Now*.
+
 **Figma pages,** in order, with `::Name::` pages as section dividers
 (empty pages used only as labels in the page list):
 

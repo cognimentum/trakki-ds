@@ -15,6 +15,33 @@ originally logged.
 
 ---
 
+### 2026-12-10 — Finish line: v1 is six review areas
+
+**Decided:** v1 is done when a reviewer can do each of these. An agent
+applies the guard below, and only the owner changes a sentence.
+
+| Area | Done when a reviewer can… |
+|---|---|
+| Working product | plan a step-free trip online, on a phone |
+| Front door | tell what this is and what you did, in one minute |
+| Design system | follow one component from Figma to code |
+| Accessibility | see proof, not just a claim |
+| UX process | follow one rider need through to a screen |
+| AI readiness | watch an agent use the system correctly |
+
+- The guard: would the area's sentence be false without this? If not, it's
+  parked in *Ideas*.
+- Steps toward a sentence are written only when the area is current, four at
+  most, each with a proof.
+- The score counts closed areas. It's on the Notion *Now* page, in place of
+  the track route map.
+
+**Why:** the tracks showed what was being worked on, not what was left, so
+the project could grow forever.
+
+**Explored and rejected:** defining every step up front; counting steps
+instead of areas; a separate artifact or repo document for the score.
+
 ### 2026-12-10 — Trip Line: its own component on shared route rows
 
 **Decided:** one planned trip is drawn by `<ttc-trip-line>`, its own
