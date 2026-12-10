@@ -980,9 +980,17 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    shows its line and elevator state, and the count is announced.
    **Trip Line (M4, 2026-12-10):** `<ttc-trip-line>` and the Figma
    `Trip Line` page — one trip drawn as a line, built on the route diagram's
-   rows. The app's route finder and step-free check are built.
-   **Next up:** **M4 — Trip planner**, plan 2: the `/plan` screen (design in
-   `docs/superpowers/specs/2026-12-09-trip-planner-design.md`). Open follow-ups: Line 6 (Finch West)
+   rows.
+   **M4 — Trip planner (2026-12-10):** `/plan` — pick two subway stations,
+   learn first whether the trip is step-free today, then read it as a line;
+   a broken elevator comes with a way around and an Undo. The trip is in the
+   address. Stations only: no place search or travel minutes (design in
+   `docs/superpowers/specs/2026-12-09-trip-planner-design.md`). App file:
+   four Plan screens, phone and wide; app audit clean. Tried on a phone by
+   the owner. **M4 done.**
+   **Next up:** the **Working product** area of the finish line (§1): rename
+   the code to Trakki, then put the app online (a git remote first). M5
+   (CI checks, case study) follows. Open follow-ups: Line 6 (Finch West)
    colour + Theme mode; the Hero eyebrow bullet could use
    `<ttc-line-badge>`; an Anatomy section for Button and Hero; Dark mode
    values (step 7).

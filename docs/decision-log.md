@@ -15,6 +15,24 @@ originally logged.
 
 ---
 
+### 2026-12-10 — Trip planner screen: choices made while building
+
+**Decided:** how `/plan` behaves where the design didn't say.
+
+| Choice | Why |
+|---|---|
+| "stops" counts a ride ("5 stops"); the places are still stations | 5 stops differs from the 4 stations folded inside |
+| The trip is in the address (`?from=…&to=…&stepfree=1`) | Back and reload work on a phone; a demo link opens a result |
+| "Change" is a tertiary Button, not a link | It edits this screen and goes nowhere |
+| No trip line when live status fails or the subway is closed | Without elevator data, a trip line would claim step-free |
+| Suggestions say "Elevator status unknown" without live status | The same reason |
+| Several problems show one at a time, in travel order | Several broken elevators are left for later |
+| An empty field says "Pick a station." | The design had no copy for it |
+| The closed and offline messages are the page's level 1 heading | The page had no main heading, and focus was lost after Plan trip |
+
+**Why:** a rider who needs step-free access must never see a claim the app
+can't back, or lose their place with a keyboard or screen reader.
+
 ### 2026-12-10 — Finish line: v1 is six review areas
 
 **Decided:** v1 is done when a reviewer can do each of these. An agent

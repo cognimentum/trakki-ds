@@ -96,7 +96,8 @@ The full reasoning is in the [decision log](docs/decision-log.md).
 | Showcase app (M1) | Built: a mobile-first Angular app on the library — All alerts, line and station pages from typed fake data, five demo scenarios one click away, App bar with bottom tabs on a phone; not deployed until the project has a name |
 | Showcase app (M2) | Built: Home is your own lines — pick them once, step-free outages first if you need them, a warm all-clear when all is well, planned closures on your lines in Coming up; "Add to My lines" on every line page; in Figma, a clickable Daily commuter journey (pick Line 2 → Home shows a disruption → the Line 2 page) |
 | Showcase app (M3) | Built: every station of a line on the Line page, with the route diagram |
-| Combobox | Done in Figma and Angular: type a few letters and pick a station — each suggestion shows its line and elevator state first. The first part of the Trip planner |
+| Showcase app (M4) | Built: Plan a trip — pick two subway stations and learn first whether the trip is step-free today, with a way around a broken elevator, then read the trip as a line |
+| Combobox | Done in Figma and Angular: type a few letters and pick a station — each suggestion shows its line and elevator state first |
 | Count Badge | Done in Figma and Angular: a number in a lozenge — never round, because a circle with a number means a line |
 | Line Chip | Done in Figma and Angular: pick or filter lines — a row of chips becomes a strip of line colours, wayfinding and selection in one; a Step-free chip (elevator icon) sits at the end of the row |
 | Checkbox & Radio | Done in Figma and Angular: conventional on purpose, with one signature touch — a selected radio is a station, in the line's tint |

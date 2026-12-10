@@ -92,6 +92,17 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 
 ---
 
+### 2026-12-10 — App file: Plan screens
+
+- Four screens, phone and wide: empty form, suggestions, not step-free,
+  step-free. The form's short route line is a local frame (dot and line
+  bound to `border/strong`), as it is page styling in code.
+- Wide from phone: clone the content frames into a wide shell; form and
+  answer are 480 wide plus the gutters, the trip bar fills.
+- **Setting `Current` on a Tab bar's Nav link replaces its sublayers**, and
+  a loop over `findAll` results fails with "node does not exist". Fix:
+  collect ids first, then fetch each with `getNodeByIdAsync`.
+
 ### 2026-12-10 — Trip Line build
 
 - The doc frame was cloned from **Route Diagram** (same five sections), then
