@@ -17,10 +17,11 @@ What is connected to what, right now. *Why* it is that way lives in the [decisio
 | Card | `ttc-card` | CardDetail (projected) | *Patterns/Union Station* |
 | CardDetail | `ttc-card-detail` | Icon | Card, *Patterns/Union Station* |
 | Checkbox | `ttc-checkbox` | Icon | — |
+| Combobox | `ttc-combobox` | Icon, LineBadge, TextField, TextFieldInput | — |
 | CountBadge | `ttc-count-badge` | — | TrackSection, TrackSection |
 | Hero | `ttc-hero` | — | *Patterns/All Alerts*, *Patterns/Line Status*, *Patterns/Union Station* |
-| Icon | `ttc-icon` | — | AccessibilityStatus, AccordionItem, CardDetail, Checkbox, LineChip, Link, Message, NavLink, RouteDiagram, StatusPill, TextField |
-| LineBadge | `ttc-line-badge` | — | AccessibilityStatus, Alert, LineChip, LineStatus, RouteDiagram, *Patterns/All Alerts* |
+| Icon | `ttc-icon` | — | AccessibilityStatus, AccordionItem, CardDetail, Checkbox, Combobox, LineChip, Link, Message, NavLink, RouteDiagram, StatusPill, TextField |
+| LineBadge | `ttc-line-badge` | — | AccessibilityStatus, Alert, Combobox, LineChip, LineStatus, RouteDiagram, *Patterns/All Alerts* |
 | LineChip | `ttc-line-chip` | LineBadge, Icon | *Patterns/All Alerts* |
 | LineStatus | `ttc-line-status` | LineBadge, StatusPill | LineStatusBoard, *Patterns/Union Station* |
 | LineStatusBoard | `ttc-line-status-board` | LineStatus (projected) | — |
@@ -35,7 +36,7 @@ What is connected to what, right now. *Why* it is that way lives in the [decisio
 | SegmentedControl | `ttc-segmented-control` | Segment (projected) | *Patterns/All Alerts* |
 | StatusPill | `ttc-status-pill` | Icon | AccessibilityStatus, Alert, LineStatus, RouteDiagram, StatusSummary |
 | StatusSummary | `ttc-status-summary` | StatusPill, RouteTrack | *Patterns/All Alerts*, *Patterns/Line Status*, *Patterns/Union Station* |
-| TextField | `ttc-text-field` | Icon | — |
+| TextField | `ttc-text-field` | Icon | Combobox |
 | TrackSection | `ttc-track-section` | CountBadge (projected), RouteTrack (projected), CountBadge (projected), RouteTrack (projected) | *Patterns/All Alerts*, *Patterns/Line Status*, *Patterns/Union Station* |
 
 ## Directives

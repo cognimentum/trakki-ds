@@ -2,6 +2,8 @@
   "name": "ttc-ds",
   "version": "0.0.1",
   "peerDependencies": {
+    "@angular/aria": "^21.2.0",
+    "@angular/cdk": "^21.2.0",
     "@angular/common": "^21.2.0",
     "@angular/core": "^21.2.0",
     "@fontsource/radio-canada": "^5.0.0"

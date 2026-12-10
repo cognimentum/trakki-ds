@@ -1,0 +1,36 @@
+<div ngCombobox #box="ngCombobox" filterMode="manual">
+  <ttc-text-field [label]="label()" [error]="error()">
+    <input ttcInput ngComboboxInput autocomplete="off" [placeholder]="placeholder()" [value]="text()" (valueChange)="type($event)" />
+  </ttc-text-field>
+
+  <ng-template ngComboboxPopupContainer>
+    <ul
+      ngListbox
+      class="ttc-combobox__list"
+      [attr.aria-label]="label()"
+      [hidden]="!box.expanded() || !matches().length"
+      [values]="value() ? [value()!] : []"
+      (valuesChange)="pick($event)"
+    >
+      @for (option of matches(); track option.id) {
+        <li ngOption class="ttc-combobox__option" [value]="option.id" [label]="option.label">
+          <span class="ttc-combobox__lines">
+            @for (line of option.lines; track line) {
+              <ttc-line-badge [line]="line" size="small" />
+            }
+          </span>
+          <span class="ttc-combobox__text">
+            <span class="ttc-combobox__label">{{ option.label }}</span>
+            <span class="ttc-combobox__note">
+              @if (option.icon; as icon) {
+                <ttc-icon [name]="icon" size="small" />
+              }
+              {{ option.note }}
+            </span>
+          </span>
+        </li>
+      }
+    </ul>
+  </ng-template>
+</div>
+<p class="ttc-combobox__count" role="status">{{ box.expanded() && text().trim() ? count() : '' }}</p>
