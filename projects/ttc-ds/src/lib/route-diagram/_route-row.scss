@@ -1,0 +1,161 @@
+// Rows on a track: stations, folds and their text. Shared by Route Diagram
+// and Trip Line. Every value is a token; colours follow the nearest data-line.
+@mixin rows($block) {
+  :host {
+    // A station's first line is centred here.
+    --_pad: var(--ttc-space-12);
+    --_centre: calc(var(--_pad) + var(--ttc-space-12));
+  }
+
+  // Body/S/Regular
+  .#{$block}__note {
+    display: block;
+    color: var(--ttc-color-text-secondary);
+    font-size: var(--ttc-font-size-14);
+    line-height: var(--ttc-line-height-20);
+  }
+
+  .#{$block}__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .#{$block}__row {
+    display: flex;
+    gap: var(--ttc-layout-track-gap);
+  }
+
+  .#{$block}__track {
+    position: relative;
+    flex-shrink: 0;
+    width: var(--ttc-track-size);
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: var(--ttc-track-line);
+      transform: translateX(-50%);
+      background: var(--ttc-theme-track);
+    }
+
+    &::after {
+      --_dot: var(--ttc-track-dot);
+      content: '';
+      position: absolute;
+      top: calc(var(--_centre) - var(--_dot) / 2);
+      left: calc(50% - var(--_dot) / 2);
+      box-sizing: border-box;
+      width: var(--_dot);
+      height: var(--_dot);
+      border: var(--ttc-track-ring) solid var(--ttc-theme-track);
+      border-radius: var(--ttc-radius-pill);
+      background: var(--ttc-color-surface-default);
+    }
+  }
+
+  .#{$block}__row--transfer .#{$block}__track::after {
+    --_dot: var(--ttc-track-dot-transfer);
+  }
+
+  .#{$block}__row--alert .#{$block}__track::after {
+    border-color: var(--ttc-color-border-strong);
+  }
+
+  .#{$block}__row--first .#{$block}__track::before {
+    top: var(--_centre);
+  }
+
+  .#{$block}__row--last .#{$block}__track::before {
+    bottom: auto;
+    height: var(--_centre);
+  }
+
+  .#{$block}__row--fold .#{$block}__track {
+    &::before {
+      background: repeating-linear-gradient(
+        var(--ttc-theme-track) 0 var(--ttc-space-8),
+        transparent var(--ttc-space-8) var(--ttc-space-12)
+      );
+    }
+
+    &::after {
+      content: none;
+    }
+  }
+
+  .#{$block}__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ttc-space-gap-xs);
+    min-width: 0;
+    padding: var(--_pad) 0;
+  }
+
+  .#{$block}__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ttc-space-gap-s);
+  }
+
+  // Body/M/SemiBold
+  .#{$block}__name {
+    font-size: var(--ttc-font-size-16);
+    line-height: var(--ttc-line-height-24);
+    font-weight: var(--ttc-font-weight-semibold);
+  }
+
+  .#{$block}__fold {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ttc-space-gap-s);
+    min-height: var(--ttc-space-48);
+    padding: var(--ttc-space-inset-s);
+    border: none;
+    border-radius: var(--ttc-radius-control);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--ttc-color-overlay-hover);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow:
+        0 0 0 var(--ttc-focus-ring-gap) var(--ttc-color-surface-default),
+        0 0 0 var(--ttc-focus-ring-width) var(--ttc-color-border-focus);
+    }
+
+    &[aria-expanded='true'] ttc-icon {
+      rotate: 180deg;
+    }
+  }
+
+  // Body/S/SemiBold
+  .#{$block}__count {
+    display: block;
+    font-size: var(--ttc-font-size-14);
+    line-height: var(--ttc-line-height-20);
+    font-weight: var(--ttc-font-weight-semibold);
+  }
+
+  .#{$block}__hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
