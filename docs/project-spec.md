@@ -303,7 +303,8 @@ pattern, plus **Field group** (a legend and one error for the group) and a
 finished with all four parts in the table above. Add a component only if a
 realistic rider task can't be built well with what exists. One family
 audit, two new components at most (Field group is one), then the list is
-closed and new gaps go to *Ideas*. Select, Switch, error summary, Tabs and
+closed and new gaps go to *Ideas*. The [family audit](family-audit.md)
+(2026-12-16) added only Field group, so **the list is closed**. Select, Switch, error summary, Tabs and
 overlays stay out.
 
 **Parked until v1 ships:** M5 and M6 (§9), Dark mode, Line 6, the POLISH

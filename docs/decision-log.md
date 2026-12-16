@@ -48,6 +48,21 @@ AODA is Ontario's law, and the system is about Toronto transit.
 conformance applies to pages; aiming only at AODA's WCAG 2.0, which is older
 than what the system already aims for.
 
+### 2026-12-16 — Family audit: Field group only, component list closed
+
+**Decided:** v1 adds one component, Field group, and one pattern, Form
+layout. The second component slot stays unused and the list is closed.
+
+- The audit is in [family-audit.md](family-audit.md), one table per family.
+- New gaps go to the Notion *Ideas* database.
+
+**Why:** the app builds a group with a legend by hand in three places (Home,
+All alerts, the demo panel). Every other v1 rider task can be built well.
+
+**Explored and rejected:** an action on Alert (an option, not a component;
+the alert text can carry shuttle details); next arrivals (no v1 journey);
+a trip bar or answer block (one screen uses them).
+
 ### 2026-12-16 — Design system scope for v1: any component, families by need
 
 **Decided:** the design system sentence is now "follow **any** component
