@@ -28,3 +28,4 @@ export * from './lib/loading/loading';
 export * from './lib/route-diagram/route-diagram';
 export * from './lib/combobox/combobox';
 export * from './lib/trip-line/trip-line';
+export * from './lib/field-group/field-group';

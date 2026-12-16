@@ -1,0 +1,83 @@
+// Every value is a token. Unscoped so projected options can be laid out;
+// every selector is prefixed .ttc-field-group. See the Figma Field Group page.
+@use '../../../tokens/breakpoints' as bp;
+
+.ttc-field-group {
+  display: block;
+  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  color: var(--ttc-color-text-primary);
+}
+
+.ttc-field-group__set {
+  // A fieldset won't shrink below its content without this
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+// Body/S/SemiBold, as the Text field label
+.ttc-field-group__label {
+  padding: 0;
+  font-size: var(--ttc-font-size-14);
+  line-height: var(--ttc-line-height-20);
+  font-weight: var(--ttc-font-weight-semibold);
+}
+
+.ttc-field-group__hint,
+.ttc-field-group__error {
+  margin: var(--ttc-space-gap-xs) 0 0;
+  font-size: var(--ttc-font-size-14);
+  line-height: var(--ttc-line-height-20);
+}
+
+.ttc-field-group__hint {
+  color: var(--ttc-color-text-secondary);
+}
+
+.ttc-field-group__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ttc-space-gap-xs);
+  color: var(--ttc-color-feedback-error);
+
+  .ttc-icon {
+    flex-shrink: 0;
+    // Centre the 16px icon on the 20px line
+    margin-top: calc((var(--ttc-line-height-20) - var(--ttc-space-16)) / 2);
+  }
+}
+
+.ttc-field-group__options {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ttc-space-gap-s);
+  margin-top: var(--ttc-space-gap-s);
+}
+
+// Row: one line that scrolls to the screen edge on a phone, fading at the
+// end. The padding keeps focus rings unclipped.
+.ttc-field-group--row .ttc-field-group__options {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  margin: var(--ttc-space-4) calc(var(--ttc-layout-gutter) * -1) 0 calc(var(--ttc-space-4) * -1);
+  padding: var(--ttc-space-4) var(--ttc-layout-gutter) var(--ttc-space-4) var(--ttc-space-4);
+  overflow-x: auto;
+  scroll-padding-inline: var(--ttc-space-32);
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, #000 calc(100% - var(--ttc-space-32)), transparent);
+
+  > * {
+    flex-shrink: 0;
+  }
+
+  @media (min-width: bp.$wide-from) {
+    flex-wrap: wrap;
+    margin-right: calc(var(--ttc-space-4) * -1);
+    padding: var(--ttc-space-4);
+    overflow-x: visible;
+    mask-image: none;
+  }
+}
