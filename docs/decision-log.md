@@ -15,6 +15,70 @@ originally logged.
 
 ---
 
+### 2026-12-16 — Accessibility contract: WCAG 2.2 AA, naming AODA
+
+**Decided:** components are built and tested to meet WCAG 2.2 level AA,
+which covers the WCAG 2.0 AA web requirement of Ontario's AODA. The
+contract is [`accessibility.md`](accessibility.md).
+
+- Each component gets three checks: axe that fails the build, a keyboard,
+  zoom and 320px checklist, and a VoiceOver pass.
+- The checks are part of finishing a component for v1.
+
+**Why:** "accessible" can't be checked without a named standard and proof.
+AODA is Ontario's law, and the system is about Toronto transit.
+
+**Explored and rejected:** claiming the system is compliant, because
+conformance applies to pages; aiming only at AODA's WCAG 2.0, which is older
+than what the system already aims for.
+
+### 2026-12-16 — Design system scope for v1: any component, families by need
+
+**Decided:** the design system sentence is now "follow **any** component
+from Figma to code". v1 holds every current component and pattern, plus
+**Field group** and a **Form layout** pattern.
+
+- Finished means a Figma component set, a doc page, Angular code with tests
+  and Storybook stories.
+- Add a component only if a realistic rider task can't be built well with
+  what exists.
+- One family audit, two new components at most (Field group is one), then
+  the list is closed.
+- Out: Select, Switch, error summary, Tabs and overlays.
+
+**Why:** a reviewer picks which component to open, so one good example
+isn't enough. A half-built family, such as forms without a field group,
+also reads as unfinished.
+
+**Explored and rejected:** "follow one component"; freezing the list with no
+additions; filling families to match other design systems.
+
+**Supersedes:** the design system sentence in 2026-12-10 — Finish line, and
+the "one component traced" step.
+
+### 2026-12-16 — Finish line reframed: the design system is the product
+
+**Decided:** Trakki is a design system, and the app is its first consumer,
+there to prove it.
+
+- **Working product** is renamed **Proof in use**: see the system at work
+  in a live app, by planning a step-free trip on a phone.
+- **Design system** is the current area: the rename, Storybook online, then
+  one component traced from Figma to code.
+- The app gets a feature only if it proves something about the system that
+  nothing else does, or fixes something that would mislead a rider.
+- Parked until v1 ships: M5, M6, Dark mode, Line 6, the POLISH style pass,
+  tooling side work and a portfolio page on a personal site.
+
+**Why:** the app's area came first and was the current one, so the work read
+as building an app.
+
+**Explored and rejected:** the separate five-criteria v1 plan from the scope
+coach, because two definitions of done keep the question open.
+
+**Supersedes:** the area names and order in 2026-12-10 — Finish line. The
+six areas and the guard stay.
+
 ### 2026-12-10 — Trip planner screen: choices made while building
 
 **Decided:** how `/plan` behaves where the design didn't say.

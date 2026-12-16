@@ -78,6 +78,11 @@ first everywhere, and elevator counts in a line's Status summary. Every
 component page keeps its Accessibility section; colour is never the only
 signal.
 
+**The claim** (2026-12-16): components are built and tested to meet WCAG
+2.2 AA, which covers the WCAG 2.0 AA web requirement of Ontario's AODA.
+What the system handles, what a page author handles and how each
+component is checked are in [`accessibility.md`](accessibility.md).
+
 **Accepted contrast exceptions** — graphics under 3:1 (WCAG 1.4.11) that
 are kept because nothing depends on seeing them. This list holds accepted
 exceptions only: a real failure is fixed, not listed. Ratios are
@@ -279,14 +284,33 @@ declined, with the reason, and nothing gets built.
 - **Continuity:** with one owner, knowledge lives in the docs, not in
   memory: this spec, the decision log, the skills, the Notion roadmaps.
 
-**Finish line for v1** (2026-12-10). The project is a portfolio piece
-reviewed in six areas: working product, front door, design system,
-accessibility, UX process and AI readiness. Each has one sentence that says
-when it's done. New work counts toward v1 only if an area's sentence would
-be false without it; anything else is parked in the Notion *Ideas*
-database. The sentences and the process are on the Notion
+**Finish line for v1** (2026-12-10, reframed 2026-12-16). **Trakki is a
+design system. The app is its first consumer, there to prove it.** The
+project is a portfolio piece reviewed in six areas: design system, proof
+in use, front door, accessibility, UX process and AI readiness. Each has
+one sentence that says when it's done. New work counts toward v1 only if
+an area's sentence would be false without it; anything else is parked in
+the Notion *Ideas* database. In the app, build something only if it proves
+something about the system that nothing else does, or fixes something that
+would mislead a rider. The current area is **design system**: a reviewer
+can follow **any** component from Figma to code. The sentences
+and the process are on the Notion
 [Finish line](https://app.notion.com/p/432ad8c9fe9f81279fcec001cf84dd2f)
 page; the score is on *Now*.
+
+**Design system in v1:** the foundations, every current component and
+pattern, plus **Field group** (a legend and one error for the group) and a
+**Form layout** pattern (order, grouping, where errors go). A component is
+finished with all four parts in the table above. Add a component only if a
+realistic rider task can't be built well with what exists. One family
+audit, two new components at most (Field group is one), then the list is
+closed and new gaps go to *Ideas*. Select, Switch, error summary, Tabs and
+overlays stay out.
+
+**Parked until v1 ships:** M5 and M6 (§9), Dark mode, Line 6, the POLISH
+style pass, tooling side work and a portfolio page on a personal site.
+Parking M5 doesn't park proof an area needs: that becomes a box in the
+area.
 
 **Figma pages,** in order, with `::Name::` pages as section dividers
 (empty pages used only as labels in the page list):
@@ -988,9 +1012,11 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    `docs/superpowers/specs/2026-12-09-trip-planner-design.md`). App file:
    four Plan screens, phone and wide; app audit clean. Tried on a phone by
    the owner. **M4 done.**
-   **Next up:** the **Working product** area of the finish line (§1): rename
-   the code to Trakki, then put the app online (a git remote first). M5
-   (CI checks, case study) follows. Open follow-ups: Line 6 (Finch West)
+   **Next up:** the **design system** area of the finish line (§1): rename
+   the code to Trakki, put Storybook online (a git remote first), add Field
+   group and the Form layout pattern, then give every component all four
+   parts. The app goes online after, under
+   **proof in use**. Open follow-ups: Line 6 (Finch West)
    colour + Theme mode; the Hero eyebrow bullet could use
    `<ttc-line-badge>`; an Anatomy section for Button and Hero; Dark mode
    values (step 7).

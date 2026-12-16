@@ -111,7 +111,7 @@ The full reasoning is in the [decision log](docs/decision-log.md).
 | Icons | Done: a curated Phosphor set in Figma and `<ttc-icon>`, plus an optional icon in every Button |
 | Line themes | Done: TTC base + Lines 1–5 as Figma modes and `data-line` CSS, with a Storybook switcher |
 | Dark mode | Wired through the pipeline, but the colours aren't designed yet |
-| More components | Next up |
+| Rename to Trakki, Storybook online | Next up |
 
 The detailed roadmap is in [`docs/project-spec.md`](docs/project-spec.md) §9.
 
@@ -140,6 +140,7 @@ npm run icons:build                # regenerate icons after editing icons/icons.
 |---|---|
 | Figma file | [Trakki DS on Figma](https://www.figma.com/design/ZxE90SVOH7BjWXhYCtJLG7/Trakki-DS?node-id=428-20) |
 | How the system works today | [`docs/project-spec.md`](docs/project-spec.md) |
+| What the system promises on accessibility | [`docs/accessibility.md`](docs/accessibility.md) |
 | Why each decision was made | [`docs/decision-log.md`](docs/decision-log.md) |
 | Getting tokens from Figma into CSS | [`docs/token-pipeline.md`](docs/token-pipeline.md) |
 | How the Figma file was built | [`docs/figma-build-notes.md`](docs/figma-build-notes.md) |
