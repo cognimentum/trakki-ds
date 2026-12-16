@@ -235,9 +235,8 @@ declined, with the reason, and nothing gets built.
 | Work | Waits on |
 |---|---|
 | Dark mode values (the mode exists, still a copy of Light) | §9 step 7 |
-| Trip planner and its forms | M4 |
 | Live TTC data | M6, behind `TransitDataSource` |
-| The rename to Trakki in code and the repo (`ttc` → `trakki`, and Figma code syntax with it). Figma names done 2026-10-29 | M0, before deploy (above) |
+| The rename to Trakki in code and the repo (`ttc` → `trakki`, and Figma code syntax with it). Figma names done 2026-10-29 | On the route list (Notion *Now*) |
 | Line 6 Finch West: colour and Theme mode | An open follow-up (§9) |
 | Pages for bus and streetcar routes (Route 504 King and others) | After M6. The app covers the subway first. Route badges already exist for routes named in alerts |
 | Code Connect, voice checks, release notes | The AI-Readiness Roadmap in Notion, phase by phase |
@@ -1012,11 +1011,9 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    `docs/superpowers/specs/2026-12-09-trip-planner-design.md`). App file:
    four Plan screens, phone and wide; app audit clean. Tried on a phone by
    the owner. **M4 done.**
-   **Next up:** the **design system** area of the finish line (§1): rename
-   the code to Trakki, put Storybook online (a git remote first), add Field
-   group and the Form layout pattern, then give every component all four
-   parts. The app goes online after, under
-   **proof in use**. Open follow-ups: Line 6 (Finch West)
+   **Current area:** design system (§1). The order of work is on the Notion
+   [Now](https://app.notion.com/p/407ad8c9fe9f8122bdd4ced0a6f5eeae) page.
+   Open follow-ups: Line 6 (Finch West)
    colour + Theme mode; the Hero eyebrow bullet could use
    `<ttc-line-badge>`; an Anatomy section for Button and Hero; Dark mode
    values (step 7).

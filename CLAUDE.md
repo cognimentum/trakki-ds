@@ -24,6 +24,8 @@ points to.
   connected to what right now (components, patterns, shared tokens). Read
   it before changing or splitting a shared token; run `npm run system-map`
   after changing a component (`npm run tokens:test` fails while it's stale).
+- [`docs/accessibility.md`](docs/accessibility.md) — the accessibility claim
+  and the checks each component needs.
 - [`README.md`](README.md) — current status and orientation, kept in
   sync with `project-spec.md` (see that file's own "Keeping this file
   in sync" section — the same obligation applies here).
@@ -96,25 +98,14 @@ triages it later (Track, Size, Energy, Trigger). You may propose values for
 a small batch and write only what they confirm; never set them unprompted.
 If Notion isn't connected in a session, say so and ask where to hold the
 idea; never drop it silently.
-[Parked Refinements](https://app.notion.com/p/3f1ad8c9fe9f81a09807eb18b89645fd)
-is the old list, kept as a record.
 
-**The owner follows the work on one page:** the
-[📍 Now](https://app.notion.com/p/407ad8c9fe9f8122bdd4ced0a6f5eeae) page (linked
-from the banner at the top of Transit). Starting a session? Run the project
-skill `.claude/skills/pickup` (it builds the card below and one choice), or
-read it (then the spec's §9
-*Next up* line and the Component Roadmap's Log for detail), and open with
-the same card in chat: you are here · next (one per track; MAIN is the
-next, side tracks are options) · other options. Never list several "next"
-items on one track. Each track's home page opens with a four-line state
-card (see [Tracks](https://app.notion.com/p/41ead8c9fe9f81f0afe4dee630e253c1));
-refresh the cards and Now's finish line with the project skill
-`.claude/skills/track-state`, from evidence, never from memory. At the end
-of a session, offer the three Housekeeping steps on the Now page (refresh the
-tracks · triage 5 Inbox items, proposed by you and confirmed by the owner · commit).
-Ending a session, or when the position changes: update Now (you are
-here, next per track, last session, the date).
+**The order of work lives on one page:** the
+[📍 Now](https://app.notion.com/p/407ad8c9fe9f8122bdd4ced0a6f5eeae) page. No
+other page or doc lists what's next; link to it. Starting a session? Run the
+project skill `.claude/skills/pickup`. Refresh it with `track-state`, from
+evidence, never from memory. Track pages are topic views with no order or
+status. At the end of a session, update Now and offer to save state, triage
+5 Inbox items and commit.
 Stopping with work unfinished, or asked whether the session is safe to
 close? Run the project skill `.claude/skills/save-state` (also when the owner
 says "handoff" here); it writes `docs/state/`. When citing a repo doc,

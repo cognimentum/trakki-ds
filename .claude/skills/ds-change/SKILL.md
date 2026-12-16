@@ -38,7 +38,7 @@ a Layout mode value → a `Width` variant (structure only).
 | Colour | Contrast **calculated** (never typed) for every state, Light and Dark, each line theme; colour never the only signal |
 | Layout / spacing | 320, 375 and 1280 with no sideways scroll; stations still meet their first line; Figma variant and mode match the code |
 | Type | Hierarchy holds on a phone; text styles, not loose values |
-| Component | `npx ng test ttc-ds --watch=false`; Storybook story per state; `scripts/figma-doc-audit.js` on its page, fixed until clean |
+| Component | `npx ng test ttc-ds --watch=false`; Storybook story per state; `scripts/figma-doc-audit.js` on its page, fixed until clean; the checks in `docs/accessibility.md` |
 | Token | `npm run tokens:refresh` then `npm run tokens:test`; every consumer in the system map still right |
 | App screens | `npm run app:test`; screenshots at 375 and 1280; `scripts/figma-app-audit.js` on the app file |
 
@@ -48,7 +48,7 @@ a Layout mode value → a `Width` variant (structure only).
 - [ ] `docs/project-spec.md` describes the new state; `docs/decision-log.md` has an entry at the top (voice-and-tone template)
 - [ ] README still true (spec's "Keeping this file in sync")
 - [ ] Figma library changed → ask the owner to **publish**; after they accept the update in the app file → run `figma-app-audit.js` there
-- [ ] Notion: **📍 Now** page updated (you are here, next per track, last session); Component Roadmap ticked or logged; anything "good enough for now" → the Notion *Ideas* database (status Inbox), with where it came from
+- [ ] Notion: **📍 Now** page updated (step ticked if its proof holds, last session); anything "good enough for now" → the Notion *Ideas* database (status Inbox), with where it came from
 - [ ] A concept new to the owner → Learning Log entry
 - [ ] Summary to the owner: what changed, checks run with results, what's waiting on them
 

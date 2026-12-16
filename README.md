@@ -1,4 +1,4 @@
-# TTC-Inspired Design System
+# Trakki
 
 A design system inspired by Toronto's transit system, built end to end:
 from tokens in Figma, through an automated pipeline, to an Angular
@@ -16,8 +16,7 @@ more than one step away. And riders check on a phone, often on a
 platform, so every component and screen is designed for the phone
 first.
 
-*Not an official TTC product. "TTC-Inspired Design System" is a working
-title.*
+*Not an official TTC product.*
 
 I built it with AI assistance: Claude Code, connected to Figma and
 Notion, helped me research options, build the Figma file, write the code
@@ -75,43 +74,10 @@ The full reasoning is in the [decision log](docs/decision-log.md).
 
 ## Status
 
-| Area | Where it stands |
-|---|---|
-| Colour tokens | Done (Light mode) |
-| Typography, spacing, radius | Done: tokens, text styles and specimen pages |
-| Token pipeline (Figma → CSS) | Done, with tests |
-| Button | Done in Figma and Angular (three sizes, plus an on-colour tone), with Storybook and tests |
-| Hero | Done in Figma and Angular: the bold page hero, in all six themes |
-| Line Badge | Done in Figma and Angular: round line bullets and rectangular route numbers |
-| Status Pill | Done in Figma and Angular: five service statuses, each with its own icon, so colour is never the only signal |
-| Line Status Board | Done in Figma and Angular: "is my line OK?" at a glance — every line (or every station on one line) with its status in words and when it was last updated |
-| Alert | Done in Figma and Angular: service alerts with a status pill for severity — a calm card for lists, a bold line-colour block, or plain text beside the route track on a line page |
-| Accessibility Status | Done in Figma and Angular: one elevator or escalator — where, whether it works, what to do instead and until when |
-| Segmented Control | Done in Figma and Angular: two to four options side by side, one chosen — how All alerts switches between grouping by type and by line |
-| Link | Done in Figma and Angular: body text colour with an underline, inline or standalone with an arrow that slides on hover |
-| Accordion | Done in Figma and Angular: folds hours, connections or a list that's all fine; the caret sits in a station that fills with the line colour when open |
-| Card | Done in Figma and Angular: one thing riders pick between, like an entrance — a heading and short details (step-free, hours, where); a top edge in the line's colour |
-| Track Section | Done in Figma and Angular: one section of a page on the route track — heading, content, and a station; every screen is built from it, so the track runs straight down from the Hero |
-| Mobile-ready screens | Done: phone first — layout tokens with Phone and Wide modes, one breakpoint at 768px; titles wrap instead of squeezing; every screen checked at 375px and at 320px (no sideways scrolling) |
-| Showcase app (M1) | Built: a mobile-first Angular app on the library — All alerts, line and station pages from typed fake data, five demo scenarios one click away, App bar with bottom tabs on a phone; not deployed until the project has a name |
-| Showcase app (M2) | Built: Home is your own lines — pick them once, step-free outages first if you need them, a warm all-clear when all is well, planned closures on your lines in Coming up; "Add to My lines" on every line page; in Figma, a clickable Daily commuter journey (pick Line 2 → Home shows a disruption → the Line 2 page) |
-| Showcase app (M3) | Built: every station of a line on the Line page, with the route diagram |
-| Showcase app (M4) | Built: Plan a trip — pick two subway stations and learn first whether the trip is step-free today, with a way around a broken elevator, then read the trip as a line |
-| Combobox | Done in Figma and Angular: type a few letters and pick a station — each suggestion shows its line and elevator state first |
-| Count Badge | Done in Figma and Angular: a number in a lozenge — never round, because a circle with a number means a line |
-| Line Chip | Done in Figma and Angular: pick or filter lines — a row of chips becomes a strip of line colours, wayfinding and selection in one; a Step-free chip (elevator icon) sits at the end of the row |
-| Checkbox & Radio | Done in Figma and Angular: conventional on purpose, with one signature touch — a selected radio is a station, in the line's tint |
-| Text Field | Done in Figma and Angular: label, input, hint or error, in three sizes that line up with the buttons; the field picks up the line's colour on focus |
-| Status Summary | Done in Figma and Angular: a line's status in one row under the Hero, with the route track passing through |
-| Trip Line | Done in Figma and Angular: one trip drawn as a line — where to board, transfer and get off, each part in its line's colour, with problems written on their station |
-| Route Diagram | Done in Figma and Angular: a whole line on a phone — quiet stretches folded, the affected one grouped as a block, elevator outages on their own rows for step-free riders |
-| Line Status pattern | Done: how a line page answers "is my line OK?" — Hero, status summary, active alerts as stops on the route track, the route diagram. The first **pattern**: a recipe made of components |
-| All Alerts pattern | Done: every subway alert in one place — filter by your lines or Step-free, group by type or by line; every count adds up, and each group is a station on the route track |
-| Union Station pattern | Done: the first station page, step-free first — what's out and what to do instead, then lines, entrance cards and the rest folded; no tabs |
-| Icons | Done: a curated Phosphor set in Figma and `<ttc-icon>`, plus an optional icon in every Button |
-| Line themes | Done: TTC base + Lines 1–5 as Figma modes and `data-line` CSS, with a Storybook switcher |
-| Dark mode | Wired through the pipeline, but the colours aren't designed yet |
-| Rename to Trakki, Storybook online | Next up |
+The library, its Figma file and the showcase app are built, in Light mode
+with the TTC base theme and Lines 1–5. Now: finishing the design system for
+version 1 (the rename to Trakki, Storybook online, every component
+documented and checked). Nothing is deployed yet.
 
 The detailed roadmap is in [`docs/project-spec.md`](docs/project-spec.md) §9.
 

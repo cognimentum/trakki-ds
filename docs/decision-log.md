@@ -15,6 +15,22 @@ originally logged.
 
 ---
 
+### 2026-12-16 — One route list: Now holds the order of work
+
+**Decided:** the Notion *Now* page is the only place that lists what's next,
+three or more steps ahead. Track pages are topic views with no order or
+status.
+
+**Why:** "next" was written in many places, each showed one item, and any of
+them could fall behind.
+
+**Explored and rejected:** a ticket database with an order field, for its
+upkeep; a generated map page, as one more copy.
+
+**Supersedes:** "steps are written only when the area is current" in
+2026-12-10 — Finish line: the next area's steps are drafted when the current
+one is nearly done.
+
 ### 2026-12-16 — Accessibility contract: WCAG 2.2 AA, naming AODA
 
 **Decided:** components are built and tested to meet WCAG 2.2 level AA,
