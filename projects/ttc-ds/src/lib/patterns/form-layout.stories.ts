@@ -9,6 +9,7 @@ import { LineChip, LineChipInput } from '../line-chip/line-chip';
 
 const meta: Meta = {
   title: 'Patterns/Form layout',
+  tags: ['autodocs'],
   decorators: [moduleMetadata({ imports: [Button, Checkbox, CheckboxInput, Combobox, FieldGroup, LineChip, LineChipInput] })],
   parameters: {
     docs: {
