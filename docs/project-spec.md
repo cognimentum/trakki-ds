@@ -332,6 +332,8 @@ area.
   documentation page showing all six themes) and `Line Badge`
   (component sets `Line badge` and `Route badge` + documentation
   page) and `Status Pill` (component set + documentation page) and
+  `Field Group` (component set, Layout × State, with a slot + documentation
+  page) and
   `Line Status Board` (component set `Line status row` + component
   `Line status board` + documentation page) and `Alert` (component set,
   Expression × Status — Default, Bold, Plain — + documentation page with
@@ -986,7 +988,14 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    label, input, hint or error; sizes line up with the Button; focus = the
    two-layer ring plus `theme/focus-accent` on the border (the one
    playful detail). Native `<input ttcInput>` projected, so Angular forms
-   work unchanged. **Checkbox & Radio** done (Figma + Angular) — conventional
+   work unchanged. **Field group** done (Figma + Angular, 2026-12-16) —
+   `<ttc-field-group>`, a native fieldset and legend with one hint or error
+   above the options; it arranges them Stacked, or in a Row that swipes on a
+   phone and wraps from 768px. **Form layout** (same day) is a pattern, not a
+   component: one column, one main button, errors next to what's wrong, and
+   focus on the first field with a problem (design in
+   `docs/superpowers/specs/2026-12-16-field-group-form-layout-design.md`).
+   **Checkbox & Radio** done (Figma + Angular) — conventional
    on purpose; the selected radio is a station (4px TTC-black ring, the
    line's tint inside). Creativity for selection goes to **line filter
    chips**: **Line Chip** done (Figma + Angular) — a pill with the line

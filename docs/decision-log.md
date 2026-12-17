@@ -48,6 +48,23 @@ AODA is Ontario's law, and the system is about Toronto transit.
 conformance applies to pages; aiming only at AODA's WCAG 2.0, which is older
 than what the system already aims for.
 
+### 2026-12-16 — Field group and Form layout: how a group is built
+
+**Decided:** `<ttc-field-group>` arranges its options (Stacked or Row) and
+shows its hint or error **above** them. Form layout is a pattern of written
+rules with two examples, not a component.
+
+- Row is the app's old chip row: one swiping line on a phone, wrapping from
+  768px.
+- An error replaces the hint. The group gets no red box.
+- After a failed submit, focus moves to the first field with a problem.
+
+**Why:** riders read the message before choosing. The chip row was the fiddly
+part the app built by hand.
+
+**Explored and rejected:** a group that only holds title and error; no hint;
+the message below the options, as Text field has it; an error summary.
+
 ### 2026-12-16 — Family audit: Field group only, component list closed
 
 **Decided:** v1 adds one component, Field group, and one pattern, Form
