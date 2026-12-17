@@ -150,4 +150,12 @@ describe('Plan a trip', () => {
     expect(text()).toContain('The subway is closed for the night.');
     expect(page().querySelector('ttc-trip-line')).toBeNull();
   });
+
+  it('moves focus to the first field with a problem', async () => {
+    await start();
+    await type(1, 'Union');
+    await press('Plan trip');
+    const inputs = page().querySelectorAll<HTMLInputElement>('ttc-combobox input');
+    expect(document.activeElement).toBe(inputs[0]);
+  });
 });

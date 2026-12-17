@@ -115,7 +115,10 @@ export class PlanPage {
     const to = this.resolve(this.toId(), this.toText());
     const same = from.id && from.id === to.id ? 'Pick two different stations.' : undefined;
     this.errors.set({ from: from.error, to: to.error ?? same });
-    if (!from.id || !to.id || same) return;
+    if (!from.id || !to.id || same) {
+      this.focusFirstError();
+      return;
+    }
     this.editing.set(false);
     void this.go({ from: from.id, to: to.id, stepfree: this.needStepFree() ? '1' : '0', via: null, changed: null, was: null });
   }
@@ -131,6 +134,12 @@ export class PlanPage {
   private async go(queryParams: Record<string, string | null>): Promise<void> {
     await this.router.navigate([], { queryParams, queryParamsHandling: 'merge' });
     this.focusHeading();
+  }
+
+  private focusFirstError(): void {
+    afterNextRender(() => this.host.nativeElement.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(), {
+      injector: this.injector,
+    });
   }
 
   private focusHeading(): void {
