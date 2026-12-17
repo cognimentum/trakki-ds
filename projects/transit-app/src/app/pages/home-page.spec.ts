@@ -108,4 +108,14 @@ describe('Home / My lines', () => {
     expect(button.getAttribute('aria-pressed')).toBe('true');
     expect(button.textContent?.trim()).toBe('In My lines');
   });
+
+  it('groups the line chips under a title with a hint', async () => {
+    await start();
+    const el = await go('/');
+    const set = el.querySelector('ttc-field-group fieldset')!;
+    expect(set.querySelector('legend')?.textContent?.trim()).toBe('My lines');
+    expect(el.querySelector(`#${set.getAttribute('aria-describedby')}`)?.textContent?.trim()).toBe(
+      'Choose one or more. We save your choice on this device.',
+    );
+  });
 });

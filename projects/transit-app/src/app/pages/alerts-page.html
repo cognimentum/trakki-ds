@@ -12,9 +12,7 @@
 
     <ttc-track-section [station]="false">
       <div class="filters">
-        <fieldset class="chip-group">
-          <legend class="legend">My lines</legend>
-          <div class="chips">
+        <ttc-field-group label="My lines" layout="row">
           @for (l of lines; track l.id) {
             <ttc-line-chip [line]="l.id" size="compact">
               <input type="checkbox" ttcLineChip [checked]="myLines().has(l.id)" (change)="toggleLine(l.id, $any($event.target).checked)" />
@@ -25,8 +23,7 @@
             <input type="checkbox" ttcLineChip [checked]="stepFree()" (change)="stepFree.set($any($event.target).checked)" />
             Step-free
           </ttc-line-chip>
-          </div>
-        </fieldset>
+        </ttc-field-group>
         <ttc-segmented-control label="Group by">
           <ttc-segment><input type="radio" ttcSegment name="group" value="type" [checked]="groupBy() === 'type'" (change)="groupBy.set('type')" /> By type</ttc-segment>
           <ttc-segment><input type="radio" ttcSegment name="group" value="line" [checked]="groupBy() === 'line'" (change)="groupBy.set('line')" /> By line</ttc-segment>

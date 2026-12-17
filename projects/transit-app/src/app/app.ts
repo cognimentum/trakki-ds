@@ -1,6 +1,6 @@
 import { Component, DOCUMENT, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { AppBar, Button, NavLink, Radio, RadioInput } from 'ttc-ds';
+import { AppBar, Button, NavLink, Radio, RadioInput, FieldGroup } from 'ttc-ds';
 
 import { ScenarioService } from './data/scenario.service';
 import type { ScenarioId } from './data/fixtures';
@@ -13,7 +13,7 @@ import type { ScenarioId } from './data/fixtures';
  */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, AppBar, NavLink, Button, Radio, RadioInput],
+  imports: [FieldGroup, RouterOutlet, RouterLink, RouterLinkActive, AppBar, NavLink, Button, Radio, RadioInput],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

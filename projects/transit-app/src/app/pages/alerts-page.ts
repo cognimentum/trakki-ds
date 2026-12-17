@@ -16,6 +16,7 @@ import {
   SegmentInput,
   StatusSummary,
   TrackSection,
+  FieldGroup,
 } from 'ttc-ds';
 
 import { LINES } from '../data/fixtures';
@@ -34,6 +35,7 @@ type Group = { key: string; heading: string; noun: string; line?: LineNumber; al
 @Component({
   selector: 'app-alerts-page',
   imports: [
+    FieldGroup,
     RouterLink,
     Hero,
     StatusSummary,

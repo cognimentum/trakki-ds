@@ -2,18 +2,14 @@
 
 @if (!prefs.hasPicked() || editing()) {
   <ttc-track-section heading="Pick the lines you ride">
-    <p class="calm">Choose one or more. We save your choice on this device.</p>
-    <fieldset class="chip-group">
-      <legend class="legend">My lines</legend>
-          <div class="chips">
+    <ttc-field-group label="My lines" hint="Choose one or more. We save your choice on this device." layout="row">
       @for (l of lines; track l.id) {
         <ttc-line-chip [line]="l.id" size="compact">
           <input type="checkbox" ttcLineChip [checked]="prefs.has(l.id)" (change)="toggle(l.id, $any($event.target).checked)" />
           {{ l.name }}
         </ttc-line-chip>
       }
-          </div>
-        </fieldset>
+    </ttc-field-group>
     <ttc-checkbox>
       <input type="checkbox" ttcCheckbox [checked]="prefs.stepFree()" (change)="prefs.setStepFree($any($event.target).checked)" />
       I need step-free routes — show elevator and escalator outages first

@@ -16,6 +16,7 @@ import {
   Message,
   StatusSummary,
   TrackSection,
+  FieldGroup,
 } from 'ttc-ds';
 
 import { LINES } from '../data/fixtures';
@@ -35,6 +36,7 @@ import { Preferences } from '../preferences/preferences';
 @Component({
   selector: 'app-home-page',
   imports: [
+    FieldGroup,
     RouterLink,
     Hero,
     StatusSummary,

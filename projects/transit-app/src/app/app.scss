@@ -81,13 +81,8 @@ main {
   color: var(--ttc-color-text-secondary);
 }
 
-.demo__options {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ttc-space-gap-m);
-  margin: 0 0 var(--ttc-space-gap-l);
-  padding: 0;
-  border: none;
+.demo ttc-field-group {
+  margin-bottom: var(--ttc-space-gap-l);
 }
 
 .demo__option strong {

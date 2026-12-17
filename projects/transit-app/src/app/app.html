@@ -22,14 +22,13 @@
 <dialog #demo class="demo" aria-labelledby="demo-title">
   <h2 id="demo-title" class="demo__title">Demo scenarios</h2>
   <p class="demo__intro">This app runs on made-up data. Pick a moment to see how the screens respond.</p>
-  <fieldset class="demo__options">
-    <legend class="visually-hidden">Scenario</legend>
+  <ttc-field-group label="Scenario">
     @for (s of scenario.all; track s.id) {
       <ttc-radio>
         <input type="radio" ttcRadio name="scenario" [value]="s.id" [checked]="scenario.current() === s.id" (change)="choose(s.id)" />
         <span class="demo__option"><strong>{{ s.label }}</strong> {{ s.description }}</span>
       </ttc-radio>
     }
-  </fieldset>
+  </ttc-field-group>
   <ttc-button (click)="closeDemo()">Done</ttc-button>
 </dialog>

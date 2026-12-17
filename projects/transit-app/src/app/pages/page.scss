@@ -1,7 +1,5 @@
 // Shared by the pages. Every value is a token; the breakpoint comes from
 // the library's _breakpoints.scss.
-@use 'breakpoints' as bp;
-
 .filters {
   display: flex;
   flex-direction: column;
@@ -12,46 +10,6 @@
 // Phone: one row you swipe sideways (a strip of line colours), with a soft
 // fade at the edge to say there's more. Room above and below so focus rings
 // aren't clipped by the scroll. Wide: the chips wrap.
-.chip-group {
-  // A fieldset won't shrink below its content without this
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: none;
-}
-
-.chips {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: var(--ttc-space-gap-s);
-  margin: 0 calc(var(--ttc-layout-gutter) * -1) 0 0;
-  padding: var(--ttc-space-4) var(--ttc-layout-gutter) var(--ttc-space-4) var(--ttc-space-4);
-  overflow-x: auto;
-  scrollbar-width: none;
-  mask-image: linear-gradient(to right, #000 calc(100% - var(--ttc-space-32)), transparent);
-
-  > * {
-    flex-shrink: 0;
-  }
-
-  @media (min-width: bp.$wide-from) {
-    flex-wrap: wrap;
-    margin: 0;
-    padding: var(--ttc-space-4);
-    overflow-x: visible;
-    mask-image: none;
-  }
-}
-
-// Body/S/SemiBold
-.legend {
-  padding: 0;
-  margin-bottom: var(--ttc-space-gap-s);
-  font-size: var(--ttc-font-size-14);
-  line-height: var(--ttc-line-height-20);
-  font-weight: var(--ttc-font-weight-semibold);
-}
-
 // Body/M/Regular
 .calm {
   margin: 0;
