@@ -73,7 +73,8 @@ Every pattern shows a phone layout; no screen is done desktop-only.
 **File:** https://www.figma.com/design/ZxE90SVOH7BjWXhYCtJLG7/Trakki-DS?node-id=428-20
 (fileKey `ZxE90SVOH7BjWXhYCtJLG7`) — needed for every `use_figma` /
 `get_variable_defs` / `get_metadata` call against this project.
-**App file:** https://www.figma.com/design/2oz9sKbl4Iz2BeTEaTJjM8 (fileKey
+**App file** (*Trakki companion app*):
+https://www.figma.com/design/2oz9sKbl4Iz2BeTEaTJjM8 (fileKey
 `2oz9sKbl4Iz2BeTEaTJjM8`, team Playground) — the showcase app's screens,
 built only from the *published* design system library, never local copies.
 

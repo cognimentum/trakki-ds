@@ -94,6 +94,21 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 
 ---
 
+### 2026-12-21 — Code names and the app file
+
+- **Unchanged parts keep old token names after a publish:** the app file
+  accepted the update, but its tab bars and three "In My lines" buttons still
+  read `--ttc-`. Fix: import the component by key, then `swapComponent` to it.
+  Check its properties and size before and after.
+- **`findAllWithCriteria` doesn't look inside instances:** it missed text
+  there. Use `findAll` when searching for leftover text.
+- **`clone()` drops prototype links** on instances moved into a slot. Note
+  the `reactions` first, then put them back with `setReactionsAsync`.
+- **Component descriptions read back HTML-encoded** (`&#39;`). Decode one
+  level before writing them back.
+- **Filters on All alerts:** a Track section with no heading or station, then
+  Field group (Row, no hint) and Segmented control, as in the app.
+
 ### 2026-12-16 — Field group build
 
 - **Slots merge across variants by name:** `createSlot()` in each variant,
