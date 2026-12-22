@@ -15,6 +15,34 @@ originally logged.
 
 ---
 
+### 2026-12-21 — Three spaces: workshop, manual and story
+
+**Decided:** each document has one reader. The workshop (Notion) is for the
+owner and agents, the manual (this repo, Storybook, Figma) is for someone
+inspecting or using the system, and the story (the case study) is for someone
+deciding whether to hire the owner.
+
+- One simple case study page on the owner's site is now in v1. It's drafted
+  in Notion and isn't copied into the repo. A fuller portfolio page stays
+  parked.
+- Code Connect is in v1: one component first, then the six the app uses most.
+- One Storybook page shows every component's status and accessibility results.
+- The route on *Now* is seven stops. The six areas and their sentences stay.
+- The Notion *Transit* page is the one entry point. Tracks, AI-Readiness
+  Roadmap, Colours and the early summary are archived.
+
+**Why:** internal notes, public docs and the case study were planned as one
+thing, so it wasn't clear what belonged where. The old route also counted the
+accessibility checks twice and needed two library updates in the app file.
+
+**Explored and rejected:** the case study as a file in `docs/`, because its
+reader starts from a portfolio, not a repo; a new tool or a Notion template,
+because either is one more thing to maintain.
+
+**Supersedes:** "a portfolio page on a personal site" as parked, and Code
+Connect as deferred, in earlier entries; track pages as topic views in
+2026-12-16 — One route list.
+
 ### 2026-12-16 — One route list: Now holds the order of work
 
 **Decided:** the Notion *Now* page is the only place that lists what's next,

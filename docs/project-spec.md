@@ -239,7 +239,7 @@ declined, with the reason, and nothing gets built.
 | The rename to Trakki in code and the repo (`ttc` → `trakki`, and Figma code syntax with it). Figma names done 2026-10-29 | On the route list (Notion *Now*) |
 | Line 6 Finch West: colour and Theme mode | An open follow-up (§9) |
 | Pages for bus and streetcar routes (Route 504 King and others) | After M6. The app covers the subway first. Route badges already exist for routes named in alerts |
-| Code Connect, voice checks, release notes | The AI-Readiness Roadmap in Notion, phase by phase |
+| Voice checks, release notes | After v1 |
 | Custom Select | A screen that needs one |
 | Anything in the Notion *Ideas* database (Parked) | Its own note there |
 
@@ -308,9 +308,22 @@ closed and new gaps go to *Ideas*. The [family audit](family-audit.md)
 overlays stay out.
 
 **Parked until v1 ships:** M5 and M6 (§9), Dark mode, Line 6, the POLISH
-style pass, tooling side work and a portfolio page on a personal site.
+style pass and tooling side work.
 Parking M5 doesn't park proof an area needs: that becomes a box in the
 area.
+
+**Also in v1** (2026-12-21): Code Connect, starting with one component and
+then the six the app uses most; one Storybook page showing every component's
+status and accessibility results; and one simple case study page on the
+owner's site.
+
+**Three spaces, one reader each** (2026-12-21):
+
+| Space | Reader | Lives in |
+|---|---|---|
+| Workshop | The owner and agents | Notion |
+| Manual | Someone inspecting or using the system | This repo, Storybook, Figma |
+| Story | Someone deciding whether to hire the owner | The case study on the owner's site |
 
 **Figma pages,** in order, with `::Name::` pages as section dividers
 (empty pages used only as labels in the page list):

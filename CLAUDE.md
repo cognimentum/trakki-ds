@@ -42,7 +42,7 @@ moment, since lines move) or the Notion page. Never a bare "§9" or "M2".
 | Spec §9 step N (e.g. step 7, Dark mode) | the numbered list in spec §9 |
 | M0–M6 (app milestones) | spec §9, Step 4; Component Roadmap → *Step 4 — Showcase app* |
 | Step 0–4 (audit → reimagine → invent → app) | Component Roadmap |
-| Phase 1–4, readiness tests | AI-Readiness Roadmap (Notion); tests in the AI Readiness Report |
+| Phase 1–4, readiness tests | AI-Readiness Roadmap (Notion *Archive*); tests in the AI Readiness Report |
 | AC-2b, LP-A, US-1, AA-1… | Figma exploration frames (named on the Component Roadmap Log) |
 
 ## Voice and tone
@@ -103,8 +103,8 @@ idea; never drop it silently.
 [📍 Now](https://app.notion.com/p/407ad8c9fe9f8122bdd4ced0a6f5eeae) page. No
 other page or doc lists what's next; link to it. Starting a session? Run the
 project skill `.claude/skills/pickup`. Refresh it with `track-state`, from
-evidence, never from memory. Track pages are topic views with no order or
-status. At the end of a session, update Now and offer to save state, triage
+evidence, never from memory. The Notion *Transit* page is the one entry
+point: put new thoughts in Ideas, not on new pages. At the end of a session, update Now and offer to save state, triage
 5 Inbox items and commit.
 Stopping with work unfinished, or asked whether the session is safe to
 close? Run the project skill `.claude/skills/save-state` (also when the owner
