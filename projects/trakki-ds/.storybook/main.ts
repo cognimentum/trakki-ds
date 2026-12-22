@@ -15,7 +15,7 @@ const config: StorybookConfig = {
     name: '@storybook/angular-vite',
     options: {
       compodoc: true,
-      compodocArgs: ['-e', 'json', '-d', 'projects/ttc-ds'],
+      compodocArgs: ['-e', 'json', '-d', 'projects/trakki-ds'],
     },
   },
   async viteFinal(viteConfig) {

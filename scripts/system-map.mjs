@@ -3,7 +3,7 @@
 //   npm run system-map            write docs/system-map.md
 //   node scripts/system-map.mjs --check   exit 1 if the file is out of date
 //
-// It reads every component and directive in projects/ttc-ds/src/lib:
+// It reads every component and directive in projects/trakki-ds/src/lib:
 // its selector, the components it imports (built from), the patterns and
 // components that use it, and the tokens its styles use. Tokens used by
 // two or more components are listed with every consumer — the list to
@@ -14,7 +14,7 @@ import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const LIB = join(root, 'projects/ttc-ds/src/lib');
+const LIB = join(root, 'projects/trakki-ds/src/lib');
 const TOKENS = join(root, 'tokens');
 const OUT = join(root, 'docs/system-map.md');
 

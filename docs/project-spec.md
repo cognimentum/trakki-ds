@@ -1086,7 +1086,7 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    parked on the Explorations page until it's decided.
 10. **In progress** — implementation in Angular. **First slice done
     2026-10-04:** the token pipeline below runs end to end, and Button
-    is implemented (`projects/ttc-ds`), unit-tested and in Storybook,
+    is implemented (`projects/trakki-ds`), unit-tested and in Storybook,
     matching the Figma component 1:1. Step-by-step guide:
     [`token-pipeline.md`](token-pipeline.md). Token pipeline: Figma Variables → a
     `tokens/.figma-raw.json` pull → a sync script transforming it into

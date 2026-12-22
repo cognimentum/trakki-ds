@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds the curated icon set from icons/icons.json (Phosphor, MIT):
-//  - projects/ttc-ds/src/lib/icon/icons.generated.ts — SVG inner markup per
+//  - projects/trakki-ds/src/lib/icon/icons.generated.ts — SVG inner markup per
 //    icon and weight, consumed by <ttc-icon>. Only listed icons ship.
 //  - icons/.figma-icons.json (gitignored) — the same paths, compact, for the
 //    Figma import script (see docs/figma-build-notes.md).
@@ -35,6 +35,6 @@ export type IconWeight = (typeof ICON_WEIGHTS)[number];
 export const ICONS = ${JSON.stringify(set, null, 2)} as const satisfies Record<string, Record<IconWeight, string>>;
 export type IconName = keyof typeof ICONS;
 `;
-writeFileSync('projects/ttc-ds/src/lib/icon/icons.generated.ts', ts);
+writeFileSync('projects/trakki-ds/src/lib/icon/icons.generated.ts', ts);
 writeFileSync('icons/.figma-icons.json', JSON.stringify(set));
 console.log(`✔︎ ${icons.length} icons × ${weights.length} weights`);

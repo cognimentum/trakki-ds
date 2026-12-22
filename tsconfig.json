@@ -27,10 +27,10 @@
   "files": [],
   "references": [
     {
-      "path": "./projects/ttc-ds/tsconfig.lib.json"
+      "path": "./projects/trakki-ds/tsconfig.lib.json"
     },
     {
-      "path": "./projects/ttc-ds/tsconfig.spec.json"
+      "path": "./projects/trakki-ds/tsconfig.spec.json"
     },
     {
       "path": "./projects/transit-app/tsconfig.app.json"

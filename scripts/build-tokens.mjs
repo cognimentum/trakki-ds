@@ -18,7 +18,7 @@ for (const config of themes) {
   const [file] = await new StyleDictionary(config).formatPlatform('css');
   blocks.push(file.output.replace(/^\/\*\*[\s\S]*?\*\/\s*/, '').trim());
 }
-const out = 'projects/ttc-ds/tokens/themes.css';
+const out = 'projects/trakki-ds/tokens/themes.css';
 writeFileSync(
   out,
   '/**\n * Do not edit directly, this file was auto-generated.\n * Contextual themes: TTC base (default) and one block per subway line.\n * Use data-line="1" … "5" on a section to theme it.\n */\n\n' + blocks.join('\n\n') + '\n',
@@ -32,7 +32,7 @@ for (const config of layout) {
   layoutBlocks.push(file.output.replace(/^\/\*\*[\s\S]*?\*\/\s*/, '').trim());
 }
 const indent = (css) => css.split('\n').map((l) => (l ? `  ${l}` : l)).join('\n');
-const layoutOut = 'projects/ttc-ds/tokens/layout.css';
+const layoutOut = 'projects/trakki-ds/tokens/layout.css';
 writeFileSync(
   layoutOut,
   '/**\n * Do not edit directly, this file was auto-generated.\n * Responsive layout, mobile-first: Phone values on :root, Wide values\n' +
@@ -44,7 +44,7 @@ console.log(`✔︎ ${layoutOut}`);
 
 // The breakpoint for component styles: CSS custom properties can't be used
 // in a media query, so components @use this Sass variable instead.
-const breakpointOut = 'projects/ttc-ds/tokens/_breakpoints.scss';
+const breakpointOut = 'projects/trakki-ds/tokens/_breakpoints.scss';
 writeFileSync(
   breakpointOut,
   `// Do not edit directly, this file was auto-generated (scripts/build-tokens.mjs).\n// Wide layout from here up; phone styles are the default (mobile-first).\n$wide-from: ${WIDE_FROM};\n`,

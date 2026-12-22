@@ -147,7 +147,7 @@ npm install
 
 npm run tokens:refresh   # tokens:sync (Figma dump → tokens/*.json) + tokens:build (→ CSS)
 npm run tokens:test      # node --test for scripts/ (the sync transform)
-npm run icons:build      # icons/icons.json → projects/ttc-ds/src/lib/icon/icons.generated.ts
+npm run icons:build      # icons/icons.json → projects/trakki-ds/src/lib/icon/icons.generated.ts
 
 npx ng test ttc-ds --watch=false   # component unit tests (Vitest)
 npx ng build ttc-ds                # build the library to dist/ttc-ds
@@ -183,7 +183,7 @@ until the project has a real name (`project-spec.md` §8).
   that ship). `scripts/build-icons.mjs` generates `icons.generated.ts`
   (never hand-edit) and `icons/.figma-icons.json` (gitignored, path data
   for importing icons into Figma).
-- `projects/ttc-ds/tokens/variables.css` (`:root`), `theme-dark.css`
+- `projects/trakki-ds/tokens/variables.css` (`:root`), `theme-dark.css`
   (`[data-theme='dark']`), `themes.css` (`[data-line='1']` …) and
   `layout.css` (Phone on `:root`, Wide from 768px) —
   **build output**, inside the library because ng-packagr only ships
@@ -192,9 +192,9 @@ until the project has a real name (`project-spec.md` §8).
   `TransitDataSource` (`src/app/data/`) and never see where data comes
   from: typed fixtures + demo scenarios (`?scenario=…`) today, a live TTC
   feed at M6. `provideTransitData()` in `app.config.ts` is the one switch.
-- `projects/ttc-ds/src/lib/<component>/` — `.ts` (standalone, signal
+- `projects/trakki-ds/src/lib/<component>/` — `.ts` (standalone, signal
   `input()`s), `.html`, `.scss`, `.spec.ts`, `.stories.ts`.
-- `projects/ttc-ds/.storybook/` — Storybook 10 (`@storybook/angular-vite`),
+- `projects/trakki-ds/.storybook/` — Storybook 10 (`@storybook/angular-vite`),
   with the a11y and pseudo-states addons.
 
 **Components only use `var(--ttc-…)`** — never a hardcoded value — and

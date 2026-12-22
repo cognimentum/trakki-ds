@@ -9,18 +9,18 @@
   "projects": {
     "ttc-ds": {
       "projectType": "library",
-      "root": "projects/ttc-ds",
-      "sourceRoot": "projects/ttc-ds/src",
+      "root": "projects/trakki-ds",
+      "sourceRoot": "projects/trakki-ds/src",
       "prefix": "ttc",
       "architect": {
         "build": {
           "builder": "@angular/build:ng-packagr",
           "configurations": {
             "production": {
-              "tsConfig": "projects/ttc-ds/tsconfig.lib.prod.json"
+              "tsConfig": "projects/trakki-ds/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/ttc-ds/tsconfig.lib.json"
+              "tsConfig": "projects/trakki-ds/tsconfig.lib.json"
             }
           },
           "defaultConfiguration": "production"
@@ -28,13 +28,13 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "tsConfig": "projects/ttc-ds/tsconfig.spec.json"
+            "tsConfig": "projects/trakki-ds/tsconfig.spec.json"
           }
         },
         "storybook": {
           "builder": "@storybook/angular-vite:start-storybook",
           "options": {
-            "configDir": "projects/ttc-ds/.storybook",
+            "configDir": "projects/trakki-ds/.storybook",
             "browserTarget": "ttc-ds:build",
             "port": 6006
           }
@@ -42,7 +42,7 @@
         "build-storybook": {
           "builder": "@storybook/angular-vite:build-storybook",
           "options": {
-            "configDir": "projects/ttc-ds/.storybook",
+            "configDir": "projects/trakki-ds/.storybook",
             "browserTarget": "ttc-ds:build",
             "outputDir": "storybook-static"
           }

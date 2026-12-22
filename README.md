@@ -110,7 +110,7 @@ npm run icons:build                # regenerate icons after editing icons/icons.
 | Why each decision was made | [`docs/decision-log.md`](docs/decision-log.md) |
 | Getting tokens from Figma into CSS | [`docs/token-pipeline.md`](docs/token-pipeline.md) |
 | How the Figma file was built | [`docs/figma-build-notes.md`](docs/figma-build-notes.md) |
-| Angular library | [`projects/ttc-ds/`](projects/ttc-ds/) |
+| Angular library | [`projects/trakki-ds/`](projects/trakki-ds/) |
 | Token source files | [`tokens/`](tokens/) |
 | The icon list | [`icons/icons.json`](icons/icons.json) |
 | Notes for AI coding agents | [`CLAUDE.md`](CLAUDE.md) |

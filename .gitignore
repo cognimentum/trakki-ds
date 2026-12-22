@@ -50,7 +50,7 @@ storybook-static/
 debug-storybook.log
 # Editor swap files
 *.swp
-projects/ttc-ds/documentation.json
+projects/trakki-ds/documentation.json
 icons/.figma-icons.json
 # Session state written by the save-state skill (local only)
 docs/state/

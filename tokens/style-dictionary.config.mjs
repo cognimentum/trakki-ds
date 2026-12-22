@@ -9,7 +9,7 @@
 // transform reads each token's Figma code syntax, so code always matches
 // what Figma Dev Mode shows (project-spec §8). Dimensions stay in px to
 // match Figma 1:1.
-const buildPath = 'projects/ttc-ds/tokens/';
+const buildPath = 'projects/trakki-ds/tokens/';
 
 const cssTransforms = ['attribute/cti', 'name/figma-code-syntax', 'color/ttc-css', 'fontFamily/css'];
 

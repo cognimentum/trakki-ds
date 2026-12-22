@@ -13,7 +13,7 @@ tokens/.figma-raw.json
 tokens/primitives.json · tokens.json · tokens.dark.json · sizing.json · theme.*.json · layout.*.json
    │  3. Build      npm run tokens:build  (Style Dictionary)
    ▼
-projects/ttc-ds/tokens/variables.css · theme-dark.css
+projects/trakki-ds/tokens/variables.css · theme-dark.css
    │  4. Use        components reference var(--ttc-…)
    ▼
 Angular components · Storybook
@@ -128,7 +128,7 @@ so Dev Mode and the CSS always match. Dimensions are emitted in px, and
 semi-transparent colours as `rgba()`.
 
 Both files are build output inside the library
-(`projects/ttc-ds/tokens/`), because ng-packagr only ships files from
+(`projects/trakki-ds/tokens/`), because ng-packagr only ships files from
 within the library folder. They're published as
 `ttc-ds/styles/variables.css`, `theme-dark.css`, `themes.css` and
 `layout.css`.
@@ -137,12 +137,12 @@ within the library folder. They're published as
 
 ```bash
 npm run tokens:refresh
-git diff tokens/ projects/ttc-ds/tokens/   # review what changed
+git diff tokens/ projects/trakki-ds/tokens/   # review what changed
 npx ng test ttc-ds --watch=false
 npm run storybook                          # eyeball the components
 ```
 
-Commit the generated `tokens/*.json` and `projects/ttc-ds/tokens/*.css`
+Commit the generated `tokens/*.json` and `projects/trakki-ds/tokens/*.css`
 together with any component changes.
 
 ## Using the tokens in an app
