@@ -1,6 +1,5 @@
 import { componentWrapperDecorator, type Preview } from '@storybook/angular-vite';
-import { setCompodocJson } from '@storybook/addon-docs/angular';
-import docJson from '../documentation.json';
+import { storySource } from './story-source';
 // What a consuming app's root styles would import too (from
 // trakki-ds/styles/*.css). Storybook reads the library's own source tree.
 import '../tokens/variables.css';
@@ -13,8 +12,6 @@ import '@fontsource/radio-canada/400.css';
 import '@fontsource/radio-canada/600.css';
 import '@fontsource/radio-canada/700.css';
 import '@fontsource/radio-canada-big/700.css';
-
-setCompodocJson(docJson);
 
 const preview: Preview = {
   // Contextual line themes (project-spec §1): the toolbar sets data-line on
@@ -46,6 +43,7 @@ const preview: Preview = {
   ],
   parameters: {
     controls: { matchers: { color: /(background|color)$/i } },
+    docs: { source: { transform: storySource } },
     // Mobile-first (project-spec §1): design at 375, check reflow at 320
     // (WCAG 1.4.10); Wide starts at 768 (layout.css).
     viewport: {

@@ -28,6 +28,7 @@ const meta: Meta<Alert> = {
     expression: 'default',
     heading: 'Signal problem at Kipling',
     meta: 'Posted 1:52 pm · until 3 pm',
+    label: undefined,
   },
   render: (args) => ({
     props: args,

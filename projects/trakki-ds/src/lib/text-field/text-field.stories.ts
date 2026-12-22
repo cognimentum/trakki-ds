@@ -24,7 +24,7 @@ const meta: Meta<Args> = {
     size: { control: 'inline-radio', options: ['small', 'default', 'large'] },
     icon: { control: 'inline-radio', options: [undefined, 'magnifying-glass', 'map-pin'] },
   },
-  args: { label: 'Station', hint: 'Station name or stop number', error: '', size: 'default', placeholder: 'Search stations', disabled: false },
+  args: { label: 'Station', hint: 'Station name or stop number', error: '', size: 'default', icon: undefined, placeholder: 'Search stations', disabled: false },
   render: (args) => ({
     props: args,
     template: `
