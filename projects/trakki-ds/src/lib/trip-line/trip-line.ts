@@ -13,11 +13,11 @@ export type { TripAlert, TripLeg } from './trip-layout';
  * the Figma `Trip line` component. Pass facts; the component decides what folds.
  */
 @Component({
-  selector: 'ttc-trip-line',
+  selector: 'trakki-trip-line',
   imports: [NgTemplateOutlet, Icon, StatusPill],
   templateUrl: './trip-line.html',
   styleUrl: './trip-line.scss',
-  host: { class: 'ttc-trip-line' },
+  host: { class: 'trakki-trip-line' },
 })
 export class TripLine {
   readonly legs = input.required<TripLeg[]>();

@@ -4,68 +4,68 @@
 
 :host {
   display: flex;
-  gap: var(--ttc-layout-track-gap);
-  padding: 0 var(--ttc-layout-gutter);
-  color: var(--ttc-color-text-primary);
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  gap: var(--trakki-layout-track-gap);
+  padding: 0 var(--trakki-layout-gutter);
+  color: var(--trakki-color-text-primary);
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
 }
 
 // With a heading, the station centres on its 32px line (Heading/M), not
 // the 24px body line the Route track assumes.
-:host(.ttc-track-section--heading) {
-  --_station-offset: var(--ttc-track-station-offset-heading);
+:host(.trakki-track-section--heading) {
+  --_station-offset: var(--trakki-track-station-offset-heading);
 }
 
-.ttc-track-section__content {
+.trakki-track-section__content {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--ttc-space-gap-s);
-  padding: var(--ttc-space-inset-m) 0 var(--ttc-space-gap-l);
+  gap: var(--trakki-space-gap-s);
+  padding: var(--trakki-space-inset-m) 0 var(--trakki-space-gap-l);
 }
 
 // No heading: the content is the row and brings its own top padding
 // (an Alert, an Accordion item), so its first line meets the station.
-:host(:not(.ttc-track-section--heading)) .ttc-track-section__content {
+:host(:not(.trakki-track-section--heading)) .trakki-track-section__content {
   padding-top: 0;
 }
 
 // …except a boxed block (a Message, Loading) that stands in for the content:
 // it has no row padding of its own, so it would touch the band above.
-:host(:not(.ttc-track-section--heading)) .ttc-track-section__content:has(> .ttc-message, > .ttc-loading) {
-  padding-top: var(--ttc-space-inset-m);
+:host(:not(.trakki-track-section--heading)) .trakki-track-section__content:has(> .trakki-message, > .trakki-loading) {
+  padding-top: var(--trakki-space-inset-m);
 }
 
 // …and the station meets the Message heading (Heading/S, a 28px line)
-:host(:not(.ttc-track-section--heading):has(.ttc-message)) {
-  --_station-offset: calc(var(--ttc-space-inset-m) + var(--ttc-space-inset-l) + var(--ttc-line-height-28) / 2);
+:host(:not(.trakki-track-section--heading):has(.trakki-message)) {
+  --_station-offset: calc(var(--trakki-space-inset-m) + var(--trakki-space-inset-l) + var(--trakki-line-height-28) / 2);
 }
 
 // The action wraps onto its own line when the heading needs the room.
-.ttc-track-section__head {
+.trakki-track-section__head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--ttc-space-gap-s);
+  gap: var(--trakki-space-gap-s);
 }
 
 // Heading/M
-.ttc-track-section__heading {
-  font-family: var(--ttc-font-family-heading), system-ui, sans-serif;
-  font-size: var(--ttc-font-size-24);
-  line-height: var(--ttc-line-height-32);
-  font-weight: var(--ttc-font-weight-bold);
+.trakki-track-section__heading {
+  font-family: var(--trakki-font-family-heading), system-ui, sans-serif;
+  font-size: var(--trakki-font-size-24);
+  line-height: var(--trakki-line-height-32);
+  font-weight: var(--trakki-font-weight-bold);
 }
 
 // Lead, heading and count wrap together, as one unit
-.ttc-track-section__title {
+.trakki-track-section__title {
   display: flex;
   align-items: center;
-  gap: var(--ttc-space-gap-s);
+  gap: var(--trakki-space-gap-s);
 }
 
-.ttc-track-section__action {
+.trakki-track-section__action {
   margin-left: auto;
   white-space: nowrap;
 

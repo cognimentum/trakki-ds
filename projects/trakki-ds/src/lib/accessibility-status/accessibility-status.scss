@@ -3,54 +3,54 @@
 
 :host {
   display: block;
-  padding: var(--ttc-space-inset-m);
-  border-top: var(--ttc-border-width-1) solid var(--ttc-color-border-default);
-  color: var(--ttc-color-text-primary);
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  padding: var(--trakki-space-inset-m);
+  border-top: var(--trakki-border-width-1) solid var(--trakki-color-border-default);
+  color: var(--trakki-color-text-primary);
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
 }
 
-.ttc-accessibility-status__icon {
+.trakki-accessibility-status__icon {
   flex-shrink: 0;
 }
 
-.ttc-accessibility-status__content {
+.trakki-accessibility-status__content {
   display: flex;
   flex-direction: column;
-  gap: var(--ttc-space-gap-xs);
+  gap: var(--trakki-space-gap-xs);
   flex: 1;
   min-width: 0;
 }
 
 // The pill wraps below the title when the title would get narrower than
 // layout/title-min (a phone, a narrow column) — the title never gets squeezed.
-.ttc-accessibility-status__header {
+.trakki-accessibility-status__header {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: var(--ttc-space-gap-s);
+  gap: var(--trakki-space-gap-s);
 }
 
 // Line badge and location wrap together, as one unit
-.ttc-accessibility-status__title {
+.trakki-accessibility-status__title {
   display: flex;
   align-items: flex-start;
-  gap: var(--ttc-space-gap-s);
-  flex: 1 1 var(--ttc-layout-title-min);
+  gap: var(--trakki-space-gap-s);
+  flex: 1 1 var(--trakki-layout-title-min);
 }
 
 // Body/M/Bold
-.ttc-accessibility-status__location {
+.trakki-accessibility-status__location {
   flex: 1;
-  font-size: var(--ttc-font-size-16);
-  line-height: var(--ttc-line-height-24);
-  font-weight: var(--ttc-font-weight-bold);
+  font-size: var(--trakki-font-size-16);
+  line-height: var(--trakki-line-height-24);
+  font-weight: var(--trakki-font-weight-bold);
 }
 
 // Body/M/Regular — hidden when nothing is projected (e.g. In service)
-.ttc-accessibility-status__alternative {
-  font-size: var(--ttc-font-size-16);
-  line-height: var(--ttc-line-height-24);
-  font-weight: var(--ttc-font-weight-regular);
+.trakki-accessibility-status__alternative {
+  font-size: var(--trakki-font-size-16);
+  line-height: var(--trakki-line-height-24);
+  font-weight: var(--trakki-font-weight-regular);
 
   &:empty {
     display: none;
@@ -58,9 +58,9 @@
 }
 
 // Body/S/Regular
-.ttc-accessibility-status__meta {
-  color: var(--ttc-color-text-secondary);
-  font-size: var(--ttc-font-size-14);
-  line-height: var(--ttc-line-height-20);
-  font-weight: var(--ttc-font-weight-regular);
+.trakki-accessibility-status__meta {
+  color: var(--trakki-color-text-secondary);
+  font-size: var(--trakki-font-size-14);
+  line-height: var(--trakki-line-height-20);
+  font-weight: var(--trakki-font-weight-regular);
 }

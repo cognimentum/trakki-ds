@@ -1,4 +1,4 @@
-// Only *consumes* the token CSS custom properties (--ttc-*). The token
+// Only *consumes* the token CSS custom properties (--trakki-*). The token
 // stylesheet (tokens/variables.css) is loaded once globally by the host —
 // Storybook's preview, or a consuming app's root styles — never here.
 // Every value maps to the same token the Figma Button binds; see the Specs
@@ -8,28 +8,28 @@
   display: inline-block;
 }
 
-.ttc-button {
+.trakki-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--ttc-button-gap);
-  // A projected <ttc-icon> without a size picks this up — the same icon
+  gap: var(--trakki-button-gap);
+  // A projected <trakki-icon> without a size picks this up — the same icon
   // size the Figma Button binds per size (16 / 20 / 24).
-  --_icon-size: var(--ttc-icon-size-default);
+  --_icon-size: var(--trakki-icon-size-default);
   // Figma draws the Secondary outline as an *inside* stroke, which doesn't
   // change the button's size. Every variant gets a 1px border here (transparent
   // unless outlined) and the padding gives that pixel back, so all variants
   // match Figma's 40px / 28px heights exactly.
-  border: var(--ttc-border-width-1) solid transparent;
-  padding: calc(var(--ttc-button-padding-y-default) - var(--ttc-border-width-1))
-    calc(var(--ttc-button-padding-x-default) - var(--ttc-border-width-1));
-  border-radius: var(--ttc-radius-control);
+  border: var(--trakki-border-width-1) solid transparent;
+  padding: calc(var(--trakki-button-padding-y-default) - var(--trakki-border-width-1))
+    calc(var(--trakki-button-padding-x-default) - var(--trakki-border-width-1));
+  border-radius: var(--trakki-radius-control);
   // Body/M/SemiBold text style. Text styles aren't tokens in code yet, so
   // the style's own primitives are used directly.
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
-  font-size: var(--ttc-font-size-16);
-  line-height: var(--ttc-line-height-24);
-  font-weight: var(--ttc-font-weight-semibold);
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
+  font-size: var(--trakki-font-size-16);
+  line-height: var(--trakki-line-height-24);
+  font-weight: var(--trakki-font-weight-semibold);
   cursor: pointer;
   transition:
     background-color 0.1s ease,
@@ -41,92 +41,92 @@
   &:focus-visible {
     outline: none;
     box-shadow:
-      0 0 0 var(--ttc-focus-ring-gap) var(--ttc-color-surface-default),
-      0 0 0 var(--ttc-focus-ring-width) var(--ttc-color-border-focus);
+      0 0 0 var(--trakki-focus-ring-gap) var(--trakki-color-surface-default),
+      0 0 0 var(--trakki-focus-ring-width) var(--trakki-color-border-focus);
   }
 
   &:disabled {
     cursor: not-allowed;
-    background: var(--ttc-color-action-disabled);
-    color: var(--ttc-color-text-disabled);
+    background: var(--trakki-color-action-disabled);
+    color: var(--trakki-color-text-disabled);
   }
 }
 
-.ttc-button--large {
-  padding: calc(var(--ttc-button-padding-y-large) - var(--ttc-border-width-1))
-    calc(var(--ttc-button-padding-x-large) - var(--ttc-border-width-1));
-  --_icon-size: var(--ttc-icon-size-large);
+.trakki-button--large {
+  padding: calc(var(--trakki-button-padding-y-large) - var(--trakki-border-width-1))
+    calc(var(--trakki-button-padding-x-large) - var(--trakki-border-width-1));
+  --_icon-size: var(--trakki-icon-size-large);
   // Label/L (18/24 SemiBold) — a tighter line than Body/L keeps it at 56px
-  font-size: var(--ttc-font-size-18);
-  line-height: var(--ttc-line-height-24);
+  font-size: var(--trakki-font-size-18);
+  line-height: var(--trakki-line-height-24);
 }
 
-.ttc-button--small {
-  padding: calc(var(--ttc-button-padding-y-small) - var(--ttc-border-width-1))
-    calc(var(--ttc-button-padding-x-small) - var(--ttc-border-width-1));
-  --_icon-size: var(--ttc-icon-size-small);
+.trakki-button--small {
+  padding: calc(var(--trakki-button-padding-y-small) - var(--trakki-border-width-1))
+    calc(var(--trakki-button-padding-x-small) - var(--trakki-border-width-1));
+  --_icon-size: var(--trakki-icon-size-small);
   // Body/S/SemiBold
-  font-size: var(--ttc-font-size-14);
-  line-height: var(--ttc-line-height-20);
+  font-size: var(--trakki-font-size-14);
+  line-height: var(--trakki-line-height-20);
 }
 
-.ttc-button--primary {
-  background: var(--ttc-color-action-primary);
-  color: var(--ttc-color-text-on-color);
+.trakki-button--primary {
+  background: var(--trakki-color-action-primary);
+  color: var(--trakki-color-text-on-color);
 
   &:hover:not(:disabled) {
-    background: var(--ttc-color-action-primary-hover);
+    background: var(--trakki-color-action-primary-hover);
   }
   &:active:not(:disabled) {
-    background: var(--ttc-color-action-primary-active);
+    background: var(--trakki-color-action-primary-active);
   }
 }
 
-.ttc-button--secondary {
-  background: var(--ttc-color-action-secondary);
-  color: var(--ttc-color-text-primary);
-  border-color: var(--ttc-button-secondary-border-color);
+.trakki-button--secondary {
+  background: var(--trakki-color-action-secondary);
+  color: var(--trakki-color-text-primary);
+  border-color: var(--trakki-button-secondary-border-color);
 
   &:hover:not(:disabled) {
-    background: var(--ttc-color-action-secondary-hover);
+    background: var(--trakki-color-action-secondary-hover);
   }
   &:active:not(:disabled) {
-    background: var(--ttc-color-action-secondary-active);
+    background: var(--trakki-color-action-secondary-active);
   }
   &:disabled {
-    border-color: var(--ttc-color-border-default);
+    border-color: var(--trakki-color-border-default);
   }
 }
 
 // Tertiary — a quiet action: the label underlined like a Link, no fill or
 // border. Keeps the button's padding, so the target stays 40px tall.
-.ttc-button--tertiary {
+.trakki-button--tertiary {
   background: transparent;
-  color: var(--ttc-color-text-primary);
+  color: var(--trakki-color-text-primary);
   text-decoration-line: underline;
-  text-decoration-thickness: var(--ttc-border-width-1);
-  text-underline-offset: var(--ttc-space-4);
+  text-decoration-thickness: var(--trakki-border-width-1);
+  text-underline-offset: var(--trakki-space-4);
 
   &:hover:not(:disabled) {
-    text-decoration-thickness: var(--ttc-border-width-2);
+    text-decoration-thickness: var(--trakki-border-width-2);
   }
   &:active:not(:disabled) {
-    background: var(--ttc-color-action-secondary-active);
+    background: var(--trakki-color-action-secondary-active);
   }
   &:disabled {
     background: transparent;
   }
 }
 
-.ttc-button--danger {
-  background: var(--ttc-color-action-danger);
-  color: var(--ttc-color-text-on-color);
+.trakki-button--danger {
+  background: var(--trakki-color-action-danger);
+  color: var(--trakki-color-text-on-color);
 
   &:hover:not(:disabled) {
-    background: var(--ttc-color-action-danger-hover);
+    background: var(--trakki-color-action-danger-hover);
   }
   &:active:not(:disabled) {
-    background: var(--ttc-color-action-danger-active);
+    background: var(--trakki-color-action-danger-active);
   }
 }
 
@@ -134,46 +134,46 @@
 // colour comes from the Theme tokens, so the same markup works on all six
 // line blocks. Borderless; the focus ring uses the block colour for the gap
 // and the on-block colour for the ring, so it stays visible on dark blocks.
-.ttc-button--on-colour {
+.trakki-button--on-colour {
   border-color: transparent;
 
   &:focus-visible {
     box-shadow:
-      0 0 0 var(--ttc-focus-ring-gap) var(--ttc-theme-block),
-      0 0 0 var(--ttc-focus-ring-width) var(--ttc-theme-on-block);
+      0 0 0 var(--trakki-focus-ring-gap) var(--trakki-theme-block),
+      0 0 0 var(--trakki-focus-ring-width) var(--trakki-theme-on-block);
   }
 
-  &.ttc-button--primary {
-    background: var(--ttc-theme-block-action);
-    color: var(--ttc-theme-block-action-text);
+  &.trakki-button--primary {
+    background: var(--trakki-theme-block-action);
+    color: var(--trakki-theme-block-action-text);
 
     &:hover:not(:disabled) {
-      background: var(--ttc-theme-block-action-hover);
+      background: var(--trakki-theme-block-action-hover);
     }
     &:active:not(:disabled) {
-      background: var(--ttc-theme-block-action-active);
+      background: var(--trakki-theme-block-action-active);
     }
   }
 
-  &.ttc-button--secondary {
-    background: var(--ttc-theme-block-action-secondary);
-    color: var(--ttc-theme-block-action-secondary-text);
+  &.trakki-button--secondary {
+    background: var(--trakki-theme-block-action-secondary);
+    color: var(--trakki-theme-block-action-secondary-text);
 
     &:hover:not(:disabled) {
-      background: var(--ttc-theme-block-action-secondary-hover);
+      background: var(--trakki-theme-block-action-secondary-hover);
     }
     &:active:not(:disabled) {
-      background: var(--ttc-theme-block-action-secondary-active);
+      background: var(--trakki-theme-block-action-secondary-active);
     }
   }
 
-  &.ttc-button--tertiary {
-    color: var(--ttc-theme-on-block);
+  &.trakki-button--tertiary {
+    color: var(--trakki-theme-on-block);
   }
 
   &:disabled {
-    background: var(--ttc-color-action-disabled);
-    color: var(--ttc-color-text-disabled);
+    background: var(--trakki-color-action-disabled);
+    color: var(--trakki-color-text-disabled);
     border-color: transparent;
   }
 }

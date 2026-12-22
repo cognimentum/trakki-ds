@@ -19,11 +19,11 @@ type Fold = Extract<RouteRow, { kind: 'fold' }>;
  * with an elevator out of service gets its own row.
  */
 @Component({
-  selector: 'ttc-route-diagram',
+  selector: 'trakki-route-diagram',
   imports: [NgTemplateOutlet, Icon, LineBadge, StatusPill],
   templateUrl: './route-diagram.html',
   styleUrl: './route-diagram.scss',
-  host: { class: 'ttc-route-diagram', '[attr.data-line]': 'line()' },
+  host: { class: 'trakki-route-diagram', '[attr.data-line]': 'line()' },
 })
 export class RouteDiagram {
   readonly line = input.required<LineNumber>();
@@ -41,7 +41,7 @@ export class RouteDiagram {
 
   constructor() {
     effect(() => {
-      for (const s of this.layout().unknown) console.warn(`ttc-route-diagram: no station "${s.from}" or "${s.to}" on this line.`);
+      for (const s of this.layout().unknown) console.warn(`trakki-route-diagram: no station "${s.from}" or "${s.to}" on this line.`);
     });
   }
 

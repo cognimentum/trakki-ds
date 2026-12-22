@@ -1,56 +1,56 @@
 @if (line.hasValue() && line.value(); as l) {
-  <ttc-hero [line]="l.id" [eyebrow]="'Line ' + l.id" [heading]="l.name" headingLevel="1" [description]="l.description">
+  <trakki-hero [line]="l.id" [eyebrow]="'Line ' + l.id" [heading]="l.name" headingLevel="1" [description]="l.description">
     <!-- A toggle button: the label changes with the state, aria-pressed carries it -->
-    <ttc-button actions tone="on-colour" variant="secondary" [pressed]="prefs.has(l.id)" (click)="prefs.toggleLine(l.id, !prefs.has(l.id))">
+    <trakki-button actions tone="on-colour" variant="secondary" [pressed]="prefs.has(l.id)" (click)="prefs.toggleLine(l.id, !prefs.has(l.id))">
       @if (prefs.has(l.id)) {
-        <ttc-icon name="check" weight="bold" /> In My lines
+        <trakki-icon name="check" weight="bold" /> In My lines
       } @else {
         Add to My lines
       }
-    </ttc-button>
-  </ttc-hero>
+    </trakki-button>
+  </trakki-hero>
 
   @if (snapshot.hasValue()) {
     @let snap = snapshot.value();
     @if (snap.closed; as closed) {
-      <ttc-status-summary status="no-service" label="Closed" stretch="Closed for the night" [updated]="snap.updated" />
-      <ttc-track-section><ttc-message [heading]="closed.heading">{{ closed.body }}</ttc-message></ttc-track-section>
+      <trakki-status-summary status="no-service" label="Closed" stretch="Closed for the night" [updated]="snap.updated" />
+      <trakki-track-section><trakki-message [heading]="closed.heading">{{ closed.body }}</trakki-message></trakki-track-section>
     } @else {
-      <ttc-status-summary [status]="summary().status" [stretch]="summary().stretch" [updated]="snap.updated" />
+      <trakki-status-summary [status]="summary().status" [stretch]="summary().stretch" [updated]="snap.updated" />
       @for (a of now(); track a.id) {
-        <ttc-track-section>
-          <ttc-alert expression="plain" [status]="a.status" [heading]="a.heading" [meta]="a.meta" headingLevel="2">{{ a.body }}</ttc-alert>
-        </ttc-track-section>
+        <trakki-track-section>
+          <trakki-alert expression="plain" [status]="a.status" [heading]="a.heading" [meta]="a.meta" headingLevel="2">{{ a.body }}</trakki-alert>
+        </trakki-track-section>
       }
       @if (upcoming().length) {
-        <ttc-track-section heading="Coming up" [count]="upcoming().length" countLabel="planned closures">
+        <trakki-track-section heading="Coming up" [count]="upcoming().length" countLabel="planned closures">
           @for (a of upcoming(); track a.id) {
-            <ttc-alert [line]="a.line" [status]="a.status" [heading]="a.heading" [meta]="a.meta" headingLevel="3">{{ a.body }}</ttc-alert>
+            <trakki-alert [line]="a.line" [status]="a.status" [heading]="a.heading" [meta]="a.meta" headingLevel="3">{{ a.body }}</trakki-alert>
           }
-        </ttc-track-section>
+        </trakki-track-section>
       }
     }
   } @else if (snapshot.error()) {
-    <ttc-track-section>
-      <ttc-message tone="error" heading="We can't load live status right now.">
+    <trakki-track-section>
+      <trakki-message tone="error" heading="We can't load live status right now.">
         Try again in a minute. The station list below still works.
-        <ttc-button actions variant="secondary" (click)="snapshot.reload()">Try again</ttc-button>
-      </ttc-message>
-    </ttc-track-section>
+        <trakki-button actions variant="secondary" (click)="snapshot.reload()">Try again</trakki-button>
+      </trakki-message>
+    </trakki-track-section>
   } @else {
-    <ttc-track-section [station]="false"><ttc-loading label="Loading live status" /></ttc-track-section>
+    <trakki-track-section [station]="false"><trakki-loading label="Loading live status" /></trakki-track-section>
   }
 
   @if (diagram(); as d) {
     <div class="board">
-      <ttc-route-diagram [line]="l.id" [heading]="'Line ' + l.id + ' stations'" [stations]="d.stations" [stretches]="d.stretches" [stepFree]="prefs.stepFree()" />
+      <trakki-route-diagram [line]="l.id" [heading]="'Line ' + l.id + ' stations'" [stations]="d.stations" [stretches]="d.stretches" [stepFree]="prefs.stepFree()" />
       <p class="demo-note">Which stations have elevators is demo data.</p>
     </div>
   }
 } @else if (line.isLoading()) {
-  <ttc-track-section [station]="false"><ttc-loading label="Loading the line" /></ttc-track-section>
+  <trakki-track-section [station]="false"><trakki-loading label="Loading the line" /></trakki-track-section>
 } @else {
-  <ttc-track-section>
-    <ttc-message heading="There's no line with that number.">Lines 1, 2, 4 and 5 run today. Line 3 Scarborough is retired.</ttc-message>
-  </ttc-track-section>
+  <trakki-track-section>
+    <trakki-message heading="There's no line with that number.">Lines 1, 2, 4 and 5 run today. Line 3 Scarborough is retired.</trakki-message>
+  </trakki-track-section>
 }

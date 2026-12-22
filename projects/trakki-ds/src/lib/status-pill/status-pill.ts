@@ -22,15 +22,15 @@ const STATUSES: Record<ServiceStatus, { label: string; icon: IconName }> = {
  * the label carries the meaning.
  *
  * Project text to replace the default label:
- * `<ttc-status-pill status="delays">Delays up to 10 min</ttc-status-pill>`.
+ * `<trakki-status-pill status="delays">Delays up to 10 min</trakki-status-pill>`.
  */
 @Component({
-  selector: 'ttc-status-pill',
+  selector: 'trakki-status-pill',
   imports: [Icon],
   templateUrl: './status-pill.html',
   styleUrl: './status-pill.scss',
   host: {
-    '[class]': "'ttc-status-pill ttc-status-pill--' + status()",
+    '[class]': "'trakki-status-pill trakki-status-pill--' + status()",
   },
 })
 export class StatusPill {

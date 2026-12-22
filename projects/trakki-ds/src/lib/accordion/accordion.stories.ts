@@ -26,11 +26,11 @@ export const StationInfo: Story = {
   render: () => ({
     template: `
       <div data-line="1" style="max-width: 560px;">
-        <ttc-accordion>
-          <ttc-accordion-item label="Hours" meta="Open today" open>Open daily, 6 am – 1:30 am. Sundays from 8 am.</ttc-accordion-item>
-          <ttc-accordion-item label="Connections" meta="GO Transit · UP Express">Connect to GO Transit and UP Express inside the station.</ttc-accordion-item>
-          <ttc-accordion-item label="Fares">Pay with PRESTO, a credit or debit card, or your phone.</ttc-accordion-item>
-        </ttc-accordion>
+        <trakki-accordion>
+          <trakki-accordion-item label="Hours" meta="Open today" open>Open daily, 6 am – 1:30 am. Sundays from 8 am.</trakki-accordion-item>
+          <trakki-accordion-item label="Connections" meta="GO Transit · UP Express">Connect to GO Transit and UP Express inside the station.</trakki-accordion-item>
+          <trakki-accordion-item label="Fares">Pay with PRESTO, a credit or debit card, or your phone.</trakki-accordion-item>
+        </trakki-accordion>
       </div>`,
   }),
 };
@@ -40,9 +40,9 @@ export const AllFine: Story = {
   render: () => ({
     template: `
       <div style="max-width: 560px;">
-        <ttc-accordion>
-          <ttc-accordion-item label="3 elevators and escalators" meta="All in service">Every elevator and escalator at Union is working.</ttc-accordion-item>
-        </ttc-accordion>
+        <trakki-accordion>
+          <trakki-accordion-item label="3 elevators and escalators" meta="All in service">Every elevator and escalator at Union is working.</trakki-accordion-item>
+        </trakki-accordion>
       </div>`,
   }),
 };
@@ -52,10 +52,10 @@ export const OneAtATime: Story = {
   render: () => ({
     template: `
       <div data-line="2" style="max-width: 560px;">
-        <ttc-accordion>
-          <ttc-accordion-item label="Hours" name="info" open>Open daily, 6 am – 1:30 am.</ttc-accordion-item>
-          <ttc-accordion-item label="Fares" name="info">Pay with PRESTO, a credit or debit card, or your phone.</ttc-accordion-item>
-        </ttc-accordion>
+        <trakki-accordion>
+          <trakki-accordion-item label="Hours" name="info" open>Open daily, 6 am – 1:30 am.</trakki-accordion-item>
+          <trakki-accordion-item label="Fares" name="info">Pay with PRESTO, a credit or debit card, or your phone.</trakki-accordion-item>
+        </trakki-accordion>
       </div>`,
   }),
 };
@@ -66,8 +66,8 @@ export const States: Story = {
   render: () => ({
     template: `
       <div style="max-width: 560px; display: grid; gap: 16px;">
-        <ttc-accordion class="state-hover"><ttc-accordion-item label="Hover">Panel</ttc-accordion-item></ttc-accordion>
-        <ttc-accordion class="state-focus"><ttc-accordion-item label="Focus">Panel</ttc-accordion-item></ttc-accordion>
+        <trakki-accordion class="state-hover"><trakki-accordion-item label="Hover">Panel</trakki-accordion-item></trakki-accordion>
+        <trakki-accordion class="state-focus"><trakki-accordion-item label="Focus">Panel</trakki-accordion-item></trakki-accordion>
       </div>`,
   }),
 };

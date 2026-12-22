@@ -11,28 +11,28 @@ import { Icon, IconName } from '../icon/icon';
  * of links in one `<nav>`, so screen readers meet them once.
  *
  * Router-agnostic: project your own anchors.
- * `<ttc-app-bar><a brand routerLink="/">Transit</a>
- * <a ttcNavLink icon="warning" routerLink="/alerts" routerLinkActive
- * ariaCurrentWhenActive="page">Alerts</a><button actions>Demo</button></ttc-app-bar>`
+ * `<trakki-app-bar><a brand routerLink="/">Transit</a>
+ * <a trakkiNavLink icon="warning" routerLink="/alerts" routerLinkActive
+ * ariaCurrentWhenActive="page">Alerts</a><button actions>Demo</button></trakki-app-bar>`
  *
  * @contains NavLink
  */
 @Component({
-  selector: 'ttc-app-bar',
+  selector: 'trakki-app-bar',
   template: `
-    <header class="ttc-app-bar__bar">
-      <span class="ttc-app-bar__brand">
-        <span class="ttc-app-bar__mark" aria-hidden="true"></span>
+    <header class="trakki-app-bar__bar">
+      <span class="trakki-app-bar__brand">
+        <span class="trakki-app-bar__mark" aria-hidden="true"></span>
         <ng-content select="[brand]" />
       </span>
-      <nav class="ttc-app-bar__nav" [attr.aria-label]="navLabel()"><ng-content select="[ttcNavLink]" /></nav>
-      <span class="ttc-app-bar__actions"><ng-content select="[actions]" /></span>
+      <nav class="trakki-app-bar__nav" [attr.aria-label]="navLabel()"><ng-content select="[trakkiNavLink]" /></nav>
+      <span class="trakki-app-bar__actions"><ng-content select="[actions]" /></span>
     </header>
   `,
   // The nav link's styles live here too: links only appear inside the bar
   styleUrl: './app-bar.scss',
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ttc-app-bar', 'data-line': 'base' },
+  host: { class: 'trakki-app-bar', 'data-line': 'base' },
 })
 export class AppBar {
   /** Names the nav landmark for screen readers. */
@@ -45,15 +45,15 @@ export class AppBar {
  * that shows the station and is what screen readers announce.
  */
 @Component({
-  selector: 'a[ttcNavLink]',
+  selector: 'a[trakkiNavLink]',
   imports: [Icon],
   template: `
-    <ttc-icon class="ttc-nav-link__icon" [name]="icon()" />
-    <span class="ttc-nav-link__label"><ng-content /></span>
-    <span class="ttc-nav-link__station" aria-hidden="true"></span>
+    <trakki-icon class="trakki-nav-link__icon" [name]="icon()" />
+    <span class="trakki-nav-link__label"><ng-content /></span>
+    <span class="trakki-nav-link__station" aria-hidden="true"></span>
   `,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ttc-nav-link' },
+  host: { class: 'trakki-nav-link' },
 })
 export class NavLink {
   /** Repeats the label; hidden from assistive tech. */

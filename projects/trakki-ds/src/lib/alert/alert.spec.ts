@@ -8,16 +8,16 @@ import { Alert, AlertExpression } from './alert';
 @Component({
   imports: [Alert],
   template: `
-    <ttc-alert
+    <trakki-alert
       id="alert"
       [line]="line()"
       [status]="status()"
       [expression]="expression()"
       heading="Signal problem at Kipling"
       [meta]="meta()"
-      >Allow an extra 10 minutes.</ttc-alert
+      >Allow an extra 10 minutes.</trakki-alert
     >
-    <ttc-alert id="network" status="planned" heading="Service changes this weekend" label="Closed this weekend" />`,
+    <trakki-alert id="network" status="planned" heading="Service changes this weekend" label="Closed this weekend" />`,
 })
 class Host {
   readonly line = signal<LineNumber | undefined>('2');
@@ -52,59 +52,59 @@ describe('Alert', () => {
   });
 
   it('shows the line badge, announced as the line', () => {
-    expect(el('alert').querySelector('ttc-line-badge')?.getAttribute('aria-label')).toBe('Line 2');
+    expect(el('alert').querySelector('trakki-line-badge')?.getAttribute('aria-label')).toBe('Line 2');
   });
 
   it('puts the badge in the title row, so body text gets the full width', () => {
-    const badge = el('alert').querySelector('ttc-line-badge')!;
-    expect(badge.closest('.ttc-alert__title')).not.toBeNull();
-    expect(el('alert').querySelector('.ttc-alert__title .ttc-alert__heading')).not.toBeNull();
+    const badge = el('alert').querySelector('trakki-line-badge')!;
+    expect(badge.closest('.trakki-alert__title')).not.toBeNull();
+    expect(el('alert').querySelector('.trakki-alert__title .trakki-alert__heading')).not.toBeNull();
   });
 
   it('drops the badge for a network-wide alert', () => {
-    expect(el('network').querySelector('ttc-line-badge')).toBeNull();
+    expect(el('network').querySelector('trakki-line-badge')).toBeNull();
   });
 
   it('names the severity with the status pill', () => {
-    const pill = el('alert').querySelector('ttc-status-pill');
-    expect(pill?.classList).toContain('ttc-status-pill--delays');
+    const pill = el('alert').querySelector('trakki-status-pill');
+    expect(pill?.classList).toContain('trakki-status-pill--delays');
     expect(pill?.textContent?.trim()).toBe('Delays');
   });
 
   it('replaces the pill label with label', () => {
-    expect(el('network').querySelector('ttc-status-pill')?.textContent?.trim()).toBe('Closed this weekend');
+    expect(el('network').querySelector('trakki-status-pill')?.textContent?.trim()).toBe('Closed this weekend');
   });
 
   it('shows projected text as the body, and meta below it', () => {
-    expect(el('alert').querySelector('.ttc-alert__body')?.textContent?.trim()).toBe('Allow an extra 10 minutes.');
-    expect(el('alert').querySelector('.ttc-alert__meta')?.textContent?.trim()).toBe('Posted 1:52 pm · until 3 pm');
+    expect(el('alert').querySelector('.trakki-alert__body')?.textContent?.trim()).toBe('Allow an extra 10 minutes.');
+    expect(el('alert').querySelector('.trakki-alert__meta')?.textContent?.trim()).toBe('Posted 1:52 pm · until 3 pm');
   });
 
   it('hides meta when empty', async () => {
     await set((h) => h.meta.set(undefined));
-    expect(el('alert').querySelector('.ttc-alert__meta')).toBeNull();
+    expect(el('alert').querySelector('.trakki-alert__meta')).toBeNull();
   });
 
   it('sets expression and status classes', async () => {
-    expect(el('alert').classList).toContain('ttc-alert--default');
-    expect(el('alert').classList).toContain('ttc-alert--delays');
+    expect(el('alert').classList).toContain('trakki-alert--default');
+    expect(el('alert').classList).toContain('trakki-alert--delays');
     await set((h) => h.status.set('no-service'));
-    expect(el('alert').classList).toContain('ttc-alert--no-service');
-    expect(el('alert').classList).not.toContain('ttc-alert--delays');
+    expect(el('alert').classList).toContain('trakki-alert--no-service');
+    expect(el('alert').classList).not.toContain('trakki-alert--delays');
   });
 
   it('Default does not set a theme; Bold themes the block by its line, with a ringed badge', async () => {
     expect(el('alert').hasAttribute('data-line')).toBe(false);
-    expect(el('alert').querySelector('ttc-line-badge')?.classList).not.toContain('ttc-line-badge--ring');
+    expect(el('alert').querySelector('trakki-line-badge')?.classList).not.toContain('trakki-line-badge--ring');
     await set((h) => h.expression.set('bold'));
-    expect(el('alert').classList).toContain('ttc-alert--bold');
+    expect(el('alert').classList).toContain('trakki-alert--bold');
     expect(el('alert').getAttribute('data-line')).toBe('2');
-    expect(el('alert').querySelector('ttc-line-badge')?.classList).toContain('ttc-line-badge--ring');
+    expect(el('alert').querySelector('trakki-line-badge')?.classList).toContain('trakki-line-badge--ring');
   });
 
   it('Plain sets its class and no theme', async () => {
     await set((h) => h.expression.set('plain'));
-    expect(el('alert').classList).toContain('ttc-alert--plain');
+    expect(el('alert').classList).toContain('trakki-alert--plain');
     expect(el('alert').hasAttribute('data-line')).toBe(false);
   });
 

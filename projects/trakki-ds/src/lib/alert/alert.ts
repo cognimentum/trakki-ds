@@ -15,26 +15,26 @@ export type AlertExpression = 'default' | 'bold' | 'plain';
  *   TTC base when there's no line), with the badge's ring on. Use once, on
  *   a line's own page.
  * - **Plain**: no card, no edge, no side padding — text on the page. For a
- *   line page's active alerts, each in a row beside a `<ttc-route-track
+ *   line page's active alerts, each in a row beside a `<trakki-route-track
  *   station>` under the Status Summary.
  *
  * Severity is always named by the Status pill (label + icon); the edge and
  * block colours are extra signals. Leave `line` empty for a network-wide
  * alert. Project the body text:
- * `<ttc-alert line="2" status="delays" heading="Signal problem at Kipling"
- * meta="Posted 1:52 pm · until 3 pm">Allow an extra 10 minutes.</ttc-alert>`.
+ * `<trakki-alert line="2" status="delays" heading="Signal problem at Kipling"
+ * meta="Posted 1:52 pm · until 3 pm">Allow an extra 10 minutes.</trakki-alert>`.
  *
  * It's an article with a heading, not `role="alert"` — it never interrupts
  * a screen reader.
  */
 @Component({
-  selector: 'ttc-alert',
+  selector: 'trakki-alert',
   imports: [LineBadge, StatusPill],
   templateUrl: './alert.html',
   styleUrl: './alert.scss',
   host: {
     role: 'article',
-    '[class]': "'ttc-alert ttc-alert--' + expression() + ' ttc-alert--' + status()",
+    '[class]': "'trakki-alert trakki-alert--' + expression() + ' trakki-alert--' + status()",
     '[attr.data-line]': "isBold() ? (line() ?? 'base') : null",
   },
 })

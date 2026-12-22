@@ -148,8 +148,8 @@ if (sections.some((s) => s.name === 'Code') && !sections.some((s) => s.name === 
 // 7. Header, 8. Code row
 const header = doc.findOne((n) => n.type === 'INSTANCE' && n.name === 'Component Header');
 const headerProps = header ? Object.fromEntries(Object.entries(header.componentProperties).filter(([, v]) => v.type === 'TEXT' || v.type === 'BOOLEAN').map(([k, v]) => [k.split('#')[0], v.value])) : {};
-const selectors = [...new Set([...specs.matchAll(/<(ttc-[a-z-]+)/g)].map((m) => m[1]))];
-const directives = [...new Set([...specs.matchAll(/\b(ttc[A-Z][A-Za-z]+)\b/g)].map((m) => m[1]))];
+const selectors = [...new Set([...specs.matchAll(/<(trakki-[a-z-]+)/g)].map((m) => m[1]))];
+const directives = [...new Set([...specs.matchAll(/\b(trakki[A-Z][A-Za-z]+)\b/g)].map((m) => m[1]))];
 
 return {
   page: page.name,

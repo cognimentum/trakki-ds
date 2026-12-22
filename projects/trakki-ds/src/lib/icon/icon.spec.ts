@@ -6,7 +6,7 @@ import { ICONS } from './icons.generated';
 
 @Component({
   imports: [Icon],
-  template: `<ttc-icon [name]="name()" [weight]="weight()" [size]="size()" [label]="label()" />`,
+  template: `<trakki-icon [name]="name()" [weight]="weight()" [size]="size()" [label]="label()" />`,
 })
 class Host {
   readonly name = signal<IconName>('elevator');
@@ -17,7 +17,7 @@ class Host {
 
 describe('Icon', () => {
   let fixture: ComponentFixture<Host>;
-  const icon = () => fixture.nativeElement.querySelector('ttc-icon') as HTMLElement;
+  const icon = () => fixture.nativeElement.querySelector('trakki-icon') as HTMLElement;
   const path = () => icon().querySelector('svg path')?.getAttribute('d');
   const dOf = (markup: string) => /d="([^"]+)"/.exec(markup)?.[1];
 
@@ -31,7 +31,7 @@ describe('Icon', () => {
     expect(path()).toBe(dOf(ICONS.elevator.regular));
     expect(icon().getAttribute('aria-hidden')).toBe('true');
     expect(icon().hasAttribute('role')).toBe(false);
-    expect(icon().className).toBe('ttc-icon');
+    expect(icon().className).toBe('trakki-icon');
   });
 
   it('switches weight and size', async () => {
@@ -39,7 +39,7 @@ describe('Icon', () => {
     fixture.componentInstance.size.set('large');
     await fixture.whenStable();
     expect(path()).toBe(dOf(ICONS.elevator.bold));
-    expect(icon().classList).toContain('ttc-icon--large');
+    expect(icon().classList).toContain('trakki-icon--large');
   });
 
   it('becomes an image with an accessible name when labelled', async () => {

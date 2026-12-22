@@ -19,7 +19,7 @@ const LEGS: TripLeg[] = [
   { line: '1', toward: 'Finch', stations: [s('st-george', 'St George'), s('museum', 'Museum')], alerts: [{ status: 'delays', label: 'Delays up to 5 min' }] },
 ];
 
-@Component({ imports: [TripLine], template: `<ttc-trip-line [legs]="legs()" />` })
+@Component({ imports: [TripLine], template: `<trakki-trip-line [legs]="legs()" />` })
 class Host {
   readonly legs = signal(LEGS);
 }

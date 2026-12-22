@@ -7,12 +7,12 @@ import { LineStatusBoard } from './line-status-board';
 @Component({
   imports: [LineStatusBoard, LineStatus],
   template: `
-    <ttc-line-status-board heading="Subway status" [updated]="updated()" [headingLevel]="level()">
-      <ttc-line-status id="normal" line="1" name="Yonge-University" />
-      <ttc-line-status id="delays" line="2" name="Bloor-Danforth" status="delays" label="Delays up to 10 min"
-        >Signal problem at Kipling · until 3 pm</ttc-line-status
+    <trakki-line-status-board heading="Subway status" [updated]="updated()" [headingLevel]="level()">
+      <trakki-line-status id="normal" line="1" name="Yonge-University" />
+      <trakki-line-status id="delays" line="2" name="Bloor-Danforth" status="delays" label="Delays up to 10 min"
+        >Signal problem at Kipling · until 3 pm</trakki-line-status
       >
-    </ttc-line-status-board>`,
+    </trakki-line-status-board>`,
 })
 class Host {
   readonly updated = signal<string | undefined>('Updated 2:14 pm');
@@ -43,10 +43,10 @@ describe('LineStatusBoard', () => {
   });
 
   it('shows when it was updated, and hides the line when empty', async () => {
-    expect(q('.ttc-line-status-board__updated')?.textContent?.trim()).toBe('Updated 2:14 pm');
+    expect(q('.trakki-line-status-board__updated')?.textContent?.trim()).toBe('Updated 2:14 pm');
     fixture.componentInstance.updated.set(undefined);
     await fixture.whenStable();
-    expect(q('.ttc-line-status-board__updated')).toBeNull();
+    expect(q('.trakki-line-status-board__updated')).toBeNull();
   });
 
   it('puts the rows in a list', () => {
@@ -55,7 +55,7 @@ describe('LineStatusBoard', () => {
   });
 
   it('never sets a title attribute (no browser tooltip)', () => {
-    expect(q('ttc-line-status-board')?.hasAttribute('title')).toBe(false);
+    expect(q('trakki-line-status-board')?.hasAttribute('title')).toBe(false);
   });
 });
 
@@ -70,34 +70,34 @@ describe('LineStatus', () => {
   });
 
   it('shows the line badge, announced as the line', () => {
-    const badge = row('delays').querySelector('ttc-line-badge');
+    const badge = row('delays').querySelector('trakki-line-badge');
     expect(badge?.textContent?.trim()).toBe('2');
     expect(badge?.getAttribute('aria-label')).toBe('Line 2');
   });
 
   it('shows the name', () => {
-    expect(row('normal').querySelector('.ttc-line-status__name')?.textContent?.trim()).toBe('Yonge-University');
+    expect(row('normal').querySelector('.trakki-line-status__name')?.textContent?.trim()).toBe('Yonge-University');
   });
 
   it('uses the status pill with its default label', () => {
-    const pill = row('normal').querySelector('ttc-status-pill');
-    expect(pill?.classList).toContain('ttc-status-pill--normal');
+    const pill = row('normal').querySelector('trakki-status-pill');
+    expect(pill?.classList).toContain('trakki-status-pill--normal');
     expect(pill?.textContent?.trim()).toBe('Normal service');
   });
 
   it('replaces the pill label with label', () => {
-    const pill = row('delays').querySelector('ttc-status-pill');
-    expect(pill?.classList).toContain('ttc-status-pill--delays');
+    const pill = row('delays').querySelector('trakki-status-pill');
+    expect(pill?.classList).toContain('trakki-status-pill--delays');
     expect(pill?.textContent?.trim()).toBe('Delays up to 10 min');
   });
 
   it('shows projected text as the detail line', () => {
-    expect(row('delays').querySelector('.ttc-line-status__detail')?.textContent?.trim()).toBe(
+    expect(row('delays').querySelector('.trakki-line-status__detail')?.textContent?.trim()).toBe(
       'Signal problem at Kipling · until 3 pm',
     );
   });
 
   it('leaves the detail empty (and hidden by :empty) without projected text', () => {
-    expect(row('normal').querySelector('.ttc-line-status__detail')?.childNodes.length).toBe(0);
+    expect(row('normal').querySelector('.trakki-line-status__detail')?.childNodes.length).toBe(0);
   });
 });

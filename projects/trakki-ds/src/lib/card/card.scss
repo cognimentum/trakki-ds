@@ -1,42 +1,42 @@
 // Card and Card detail. Every value is a token. Unscoped
 // (ViewEncapsulation.None) so the card can style its details; every
-// selector is prefixed .ttc-card. See the Figma Card page.
+// selector is prefixed .trakki-card. See the Figma Card page.
 
 // The top edge is the border-top in theme/accent: decorative, so it
 // needs no contrast. Sides and bottom are border/default.
-.ttc-card {
+.trakki-card {
   display: flex;
   flex-direction: column;
-  gap: var(--ttc-space-gap-m);
-  padding: var(--ttc-space-inset-l);
-  border: var(--ttc-border-width-1) solid var(--ttc-color-border-default);
-  border-top: var(--ttc-border-width-4) solid var(--ttc-theme-accent);
-  border-radius: var(--ttc-radius-container);
-  background: var(--ttc-color-surface-default);
-  color: var(--ttc-color-text-primary);
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
-  font-size: var(--ttc-font-size-16);
-  line-height: var(--ttc-line-height-24);
-  font-weight: var(--ttc-font-weight-regular);
+  gap: var(--trakki-space-gap-m);
+  padding: var(--trakki-space-inset-l);
+  border: var(--trakki-border-width-1) solid var(--trakki-color-border-default);
+  border-top: var(--trakki-border-width-4) solid var(--trakki-theme-accent);
+  border-radius: var(--trakki-radius-container);
+  background: var(--trakki-color-surface-default);
+  color: var(--trakki-color-text-primary);
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
+  font-size: var(--trakki-font-size-16);
+  line-height: var(--trakki-line-height-24);
+  font-weight: var(--trakki-font-weight-regular);
 
   // Body content: no stray margins from <p>
-  > :not(.ttc-card__heading, .ttc-card__details) {
+  > :not(.trakki-card__heading, .trakki-card__details) {
     margin: 0;
   }
 }
 
 // Heading/S
-.ttc-card__heading {
-  font-family: var(--ttc-font-family-heading), system-ui, sans-serif;
-  font-size: var(--ttc-font-size-20);
-  line-height: var(--ttc-line-height-28);
-  font-weight: var(--ttc-font-weight-bold);
+.trakki-card__heading {
+  font-family: var(--trakki-font-family-heading), system-ui, sans-serif;
+  font-size: var(--trakki-font-size-20);
+  line-height: var(--trakki-line-height-28);
+  font-weight: var(--trakki-font-weight-bold);
 }
 
-.ttc-card__details {
+.trakki-card__details {
   display: flex;
   flex-direction: column;
-  gap: var(--ttc-space-gap-s);
+  gap: var(--trakki-space-gap-s);
 
   &:empty {
     display: none;
@@ -44,12 +44,12 @@
 }
 
 // Body/M/Regular; the icon sits at the top when the text wraps
-.ttc-card-detail {
+.trakki-card-detail {
   display: flex;
   align-items: flex-start;
-  gap: var(--ttc-space-gap-s);
+  gap: var(--trakki-space-gap-s);
 }
 
-.ttc-card-detail__icon {
+.trakki-card-detail__icon {
   flex-shrink: 0;
 }

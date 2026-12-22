@@ -360,7 +360,7 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
   `Label` text found a layer inside the Line badge instance, and setting
   property links on an instance sublayer throws. Use
   `children.find(...)` for the component's own layers.
-- In code, `ttc-icon`'s host `display` beats a single-class
+- In code, `trakki-icon`'s host `display` beats a single-class
   `display: none` — the hidden check showed on unselected chips. Give
   the hiding rule more specificity (or use `visibility`, as Checkbox
   does).
@@ -601,7 +601,7 @@ notes below). Section heading = a `Heading` auto-layout row: `Number`
 - `variable.name = '…'` renames in place and keeps the ID, so every
   binding survives. Ran a read-only dry run first (all 164 new names
   and CSS names, checked for collisions) before applying.
-- `variable.setVariableCodeSyntax('WEB', 'var(--ttc-…)')` — the value is
+- `variable.setVariableCodeSyntax('WEB', 'var(--trakki-…)')` — the value is
   the full `var(...)` expression, not just the custom-property name.
 - Doc pages contain variable names as plain text; those don't follow a
   rename. Updated them with a regex over text nodes on the affected

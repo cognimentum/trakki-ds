@@ -1,24 +1,24 @@
-<section class="ttc-hero">
+<section class="trakki-hero">
   @if (eyebrow(); as text) {
-    <p class="ttc-hero__eyebrow">
-      <span class="ttc-hero__bullet" aria-hidden="true">{{ lineNumber() }}</span>
+    <p class="trakki-hero__eyebrow">
+      <span class="trakki-hero__bullet" aria-hidden="true">{{ lineNumber() }}</span>
       {{ text }}
     </p>
   }
   @if (headingLevel() === 1) {
-    <h1 class="ttc-hero__heading">{{ heading() }}</h1>
+    <h1 class="trakki-hero__heading">{{ heading() }}</h1>
   } @else {
-    <h2 class="ttc-hero__heading">{{ heading() }}</h2>
+    <h2 class="trakki-hero__heading">{{ heading() }}</h2>
   }
   @if (description(); as text) {
-    <p class="ttc-hero__description">{{ text }}</p>
+    <p class="trakki-hero__description">{{ text }}</p>
   }
-  <div class="ttc-hero__actions">
+  <div class="trakki-hero__actions">
     <ng-content select="[actions]"></ng-content>
   </div>
   @if (showTrack()) {
-    <div class="ttc-hero__track" aria-hidden="true">
-      <span class="ttc-hero__station"></span>
+    <div class="trakki-hero__track" aria-hidden="true">
+      <span class="trakki-hero__station"></span>
     </div>
   }
 </section>

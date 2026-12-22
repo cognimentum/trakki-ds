@@ -3,44 +3,44 @@
  */
 
 [data-theme='dark'] {
-  --ttc-color-overlay-hover: rgba(0, 0, 0, 0.06); /** Black at 6% opacity. Hover wash over any surface. */
-  --ttc-color-overlay-scrim: rgba(0, 0, 0, 0.4); /** Black at 40% opacity. Modal backdrops. Raw value, not an alias -- Figma variables cannot layer opacity on top of an aliased color. */
-  --ttc-color-shadow-default: rgba(0, 0, 0, 0.12); /** Black at 12% opacity. Card elevation. */
-  --ttc-color-action-danger-active: var(--ttc-color-red-800); /** Pressed state for action/danger. */
-  --ttc-color-action-danger-hover: var(--ttc-color-red-700); /** Hover state for action/danger. */
-  --ttc-color-action-disabled: var(--ttc-color-neutral-75); /** Disabled control fill. Flat and light so it never reads as an enabled button. */
-  --ttc-color-action-primary: var(--ttc-color-neutral-900); /** Primary button fill. Black (neutral-900): red is reserved for danger/error. Decision log 2026-10-04. */
-  --ttc-color-action-primary-active: var(--ttc-color-neutral-700);
-  --ttc-color-action-primary-hover: var(--ttc-color-neutral-800);
-  --ttc-color-action-secondary: var(--ttc-color-white); /** Secondary (outlined) button fill — pair with button/secondary/border. */
-  --ttc-color-action-secondary-active: var(--ttc-color-neutral-75); /** Pressed state for action/secondary. */
-  --ttc-color-action-secondary-hover: var(--ttc-color-neutral-50); /** Secondary button fill (hover). Must stay distinct from action/disabled -- do not reuse the same neutral step. */
-  --ttc-color-border-default: var(--ttc-color-neutral-300); /** Standard dividers, input borders. */
-  --ttc-color-border-focus: var(--ttc-color-neutral-900); /** Keyboard focus ring only -- never a decorative border. Deliberately neutral (TTC black identity), not a brand hue, since focus is universal chrome unrelated to any specific line. May be invisible on surface/inverse -- revisit only if a real dark-background interactive component appears. */
-  --ttc-color-border-strong: var(--ttc-color-neutral-500); /** Emphasized borders. */
-  --ttc-color-feedback-error: var(--ttc-color-red-600); /** Error messages and states. Also the destructive-action red (action/danger aliases it). */
-  --ttc-color-feedback-error-subtle: var(--ttc-color-red-100); /** Light error tint for status pills and alert backgrounds. Use text/primary on it. */
-  --ttc-color-feedback-info: var(--ttc-color-blue-500);
-  --ttc-color-feedback-info-subtle: var(--ttc-color-blue-100); /** Light info tint for status pills and alert backgrounds. Use text/primary on it. */
-  --ttc-color-feedback-success: var(--ttc-color-green-500);
-  --ttc-color-feedback-success-subtle: var(--ttc-color-green-100); /** Light success tint for status pills and alert backgrounds. Use text/primary on it. */
-  --ttc-color-feedback-warning: var(--ttc-color-yellow-600); /** Not 500 -- usually fails contrast on white. */
-  --ttc-color-feedback-warning-subtle: var(--ttc-color-yellow-100); /** Light warning tint for status pills and alert backgrounds. Use text/primary on it. */
-  --ttc-color-route-express: var(--ttc-color-green-700); /** Route badge fill for Express routes (900 series). green-700, not 500, so white text passes WCAG AA. */
-  --ttc-color-route-express-text: var(--ttc-color-white); /** Route number on route/express. */
-  --ttc-color-route-regular: var(--ttc-color-red-500); /** Route badge fill for regular bus and streetcar routes (TTC red). */
-  --ttc-color-route-regular-text: var(--ttc-color-white); /** Route number on route/regular. */
-  --ttc-color-surface-default: var(--ttc-color-white); /** Cards, inputs, base containers. */
-  --ttc-color-surface-inverse: var(--ttc-color-neutral-900); /** Dark panels, tooltips. */
-  --ttc-color-surface-page: var(--ttc-color-neutral-100); /** App background. */
-  --ttc-color-surface-raised: var(--ttc-color-white); /** Modals, popovers. Pair with shadow/default for elevation. */
-  --ttc-color-surface-subtle: var(--ttc-color-neutral-75); /** Nested/secondary containers, typically inside surface/default. Lighter than surface/page on purpose -- read against white, not against the page. */
-  --ttc-color-text-disabled: var(--ttc-color-neutral-400); /** Disabled labels. */
-  --ttc-color-text-inverse: var(--ttc-color-neutral-100); /** Text on dark/filled surfaces. */
-  --ttc-color-text-on-color: var(--ttc-color-white); /** Text on top of a brand-color fill (buttons, badges, chips). Fails WCAG AA on 3 swatches (green-500, blue-500, orange-700) -- manually override to neutral-900 on those specific fills; see 2026-08-18 and 2026-08-30 decision log entries. */
-  --ttc-color-text-primary: var(--ttc-color-neutral-800); /** Body/heading text on page/surface backgrounds. */
-  --ttc-color-text-secondary: var(--ttc-color-neutral-700); /** Supporting text, captions. */
-  --ttc-color-action-danger: var(--ttc-color-feedback-error); /** Destructive action fill (Delete, Remove). Aliases feedback/error: a destructive button and an error message are the same signal. */
-  --ttc-button-secondary-border-color: var(--ttc-color-border-strong); /** Outline of the Secondary button. */
-  --ttc-color-text-link: var(--ttc-color-text-primary); /** Links — the body text colour; the underline marks them (colour is never the only signal). Blue is kept for Planned. */
+  --trakki-color-overlay-hover: rgba(0, 0, 0, 0.06); /** Black at 6% opacity. Hover wash over any surface. */
+  --trakki-color-overlay-scrim: rgba(0, 0, 0, 0.4); /** Black at 40% opacity. Modal backdrops. Raw value, not an alias -- Figma variables cannot layer opacity on top of an aliased color. */
+  --trakki-color-shadow-default: rgba(0, 0, 0, 0.12); /** Black at 12% opacity. Card elevation. */
+  --trakki-color-action-danger-active: var(--trakki-color-red-800); /** Pressed state for action/danger. */
+  --trakki-color-action-danger-hover: var(--trakki-color-red-700); /** Hover state for action/danger. */
+  --trakki-color-action-disabled: var(--trakki-color-neutral-75); /** Disabled control fill. Flat and light so it never reads as an enabled button. */
+  --trakki-color-action-primary: var(--trakki-color-neutral-900); /** Primary button fill. Black (neutral-900): red is reserved for danger/error. Decision log 2026-10-04. */
+  --trakki-color-action-primary-active: var(--trakki-color-neutral-700);
+  --trakki-color-action-primary-hover: var(--trakki-color-neutral-800);
+  --trakki-color-action-secondary: var(--trakki-color-white); /** Secondary (outlined) button fill — pair with button/secondary/border. */
+  --trakki-color-action-secondary-active: var(--trakki-color-neutral-75); /** Pressed state for action/secondary. */
+  --trakki-color-action-secondary-hover: var(--trakki-color-neutral-50); /** Secondary button fill (hover). Must stay distinct from action/disabled -- do not reuse the same neutral step. */
+  --trakki-color-border-default: var(--trakki-color-neutral-300); /** Standard dividers, input borders. */
+  --trakki-color-border-focus: var(--trakki-color-neutral-900); /** Keyboard focus ring only -- never a decorative border. Deliberately neutral (TTC black identity), not a brand hue, since focus is universal chrome unrelated to any specific line. May be invisible on surface/inverse -- revisit only if a real dark-background interactive component appears. */
+  --trakki-color-border-strong: var(--trakki-color-neutral-500); /** Emphasized borders. */
+  --trakki-color-feedback-error: var(--trakki-color-red-600); /** Error messages and states. Also the destructive-action red (action/danger aliases it). */
+  --trakki-color-feedback-error-subtle: var(--trakki-color-red-100); /** Light error tint for status pills and alert backgrounds. Use text/primary on it. */
+  --trakki-color-feedback-info: var(--trakki-color-blue-500);
+  --trakki-color-feedback-info-subtle: var(--trakki-color-blue-100); /** Light info tint for status pills and alert backgrounds. Use text/primary on it. */
+  --trakki-color-feedback-success: var(--trakki-color-green-500);
+  --trakki-color-feedback-success-subtle: var(--trakki-color-green-100); /** Light success tint for status pills and alert backgrounds. Use text/primary on it. */
+  --trakki-color-feedback-warning: var(--trakki-color-yellow-600); /** Not 500 -- usually fails contrast on white. */
+  --trakki-color-feedback-warning-subtle: var(--trakki-color-yellow-100); /** Light warning tint for status pills and alert backgrounds. Use text/primary on it. */
+  --trakki-color-route-express: var(--trakki-color-green-700); /** Route badge fill for Express routes (900 series). green-700, not 500, so white text passes WCAG AA. */
+  --trakki-color-route-express-text: var(--trakki-color-white); /** Route number on route/express. */
+  --trakki-color-route-regular: var(--trakki-color-red-500); /** Route badge fill for regular bus and streetcar routes (TTC red). */
+  --trakki-color-route-regular-text: var(--trakki-color-white); /** Route number on route/regular. */
+  --trakki-color-surface-default: var(--trakki-color-white); /** Cards, inputs, base containers. */
+  --trakki-color-surface-inverse: var(--trakki-color-neutral-900); /** Dark panels, tooltips. */
+  --trakki-color-surface-page: var(--trakki-color-neutral-100); /** App background. */
+  --trakki-color-surface-raised: var(--trakki-color-white); /** Modals, popovers. Pair with shadow/default for elevation. */
+  --trakki-color-surface-subtle: var(--trakki-color-neutral-75); /** Nested/secondary containers, typically inside surface/default. Lighter than surface/page on purpose -- read against white, not against the page. */
+  --trakki-color-text-disabled: var(--trakki-color-neutral-400); /** Disabled labels. */
+  --trakki-color-text-inverse: var(--trakki-color-neutral-100); /** Text on dark/filled surfaces. */
+  --trakki-color-text-on-color: var(--trakki-color-white); /** Text on top of a brand-color fill (buttons, badges, chips). Fails WCAG AA on 3 swatches (green-500, blue-500, orange-700) -- manually override to neutral-900 on those specific fills; see 2026-08-18 and 2026-08-30 decision log entries. */
+  --trakki-color-text-primary: var(--trakki-color-neutral-800); /** Body/heading text on page/surface backgrounds. */
+  --trakki-color-text-secondary: var(--trakki-color-neutral-700); /** Supporting text, captions. */
+  --trakki-color-action-danger: var(--trakki-color-feedback-error); /** Destructive action fill (Delete, Remove). Aliases feedback/error: a destructive button and an error message are the same signal. */
+  --trakki-button-secondary-border-color: var(--trakki-color-border-strong); /** Outline of the Secondary button. */
+  --trakki-color-text-link: var(--trakki-color-text-primary); /** Links — the body text colour; the underline marks them (colour is never the only signal). Blue is kept for Planned. */
 }

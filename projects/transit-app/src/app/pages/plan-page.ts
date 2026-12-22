@@ -1,6 +1,6 @@
 import { afterNextRender, Component, computed, ElementRef, inject, Injector, input, linkedSignal, resource, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { Button, Checkbox, CheckboxInput, Combobox, Loading, Message, TrackSection, TripLine } from 'ttc-ds';
+import { Button, Checkbox, CheckboxInput, Combobox, Loading, Message, TrackSection, TripLine } from 'trakki-ds';
 
 import { ScenarioService } from '../data/scenario.service';
 import { TransitDataSource } from '../data/transit-data-source';

@@ -2,26 +2,26 @@
 
 :host {
   display: block;
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
-  color: var(--ttc-color-text-primary);
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
+  color: var(--trakki-color-text-primary);
 }
 
-@include route-row.rows('ttc-trip-line');
+@include route-row.rows('trakki-trip-line');
 
 // A single stop: the track runs through with no station on it
-.ttc-trip-line__row--plain .ttc-trip-line__track::after {
+.trakki-trip-line__row--plain .trakki-trip-line__track::after {
   content: none;
 }
 
-.ttc-trip-line__ride {
+.trakki-trip-line__ride {
   display: flex;
   flex: 1;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--ttc-space-gap-xs);
+  gap: var(--trakki-space-gap-xs);
   min-width: 0;
 
-  .ttc-trip-line__fold {
+  .trakki-trip-line__fold {
     align-self: stretch;
   }
 }

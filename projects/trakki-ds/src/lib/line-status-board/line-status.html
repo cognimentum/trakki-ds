@@ -1,12 +1,12 @@
-<span class="ttc-line-status__lead">
-  <ttc-line-badge class="ttc-line-status__badge" [line]="line()" />
-  <span class="ttc-line-status__text">
-    <span class="ttc-line-status__name">{{ name() }}</span>
-    <span class="ttc-line-status__detail"><ng-content /></span>
+<span class="trakki-line-status__lead">
+  <trakki-line-badge class="trakki-line-status__badge" [line]="line()" />
+  <span class="trakki-line-status__text">
+    <span class="trakki-line-status__name">{{ name() }}</span>
+    <span class="trakki-line-status__detail"><ng-content /></span>
   </span>
 </span>
 @if (label(); as label) {
-  <ttc-status-pill class="ttc-line-status__pill" [status]="status()">{{ label }}</ttc-status-pill>
+  <trakki-status-pill class="trakki-line-status__pill" [status]="status()">{{ label }}</trakki-status-pill>
 } @else {
-  <ttc-status-pill class="ttc-line-status__pill" [status]="status()" />
+  <trakki-status-pill class="trakki-line-status__pill" [status]="status()" />
 }

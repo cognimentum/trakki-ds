@@ -5,72 +5,72 @@
   display: block;
 }
 
-.ttc-hero {
+.trakki-hero {
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--ttc-space-gap-l);
+  gap: var(--trakki-space-gap-l);
   // Layout tokens, phone first: the gutter on the left (matching the
   // track's gutter on the right); the right padding keeps text clear of the
   // track (gutter + track + gap — 64 on a phone, 160 wide).
-  padding: var(--ttc-hero-padding-block)
-    calc(var(--ttc-layout-gutter) + var(--ttc-track-size) + var(--ttc-layout-track-gap))
-    var(--ttc-hero-padding-block) var(--ttc-layout-gutter);
-  background: var(--ttc-theme-block);
-  color: var(--ttc-theme-on-block);
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  padding: var(--trakki-hero-padding-block)
+    calc(var(--trakki-layout-gutter) + var(--trakki-track-size) + var(--trakki-layout-track-gap))
+    var(--trakki-hero-padding-block) var(--trakki-layout-gutter);
+  background: var(--trakki-theme-block);
+  color: var(--trakki-theme-on-block);
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
 }
 
-.ttc-hero__eyebrow {
+.trakki-hero__eyebrow {
   display: flex;
   align-items: center;
-  gap: var(--ttc-space-gap-s);
+  gap: var(--trakki-space-gap-s);
   margin: 0;
   // Body/M/SemiBold
-  font-size: var(--ttc-font-size-16);
-  line-height: var(--ttc-line-height-24);
-  font-weight: var(--ttc-font-weight-semibold);
+  font-size: var(--trakki-font-size-16);
+  line-height: var(--trakki-line-height-24);
+  font-weight: var(--trakki-font-weight-semibold);
 }
 
-.ttc-hero__bullet {
+.trakki-hero__bullet {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--ttc-space-24);
-  height: var(--ttc-space-24);
-  padding: var(--ttc-space-2);
-  border-radius: var(--ttc-radius-pill);
-  background: var(--ttc-theme-on-block);
-  color: var(--ttc-theme-block);
+  width: var(--trakki-space-24);
+  height: var(--trakki-space-24);
+  padding: var(--trakki-space-2);
+  border-radius: var(--trakki-radius-pill);
+  background: var(--trakki-theme-on-block);
+  color: var(--trakki-theme-block);
   // Body/S/Bold
-  font-size: var(--ttc-font-size-14);
-  line-height: var(--ttc-line-height-20);
-  font-weight: var(--ttc-font-weight-bold);
+  font-size: var(--trakki-font-size-14);
+  line-height: var(--trakki-line-height-20);
+  font-weight: var(--trakki-font-weight-bold);
 }
 
-.ttc-hero__heading {
+.trakki-hero__heading {
   margin: 0;
   // Heading/XL on a phone, Heading/XXL wide (Layout tokens)
-  font-family: var(--ttc-font-family-heading), system-ui, sans-serif;
-  font-size: var(--ttc-hero-title-size);
-  line-height: var(--ttc-hero-title-line-height);
-  font-weight: var(--ttc-font-weight-bold);
+  font-family: var(--trakki-font-family-heading), system-ui, sans-serif;
+  font-size: var(--trakki-hero-title-size);
+  line-height: var(--trakki-hero-title-line-height);
+  font-weight: var(--trakki-font-weight-bold);
 }
 
-.ttc-hero__description {
+.trakki-hero__description {
   margin: 0;
   // Body/L/Regular
-  font-size: var(--ttc-font-size-18);
-  line-height: var(--ttc-line-height-28);
-  font-weight: var(--ttc-font-weight-regular);
+  font-size: var(--trakki-font-size-18);
+  line-height: var(--trakki-line-height-28);
+  font-weight: var(--trakki-font-weight-regular);
 }
 
-.ttc-hero__actions {
+.trakki-hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--ttc-space-gap-s);
+  gap: var(--trakki-space-gap-s);
 
   &:empty {
     display: none;
@@ -79,12 +79,12 @@
 
 // Route track: the block colour one step darker, bleeding off the top and
 // bottom, with one station near the top.
-.ttc-hero__track {
+.trakki-hero__track {
   position: absolute;
   top: 0;
   bottom: 0;
-  right: var(--ttc-layout-gutter);
-  width: var(--ttc-track-size);
+  right: var(--trakki-layout-gutter);
+  width: var(--trakki-track-size);
 
   &::before {
     content: '';
@@ -92,21 +92,21 @@
     top: 0;
     bottom: 0;
     left: 50%;
-    width: var(--ttc-track-line);
+    width: var(--trakki-track-line);
     transform: translateX(-50%);
-    background: var(--ttc-theme-track);
+    background: var(--trakki-theme-track);
   }
 }
 
-.ttc-hero__station {
+.trakki-hero__station {
   position: absolute;
   // Centred on the eyebrow row: 46 on a phone, 70 wide (Layout token).
-  top: var(--ttc-hero-station-offset);
+  top: var(--trakki-hero-station-offset);
   left: 0;
   box-sizing: border-box;
-  width: var(--ttc-track-size);
-  height: var(--ttc-track-size);
-  border-radius: var(--ttc-radius-pill);
-  background: var(--ttc-theme-station);
-  border: var(--ttc-track-ring) solid var(--ttc-theme-track);
+  width: var(--trakki-track-size);
+  height: var(--trakki-track-size);
+  border-radius: var(--trakki-radius-pill);
+  background: var(--trakki-theme-station);
+  border: var(--trakki-track-ring) solid var(--trakki-theme-track);
 }

@@ -31,10 +31,10 @@ const meta: Meta<Hero> = {
   render: (args) => ({
     props: args,
     template: `
-      <ttc-hero [line]="line" [eyebrow]="eyebrow" [heading]="heading" [description]="description" [showTrack]="showTrack">
-        <ttc-button actions tone="on-colour" size="large">Plan trip</ttc-button>
-        <ttc-button actions tone="on-colour" size="large" variant="secondary">Service alerts</ttc-button>
-      </ttc-hero>`,
+      <trakki-hero [line]="line" [eyebrow]="eyebrow" [heading]="heading" [description]="description" [showTrack]="showTrack">
+        <trakki-button actions tone="on-colour" size="large">Plan trip</trakki-button>
+        <trakki-button actions tone="on-colour" size="large" variant="secondary">Service alerts</trakki-button>
+      </trakki-hero>`,
   }),
 };
 export default meta;
@@ -60,10 +60,10 @@ export const AllThemes: Story = {
         ${lines
           .map(
             ([line, eyebrow, heading, description]) => `
-          <ttc-hero line="${line}" eyebrow="${eyebrow}" heading="${heading}" description="${description}">
-            <ttc-button actions tone="on-colour" size="large">Plan trip</ttc-button>
-            <ttc-button actions tone="on-colour" size="large" variant="secondary">Service alerts</ttc-button>
-          </ttc-hero>`,
+          <trakki-hero line="${line}" eyebrow="${eyebrow}" heading="${heading}" description="${description}">
+            <trakki-button actions tone="on-colour" size="large">Plan trip</trakki-button>
+            <trakki-button actions tone="on-colour" size="large" variant="secondary">Service alerts</trakki-button>
+          </trakki-hero>`,
           )
           .join('')}
       </div>`,

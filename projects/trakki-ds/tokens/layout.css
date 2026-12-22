@@ -5,37 +5,37 @@
  */
 
 :root {
-  --ttc-hero-station-offset: 50px; /** Hero station top, centred on the 28px eyebrow row: hero/padding-block + 14 − track/size ÷ 2. */
-  --ttc-layout-title-min: 160px; /** Narrowest a title gets beside a pill or link; below it, the pill wraps onto the next line. */
-  --ttc-track-station-offset-body: 16px; /** Station top, centred on a 24px first line after inset/m: inset/m + 12 − track/size ÷ 2. */
-  --ttc-track-station-offset-heading: 20px; /** Station top, centred on a 32px Heading/M line after inset/m: inset/m + 16 − track/size ÷ 2. */
-  --ttc-hero-padding-block: var(--ttc-space-48); /** Hero top and bottom padding. */
-  --ttc-hero-title-line-height: var(--ttc-line-height-56); /** Hero title line height, paired with hero/title-size. */
-  --ttc-hero-title-size: var(--ttc-font-size-48); /** Hero title size: Heading/XL on a phone, Heading/XXL wide. */
-  --ttc-layout-gutter: var(--ttc-space-16); /** Page gutter: left and right of every section, the Hero and the summary band. */
-  --ttc-layout-track-gap: var(--ttc-space-12); /** Space between a section’s content and the route track. */
-  --ttc-track-dot: var(--ttc-space-16); /** Station dot on the Route diagram. */
-  --ttc-track-dot-transfer: var(--ttc-space-20); /** Transfer station dot on the Route diagram. */
-  --ttc-track-line: var(--ttc-space-8); /** Width of the track line. */
-  --ttc-track-ring: var(--ttc-space-4); /** Station ring, in theme/track. 10 is the motif’s own measure, not on the spacing scale. */
-  --ttc-track-size: var(--ttc-space-24); /** Route track column width and station diameter. */
+  --trakki-hero-station-offset: 50px; /** Hero station top, centred on the 28px eyebrow row: hero/padding-block + 14 − track/size ÷ 2. */
+  --trakki-layout-title-min: 160px; /** Narrowest a title gets beside a pill or link; below it, the pill wraps onto the next line. */
+  --trakki-track-station-offset-body: 16px; /** Station top, centred on a 24px first line after inset/m: inset/m + 12 − track/size ÷ 2. */
+  --trakki-track-station-offset-heading: 20px; /** Station top, centred on a 32px Heading/M line after inset/m: inset/m + 16 − track/size ÷ 2. */
+  --trakki-hero-padding-block: var(--trakki-space-48); /** Hero top and bottom padding. */
+  --trakki-hero-title-line-height: var(--trakki-line-height-56); /** Hero title line height, paired with hero/title-size. */
+  --trakki-hero-title-size: var(--trakki-font-size-48); /** Hero title size: Heading/XL on a phone, Heading/XXL wide. */
+  --trakki-layout-gutter: var(--trakki-space-16); /** Page gutter: left and right of every section, the Hero and the summary band. */
+  --trakki-layout-track-gap: var(--trakki-space-12); /** Space between a section’s content and the route track. */
+  --trakki-track-dot: var(--trakki-space-16); /** Station dot on the Route diagram. */
+  --trakki-track-dot-transfer: var(--trakki-space-20); /** Transfer station dot on the Route diagram. */
+  --trakki-track-line: var(--trakki-space-8); /** Width of the track line. */
+  --trakki-track-ring: var(--trakki-space-4); /** Station ring, in theme/track. 10 is the motif’s own measure, not on the spacing scale. */
+  --trakki-track-size: var(--trakki-space-24); /** Route track column width and station diameter. */
 }
 
 @media (min-width: 768px) {
   :root {
-    --ttc-hero-station-offset: 70px; /** Hero station top, centred on the 28px eyebrow row: hero/padding-block + 14 − track/size ÷ 2. */
-    --ttc-layout-title-min: 160px; /** Narrowest a title gets beside a pill or link; below it, the pill wraps onto the next line. */
-    --ttc-track-ring: 10px; /** Station ring, in theme/track. 10 is the motif’s own measure, not on the spacing scale. */
-    --ttc-track-station-offset-body: 4px; /** Station top, centred on a 24px first line after inset/m: inset/m + 12 − track/size ÷ 2. */
-    --ttc-track-station-offset-heading: 8px; /** Station top, centred on a 32px Heading/M line after inset/m: inset/m + 16 − track/size ÷ 2. */
-    --ttc-hero-padding-block: var(--ttc-space-80); /** Hero top and bottom padding. */
-    --ttc-hero-title-line-height: var(--ttc-line-height-72); /** Hero title line height, paired with hero/title-size. */
-    --ttc-hero-title-size: var(--ttc-font-size-64); /** Hero title size: Heading/XL on a phone, Heading/XXL wide. */
-    --ttc-layout-gutter: var(--ttc-space-64); /** Page gutter: left and right of every section, the Hero and the summary band. */
-    --ttc-layout-track-gap: var(--ttc-space-48); /** Space between a section’s content and the route track. */
-    --ttc-track-dot: var(--ttc-space-32); /** Station dot on the Route diagram. */
-    --ttc-track-dot-transfer: var(--ttc-space-40); /** Transfer station dot on the Route diagram. */
-    --ttc-track-line: var(--ttc-space-16); /** Width of the track line. */
-    --ttc-track-size: var(--ttc-space-48); /** Route track column width and station diameter. */
+    --trakki-hero-station-offset: 70px; /** Hero station top, centred on the 28px eyebrow row: hero/padding-block + 14 − track/size ÷ 2. */
+    --trakki-layout-title-min: 160px; /** Narrowest a title gets beside a pill or link; below it, the pill wraps onto the next line. */
+    --trakki-track-ring: 10px; /** Station ring, in theme/track. 10 is the motif’s own measure, not on the spacing scale. */
+    --trakki-track-station-offset-body: 4px; /** Station top, centred on a 24px first line after inset/m: inset/m + 12 − track/size ÷ 2. */
+    --trakki-track-station-offset-heading: 8px; /** Station top, centred on a 32px Heading/M line after inset/m: inset/m + 16 − track/size ÷ 2. */
+    --trakki-hero-padding-block: var(--trakki-space-80); /** Hero top and bottom padding. */
+    --trakki-hero-title-line-height: var(--trakki-line-height-72); /** Hero title line height, paired with hero/title-size. */
+    --trakki-hero-title-size: var(--trakki-font-size-64); /** Hero title size: Heading/XL on a phone, Heading/XXL wide. */
+    --trakki-layout-gutter: var(--trakki-space-64); /** Page gutter: left and right of every section, the Hero and the summary band. */
+    --trakki-layout-track-gap: var(--trakki-space-48); /** Space between a section’s content and the route track. */
+    --trakki-track-dot: var(--trakki-space-32); /** Station dot on the Route diagram. */
+    --trakki-track-dot-transfer: var(--trakki-space-40); /** Transfer station dot on the Route diagram. */
+    --trakki-track-line: var(--trakki-space-16); /** Width of the track line. */
+    --trakki-track-size: var(--trakki-space-48); /** Route track column width and station diameter. */
   }
 }

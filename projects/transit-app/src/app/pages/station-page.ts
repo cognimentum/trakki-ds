@@ -15,7 +15,7 @@ import {
   Message,
   StatusSummary,
   TrackSection,
-} from 'ttc-ds';
+} from 'trakki-ds';
 
 import { LINES } from '../data/fixtures';
 import type { LineNumber } from '../data/model';
@@ -90,7 +90,7 @@ export class StationPage {
     const title = inject(Title);
     effect(() => {
       const s = this.station.value();
-      if (s) title.setTitle(`${s.name} station · Transit`);
+      if (s) title.setTitle(`${s.name} station · Trakki`);
     });
   }
 

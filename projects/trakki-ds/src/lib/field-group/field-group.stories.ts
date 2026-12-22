@@ -24,31 +24,31 @@ export default meta;
 type Story = StoryObj;
 
 const radios = `
-  <ttc-radio><input type="radio" ttcRadio name="sort" checked /> Newest first</ttc-radio>
-  <ttc-radio><input type="radio" ttcRadio name="sort" /> By line</ttc-radio>`;
+  <trakki-radio><input type="radio" trakkiRadio name="sort" checked /> Newest first</trakki-radio>
+  <trakki-radio><input type="radio" trakkiRadio name="sort" /> By line</trakki-radio>`;
 
 export const Stacked: Story = {
-  render: () => ({ template: `<ttc-field-group label="Sort alerts by">${radios}</ttc-field-group>` }),
+  render: () => ({ template: `<trakki-field-group label="Sort alerts by">${radios}</trakki-field-group>` }),
 };
 
 export const Row: Story = {
   render: () => ({
     template: `
-      <ttc-field-group label="My lines" hint="Choose one or more. We save your choice on this device." layout="row">
-        <ttc-line-chip line="1" size="compact"><input type="checkbox" ttcLineChip checked /> Yonge-University</ttc-line-chip>
-        <ttc-line-chip line="2" size="compact"><input type="checkbox" ttcLineChip /> Bloor-Danforth</ttc-line-chip>
-        <ttc-line-chip line="4" size="compact"><input type="checkbox" ttcLineChip /> Sheppard</ttc-line-chip>
-        <ttc-line-chip line="5" size="compact"><input type="checkbox" ttcLineChip /> Eglinton</ttc-line-chip>
-      </ttc-field-group>`,
+      <trakki-field-group label="My lines" hint="Choose one or more. We save your choice on this device." layout="row">
+        <trakki-line-chip line="1" size="compact"><input type="checkbox" trakkiLineChip checked /> Yonge-University</trakki-line-chip>
+        <trakki-line-chip line="2" size="compact"><input type="checkbox" trakkiLineChip /> Bloor-Danforth</trakki-line-chip>
+        <trakki-line-chip line="4" size="compact"><input type="checkbox" trakkiLineChip /> Sheppard</trakki-line-chip>
+        <trakki-line-chip line="5" size="compact"><input type="checkbox" trakkiLineChip /> Eglinton</trakki-line-chip>
+      </trakki-field-group>`,
   }),
 };
 
 export const WithError: Story = {
   render: () => ({
     template: `
-      <ttc-field-group label="Alerts to show" error="Pick at least one.">
-        <ttc-checkbox><input type="checkbox" ttcCheckbox /> Delays</ttc-checkbox>
-        <ttc-checkbox><input type="checkbox" ttcCheckbox /> Planned closures</ttc-checkbox>
-      </ttc-field-group>`,
+      <trakki-field-group label="Alerts to show" error="Pick at least one.">
+        <trakki-checkbox><input type="checkbox" trakkiCheckbox /> Delays</trakki-checkbox>
+        <trakki-checkbox><input type="checkbox" trakkiCheckbox /> Planned closures</trakki-checkbox>
+      </trakki-field-group>`,
   }),
 };

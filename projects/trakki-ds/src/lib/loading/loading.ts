@@ -9,13 +9,13 @@ import { Component, input } from '@angular/core';
  * words carry it. Show it only while something is actually loading.
  */
 @Component({
-  selector: 'ttc-loading',
+  selector: 'trakki-loading',
   template: `
-    <span class="ttc-loading__track" aria-hidden="true"><span class="ttc-loading__station"></span></span>
-    <span class="ttc-loading__label">{{ label() }}</span>
+    <span class="trakki-loading__track" aria-hidden="true"><span class="trakki-loading__station"></span></span>
+    <span class="trakki-loading__label">{{ label() }}</span>
   `,
   styleUrl: './loading.scss',
-  host: { class: 'ttc-loading', role: 'status' },
+  host: { class: 'trakki-loading', role: 'status' },
 })
 export class Loading {
   /** What's loading, in the rider voice: "Loading live times". */

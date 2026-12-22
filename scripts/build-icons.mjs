@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the curated icon set from icons/icons.json (Phosphor, MIT):
 //  - projects/trakki-ds/src/lib/icon/icons.generated.ts — SVG inner markup per
-//    icon and weight, consumed by <ttc-icon>. Only listed icons ship.
+//    icon and weight, consumed by <trakki-icon>. Only listed icons ship.
 //  - icons/.figma-icons.json (gitignored) — the same paths, compact, for the
 //    Figma import script (see docs/figma-build-notes.md).
 // Throws on an unknown icon name instead of skipping it.

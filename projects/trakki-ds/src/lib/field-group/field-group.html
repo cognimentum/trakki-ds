@@ -1,14 +1,14 @@
-<fieldset class="ttc-field-group__set" [attr.aria-describedby]="describedBy()">
-  <legend class="ttc-field-group__label">{{ label() }}</legend>
+<fieldset class="trakki-field-group__set" [attr.aria-describedby]="describedBy()">
+  <legend class="trakki-field-group__label">{{ label() }}</legend>
   @if (error(); as error) {
-    <p class="ttc-field-group__error" [id]="describedBy()">
-      <ttc-icon name="warning-circle" size="small" />
+    <p class="trakki-field-group__error" [id]="describedBy()">
+      <trakki-icon name="warning-circle" size="small" />
       {{ error }}
     </p>
   } @else if (hint(); as hint) {
-    <p class="ttc-field-group__hint" [id]="describedBy()">{{ hint }}</p>
+    <p class="trakki-field-group__hint" [id]="describedBy()">{{ hint }}</p>
   }
-  <div class="ttc-field-group__options">
+  <div class="trakki-field-group__options">
     <ng-content />
   </div>
 </fieldset>

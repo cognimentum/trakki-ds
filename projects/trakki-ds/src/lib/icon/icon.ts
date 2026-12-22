@@ -14,11 +14,11 @@ export type IconSize = 'small' | 'default' | 'large';
  * when the icon carries meaning on its own, e.g. an icon-only button.
  */
 @Component({
-  selector: 'ttc-icon',
+  selector: 'trakki-icon',
   template: `<svg viewBox="0 0 256 256" fill="currentColor" focusable="false" [innerHTML]="markup()"></svg>`,
   styleUrl: './icon.scss',
   host: {
-    '[class]': "size() ? 'ttc-icon ttc-icon--' + size() : 'ttc-icon'",
+    '[class]': "size() ? 'trakki-icon trakki-icon--' + size() : 'trakki-icon'",
     '[attr.role]': "label() ? 'img' : null",
     '[attr.aria-label]': 'label() || null',
     '[attr.aria-hidden]': "label() ? null : 'true'",

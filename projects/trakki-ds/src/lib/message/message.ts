@@ -17,19 +17,19 @@ const ICONS: Record<MessageTone, IconName> = { info: 'info', success: 'check-cir
  * what to do.
  */
 @Component({
-  selector: 'ttc-message',
+  selector: 'trakki-message',
   imports: [Icon],
   template: `
-    <ttc-icon class="ttc-message__icon" [name]="icon()" size="large" />
-    <div class="ttc-message__content">
-      <div class="ttc-message__heading" role="heading" [attr.aria-level]="headingLevel()">{{ heading() }}</div>
-      <div class="ttc-message__body"><ng-content /></div>
-      <div class="ttc-message__actions"><ng-content select="[actions]" /></div>
+    <trakki-icon class="trakki-message__icon" [name]="icon()" size="large" />
+    <div class="trakki-message__content">
+      <div class="trakki-message__heading" role="heading" [attr.aria-level]="headingLevel()">{{ heading() }}</div>
+      <div class="trakki-message__body"><ng-content /></div>
+      <div class="trakki-message__actions"><ng-content select="[actions]" /></div>
     </div>
   `,
   styleUrl: './message.scss',
   host: {
-    '[class]': "'ttc-message ttc-message--' + tone()",
+    '[class]': "'trakki-message trakki-message--' + tone()",
     '[attr.role]': "tone() === 'error' ? 'alert' : null",
   },
 })

@@ -2,7 +2,7 @@ import { componentWrapperDecorator, type Preview } from '@storybook/angular-vite
 import { setCompodocJson } from '@storybook/addon-docs/angular';
 import docJson from '../documentation.json';
 // What a consuming app's root styles would import too (from
-// ttc-ds/styles/*.css). Storybook reads the library's own source tree.
+// trakki-ds/styles/*.css). Storybook reads the library's own source tree.
 import '../tokens/variables.css';
 import '../tokens/theme-dark.css';
 import '../tokens/themes.css';

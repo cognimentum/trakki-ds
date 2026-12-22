@@ -25,14 +25,14 @@ export default meta;
 type Story = StoryObj;
 
 const BAR = `
-  <ttc-app-bar>
+  <trakki-app-bar>
     <a brand href="#">Transit</a>
-    <a ttcNavLink icon="subway" href="#">My lines</a>
-    <a ttcNavLink icon="warning" href="#" aria-current="page">Alerts</a>
-    <a ttcNavLink icon="map-pin" href="#">Stations</a>
-    <a ttcNavLink icon="path" href="#">Plan</a>
-    <ttc-button actions tone="on-colour" variant="secondary">Demo</ttc-button>
-  </ttc-app-bar>`;
+    <a trakkiNavLink icon="subway" href="#">My lines</a>
+    <a trakkiNavLink icon="warning" href="#" aria-current="page">Alerts</a>
+    <a trakkiNavLink icon="map-pin" href="#">Stations</a>
+    <a trakkiNavLink icon="path" href="#">Plan</a>
+    <trakki-button actions tone="on-colour" variant="secondary">Demo</trakki-button>
+  </trakki-app-bar>`;
 
 /** Wide: the links sit in the top bar. */
 export const Wide: Story = {

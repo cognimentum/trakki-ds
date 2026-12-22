@@ -1,5 +1,5 @@
 {
-  "name": "ttc-ds",
+  "name": "trakki-ds",
   "version": "0.0.1",
   "peerDependencies": {
     "@angular/aria": "^21.2.0",

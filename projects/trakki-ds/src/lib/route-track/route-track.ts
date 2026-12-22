@@ -11,11 +11,11 @@ import { booleanAttribute, Component, input } from '@angular/core';
  * `inset/m` top padding (an Alert's title).
  */
 @Component({
-  selector: 'ttc-route-track',
-  template: '@if (station()) {<span class="ttc-route-track__station"></span>}',
+  selector: 'trakki-route-track',
+  template: '@if (station()) {<span class="trakki-route-track__station"></span>}',
   styleUrl: './route-track.scss',
   host: {
-    class: 'ttc-route-track',
+    class: 'trakki-route-track',
     'aria-hidden': 'true',
   },
 })

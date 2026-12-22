@@ -5,7 +5,7 @@ import { Button, ButtonSize, ButtonTone, ButtonVariant } from './button';
 
 @Component({
   imports: [Button],
-  template: `<ttc-button [variant]="variant()" [size]="size()" [tone]="tone()" [disabled]="disabled()" [type]="type()">Plan trip</ttc-button>`,
+  template: `<trakki-button [variant]="variant()" [size]="size()" [tone]="tone()" [disabled]="disabled()" [type]="type()">Plan trip</trakki-button>`,
 })
 class Host {
   readonly variant = signal<ButtonVariant>('primary');
@@ -27,36 +27,36 @@ describe('Button', () => {
 
   it('projects its label and defaults to a primary, default-size, type="button" button', () => {
     expect(button().textContent?.trim()).toBe('Plan trip');
-    expect(button().classList).toContain('ttc-button--primary');
-    expect(button().classList).toContain('ttc-button--default');
+    expect(button().classList).toContain('trakki-button--primary');
+    expect(button().classList).toContain('trakki-button--default');
     expect(button().type).toBe('button');
   });
 
   it.each<ButtonVariant>(['primary', 'secondary', 'tertiary', 'danger'])('applies the %s variant class', async (variant) => {
     fixture.componentInstance.variant.set(variant);
     await fixture.whenStable();
-    expect(button().classList).toContain(`ttc-button--${variant}`);
+    expect(button().classList).toContain(`trakki-button--${variant}`);
   });
 
   it('applies the small size class', async () => {
     fixture.componentInstance.size.set('small');
     await fixture.whenStable();
-    expect(button().classList).toContain('ttc-button--small');
-    expect(button().classList).not.toContain('ttc-button--default');
+    expect(button().classList).toContain('trakki-button--small');
+    expect(button().classList).not.toContain('trakki-button--default');
   });
 
   it('applies the large size class', async () => {
     fixture.componentInstance.size.set('large');
     await fixture.whenStable();
-    expect(button().classList).toContain('ttc-button--large');
-    expect(button().classList).not.toContain('ttc-button--default');
+    expect(button().classList).toContain('trakki-button--large');
+    expect(button().classList).not.toContain('trakki-button--default');
   });
 
   it('defaults to the default tone and switches to on-colour inside a line block', async () => {
-    expect(button().classList).not.toContain('ttc-button--on-colour');
+    expect(button().classList).not.toContain('trakki-button--on-colour');
     fixture.componentInstance.tone.set('on-colour');
     await fixture.whenStable();
-    expect(button().classList).toContain('ttc-button--on-colour');
+    expect(button().classList).toContain('trakki-button--on-colour');
   });
 
   it('disables the native button', async () => {

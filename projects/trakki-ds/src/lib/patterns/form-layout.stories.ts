@@ -31,9 +31,9 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
-const FORM = 'display: flex; flex-direction: column; gap: var(--ttc-space-gap-m); max-width: 480px;';
+const FORM = 'display: flex; flex-direction: column; gap: var(--trakki-space-gap-m); max-width: 480px;';
 // Heading/L
-const HEADING = 'margin: 0; font: 700 var(--ttc-font-size-32) / var(--ttc-line-height-40) var(--ttc-font-family-heading), system-ui, sans-serif;';
+const HEADING = 'margin: 0; font: 700 var(--trakki-font-size-32) / var(--trakki-line-height-40) var(--trakki-font-family-heading), system-ui, sans-serif;';
 const stations = [
   { id: 'dufferin', label: 'Dufferin', lines: ['2'], note: 'Line 2 Bloor-Danforth' },
   { id: 'union', label: 'Union', lines: ['1'], note: 'Line 1 Yonge-University' },
@@ -45,12 +45,12 @@ export const PlanATrip: Story = {
     template: `
       <form style="${FORM}">
         <h1 style="${HEADING}">Plan a trip</h1>
-        <ttc-combobox label="From" placeholder="Search stations" [options]="stations" />
-        <ttc-combobox label="To" placeholder="Search stations" [options]="stations" />
-        <ttc-checkbox><input type="checkbox" ttcCheckbox /> I need a step-free route</ttc-checkbox>
-        <ttc-button size="large">Plan trip</ttc-button>
+        <trakki-combobox label="From" placeholder="Search stations" [options]="stations" />
+        <trakki-combobox label="To" placeholder="Search stations" [options]="stations" />
+        <trakki-checkbox><input type="checkbox" trakkiCheckbox /> I need a step-free route</trakki-checkbox>
+        <trakki-button size="large">Plan trip</trakki-button>
       </form>`,
-    styles: [`::ng-deep ttc-button button { width: 100%; }`],
+    styles: [`::ng-deep trakki-button button { width: 100%; }`],
   }),
 };
 
@@ -59,11 +59,11 @@ export const PickYourLines: Story = {
     template: `
       <div style="${FORM}">
         <h1 style="${HEADING}">Your lines</h1>
-        <ttc-field-group label="My lines" hint="Choose one or more. We save your choice on this device." layout="row">
-          <ttc-line-chip line="1" size="compact"><input type="checkbox" ttcLineChip /> Yonge-University</ttc-line-chip>
-          <ttc-line-chip line="2" size="compact"><input type="checkbox" ttcLineChip /> Bloor-Danforth</ttc-line-chip>
-        </ttc-field-group>
-        <ttc-checkbox><input type="checkbox" ttcCheckbox /> I need step-free routes</ttc-checkbox>
+        <trakki-field-group label="My lines" hint="Choose one or more. We save your choice on this device." layout="row">
+          <trakki-line-chip line="1" size="compact"><input type="checkbox" trakkiLineChip /> Yonge-University</trakki-line-chip>
+          <trakki-line-chip line="2" size="compact"><input type="checkbox" trakkiLineChip /> Bloor-Danforth</trakki-line-chip>
+        </trakki-field-group>
+        <trakki-checkbox><input type="checkbox" trakkiCheckbox /> I need step-free routes</trakki-checkbox>
       </div>`,
   }),
 };

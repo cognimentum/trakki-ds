@@ -4,37 +4,37 @@
 :host {
   display: block;
   overflow: hidden;
-  background: var(--ttc-color-surface-default);
-  border: var(--ttc-border-width-1) solid var(--ttc-color-border-default);
-  border-radius: var(--ttc-radius-container);
+  background: var(--trakki-color-surface-default);
+  border: var(--trakki-border-width-1) solid var(--trakki-color-border-default);
+  border-radius: var(--trakki-radius-container);
 }
 
-.ttc-line-status-board__header {
+.trakki-line-status-board__header {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--ttc-space-gap-m);
-  padding: var(--ttc-space-inset-m);
+  gap: var(--trakki-space-gap-m);
+  padding: var(--trakki-space-inset-m);
 }
 
 // Heading/S
-.ttc-line-status-board__heading {
+.trakki-line-status-board__heading {
   // "Updated" wraps below on a narrow board instead of squeezing the heading
-  flex: 1 1 var(--ttc-layout-title-min);
-  color: var(--ttc-color-text-primary);
-  font-family: var(--ttc-font-family-heading), system-ui, sans-serif;
-  font-size: var(--ttc-font-size-20);
-  line-height: var(--ttc-line-height-28);
-  font-weight: var(--ttc-font-weight-bold);
+  flex: 1 1 var(--trakki-layout-title-min);
+  color: var(--trakki-color-text-primary);
+  font-family: var(--trakki-font-family-heading), system-ui, sans-serif;
+  font-size: var(--trakki-font-size-20);
+  line-height: var(--trakki-line-height-28);
+  font-weight: var(--trakki-font-weight-bold);
 }
 
 // Body/S/Regular
-.ttc-line-status-board__updated {
-  color: var(--ttc-color-text-secondary);
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
-  font-size: var(--ttc-font-size-14);
-  line-height: var(--ttc-line-height-20);
-  font-weight: var(--ttc-font-weight-regular);
+.trakki-line-status-board__updated {
+  color: var(--trakki-color-text-secondary);
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
+  font-size: var(--trakki-font-size-14);
+  line-height: var(--trakki-line-height-20);
+  font-weight: var(--trakki-font-weight-regular);
   white-space: nowrap;
 }

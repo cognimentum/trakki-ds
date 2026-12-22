@@ -37,11 +37,11 @@ export const Gallery: Story = {
   parameters: { controls: { disable: true } },
   render: () => ({
     template: `
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 16px; font-family: var(--ttc-font-family-body); font-size: var(--ttc-font-size-12); color: var(--ttc-color-text-primary);">
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 16px; font-family: var(--trakki-font-family-body); font-size: var(--trakki-font-size-12); color: var(--trakki-color-text-primary);">
         ${names
           .map(
             (n) => `<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px;">
-              <span style="display: flex; gap: 12px;"><ttc-icon name="${n}" size="large" /><ttc-icon name="${n}" weight="bold" size="large" /></span>${n}</div>`,
+              <span style="display: flex; gap: 12px;"><trakki-icon name="${n}" size="large" /><trakki-icon name="${n}" weight="bold" size="large" /></span>${n}</div>`,
           )
           .join('')}
       </div>`,
@@ -54,9 +54,9 @@ export const InButtons: Story = {
   render: () => ({
     template: `
       <div style="display: flex; gap: 16px; align-items: center;">
-        <ttc-button size="large"><ttc-icon name="magnifying-glass" weight="bold" />Plan trip</ttc-button>
-        <ttc-button variant="secondary">Service alerts<ttc-icon name="arrow-right" weight="bold" /></ttc-button>
-        <ttc-button size="small" variant="secondary"><ttc-icon name="elevator" weight="bold" />Elevators</ttc-button>
+        <trakki-button size="large"><trakki-icon name="magnifying-glass" weight="bold" />Plan trip</trakki-button>
+        <trakki-button variant="secondary">Service alerts<trakki-icon name="arrow-right" weight="bold" /></trakki-button>
+        <trakki-button size="small" variant="secondary"><trakki-icon name="elevator" weight="bold" />Elevators</trakki-button>
       </div>`,
   }),
 };

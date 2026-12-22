@@ -7,7 +7,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-hero-padding-block"
+            "web": "--trakki-hero-padding-block"
           }
         }
       }
@@ -19,7 +19,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-hero-station-offset"
+            "web": "--trakki-hero-station-offset"
           }
         }
       }
@@ -31,7 +31,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-hero-title-line-height"
+            "web": "--trakki-hero-title-line-height"
           }
         }
       }
@@ -43,7 +43,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-hero-title-size"
+            "web": "--trakki-hero-title-size"
           }
         }
       }
@@ -57,7 +57,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-layout-gutter"
+            "web": "--trakki-layout-gutter"
           }
         }
       }
@@ -69,7 +69,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-layout-title-min"
+            "web": "--trakki-layout-title-min"
           }
         }
       }
@@ -81,7 +81,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-layout-track-gap"
+            "web": "--trakki-layout-track-gap"
           }
         }
       }
@@ -95,7 +95,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-track-dot"
+            "web": "--trakki-track-dot"
           }
         }
       }
@@ -107,7 +107,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-track-dot-transfer"
+            "web": "--trakki-track-dot-transfer"
           }
         }
       }
@@ -119,7 +119,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-track-line"
+            "web": "--trakki-track-line"
           }
         }
       }
@@ -131,7 +131,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-track-ring"
+            "web": "--trakki-track-ring"
           }
         }
       }
@@ -143,7 +143,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-track-size"
+            "web": "--trakki-track-size"
           }
         }
       }
@@ -155,7 +155,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-track-station-offset-body"
+            "web": "--trakki-track-station-offset-body"
           }
         }
       }
@@ -167,7 +167,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-track-station-offset-heading"
+            "web": "--trakki-track-station-offset-heading"
           }
         }
       }

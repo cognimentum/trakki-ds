@@ -3,24 +3,24 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { transform, tokenFor, cssNameFromCodeSyntax } from './sync-tokens.mjs';
 
-const prim = (n, t, v, s, w) => ({ n, c: 'Primitives', t, v: [v], s, w: `var(--ttc-${w})` });
+const prim = (n, t, v, s, w) => ({ n, c: 'Primitives', t, v: [v], s, w: `var(--trakki-${w})` });
 
 test('aliases become DTCG references and keep their Figma code syntax', () => {
-  const token = tokenFor({ n: 'action/primary', t: 'COLOR', s: ['ALL_FILLS'], w: 'var(--ttc-color-action-primary)' }, '{colour/neutral/900}');
+  const token = tokenFor({ n: 'action/primary', t: 'COLOR', s: ['ALL_FILLS'], w: 'var(--trakki-color-action-primary)' }, '{colour/neutral/900}');
   assert.equal(token.$value, '{colour.neutral.900}');
-  assert.equal(token.$extensions['com.figma'].codeSyntax.web, '--ttc-color-action-primary');
+  assert.equal(token.$extensions['com.figma'].codeSyntax.web, '--trakki-color-action-primary');
 });
 
 test('FLOAT types follow scopes: dimensions get px, weights stay unitless', () => {
   assert.deepEqual(
-    [tokenFor({ n: 'spacing/8', t: 'FLOAT', s: ['GAP'], w: 'var(--ttc-space-8)' }, 8).$value,
-     tokenFor({ n: 'w', t: 'FLOAT', s: ['FONT_WEIGHT'], w: 'var(--ttc-w)' }, 600).$value],
+    [tokenFor({ n: 'spacing/8', t: 'FLOAT', s: ['GAP'], w: 'var(--trakki-space-8)' }, 8).$value,
+     tokenFor({ n: 'w', t: 'FLOAT', s: ['FONT_WEIGHT'], w: 'var(--trakki-w)' }, 600).$value],
     ['8px', 600],
   );
 });
 
 test('refuses to guess: unknown FLOAT scope, missing code syntax, unknown collection or mode', () => {
-  assert.throws(() => tokenFor({ n: 'x', t: 'FLOAT', s: ['OPACITY'], w: 'var(--ttc-x)' }, 1), /isn't a known/);
+  assert.throws(() => tokenFor({ n: 'x', t: 'FLOAT', s: ['OPACITY'], w: 'var(--trakki-x)' }, 1), /isn't a known/);
   assert.throws(() => cssNameFromCodeSyntax(undefined, 'x'), /code syntax/);
   assert.throws(() => transform({ collections: [{ name: 'Mystery', modes: ['Mode 1'] }], variables: [] }), /Unknown collection/);
   assert.throws(() => transform({ collections: [{ name: 'Tokens', modes: ['Sepia'] }], variables: [] }), /Unknown mode/);
@@ -32,7 +32,7 @@ test('multi-mode collections split into one file per mode', () => {
     variables: [
       prim('colour/white', 'COLOR', '#FFFFFF', ['ALL_SCOPES'], 'color-white'),
       prim('colour/black', 'COLOR', '#000000', ['ALL_SCOPES'], 'color-black'),
-      { n: 'surface/default', c: 'Tokens', t: 'COLOR', v: ['{colour/white}', '{colour/black}'], s: ['FRAME_FILL'], w: 'var(--ttc-color-surface-default)' },
+      { n: 'surface/default', c: 'Tokens', t: 'COLOR', v: ['{colour/white}', '{colour/black}'], s: ['FRAME_FILL'], w: 'var(--trakki-color-surface-default)' },
     ],
   };
   const files = transform(raw);
@@ -43,7 +43,7 @@ test('multi-mode collections split into one file per mode', () => {
 test('dangling aliases fail loudly', () => {
   const raw = {
     collections: [{ name: 'Sizing', modes: ['Default'] }],
-    variables: [{ n: 'gap/m', c: 'Sizing', t: 'FLOAT', v: ['{spacing/16}'], s: ['GAP'], w: 'var(--ttc-space-gap-m)' }],
+    variables: [{ n: 'gap/m', c: 'Sizing', t: 'FLOAT', v: ['{spacing/16}'], s: ['GAP'], w: 'var(--trakki-space-gap-m)' }],
   };
   assert.throws(() => transform(raw), /unknown variable/);
 });
@@ -54,7 +54,7 @@ test('the Theme collection writes one file per mode', () => {
     variables: [
       prim('colour/black', 'COLOR', '#000000', ['ALL_SCOPES'], 'color-black'),
       prim('colour/yellow/500', 'COLOR', '#F8C300', ['ALL_SCOPES'], 'color-yellow-500'),
-      { n: 'theme/block', c: 'Theme', t: 'COLOR', v: ['{colour/black}', '{colour/yellow/500}'], s: ['FRAME_FILL'], w: 'var(--ttc-theme-block)' },
+      { n: 'theme/block', c: 'Theme', t: 'COLOR', v: ['{colour/black}', '{colour/yellow/500}'], s: ['FRAME_FILL'], w: 'var(--trakki-theme-block)' },
     ],
   };
   const files = transform(raw);
@@ -63,7 +63,7 @@ test('the Theme collection writes one file per mode', () => {
 });
 
 test('braces in descriptions are neutralised so Style Dictionary does not read them as references', () => {
-  const token = tokenFor({ n: 'theme/x', t: 'COLOR', s: ['ALL_FILLS'], w: 'var(--ttc-theme-x)', d: 'Use {hue}-100 on light blocks' }, '#FFFFFF');
+  const token = tokenFor({ n: 'theme/x', t: 'COLOR', s: ['ALL_FILLS'], w: 'var(--trakki-theme-x)', d: 'Use {hue}-100 on light blocks' }, '#FFFFFF');
   assert.equal(token.$description, 'Use ‹hue›-100 on light blocks');
 });
 
@@ -73,7 +73,7 @@ test('the Layout collection writes Phone and Wide files', () => {
     variables: [
       prim('spacing/16', 'FLOAT', 16, ['GAP'], 'space-16'),
       prim('spacing/64', 'FLOAT', 64, ['GAP'], 'space-64'),
-      { n: 'layout/gutter', c: 'Layout', t: 'FLOAT', v: ['{spacing/16}', '{spacing/64}'], s: ['GAP'], w: 'var(--ttc-layout-gutter)' },
+      { n: 'layout/gutter', c: 'Layout', t: 'FLOAT', v: ['{spacing/16}', '{spacing/64}'], s: ['GAP'], w: 'var(--trakki-layout-gutter)' },
     ],
   };
   const files = transform(raw);

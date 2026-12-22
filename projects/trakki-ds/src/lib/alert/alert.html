@@ -1,20 +1,20 @@
-<div class="ttc-alert__content">
-  <div class="ttc-alert__header">
+<div class="trakki-alert__content">
+  <div class="trakki-alert__header">
     <!-- Badge and title wrap together; the body below gets the full width -->
-    <span class="ttc-alert__title">
+    <span class="trakki-alert__title">
       @if (line(); as line) {
-        <ttc-line-badge class="ttc-alert__badge" [line]="line" [ring]="isBold()" />
+        <trakki-line-badge class="trakki-alert__badge" [line]="line" [ring]="isBold()" />
       }
-      <span class="ttc-alert__heading" role="heading" [attr.aria-level]="headingLevel()">{{ heading() }}</span>
+      <span class="trakki-alert__heading" role="heading" [attr.aria-level]="headingLevel()">{{ heading() }}</span>
     </span>
     @if (label(); as label) {
-      <ttc-status-pill [status]="status()">{{ label }}</ttc-status-pill>
+      <trakki-status-pill [status]="status()">{{ label }}</trakki-status-pill>
     } @else {
-      <ttc-status-pill [status]="status()" />
+      <trakki-status-pill [status]="status()" />
     }
   </div>
-  <div class="ttc-alert__body"><ng-content /></div>
+  <div class="trakki-alert__body"><ng-content /></div>
   @if (meta()) {
-    <span class="ttc-alert__meta">{{ meta() }}</span>
+    <span class="trakki-alert__meta">{{ meta() }}</span>
   }
 </div>

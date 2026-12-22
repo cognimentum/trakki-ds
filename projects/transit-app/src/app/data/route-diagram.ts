@@ -1,4 +1,4 @@
-import type { RouteStation, RouteStretch } from 'ttc-ds';
+import type { RouteStation, RouteStretch } from 'trakki-ds';
 
 import type { Alert, Elevator, Line } from './model';
 import { worstNow } from './status';
@@ -11,7 +11,7 @@ export function alertPlaces(line: Line, alert: Alert): string {
   return alert.stations?.map((id) => nameOf(line, id)).join(', ') ?? alert.heading;
 }
 
-/** Facts for `<ttc-route-diagram>`. Planned work stays under Coming up. */
+/** Facts for `<trakki-route-diagram>`. Planned work stays under Coming up. */
 export function toRouteDiagram(line: Line, alerts: Alert[], elevators: Elevator[]): { stations: RouteStation[]; stretches: RouteStretch[] } {
   const now = alerts.filter((a) => a.line === line.id && a.status !== 'planned');
   const out = new Set(

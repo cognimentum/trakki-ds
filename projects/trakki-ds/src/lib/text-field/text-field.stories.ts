@@ -15,7 +15,7 @@ const meta: Meta<Args> = {
       description: {
         component:
           'A label, an input, and a hint or an error (Figma: **Text Field** page). Sizes line up with the Button (28 / 40 / 56). Project a native ' +
-          '`<input ttcInput>` so forms work as usual; the field wires the label, hint and error for screen readers. Focus shows the ' +
+          '`<input trakkiInput>` so forms work as usual; the field wires the label, hint and error for screen readers. Focus shows the ' +
           'two-layer ring plus a border in the line’s colour (`theme/focus-accent`) — try the Theme toolbar and Tab into the field.',
       },
     },
@@ -28,9 +28,9 @@ const meta: Meta<Args> = {
   render: (args) => ({
     props: args,
     template: `
-      <ttc-text-field [label]="label" [hint]="hint" [error]="error" [size]="size" [icon]="icon" style="max-width: 360px;">
-        <input ttcInput [placeholder]="placeholder" [disabled]="disabled" />
-      </ttc-text-field>`,
+      <trakki-text-field [label]="label" [hint]="hint" [error]="error" [size]="size" [icon]="icon" style="max-width: 360px;">
+        <input trakkiInput [placeholder]="placeholder" [disabled]="disabled" />
+      </trakki-text-field>`,
   }),
 };
 export default meta;
@@ -52,9 +52,9 @@ export const Sizes: Story = {
   render: () => ({
     template: `
       <div style="display: grid; gap: 24px; max-width: 360px;">
-        <ttc-text-field label="Small" size="small"><input ttcInput placeholder="Search stations" /></ttc-text-field>
-        <ttc-text-field label="Default"><input ttcInput placeholder="Search stations" /></ttc-text-field>
-        <ttc-text-field label="Large" size="large"><input ttcInput placeholder="Search stations" /></ttc-text-field>
+        <trakki-text-field label="Small" size="small"><input trakkiInput placeholder="Search stations" /></trakki-text-field>
+        <trakki-text-field label="Default"><input trakkiInput placeholder="Search stations" /></trakki-text-field>
+        <trakki-text-field label="Large" size="large"><input trakkiInput placeholder="Search stations" /></trakki-text-field>
       </div>`,
   }),
 };
@@ -64,10 +64,10 @@ export const TripPlanner: Story = {
   parameters: { controls: { disable: true } },
   render: () => ({
     template: `
-      <form data-line="1" style="display: grid; gap: 16px; max-width: 420px; padding: 24px; border: 1px solid var(--ttc-color-border-default); border-radius: var(--ttc-radius-container);">
-        <ttc-text-field label="From" size="large"><input ttcInput value="Union" /></ttc-text-field>
-        <ttc-text-field label="To" size="large"><input ttcInput placeholder="Station, stop or address" /></ttc-text-field>
-        <div><ttc-button size="large" type="submit">Plan trip</ttc-button></div>
+      <form data-line="1" style="display: grid; gap: 16px; max-width: 420px; padding: 24px; border: 1px solid var(--trakki-color-border-default); border-radius: var(--trakki-radius-container);">
+        <trakki-text-field label="From" size="large"><input trakkiInput value="Union" /></trakki-text-field>
+        <trakki-text-field label="To" size="large"><input trakkiInput placeholder="Station, stop or address" /></trakki-text-field>
+        <div><trakki-button size="large" type="submit">Plan trip</trakki-button></div>
       </form>`,
   }),
 };

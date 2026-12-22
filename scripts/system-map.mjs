@@ -46,7 +46,7 @@ for (const file of walk(LIB).filter((f) => f.endsWith('.ts') && !/\.(spec|storie
     const imports = (/imports:\s*\[([^\]]*)\]/.exec(body)?.[1] ?? '').split(',').map((s) => s.trim()).filter(Boolean);
     const styleUrl = /styleUrl:\s*'([^']+)'/.exec(body)?.[1];
     const scss = styleUrl ? readFileSync(join(dirname(file), styleUrl), 'utf8') : '';
-    const tokens = [...new Set([...scss.matchAll(/var\((--ttc-[a-z0-9-]+)\)/g)].map((t) => t[1]))].sort();
+    const tokens = [...new Set([...scss.matchAll(/var\((--trakki-[a-z0-9-]+)\)/g)].map((t) => t[1]))].sort();
     units.push({ kind, name, selector, imports: [...imports, ...contains], contains, tokens, folder: basename(dirname(file)) });
   }
 }

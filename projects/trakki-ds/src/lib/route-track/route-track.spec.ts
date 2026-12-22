@@ -5,7 +5,7 @@ import { RouteTrack } from './route-track';
 
 @Component({
   imports: [RouteTrack],
-  template: `<ttc-route-track [station]="station()" />`,
+  template: `<trakki-route-track [station]="station()" />`,
 })
 class Host {
   readonly station = signal(false);
@@ -13,7 +13,7 @@ class Host {
 
 describe('RouteTrack', () => {
   let fixture: ComponentFixture<Host>;
-  const el = () => fixture.nativeElement.querySelector('ttc-route-track') as HTMLElement;
+  const el = () => fixture.nativeElement.querySelector('trakki-route-track') as HTMLElement;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({ imports: [Host] }).compileComponents();
@@ -26,9 +26,9 @@ describe('RouteTrack', () => {
   });
 
   it('has no station by default, and shows one when asked', async () => {
-    expect(el().querySelector('.ttc-route-track__station')).toBeNull();
+    expect(el().querySelector('.trakki-route-track__station')).toBeNull();
     fixture.componentInstance.station.set(true);
     await fixture.whenStable();
-    expect(el().querySelector('.ttc-route-track__station')).not.toBeNull();
+    expect(el().querySelector('.trakki-route-track__station')).not.toBeNull();
   });
 });

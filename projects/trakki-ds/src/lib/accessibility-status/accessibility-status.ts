@@ -22,19 +22,19 @@ const STATES: Record<AccessibilityState, { pill: ServiceStatus; label: string }>
  * The status reuses the Status pill (Out of service looks like No service),
  * so severity reads the same everywhere. Project the alternative — the line
  * that matters most:
- * `<ttc-accessibility-status device="elevator" status="out-of-service"
+ * `<trakki-accessibility-status device="elevator" status="out-of-service"
  * location="Elevator to the Line 1 platform · Union" until="Oct 12" line="1">
- * Use the elevator at the Front Street entrance.</ttc-accessibility-status>`.
+ * Use the elevator at the Front Street entrance.</trakki-accessibility-status>`.
  *
  * An article with a heading (level 3 by default), not `role="alert"`.
  */
 @Component({
-  selector: 'ttc-accessibility-status',
+  selector: 'trakki-accessibility-status',
   imports: [Icon, LineBadge, StatusPill],
   templateUrl: './accessibility-status.html',
   styleUrl: './accessibility-status.scss',
   host: {
-    class: 'ttc-accessibility-status',
+    class: 'trakki-accessibility-status',
     role: 'article',
   },
 })

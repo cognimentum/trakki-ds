@@ -29,7 +29,7 @@ describe('Plan a trip', () => {
     await settle();
   };
   const type = async (index: number, value: string) => {
-    const input = page().querySelectorAll<HTMLInputElement>('ttc-combobox input')[index];
+    const input = page().querySelectorAll<HTMLInputElement>('trakki-combobox input')[index];
     input.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
     await settle();
     input.value = value;
@@ -44,7 +44,7 @@ describe('Plan a trip', () => {
   it('opens an empty form with step-free from the saved preference', async () => {
     await start('/plan', { lines: [], stepFree: true });
     expect(page().querySelector('h1')?.textContent?.trim()).toBe('Plan a trip');
-    expect(page().querySelector<HTMLInputElement>('input[ttcCheckbox]')!.checked).toBe(true);
+    expect(page().querySelector<HTMLInputElement>('input[trakkiCheckbox]')!.checked).toBe(true);
   });
 
   it('asks for both stations', async () => {
@@ -79,7 +79,7 @@ describe('Plan a trip', () => {
 
   it('keeps the saved preference when unticked for one trip', async () => {
     await start('/plan', { lines: [], stepFree: true });
-    page().querySelector<HTMLInputElement>('input[ttcCheckbox]')!.click();
+    page().querySelector<HTMLInputElement>('input[trakkiCheckbox]')!.click();
     await type(0, 'Dufferin');
     await type(1, 'Union');
     await press('Plan trip');
@@ -95,7 +95,7 @@ describe('Plan a trip', () => {
     expect(heading()).toBe('Not step-free today');
     expect(text()).toContain('The elevator at Dufferin is out until 6 pm.');
     expect(text()).toContain('Start at Ossington');
-    expect(page().querySelector('ttc-trip-line')).not.toBeNull();
+    expect(page().querySelector('trakki-trip-line')).not.toBeNull();
   });
 
   it('takes the way around, and undoes it', async () => {
@@ -125,13 +125,13 @@ describe('Plan a trip', () => {
     await start(BROKEN);
     await press('Change');
     expect(heading()).toBe('Plan a trip');
-    expect(page().querySelector<HTMLInputElement>('ttc-combobox input')!.value).toBe('Dufferin');
+    expect(page().querySelector<HTMLInputElement>('trakki-combobox input')!.value).toBe('Dufferin');
   });
 
   it('claims nothing when live status fails', async () => {
     await start('/plan?from=dufferin&to=union&stepfree=1&scenario=offline');
     expect(text()).toContain("We can't check this trip right now.");
-    expect(page().querySelector('ttc-trip-line')).toBeNull();
+    expect(page().querySelector('trakki-trip-line')).toBeNull();
   });
 
   for (const scenario of ['offline', 'night']) {
@@ -148,14 +148,14 @@ describe('Plan a trip', () => {
   it('says the subway is closed at night', async () => {
     await start('/plan?from=dufferin&to=union&stepfree=1&scenario=night');
     expect(text()).toContain('The subway is closed for the night.');
-    expect(page().querySelector('ttc-trip-line')).toBeNull();
+    expect(page().querySelector('trakki-trip-line')).toBeNull();
   });
 
   it('moves focus to the first field with a problem', async () => {
     await start();
     await type(1, 'Union');
     await press('Plan trip');
-    const inputs = page().querySelectorAll<HTMLInputElement>('ttc-combobox input');
+    const inputs = page().querySelectorAll<HTMLInputElement>('trakki-combobox input');
     expect(document.activeElement).toBe(inputs[0]);
   });
 });

@@ -15,6 +15,23 @@ originally logged.
 
 ---
 
+### 2026-12-21 — The code is renamed to Trakki
+
+**Decided:** `ttc` becomes `trakki` in the code, in one scripted change: the
+package and library folder (`trakki-ds`), CSS variables (`--trakki-`),
+selectors and directives (`trakki-`, `trakkiLink`), and the app's wordmark
+and page titles, which said "Transit".
+
+- "TTC" stays where it means the agency.
+- This log, finished plans and audits keep the old names: they're history.
+- No old names are kept as aliases, because the showcase app is the only
+  consumer.
+
+**Why:** the name has to be settled before Storybook and the app get public
+links.
+
+**Supersedes:** "the rename waits until before deploy" in 2026-10-27.
+
 ### 2026-12-21 — Three spaces: workshop, manual and story
 
 **Decided:** each document has one reader. The workshop (Notion) is for the

@@ -1,40 +1,40 @@
-<div class="ttc-route-diagram__heading" role="heading" [attr.aria-level]="headingLevel()">{{ heading() }}</div>
-<p class="ttc-route-diagram__legend"><ttc-icon name="elevator" size="small" /> Step-free (elevator)</p>
+<div class="trakki-route-diagram__heading" role="heading" [attr.aria-level]="headingLevel()">{{ heading() }}</div>
+<p class="trakki-route-diagram__legend"><trakki-icon name="elevator" size="small" /> Step-free (elevator)</p>
 
 @for (block of layout().blocks; track block.id) {
-  <div class="ttc-route-diagram__block" [class.ttc-route-diagram__block--stretch]="block.stretches.length">
+  <div class="trakki-route-diagram__block" [class.trakki-route-diagram__block--stretch]="block.stretches.length">
     @if (block.stretches.length) {
-      <div class="ttc-route-diagram__stretch" role="heading" [attr.aria-level]="headingLevel() + 1">
+      <div class="trakki-route-diagram__stretch" role="heading" [attr.aria-level]="headingLevel() + 1">
         @for (s of block.stretches; track $index) {
-          <ttc-status-pill [status]="s.status">{{ s.label }}</ttc-status-pill>
+          <trakki-status-pill [status]="s.status">{{ s.label }}</trakki-status-pill>
         }
         <span>{{ block.from!.name }} to {{ block.to!.name }}</span>
       </div>
     }
-    <ol class="ttc-route-diagram__list">
+    <ol class="trakki-route-diagram__list">
       @for (row of block.rows; track row.kind === 'fold' ? row.id : row.station.id) {
         @if (row.kind === 'station') {
-          <li class="ttc-route-diagram__row"
-              [class.ttc-route-diagram__row--first]="isEnd(row.station, 'first')"
-              [class.ttc-route-diagram__row--last]="isEnd(row.station, 'last')"
-              [class.ttc-route-diagram__row--transfer]="row.station.transfers.length"
-              [class.ttc-route-diagram__row--alert]="row.station.status">
+          <li class="trakki-route-diagram__row"
+              [class.trakki-route-diagram__row--first]="isEnd(row.station, 'first')"
+              [class.trakki-route-diagram__row--last]="isEnd(row.station, 'last')"
+              [class.trakki-route-diagram__row--transfer]="row.station.transfers.length"
+              [class.trakki-route-diagram__row--alert]="row.station.status">
             <ng-container *ngTemplateOutlet="station; context: { $implicit: row.station }" />
           </li>
         } @else {
-          <li class="ttc-route-diagram__row ttc-route-diagram__row--fold">
-            <span class="ttc-route-diagram__track" aria-hidden="true"></span>
-            <button type="button" class="ttc-route-diagram__fold" [attr.aria-expanded]="isOpen(row.id)" (click)="toggle(row.id)">
+          <li class="trakki-route-diagram__row trakki-route-diagram__row--fold">
+            <span class="trakki-route-diagram__track" aria-hidden="true"></span>
+            <button type="button" class="trakki-route-diagram__fold" [attr.aria-expanded]="isOpen(row.id)" (click)="toggle(row.id)">
               <span>
-                <span class="ttc-route-diagram__count">{{ row.stations.length }} more stations</span>
-                <span class="ttc-route-diagram__note">{{ detail(row) }}</span>
+                <span class="trakki-route-diagram__count">{{ row.stations.length }} more stations</span>
+                <span class="trakki-route-diagram__note">{{ detail(row) }}</span>
               </span>
-              <ttc-icon name="caret-down" />
+              <trakki-icon name="caret-down" />
             </button>
           </li>
           @if (isOpen(row.id)) {
             @for (s of row.stations; track s.id) {
-              <li class="ttc-route-diagram__row">
+              <li class="trakki-route-diagram__row">
                 <ng-container *ngTemplateOutlet="station; context: { $implicit: s }" />
               </li>
             }
@@ -46,33 +46,33 @@
 }
 
 <ng-template #station let-s>
-  <span class="ttc-route-diagram__track" aria-hidden="true"></span>
-  <div class="ttc-route-diagram__content">
-    <span class="ttc-route-diagram__title">
-      <span class="ttc-route-diagram__name">{{ s.name }}</span>
+  <span class="trakki-route-diagram__track" aria-hidden="true"></span>
+  <div class="trakki-route-diagram__content">
+    <span class="trakki-route-diagram__title">
+      <span class="trakki-route-diagram__name">{{ s.name }}</span>
       @for (t of s.transfers; track t) {
-        <ttc-line-badge [line]="t" size="small" decorative />
-        <span class="ttc-route-diagram__hidden">Transfer to Line {{ t }}</span>
+        <trakki-line-badge [line]="t" size="small" decorative />
+        <span class="trakki-route-diagram__hidden">Transfer to Line {{ t }}</span>
       }
       @if (s.hasElevator && !s.elevatorOut) {
-        <ttc-icon name="elevator" size="small" label="Step-free" />
+        <trakki-icon name="elevator" size="small" label="Step-free" />
       }
     </span>
     @if (!s.hasElevator) {
-      <span class="ttc-route-diagram__note">No elevator</span>
+      <span class="trakki-route-diagram__note">No elevator</span>
     }
     @if (s.elevatorOut) {
-      <ttc-status-pill status="no-service">Elevator out of service</ttc-status-pill>
+      <trakki-status-pill status="no-service">Elevator out of service</trakki-status-pill>
     }
     @if (s.status) {
       @if (s.label) {
-        <ttc-status-pill [status]="s.status">{{ s.label }}</ttc-status-pill>
+        <trakki-status-pill [status]="s.status">{{ s.label }}</trakki-status-pill>
       } @else {
-        <ttc-status-pill [status]="s.status" />
+        <trakki-status-pill [status]="s.status" />
       }
     }
     @if (s.note) {
-      <span class="ttc-route-diagram__note">{{ s.note }}</span>
+      <span class="trakki-route-diagram__note">{{ s.note }}</span>
     }
   </div>
 </ng-template>

@@ -1,6 +1,6 @@
 import { Component, DOCUMENT, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { AppBar, Button, NavLink, Radio, RadioInput, FieldGroup } from 'ttc-ds';
+import { AppBar, Button, NavLink, Radio, RadioInput, FieldGroup } from 'trakki-ds';
 
 import { ScenarioService } from './data/scenario.service';
 import type { ScenarioId } from './data/fixtures';

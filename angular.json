@@ -7,11 +7,11 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "ttc-ds": {
+    "trakki-ds": {
       "projectType": "library",
       "root": "projects/trakki-ds",
       "sourceRoot": "projects/trakki-ds/src",
-      "prefix": "ttc",
+      "prefix": "trakki",
       "architect": {
         "build": {
           "builder": "@angular/build:ng-packagr",
@@ -35,7 +35,7 @@
           "builder": "@storybook/angular-vite:start-storybook",
           "options": {
             "configDir": "projects/trakki-ds/.storybook",
-            "browserTarget": "ttc-ds:build",
+            "browserTarget": "trakki-ds:build",
             "port": 6006
           }
         },
@@ -43,7 +43,7 @@
           "builder": "@storybook/angular-vite:build-storybook",
           "options": {
             "configDir": "projects/trakki-ds/.storybook",
-            "browserTarget": "ttc-ds:build",
+            "browserTarget": "trakki-ds:build",
             "outputDir": "storybook-static"
           }
         }
@@ -73,9 +73,9 @@
               }
             ],
             "styles": [
-              "dist/ttc-ds/styles/variables.css",
-              "dist/ttc-ds/styles/themes.css",
-              "dist/ttc-ds/styles/layout.css",
+              "dist/trakki-ds/styles/variables.css",
+              "dist/trakki-ds/styles/themes.css",
+              "dist/trakki-ds/styles/layout.css",
               "@fontsource/radio-canada/400.css",
               "@fontsource/radio-canada/600.css",
               "@fontsource/radio-canada/700.css",
@@ -84,7 +84,7 @@
             ],
             "stylePreprocessorOptions": {
               "includePaths": [
-                "dist/ttc-ds/styles"
+                "dist/trakki-ds/styles"
               ]
             }
           },

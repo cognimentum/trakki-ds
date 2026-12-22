@@ -1,14 +1,14 @@
-<div class="ttc-status-summary__content">
+<div class="trakki-status-summary__content">
   @if (label(); as label) {
-    <ttc-status-pill [status]="status()">{{ label }}</ttc-status-pill>
+    <trakki-status-pill [status]="status()">{{ label }}</trakki-status-pill>
   } @else {
-    <ttc-status-pill [status]="status()" />
+    <trakki-status-pill [status]="status()" />
   }
-  <span class="ttc-status-summary__stretch">{{ stretch() }}</span>
+  <span class="trakki-status-summary__stretch">{{ stretch() }}</span>
   @if (updated()) {
-    <span class="ttc-status-summary__updated">{{ updated() }}</span>
+    <span class="trakki-status-summary__updated">{{ updated() }}</span>
   }
 </div>
 @if (track()) {
-  <ttc-route-track />
+  <trakki-route-track />
 }

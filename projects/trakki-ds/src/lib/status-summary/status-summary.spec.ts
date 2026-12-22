@@ -7,7 +7,7 @@ import { StatusSummary } from './status-summary';
 @Component({
   imports: [StatusSummary],
   template: `
-    <ttc-status-summary
+    <trakki-status-summary
       line="2"
       [status]="status()"
       stretch="Kipling → Jane"
@@ -25,7 +25,7 @@ class Host {
 
 describe('StatusSummary', () => {
   let fixture: ComponentFixture<Host>;
-  const el = () => fixture.nativeElement.querySelector('ttc-status-summary') as HTMLElement;
+  const el = () => fixture.nativeElement.querySelector('trakki-status-summary') as HTMLElement;
   const set = async (fn: (h: Host) => void) => {
     fn(fixture.componentInstance);
     await fixture.whenStable();
@@ -42,28 +42,28 @@ describe('StatusSummary', () => {
   });
 
   it('shows the status pill, the stretch and when it was updated', () => {
-    const pill = el().querySelector('ttc-status-pill');
-    expect(pill?.classList).toContain('ttc-status-pill--delays');
+    const pill = el().querySelector('trakki-status-pill');
+    expect(pill?.classList).toContain('trakki-status-pill--delays');
     expect(pill?.textContent?.trim()).toBe('Delays');
-    expect(el().querySelector('.ttc-status-summary__stretch')?.textContent?.trim()).toBe('Kipling → Jane');
-    expect(el().querySelector('.ttc-status-summary__updated')?.textContent?.trim()).toBe('Updated 7:48 am');
+    expect(el().querySelector('.trakki-status-summary__stretch')?.textContent?.trim()).toBe('Kipling → Jane');
+    expect(el().querySelector('.trakki-status-summary__updated')?.textContent?.trim()).toBe('Updated 7:48 am');
   });
 
   it('replaces the pill label with label', async () => {
     await set((h) => h.label.set('2 alerts'));
-    expect(el().querySelector('ttc-status-pill')?.textContent?.trim()).toBe('2 alerts');
+    expect(el().querySelector('trakki-status-pill')?.textContent?.trim()).toBe('2 alerts');
   });
 
   it('hides the updated time when empty', async () => {
     await set((h) => h.updated.set(undefined));
-    expect(el().querySelector('.ttc-status-summary__updated')).toBeNull();
+    expect(el().querySelector('.trakki-status-summary__updated')).toBeNull();
   });
 
   it('carries the route track without a station, and can drop it', async () => {
-    const track = el().querySelector('ttc-route-track');
+    const track = el().querySelector('trakki-route-track');
     expect(track).not.toBeNull();
-    expect(track?.querySelector('.ttc-route-track__station')).toBeNull();
+    expect(track?.querySelector('.trakki-route-track__station')).toBeNull();
     await set((h) => h.track.set(false));
-    expect(el().querySelector('ttc-route-track')).toBeNull();
+    expect(el().querySelector('trakki-route-track')).toBeNull();
   });
 });

@@ -1,15 +1,15 @@
 import { Component, input } from '@angular/core';
-import { Hero, Message, TrackSection } from 'ttc-ds';
+import { Hero, Message, TrackSection } from 'trakki-ds';
 
 /** A calm placeholder, now used for addresses with no page. */
 @Component({
   selector: 'app-coming-soon-page',
   imports: [Hero, Message, TrackSection],
   template: `
-    <ttc-hero line="base" [heading]="heading()" headingLevel="1" />
-    <ttc-track-section>
-      <ttc-message [heading]="message()">{{ body() }}</ttc-message>
-    </ttc-track-section>
+    <trakki-hero line="base" [heading]="heading()" headingLevel="1" />
+    <trakki-track-section>
+      <trakki-message [heading]="message()">{{ body() }}</trakki-message>
+    </trakki-track-section>
   `,
   host: { 'data-line': 'base' },
 })

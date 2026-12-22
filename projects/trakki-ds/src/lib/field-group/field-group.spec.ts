@@ -7,10 +7,10 @@ import { FieldGroup, FieldGroupLayout } from './field-group';
 @Component({
   imports: [FieldGroup, Checkbox, CheckboxInput],
   template: `
-    <ttc-field-group label="My lines" [hint]="hint()" [error]="error()" [layout]="layout()">
-      <ttc-checkbox><input type="checkbox" ttcCheckbox /> Line 1</ttc-checkbox>
-      <ttc-checkbox><input type="checkbox" ttcCheckbox /> Line 2</ttc-checkbox>
-    </ttc-field-group>`,
+    <trakki-field-group label="My lines" [hint]="hint()" [error]="error()" [layout]="layout()">
+      <trakki-checkbox><input type="checkbox" trakkiCheckbox /> Line 1</trakki-checkbox>
+      <trakki-checkbox><input type="checkbox" trakkiCheckbox /> Line 2</trakki-checkbox>
+    </trakki-field-group>`,
 })
 class Host {
   readonly hint = signal<string | undefined>('Choose one or more.');
@@ -20,7 +20,7 @@ class Host {
 
 describe('FieldGroup', () => {
   let fixture: ComponentFixture<Host>;
-  const group = () => fixture.nativeElement.querySelector('ttc-field-group') as HTMLElement;
+  const group = () => fixture.nativeElement.querySelector('trakki-field-group') as HTMLElement;
   const fieldset = () => group().querySelector('fieldset') as HTMLFieldSetElement;
   const message = () => group().querySelector(`#${fieldset().getAttribute('aria-describedby')}`);
   const set = async (fn: (h: Host) => void) => {
@@ -49,9 +49,9 @@ describe('FieldGroup', () => {
   it('shows an error instead of the hint, with an icon', async () => {
     await set((h) => h.error.set('Pick a line.'));
     expect(message()?.textContent?.trim()).toBe('Pick a line.');
-    expect(group().querySelector('.ttc-field-group__hint')).toBeNull();
-    expect(message()?.querySelector('ttc-icon')).not.toBeNull();
-    expect(group().classList).toContain('ttc-field-group--error');
+    expect(group().querySelector('.trakki-field-group__hint')).toBeNull();
+    expect(message()?.querySelector('trakki-icon')).not.toBeNull();
+    expect(group().classList).toContain('trakki-field-group--error');
   });
 
   it('drops aria-describedby when there is no message', async () => {
@@ -60,9 +60,9 @@ describe('FieldGroup', () => {
   });
 
   it('sets the layout class', async () => {
-    expect(group().classList).toContain('ttc-field-group--stacked');
+    expect(group().classList).toContain('trakki-field-group--stacked');
     await set((h) => h.layout.set('row'));
-    expect(group().classList).toContain('ttc-field-group--row');
+    expect(group().classList).toContain('trakki-field-group--row');
   });
 
   it('gives every group its own message id', async () => {

@@ -52,7 +52,7 @@ describe('routes', () => {
   it('shows the line as a route diagram, with the slow stretch named', async () => {
     await harness.navigateByUrl('/lines/2?scenario=line-2-disruption');
     await settle();
-    const diagram = harness.routeNativeElement?.querySelector('ttc-route-diagram');
+    const diagram = harness.routeNativeElement?.querySelector('trakki-route-diagram');
     expect(diagram?.textContent).toContain('Kipling to Jane');
     expect(diagram?.textContent).toContain('Use this instead of Main Street');
   });
@@ -60,6 +60,6 @@ describe('routes', () => {
   it('still lists the stations when live status fails', async () => {
     await harness.navigateByUrl('/lines/2?scenario=offline');
     await settle();
-    expect(harness.routeNativeElement?.querySelector('ttc-route-diagram')?.textContent).toContain('Kipling');
+    expect(harness.routeNativeElement?.querySelector('trakki-route-diagram')?.textContent).toContain('Kipling');
   });
 });

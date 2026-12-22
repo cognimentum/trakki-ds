@@ -19,15 +19,15 @@ export type BadgeSize = 'small' | 'default' | 'large';
  * or route name is already written next to it.
  */
 @Component({
-  selector: 'ttc-line-badge',
+  selector: 'trakki-line-badge',
   template: '{{ text() }}',
   styleUrl: './line-badge.scss',
   host: {
-    class: 'ttc-line-badge',
-    '[class.ttc-line-badge--route]': 'isRoute()',
-    '[class.ttc-line-badge--express]': "isRoute() && routeType() === 'express'",
-    '[class.ttc-line-badge--ring]': 'ring() && !isRoute()',
-    '[class]': "'ttc-line-badge--' + size()",
+    class: 'trakki-line-badge',
+    '[class.trakki-line-badge--route]': 'isRoute()',
+    '[class.trakki-line-badge--express]': "isRoute() && routeType() === 'express'",
+    '[class.trakki-line-badge--ring]': 'ring() && !isRoute()',
+    '[class]': "'trakki-line-badge--' + size()",
     '[attr.data-line]': 'isRoute() ? null : line()',
     '[attr.role]': "decorative() ? null : 'img'",
     '[attr.aria-label]': 'decorative() ? null : label()',

@@ -1,5 +1,5 @@
 /*
- * Public API Surface of ttc-ds
+ * Public API Surface of trakki-ds
  */
 
 export * from './lib/button/button';

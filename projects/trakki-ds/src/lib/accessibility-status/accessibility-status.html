@@ -1,17 +1,17 @@
-<div class="ttc-accessibility-status__content">
-  <div class="ttc-accessibility-status__header">
+<div class="trakki-accessibility-status__content">
+  <div class="trakki-accessibility-status__header">
     <!-- Device icon, line badge and location wrap together; the text below gets the full width -->
-    <span class="ttc-accessibility-status__title">
-      <ttc-icon class="ttc-accessibility-status__icon" [name]="device()" size="large" />
+    <span class="trakki-accessibility-status__title">
+      <trakki-icon class="trakki-accessibility-status__icon" [name]="device()" size="large" />
       @if (line(); as line) {
-        <ttc-line-badge [line]="line" decorative />
+        <trakki-line-badge [line]="line" decorative />
       }
-      <span class="ttc-accessibility-status__location" role="heading" [attr.aria-level]="headingLevel()">{{ location() }}</span>
+      <span class="trakki-accessibility-status__location" role="heading" [attr.aria-level]="headingLevel()">{{ location() }}</span>
     </span>
-    <ttc-status-pill [status]="pill().pill">{{ pill().label }}</ttc-status-pill>
+    <trakki-status-pill [status]="pill().pill">{{ pill().label }}</trakki-status-pill>
   </div>
-  <div class="ttc-accessibility-status__alternative"><ng-content /></div>
+  <div class="trakki-accessibility-status__alternative"><ng-content /></div>
   @if (meta()) {
-    <span class="ttc-accessibility-status__meta">{{ meta() }}</span>
+    <span class="trakki-accessibility-status__meta">{{ meta() }}</span>
   }
 </div>

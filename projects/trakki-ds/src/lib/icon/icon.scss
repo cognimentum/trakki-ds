@@ -3,7 +3,7 @@
 // Button per size), falling back to the default size.
 
 :host {
-  --_size: var(--_icon-size, var(--ttc-icon-size-default));
+  --_size: var(--_icon-size, var(--trakki-icon-size-default));
   display: inline-flex;
   flex-shrink: 0;
   width: var(--_size);
@@ -17,14 +17,14 @@ svg {
   height: 100%;
 }
 
-:host(.ttc-icon--small) {
-  --_size: var(--ttc-icon-size-small);
+:host(.trakki-icon--small) {
+  --_size: var(--trakki-icon-size-small);
 }
 
-:host(.ttc-icon--default) {
-  --_size: var(--ttc-icon-size-default);
+:host(.trakki-icon--default) {
+  --_size: var(--trakki-icon-size-default);
 }
 
-:host(.ttc-icon--large) {
-  --_size: var(--ttc-icon-size-large);
+:host(.trakki-icon--large) {
+  --_size: var(--trakki-icon-size-large);
 }

@@ -4,37 +4,37 @@
       <div class="trip-bar__title">{{ trip()!.title }}</div>
       <div class="trip-bar__meta">{{ needStepFree() ? 'Step-free · Leaving now' : 'Leaving now' }}</div>
     </div>
-    <ttc-button variant="tertiary" (click)="change()">Change</ttc-button>
+    <trakki-button variant="tertiary" (click)="change()">Change</trakki-button>
   </div>
 
   @if (result(); as r) {
     @if (r.closed) {
-      <ttc-track-section><ttc-message headingLevel="1" [heading]="r.closed.heading">{{ r.closed.body }}</ttc-message></ttc-track-section>
+      <trakki-track-section><trakki-message headingLevel="1" [heading]="r.closed.heading">{{ r.closed.body }}</trakki-message></trakki-track-section>
     } @else {
       <div class="answer">
         <h1 class="plan__heading">{{ r.heading }}</h1>
         @if (r.problem; as problem) {
           <p class="answer__reason">{{ problem.reason }}</p>
           @if (problem.wayAround; as way) {
-            <ttc-button (click)="useWayAround(problem)">{{ way.label }}</ttc-button>
+            <trakki-button (click)="useWayAround(problem)">{{ way.label }}</trakki-button>
           }
         }
         @if (r.changed) {
-          <ttc-button variant="tertiary" (click)="undo()">Undo</ttc-button>
+          <trakki-button variant="tertiary" (click)="undo()">Undo</trakki-button>
         }
-        <ttc-trip-line class="answer__trip" [legs]="r.legs!" />
+        <trakki-trip-line class="answer__trip" [legs]="r.legs!" />
         <p class="demo-note">Which stations have elevators is demo data.</p>
       </div>
     }
   } @else if (snapshot.error()) {
-    <ttc-track-section>
-      <ttc-message tone="error" headingLevel="1" heading="We can't check this trip right now.">
+    <trakki-track-section>
+      <trakki-message tone="error" headingLevel="1" heading="We can't check this trip right now.">
         Try again in a minute.
-        <ttc-button actions variant="secondary" (click)="snapshot.reload()">Try again</ttc-button>
-      </ttc-message>
-    </ttc-track-section>
+        <trakki-button actions variant="secondary" (click)="snapshot.reload()">Try again</trakki-button>
+      </trakki-message>
+    </trakki-track-section>
   } @else {
-    <ttc-track-section [station]="false"><ttc-loading label="Loading live status" /></ttc-track-section>
+    <trakki-track-section [station]="false"><trakki-loading label="Loading live status" /></trakki-track-section>
   }
 } @else if (lines.hasValue()) {
   <form class="plan" novalidate (submit)="submit($event)">
@@ -42,28 +42,28 @@
     <!-- One playful detail: a short route line joins From and To -->
     <div class="plan__stations">
       <div class="plan__station plan__station--from">
-        <ttc-combobox label="From" placeholder="Search stations" [noun]="{ one: 'station', other: 'stations' }"
+        <trakki-combobox label="From" placeholder="Search stations" [noun]="{ one: 'station', other: 'stations' }"
           [options]="options()" [error]="errors().from" [(value)]="fromId" [(text)]="fromText" />
       </div>
       <div class="plan__station plan__station--to">
-        <ttc-combobox label="To" placeholder="Search stations" [noun]="{ one: 'station', other: 'stations' }"
+        <trakki-combobox label="To" placeholder="Search stations" [noun]="{ one: 'station', other: 'stations' }"
           [options]="options()" [error]="errors().to" [(value)]="toId" [(text)]="toText" />
       </div>
     </div>
-    <ttc-checkbox>
-      <input type="checkbox" ttcCheckbox [checked]="needStepFree()" (change)="needStepFree.set($any($event.target).checked)" />
+    <trakki-checkbox>
+      <input type="checkbox" trakkiCheckbox [checked]="needStepFree()" (change)="needStepFree.set($any($event.target).checked)" />
       I need a step-free route
-    </ttc-checkbox>
-    <ttc-button class="plan__submit" size="large" type="submit">Plan trip</ttc-button>
+    </trakki-checkbox>
+    <trakki-button class="plan__submit" size="large" type="submit">Plan trip</trakki-button>
     <p class="demo-note">Which stations have elevators is demo data.</p>
   </form>
 } @else if (lines.error()) {
-  <ttc-track-section>
-    <ttc-message tone="error" headingLevel="1" heading="We can't load the stations right now.">
+  <trakki-track-section>
+    <trakki-message tone="error" headingLevel="1" heading="We can't load the stations right now.">
       Try again in a minute.
-      <ttc-button actions variant="secondary" (click)="lines.reload()">Try again</ttc-button>
-    </ttc-message>
-  </ttc-track-section>
+      <trakki-button actions variant="secondary" (click)="lines.reload()">Try again</trakki-button>
+    </trakki-message>
+  </trakki-track-section>
 } @else {
-  <ttc-track-section [station]="false"><ttc-loading label="Loading stations" /></ttc-track-section>
+  <trakki-track-section [station]="false"><trakki-loading label="Loading stations" /></trakki-track-section>
 }

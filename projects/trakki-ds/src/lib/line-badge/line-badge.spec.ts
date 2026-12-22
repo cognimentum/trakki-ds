@@ -5,7 +5,7 @@ import { BadgeSize, LineBadge, LineNumber, RouteType } from './line-badge';
 
 @Component({
   imports: [LineBadge],
-  template: `<ttc-line-badge [line]="line()" [route]="route()" [routeType]="routeType()" [size]="size()" [ring]="ring()" [decorative]="decorative()" />`,
+  template: `<trakki-line-badge [line]="line()" [route]="route()" [routeType]="routeType()" [size]="size()" [ring]="ring()" [decorative]="decorative()" />`,
 })
 class Host {
   readonly line = signal<LineNumber>('1');
@@ -18,7 +18,7 @@ class Host {
 
 describe('LineBadge', () => {
   let fixture: ComponentFixture<Host>;
-  const badge = () => fixture.nativeElement.querySelector('ttc-line-badge') as HTMLElement;
+  const badge = () => fixture.nativeElement.querySelector('trakki-line-badge') as HTMLElement;
   const set = async (fn: (h: Host) => void) => {
     fn(fixture.componentInstance);
     await fixture.whenStable();
@@ -35,8 +35,8 @@ describe('LineBadge', () => {
     expect(badge().getAttribute('data-line')).toBe('1');
     expect(badge().getAttribute('role')).toBe('img');
     expect(badge().getAttribute('aria-label')).toBe('Line 1');
-    expect(badge().classList).toContain('ttc-line-badge');
-    expect(badge().classList).toContain('ttc-line-badge--default');
+    expect(badge().classList).toContain('trakki-line-badge');
+    expect(badge().classList).toContain('trakki-line-badge--default');
   });
 
   it('follows the line input', async () => {
@@ -50,30 +50,30 @@ describe('LineBadge', () => {
     await set((h) => h.route.set('52'));
     expect(badge().textContent?.trim()).toBe('52');
     expect(badge().hasAttribute('data-line')).toBe(false);
-    expect(badge().classList).toContain('ttc-line-badge--route');
-    expect(badge().classList).not.toContain('ttc-line-badge--express');
+    expect(badge().classList).toContain('trakki-line-badge--route');
+    expect(badge().classList).not.toContain('trakki-line-badge--express');
     expect(badge().getAttribute('aria-label')).toBe('Route 52');
   });
 
   it('applies the express class to express routes only', async () => {
     await set((h) => h.routeType.set('express'));
-    expect(badge().classList).not.toContain('ttc-line-badge--express');
+    expect(badge().classList).not.toContain('trakki-line-badge--express');
     await set((h) => h.route.set('900'));
-    expect(badge().classList).toContain('ttc-line-badge--express');
+    expect(badge().classList).toContain('trakki-line-badge--express');
   });
 
   it.each<BadgeSize>(['small', 'large'])('applies the %s size class', async (size) => {
     await set((h) => h.size.set(size));
-    expect(badge().classList).toContain(`ttc-line-badge--${size}`);
-    expect(badge().classList).not.toContain('ttc-line-badge--default');
-    expect(badge().classList).toContain('ttc-line-badge');
+    expect(badge().classList).toContain(`trakki-line-badge--${size}`);
+    expect(badge().classList).not.toContain('trakki-line-badge--default');
+    expect(badge().classList).toContain('trakki-line-badge');
   });
 
   it('adds the ring to line badges only', async () => {
     await set((h) => h.ring.set(true));
-    expect(badge().classList).toContain('ttc-line-badge--ring');
+    expect(badge().classList).toContain('trakki-line-badge--ring');
     await set((h) => h.route.set('52'));
-    expect(badge().classList).not.toContain('ttc-line-badge--ring');
+    expect(badge().classList).not.toContain('trakki-line-badge--ring');
   });
 
   it('hides a decorative badge from assistive tech', async () => {

@@ -13,11 +13,11 @@ export type CountBadgeTone = 'neutral' | 'strong';
  * Above 99 it shows "99+". The count must match what's shown below it.
  */
 @Component({
-  selector: 'ttc-count-badge',
+  selector: 'trakki-count-badge',
   template: '<span aria-hidden="true">{{ display() }}</span>',
   styleUrl: './count-badge.scss',
   host: {
-    '[class]': "'ttc-count-badge ttc-count-badge--' + size() + ' ttc-count-badge--' + tone()",
+    '[class]': "'trakki-count-badge trakki-count-badge--' + size() + ' trakki-count-badge--' + tone()",
     role: 'img',
     '[attr.aria-label]': "count() + ' ' + label()",
   },

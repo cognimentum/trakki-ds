@@ -19,10 +19,10 @@ export type ButtonTone = 'default' | 'on-colour';
  *   confirmation step; colour alone is a weak signal.
  */
 @Component({
-  selector: 'ttc-button',
+  selector: 'trakki-button',
   templateUrl: './button.html',
   styleUrl: './button.scss',
-  host: { class: 'ttc-button-host' },
+  host: { class: 'trakki-button-host' },
 })
 export class Button {
   /** Visual variant. */

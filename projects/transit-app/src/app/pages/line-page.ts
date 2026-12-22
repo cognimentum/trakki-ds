@@ -1,6 +1,6 @@
 import { Component, computed, effect, inject, input, resource } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { Alert as AlertCard, Button, Hero, Icon, Loading, Message, RouteDiagram, StatusSummary, TrackSection } from 'ttc-ds';
+import { Alert as AlertCard, Button, Hero, Icon, Loading, Message, RouteDiagram, StatusSummary, TrackSection } from 'trakki-ds';
 
 import type { LineNumber } from '../data/model';
 import { alertPlaces, toRouteDiagram } from '../data/route-diagram';
@@ -57,7 +57,7 @@ export class LinePage {
     const title = inject(Title);
     effect(() => {
       const line = this.line.value();
-      if (line) title.setTitle(`Line ${line.id} ${line.name} · Transit`);
+      if (line) title.setTitle(`Line ${line.id} ${line.name} · Trakki`);
     });
   }
 }

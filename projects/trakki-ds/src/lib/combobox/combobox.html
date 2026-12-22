@@ -1,29 +1,29 @@
 <div ngCombobox #box="ngCombobox" filterMode="manual">
-  <ttc-text-field [label]="label()" [error]="error()">
-    <input ttcInput ngComboboxInput autocomplete="off" [placeholder]="placeholder()" [value]="text()" (valueChange)="type($event)" />
-  </ttc-text-field>
+  <trakki-text-field [label]="label()" [error]="error()">
+    <input trakkiInput ngComboboxInput autocomplete="off" [placeholder]="placeholder()" [value]="text()" (valueChange)="type($event)" />
+  </trakki-text-field>
 
   <ng-template ngComboboxPopupContainer>
     <ul
       ngListbox
-      class="ttc-combobox__list"
+      class="trakki-combobox__list"
       [attr.aria-label]="label()"
       [hidden]="!box.expanded() || !matches().length"
       [values]="value() ? [value()!] : []"
       (valuesChange)="pick($event)"
     >
       @for (option of matches(); track option.id) {
-        <li ngOption class="ttc-combobox__option" [value]="option.id" [label]="option.label">
-          <span class="ttc-combobox__lines">
+        <li ngOption class="trakki-combobox__option" [value]="option.id" [label]="option.label">
+          <span class="trakki-combobox__lines">
             @for (line of option.lines; track line) {
-              <ttc-line-badge [line]="line" size="small" />
+              <trakki-line-badge [line]="line" size="small" />
             }
           </span>
-          <span class="ttc-combobox__text">
-            <span class="ttc-combobox__label">{{ option.label }}</span>
-            <span class="ttc-combobox__note">
+          <span class="trakki-combobox__text">
+            <span class="trakki-combobox__label">{{ option.label }}</span>
+            <span class="trakki-combobox__note">
               @if (option.icon; as icon) {
-                <ttc-icon [name]="icon" size="small" />
+                <trakki-icon [name]="icon" size="small" />
               }
               {{ option.note }}
             </span>
@@ -33,4 +33,4 @@
     </ul>
   </ng-template>
 </div>
-<p class="ttc-combobox__count" role="status">{{ box.expanded() && text().trim() ? count() : '' }}</p>
+<p class="trakki-combobox__count" role="status">{{ box.expanded() && text().trim() ? count() : '' }}</p>

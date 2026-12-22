@@ -6,12 +6,12 @@ import { AppBar, NavLink } from './app-bar';
 @Component({
   imports: [AppBar, NavLink],
   template: `
-    <ttc-app-bar>
+    <trakki-app-bar>
       <a brand href="/">Transit</a>
-      <a ttcNavLink icon="subway" href="/my-lines">My lines</a>
-      <a ttcNavLink icon="warning" href="/alerts" aria-current="page">Alerts</a>
+      <a trakkiNavLink icon="subway" href="/my-lines">My lines</a>
+      <a trakkiNavLink icon="warning" href="/alerts" aria-current="page">Alerts</a>
       <button actions type="button">Demo</button>
-    </ttc-app-bar>`,
+    </trakki-app-bar>`,
 })
 class Host {}
 
@@ -27,31 +27,31 @@ describe('AppBar', () => {
   });
 
   it('is a header that stays in the TTC base theme', () => {
-    const header = q('ttc-app-bar header');
+    const header = q('trakki-app-bar header');
     expect(header).not.toBeNull();
-    expect(q('ttc-app-bar').getAttribute('data-line')).toBe('base');
+    expect(q('trakki-app-bar').getAttribute('data-line')).toBe('base');
   });
 
   it('puts the brand in the header, with a decorative station mark', () => {
-    expect(q('.ttc-app-bar__brand a[brand]').textContent).toBe('Transit');
-    expect(q('.ttc-app-bar__mark').getAttribute('aria-hidden')).toBe('true');
+    expect(q('.trakki-app-bar__brand a[brand]').textContent).toBe('Transit');
+    expect(q('.trakki-app-bar__mark').getAttribute('aria-hidden')).toBe('true');
   });
 
   it('puts the links in one labelled nav landmark', () => {
-    const navs = qa('ttc-app-bar nav');
+    const navs = qa('trakki-app-bar nav');
     expect(navs.length).toBe(1);
     expect(navs[0].getAttribute('aria-label')).toBe('Main');
-    expect(qa('nav a[ttcNavLink]').map((a) => a.textContent?.trim())).toEqual(['My lines', 'Alerts']);
+    expect(qa('nav a[trakkiNavLink]').map((a) => a.textContent?.trim())).toEqual(['My lines', 'Alerts']);
   });
 
   it('keeps links as real anchors, with the icon and station hidden', () => {
-    const link = q<HTMLAnchorElement>('a[ttcNavLink]');
+    const link = q<HTMLAnchorElement>('a[trakkiNavLink]');
     expect(link.getAttribute('href')).toBe('/my-lines');
-    expect(link.querySelector('ttc-icon')?.getAttribute('aria-hidden')).toBe('true');
-    expect(link.querySelector('.ttc-nav-link__station')?.getAttribute('aria-hidden')).toBe('true');
+    expect(link.querySelector('trakki-icon')?.getAttribute('aria-hidden')).toBe('true');
+    expect(link.querySelector('.trakki-nav-link__station')?.getAttribute('aria-hidden')).toBe('true');
   });
 
   it('projects actions into the header', () => {
-    expect(q('.ttc-app-bar__actions button[actions]').textContent).toBe('Demo');
+    expect(q('.trakki-app-bar__actions button[actions]').textContent).toBe('Demo');
   });
 });

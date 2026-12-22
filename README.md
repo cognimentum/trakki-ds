@@ -76,8 +76,7 @@ The full reasoning is in the [decision log](docs/decision-log.md).
 
 The library, its Figma file and the showcase app are built, in Light mode
 with the TTC base theme and Lines 1–5. Now: finishing the design system for
-version 1 (the rename to Trakki, Storybook online, every component
-documented and checked). Nothing is deployed yet.
+version 1 (Storybook online, every component documented and checked). Nothing is deployed yet.
 
 The detailed roadmap is in [`docs/project-spec.md`](docs/project-spec.md) §9.
 
@@ -93,8 +92,8 @@ npm run storybook          # open http://localhost:6006
 Other useful commands:
 
 ```bash
-npx ng test ttc-ds --watch=false   # run the component tests
-npx ng build ttc-ds                # build the library into dist/ttc-ds
+npx ng test trakki-ds --watch=false   # run the component tests
+npx ng build trakki-ds                # build the library into dist/trakki-ds
 npm run tokens:refresh             # rebuild the CSS tokens from the Figma data
 npm run tokens:test                # test the token pipeline
 npm run icons:build                # regenerate icons after editing icons/icons.json
@@ -120,16 +119,13 @@ npm run icons:build                # regenerate icons after editing icons/icons.
 - **Design:** Figma variables, text styles and components.
 - **Tokens:** a sync script plus [Style Dictionary](https://styledictionary.com/)
   turn the Figma variables into CSS custom properties such as
-  `--ttc-color-action-primary`. A `data-theme="dark"` attribute switches
+  `--trakki-color-action-primary`. A `data-theme="dark"` attribute switches
   to the dark theme.
-- **Code:** an Angular 21 component library (`ttc-ds`). Components are
+- **Code:** an Angular 21 component library (`trakki-ds`). Components are
   styled only with those CSS variables, never with hard-coded values.
 - **Icons:** [Phosphor](https://phosphoricons.com) (MIT), curated — only
   the icons the system uses are generated into the library.
 - **Docs and tests:** Storybook 10 and Vitest.
-
-`ttc-ds` and the `--ttc-` prefix are placeholders: the project will be
-called **Trakki**, and the code is renamed before the app goes live.
 
 ## Inspiration
 

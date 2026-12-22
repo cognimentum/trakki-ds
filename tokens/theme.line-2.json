@@ -7,7 +7,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-theme-accent"
+            "web": "--trakki-theme-accent"
           }
         }
       }
@@ -19,7 +19,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-theme-block"
+            "web": "--trakki-theme-block"
           }
         }
       }
@@ -31,7 +31,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-theme-block-action"
+            "web": "--trakki-theme-block-action"
           }
         }
       }
@@ -43,7 +43,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-theme-block-action-active"
+            "web": "--trakki-theme-block-action-active"
           }
         }
       }
@@ -55,7 +55,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-theme-block-action-hover"
+            "web": "--trakki-theme-block-action-hover"
           }
         }
       }
@@ -67,7 +67,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-theme-block-action-secondary"
+            "web": "--trakki-theme-block-action-secondary"
           }
         }
       }
@@ -79,7 +79,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-theme-block-action-secondary-active"
+            "web": "--trakki-theme-block-action-secondary-active"
           }
         }
       }
@@ -91,7 +91,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-theme-block-action-secondary-hover"
+            "web": "--trakki-theme-block-action-secondary-hover"
           }
         }
       }
@@ -103,7 +103,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-theme-block-action-secondary-text"
+            "web": "--trakki-theme-block-action-secondary-text"
           }
         }
       }
@@ -115,7 +115,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-theme-block-action-text"
+            "web": "--trakki-theme-block-action-text"
           }
         }
       }
@@ -127,7 +127,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-theme-focus-accent"
+            "web": "--trakki-theme-focus-accent"
           }
         }
       }
@@ -139,7 +139,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-theme-on-block"
+            "web": "--trakki-theme-on-block"
           }
         }
       }
@@ -151,7 +151,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-theme-station"
+            "web": "--trakki-theme-station"
           }
         }
       }
@@ -163,7 +163,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-theme-subtle"
+            "web": "--trakki-theme-subtle"
           }
         }
       }
@@ -175,7 +175,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-theme-track"
+            "web": "--trakki-theme-track"
           }
         }
       }

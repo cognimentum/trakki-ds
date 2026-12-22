@@ -1,69 +1,69 @@
 :host {
   display: block;
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
-  color: var(--ttc-color-text-primary);
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
+  color: var(--trakki-color-text-primary);
 }
 
-.ttc-combobox__list {
-  margin: var(--ttc-space-gap-xs) 0 0;
+.trakki-combobox__list {
+  margin: var(--trakki-space-gap-xs) 0 0;
   padding: 0;
   list-style: none;
-  background: var(--ttc-color-surface-raised);
-  border: var(--ttc-border-width-1) solid var(--ttc-color-border-default);
-  border-radius: var(--ttc-radius-control);
+  background: var(--trakki-color-surface-raised);
+  border: var(--trakki-border-width-1) solid var(--trakki-color-border-default);
+  border-radius: var(--trakki-radius-control);
 
   &[hidden] {
     display: none;
   }
 }
 
-.ttc-combobox__option {
+.trakki-combobox__option {
   display: flex;
   align-items: center;
-  gap: var(--ttc-space-gap-s);
-  padding: var(--ttc-input-padding-y-default) var(--ttc-input-padding-x-default);
+  gap: var(--trakki-space-gap-s);
+  padding: var(--trakki-input-padding-y-default) var(--trakki-input-padding-x-default);
   cursor: pointer;
 
   // The row under the keyboard or pointer: a fill and a bar, not fill alone.
   &:hover,
   &[data-active='true'] {
-    background: var(--ttc-color-surface-subtle);
-    box-shadow: inset var(--ttc-focus-ring-width) 0 0 0 var(--ttc-color-border-focus);
+    background: var(--trakki-color-surface-subtle);
+    box-shadow: inset var(--trakki-focus-ring-width) 0 0 0 var(--trakki-color-border-focus);
   }
 }
 
-.ttc-combobox__lines {
+.trakki-combobox__lines {
   display: flex;
-  gap: var(--ttc-space-gap-xs);
+  gap: var(--trakki-space-gap-xs);
 }
 
-.ttc-combobox__text {
+.trakki-combobox__text {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-.ttc-combobox__label {
-  font-size: var(--ttc-font-size-16);
-  line-height: var(--ttc-line-height-24);
-  font-weight: var(--ttc-font-weight-semibold);
+.trakki-combobox__label {
+  font-size: var(--trakki-font-size-16);
+  line-height: var(--trakki-line-height-24);
+  font-weight: var(--trakki-font-weight-semibold);
 }
 
-.ttc-combobox__note,
-.ttc-combobox__count {
-  font-size: var(--ttc-font-size-14);
-  line-height: var(--ttc-line-height-20);
-  color: var(--ttc-color-text-secondary);
+.trakki-combobox__note,
+.trakki-combobox__count {
+  font-size: var(--trakki-font-size-14);
+  line-height: var(--trakki-line-height-20);
+  color: var(--trakki-color-text-secondary);
 }
 
-.ttc-combobox__note {
+.trakki-combobox__note {
   display: flex;
   align-items: center;
-  gap: var(--ttc-space-gap-xs);
+  gap: var(--trakki-space-gap-xs);
 }
 
-.ttc-combobox__count {
-  margin: var(--ttc-space-gap-xs) 0 0;
+.trakki-combobox__count {
+  margin: var(--trakki-space-gap-xs) 0 0;
 
   &:empty {
     margin: 0;

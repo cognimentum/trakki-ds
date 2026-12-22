@@ -1,4 +1,4 @@
-import type { ComboboxOption, TripLeg } from 'ttc-ds';
+import type { ComboboxOption, TripLeg } from 'trakki-ds';
 
 import type { Alert, Elevator, Line } from './model';
 import { toRouteDiagram } from './route-diagram';

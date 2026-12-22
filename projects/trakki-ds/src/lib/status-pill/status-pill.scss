@@ -5,40 +5,40 @@
 :host {
   display: inline-flex;
   align-items: center;
-  gap: var(--ttc-status-pill-gap);
-  padding: var(--ttc-status-pill-padding-y) var(--ttc-status-pill-padding-x);
-  border-radius: var(--ttc-radius-pill);
-  color: var(--ttc-color-text-primary);
+  gap: var(--trakki-status-pill-gap);
+  padding: var(--trakki-status-pill-padding-y) var(--trakki-status-pill-padding-x);
+  border-radius: var(--trakki-radius-pill);
+  color: var(--trakki-color-text-primary);
   // Body/S/SemiBold
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
-  font-size: var(--ttc-font-size-14);
-  line-height: var(--ttc-line-height-20);
-  font-weight: var(--ttc-font-weight-semibold);
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
+  font-size: var(--trakki-font-size-14);
+  line-height: var(--trakki-line-height-20);
+  font-weight: var(--trakki-font-weight-semibold);
   white-space: nowrap;
 }
 
 // ✓ normal
-:host(.ttc-status-pill--normal) {
-  background: var(--ttc-color-feedback-success-subtle);
+:host(.trakki-status-pill--normal) {
+  background: var(--trakki-color-feedback-success-subtle);
 }
 
 // clock — delays
-:host(.ttc-status-pill--delays) {
-  background: var(--ttc-color-feedback-warning-subtle);
+:host(.trakki-status-pill--delays) {
+  background: var(--trakki-color-feedback-warning-subtle);
 }
 
 // ▲ major delays
-:host(.ttc-status-pill--major-delays) {
-  background: var(--ttc-color-feedback-error-subtle);
+:host(.trakki-status-pill--major-delays) {
+  background: var(--trakki-color-feedback-error-subtle);
 }
 
 // ✕ no service — the one solid pill
-:host(.ttc-status-pill--no-service) {
-  background: var(--ttc-color-feedback-error);
-  color: var(--ttc-color-text-on-color);
+:host(.trakki-status-pill--no-service) {
+  background: var(--trakki-color-feedback-error);
+  color: var(--trakki-color-text-on-color);
 }
 
 // calendar — planned
-:host(.ttc-status-pill--planned) {
-  background: var(--ttc-color-feedback-info-subtle);
+:host(.trakki-status-pill--planned) {
+  background: var(--trakki-color-feedback-info-subtle);
 }

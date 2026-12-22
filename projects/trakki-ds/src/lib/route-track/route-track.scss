@@ -8,7 +8,7 @@
   display: block;
   flex-shrink: 0;
   align-self: stretch;
-  width: var(--ttc-track-size);
+  width: var(--trakki-track-size);
 
   &::before {
     content: '';
@@ -16,24 +16,24 @@
     top: 0;
     bottom: 0;
     left: 50%;
-    width: var(--ttc-track-line);
+    width: var(--trakki-track-line);
     transform: translateX(-50%);
-    background: var(--ttc-theme-track);
+    background: var(--trakki-theme-track);
   }
 }
 
-.ttc-route-track__station {
+.trakki-route-track__station {
   position: absolute;
   // Centred on the first line of a row with inset/m top padding (a 24px
   // body line). A Track section with a heading sets --_station-offset to
   // the heading offset (a 32px Heading/M line). Same tokens as Figma's
   // Align = Body | Heading.
-  top: var(--_station-offset, var(--ttc-track-station-offset-body));
+  top: var(--_station-offset, var(--trakki-track-station-offset-body));
   left: 0;
   box-sizing: border-box;
-  width: var(--ttc-track-size);
-  height: var(--ttc-track-size);
-  border-radius: var(--ttc-radius-pill);
-  background: var(--ttc-theme-station);
-  border: var(--ttc-track-ring) solid var(--ttc-theme-track);
+  width: var(--trakki-track-size);
+  height: var(--trakki-track-size);
+  border-radius: var(--trakki-radius-pill);
+  background: var(--trakki-theme-station);
+  border: var(--trakki-track-ring) solid var(--trakki-theme-track);
 }

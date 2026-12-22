@@ -104,7 +104,7 @@ will review descriptions, Specs and Accessibility section by section):
 |---|---|---|
 | Header description | One or two sentences: what it is, then its one notable trait | "Pick or filter lines. A row of chips becomes a strip of line colours." |
 | Section intro | One sentence: what this section shows | "Real compositions, ready to copy: filtering All alerts by line." |
-| Property summary | `Properties — Name: values · …` then `Code: <selector inputs>` | "Properties — Selected: Off \| On · Label: text. Code: `<ttc-line-chip line>`" |
+| Property summary | `Properties — Name: values · …` then `Code: <selector inputs>` | "Properties — Selected: Off \| On · Label: text. Code: `<trakki-line-chip line>`" |
 | Usage cards | Do, Do, Don't — each starts with a verb, one idea | "Don't use chips for actions — use a Button." |
 | Accessibility rows | Check → how it's met, in words; numbers calculated, never typed | "Contrast → Selected text 4.7–12:1 on the line colours (AA)" |
 | Specs rows | Part → tokens joined by " · ", values in brackets, ending with a Code row | "Pill → radius/pill · inset/s · gap/s · 40px tall" |

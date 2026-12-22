@@ -6,11 +6,11 @@ import { Checkbox, CheckboxInput, Radio, RadioInput } from './choice';
 @Component({
   imports: [Checkbox, CheckboxInput, Radio, RadioInput],
   template: `
-    <ttc-checkbox id="cb"><input type="checkbox" ttcCheckbox [disabled]="disabled()" /> Line 2 Bloor-Danforth</ttc-checkbox>
+    <trakki-checkbox id="cb"><input type="checkbox" trakkiCheckbox [disabled]="disabled()" /> Line 2 Bloor-Danforth</trakki-checkbox>
     <fieldset>
       <legend>Sort alerts by</legend>
-      <ttc-radio id="r1"><input type="radio" ttcRadio name="sort" value="newest" checked /> Newest first</ttc-radio>
-      <ttc-radio id="r2"><input type="radio" ttcRadio name="sort" value="severe" /> Most severe first</ttc-radio>
+      <trakki-radio id="r1"><input type="radio" trakkiRadio name="sort" value="newest" checked /> Newest first</trakki-radio>
+      <trakki-radio id="r2"><input type="radio" trakkiRadio name="sort" value="severe" /> Most severe first</trakki-radio>
     </fieldset>`,
 })
 class Host {
@@ -30,13 +30,13 @@ describe('Checkbox and Radio', () => {
   it('keeps the native checkbox, marked for styling', () => {
     const input = q<HTMLInputElement>('#cb input');
     expect(input.type).toBe('checkbox');
-    expect(input.classList).toContain('ttc-choice__input');
+    expect(input.classList).toContain('trakki-choice__input');
   });
 
   it('makes the whole row the label: clicking the text toggles the checkbox', () => {
     const input = q<HTMLInputElement>('#cb input');
     expect(input.checked).toBe(false);
-    q<HTMLElement>('#cb .ttc-choice__label').click();
+    q<HTMLElement>('#cb .trakki-choice__label').click();
     expect(input.checked).toBe(true);
   });
 
@@ -47,7 +47,7 @@ describe('Checkbox and Radio', () => {
   });
 
   it('hides the drawn control and check from assistive tech', () => {
-    expect(q('#cb .ttc-choice__control')?.getAttribute('aria-hidden')).toBe('true');
+    expect(q('#cb .trakki-choice__control')?.getAttribute('aria-hidden')).toBe('true');
   });
 
   it('keeps the native input in charge of disabled', async () => {
@@ -59,13 +59,13 @@ describe('Checkbox and Radio', () => {
   it('radios with the same name select exactly one', () => {
     const [a, b] = [q<HTMLInputElement>('#r1 input'), q<HTMLInputElement>('#r2 input')];
     expect(a.checked).toBe(true);
-    q<HTMLElement>('#r2 .ttc-choice__label').click();
+    q<HTMLElement>('#r2 .trakki-choice__label').click();
     expect(b.checked).toBe(true);
     expect(a.checked).toBe(false);
   });
 
   it('marks the radio control as a radio for styling', () => {
-    expect(q('#r1')?.classList).toContain('ttc-choice--radio');
-    expect(q('#cb')?.classList).toContain('ttc-choice--checkbox');
+    expect(q('#r1')?.classList).toContain('trakki-choice--radio');
+    expect(q('#cb')?.classList).toContain('trakki-choice--checkbox');
   });
 });

@@ -17,12 +17,12 @@ import { ServiceStatus, StatusPill } from '../status-pill/status-pill';
  * Set `line` to theme it; otherwise it follows the surrounding `data-line`.
  */
 @Component({
-  selector: 'ttc-status-summary',
+  selector: 'trakki-status-summary',
   imports: [StatusPill, RouteTrack],
   templateUrl: './status-summary.html',
   styleUrl: './status-summary.scss',
   host: {
-    class: 'ttc-status-summary',
+    class: 'trakki-status-summary',
     '[attr.data-line]': 'line() ?? null',
   },
 })

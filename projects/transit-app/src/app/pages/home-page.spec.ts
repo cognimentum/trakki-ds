@@ -35,20 +35,20 @@ describe('Home / My lines', () => {
     await harness.fixture.whenStable();
     return harness.routeNativeElement as HTMLElement;
   };
-  const sectionHeadings = (el: HTMLElement) => [...el.querySelectorAll('.ttc-track-section__heading')].map((h) => h.textContent?.trim());
+  const sectionHeadings = (el: HTMLElement) => [...el.querySelectorAll('.trakki-track-section__heading')].map((h) => h.textContent?.trim());
 
   it('asks a first-time rider to pick their lines', async () => {
     await start();
     const el = await go('/');
     expect(el.querySelector('h1')?.textContent?.trim()).toBe('Your lines');
     expect(sectionHeadings(el)).toContain('Pick the lines you ride');
-    expect(el.querySelectorAll('input[ttcLineChip]').length).toBe(4);
+    expect(el.querySelectorAll('input[trakkiLineChip]').length).toBe(4);
   });
 
   it('saves a picked line at once', async () => {
     await start();
     const el = await go('/');
-    const chip = el.querySelectorAll<HTMLInputElement>('input[ttcLineChip]')[1];
+    const chip = el.querySelectorAll<HTMLInputElement>('input[trakkiLineChip]')[1];
     chip.click();
     expect(JSON.parse(storage.getItem('transit.preferences')!).lines).toEqual(['2']);
   });
@@ -99,7 +99,7 @@ describe('Home / My lines', () => {
   it('adds a line from its page with a toggle button', async () => {
     await start();
     const el = await go('/lines/2');
-    const button = el.querySelector<HTMLButtonElement>('ttc-hero button')!;
+    const button = el.querySelector<HTMLButtonElement>('trakki-hero button')!;
     expect(button.getAttribute('aria-pressed')).toBe('false');
     expect(button.textContent?.trim()).toBe('Add to My lines');
     button.click();
@@ -112,7 +112,7 @@ describe('Home / My lines', () => {
   it('groups the line chips under a title with a hint', async () => {
     await start();
     const el = await go('/');
-    const set = el.querySelector('ttc-field-group fieldset')!;
+    const set = el.querySelector('trakki-field-group fieldset')!;
     expect(set.querySelector('legend')?.textContent?.trim()).toBe('My lines');
     expect(el.querySelector(`#${set.getAttribute('aria-describedby')}`)?.textContent?.trim()).toBe(
       'Choose one or more. We save your choice on this device.',

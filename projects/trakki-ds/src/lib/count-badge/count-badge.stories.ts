@@ -29,7 +29,7 @@ type Story = StoryObj<CountBadge>;
 
 export const Playground: Story = {};
 
-const HEADING = 'display: flex; align-items: center; gap: 8px; margin: 0; font: var(--ttc-font-weight-bold) var(--ttc-font-size-20) / var(--ttc-line-height-28) var(--ttc-font-family-heading), system-ui, sans-serif;';
+const HEADING = 'display: flex; align-items: center; gap: 8px; margin: 0; font: var(--trakki-font-weight-bold) var(--trakki-font-size-20) / var(--trakki-line-height-28) var(--trakki-font-family-heading), system-ui, sans-serif;';
 
 /** Group headings in All alerts, and the Step-free count. */
 export const InContext: Story = {
@@ -37,11 +37,11 @@ export const InContext: Story = {
   render: () => ({
     template: `
       <div style="display: grid; gap: 16px;">
-        <h3 style="${HEADING}">Delays <ttc-count-badge count="2" label="alerts" /></h3>
-        <h3 style="${HEADING}">Elevators <ttc-count-badge count="2" label="elevators out of service" /></h3>
-        <h3 style="${HEADING}">Closures <ttc-count-badge count="1" label="closure" /></h3>
-        <p style="display: flex; align-items: center; gap: 8px; margin: 0; font-family: var(--ttc-font-family-body); font-weight: var(--ttc-font-weight-semibold);">
-          <ttc-icon name="elevator" weight="bold" /> Step-free <ttc-count-badge count="2" label="elevators out of service" tone="strong" />
+        <h3 style="${HEADING}">Delays <trakki-count-badge count="2" label="alerts" /></h3>
+        <h3 style="${HEADING}">Elevators <trakki-count-badge count="2" label="elevators out of service" /></h3>
+        <h3 style="${HEADING}">Closures <trakki-count-badge count="1" label="closure" /></h3>
+        <p style="display: flex; align-items: center; gap: 8px; margin: 0; font-family: var(--trakki-font-family-body); font-weight: var(--trakki-font-weight-semibold);">
+          <trakki-icon name="elevator" weight="bold" /> Step-free <trakki-count-badge count="2" label="elevators out of service" tone="strong" />
         </p>
       </div>`,
   }),
@@ -52,6 +52,6 @@ export const NextToALine: Story = {
   parameters: { controls: { disable: true } },
   render: () => ({
     template: `
-      <h3 style="${HEADING}"><ttc-line-badge line="2" decorative /> Bloor-Danforth <ttc-count-badge count="2" label="alerts" /></h3>`,
+      <h3 style="${HEADING}"><trakki-line-badge line="2" decorative /> Bloor-Danforth <trakki-count-badge count="2" label="alerts" /></h3>`,
   }),
 };

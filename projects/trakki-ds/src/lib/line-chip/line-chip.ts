@@ -11,39 +11,39 @@ import { LineBadge, LineNumber } from '../line-badge/line-badge';
  *
  * Each chip carries its own line's theme (`data-line`), like the Line
  * badge, so a row of chips is a strip of line colours. Project a native
- * checkbox (any number) or radio (one) marked `ttcLineChip`, and the name
+ * checkbox (any number) or radio (one) marked `trakkiLineChip`, and the name
  * as content:
- * `<ttc-line-chip line="2"><input type="checkbox" ttcLineChip /> Bloor-Danforth</ttc-line-chip>`.
+ * `<trakki-line-chip line="2"><input type="checkbox" trakkiLineChip /> Bloor-Danforth</trakki-line-chip>`.
  * The badge is decorative here — the name is the label; group chips in a
  * `<fieldset>` with a `<legend>`.
  *
  * Not a line? Only Step-free: set `icon` instead of `line` and the chip
  * shows the icon in place of the badge, in the TTC base theme (selected
- * is black): `<ttc-line-chip icon="elevator"><input type="checkbox"
- * ttcLineChip /> Step-free</ttc-line-chip>`.
+ * is black): `<trakki-line-chip icon="elevator"><input type="checkbox"
+ * trakkiLineChip /> Step-free</trakki-line-chip>`.
  */
 @Component({
-  selector: 'ttc-line-chip',
+  selector: 'trakki-line-chip',
   imports: [LineBadge, Icon],
   template: `
-    <label class="ttc-line-chip__row">
+    <label class="trakki-line-chip__row">
       <ng-content select="input" />
-      <span class="ttc-line-chip__pill">
+      <span class="trakki-line-chip__pill">
         @if (line(); as line) {
-          <ttc-line-badge class="ttc-line-chip__badge" [line]="line" [size]="size() === 'compact' ? 'small' : 'default'" decorative />
+          <trakki-line-badge class="trakki-line-chip__badge" [line]="line" [size]="size() === 'compact' ? 'small' : 'default'" decorative />
         } @else if (icon(); as icon) {
-          <ttc-icon class="ttc-line-chip__icon" [name]="icon" [size]="size() === 'compact' ? 'default' : 'large'" />
+          <trakki-icon class="trakki-line-chip__icon" [name]="icon" [size]="size() === 'compact' ? 'default' : 'large'" />
         }
-        <span class="ttc-line-chip__label"><ng-content /></span>
-        <ttc-icon class="ttc-line-chip__check" name="check" weight="bold" />
+        <span class="trakki-line-chip__label"><ng-content /></span>
+        <trakki-icon class="trakki-line-chip__check" name="check" weight="bold" />
       </span>
     </label>
   `,
   styleUrl: './line-chip.scss',
   encapsulation: ViewEncapsulation.None,
   host: {
-    class: 'ttc-line-chip',
-    '[class.ttc-line-chip--compact]': "size() === 'compact'",
+    class: 'trakki-line-chip',
+    '[class.trakki-line-chip--compact]': "size() === 'compact'",
     '[attr.data-line]': "line() ?? 'base'",
   },
 })
@@ -61,9 +61,9 @@ export class LineChip {
   readonly size = input<'default' | 'compact'>('default');
 }
 
-/** Marks the native checkbox or radio inside a `<ttc-line-chip>`. */
+/** Marks the native checkbox or radio inside a `<trakki-line-chip>`. */
 @Directive({
-  selector: 'input[type=checkbox][ttcLineChip], input[type=radio][ttcLineChip]',
-  host: { class: 'ttc-line-chip__input' },
+  selector: 'input[type=checkbox][trakkiLineChip], input[type=radio][trakkiLineChip]',
+  host: { class: 'trakki-line-chip__input' },
 })
 export class LineChipInput {}

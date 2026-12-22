@@ -6,9 +6,9 @@ import { TextField, TextFieldInput, TextFieldSize } from './text-field';
 @Component({
   imports: [TextField, TextFieldInput],
   template: `
-    <ttc-text-field label="Station" [hint]="hint()" [error]="error()" [size]="size()" icon="magnifying-glass">
-      <input ttcInput placeholder="Search stations" [disabled]="disabled()" />
-    </ttc-text-field>`,
+    <trakki-text-field label="Station" [hint]="hint()" [error]="error()" [size]="size()" icon="magnifying-glass">
+      <input trakkiInput placeholder="Search stations" [disabled]="disabled()" />
+    </trakki-text-field>`,
 })
 class Host {
   readonly hint = signal<string | undefined>('Station name or stop number');
@@ -19,7 +19,7 @@ class Host {
 
 describe('TextField', () => {
   let fixture: ComponentFixture<Host>;
-  const field = () => fixture.nativeElement.querySelector('ttc-text-field') as HTMLElement;
+  const field = () => fixture.nativeElement.querySelector('trakki-text-field') as HTMLElement;
   const inputEl = () => fixture.nativeElement.querySelector('input') as HTMLInputElement;
   const set = async (fn: (h: Host) => void) => {
     fn(fixture.componentInstance);
@@ -48,12 +48,12 @@ describe('TextField', () => {
 
   it('shows an error instead of the hint, marks the input invalid and describes it', async () => {
     await set((h) => h.error.set('No station called “Unoin”. Check the spelling.'));
-    expect(field().classList).toContain('ttc-text-field--error');
-    expect(field().querySelector('.ttc-text-field__hint')).toBeNull();
+    expect(field().classList).toContain('trakki-text-field--error');
+    expect(field().querySelector('.trakki-text-field__hint')).toBeNull();
     const id = inputEl().getAttribute('aria-describedby');
     expect(field().querySelector(`#${id}`)?.textContent?.trim()).toBe('No station called “Unoin”. Check the spelling.');
     expect(inputEl().getAttribute('aria-invalid')).toBe('true');
-    expect(field().querySelector('.ttc-text-field__error ttc-icon')).not.toBeNull();
+    expect(field().querySelector('.trakki-text-field__error trakki-icon')).not.toBeNull();
   });
 
   it('drops aria-describedby when there is no message', async () => {
@@ -62,13 +62,13 @@ describe('TextField', () => {
   });
 
   it('sets the size class', async () => {
-    expect(field().classList).toContain('ttc-text-field--default');
+    expect(field().classList).toContain('trakki-text-field--default');
     await set((h) => h.size.set('large'));
-    expect(field().classList).toContain('ttc-text-field--large');
+    expect(field().classList).toContain('trakki-text-field--large');
   });
 
   it('shows the leading icon, hidden from assistive tech', () => {
-    expect(field().querySelector('.ttc-text-field__icon')?.getAttribute('aria-hidden')).toBe('true');
+    expect(field().querySelector('.trakki-text-field__icon')?.getAttribute('aria-hidden')).toBe('true');
   });
 
   it('gives every field its own input id', async () => {

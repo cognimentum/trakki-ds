@@ -12,8 +12,8 @@ const meta: Meta = {
       description: {
         component:
           'Two to four options side by side, exactly one chosen (Figma: **Segmented Control** page). Changes how the content below is shown — ' +
-          'grouping, sorting — never what it is; filters are Line chips. A radio group: each `<ttc-segment>` projects a native radio marked ' +
-          '`ttcSegment`, so Tab and the arrow keys work as they do for any radios.',
+          'grouping, sorting — never what it is; filters are Line chips. A radio group: each `<trakki-segment>` projects a native radio marked ' +
+          '`trakkiSegment`, so Tab and the arrow keys work as they do for any radios.',
       },
     },
   },
@@ -25,10 +25,10 @@ type Story = StoryObj;
 export const GroupBy: Story = {
   render: () => ({
     template: `
-      <ttc-segmented-control label="Group by">
-        <ttc-segment><input type="radio" ttcSegment name="group" value="type" checked /> By type</ttc-segment>
-        <ttc-segment><input type="radio" ttcSegment name="group" value="line" /> By line</ttc-segment>
-      </ttc-segmented-control>`,
+      <trakki-segmented-control label="Group by">
+        <trakki-segment><input type="radio" trakkiSegment name="group" value="type" checked /> By type</trakki-segment>
+        <trakki-segment><input type="radio" trakkiSegment name="group" value="line" /> By line</trakki-segment>
+      </trakki-segmented-control>`,
   }),
 };
 
@@ -36,33 +36,33 @@ export const GroupBy: Story = {
 export const FourOptions: Story = {
   render: () => ({
     template: `
-      <ttc-segmented-control label="Show">
-        <ttc-segment><input type="radio" ttcSegment name="show" checked /> Now</ttc-segment>
-        <ttc-segment><input type="radio" ttcSegment name="show" /> Today</ttc-segment>
-        <ttc-segment><input type="radio" ttcSegment name="show" /> This week</ttc-segment>
-        <ttc-segment><input type="radio" ttcSegment name="show" /> Planned</ttc-segment>
-      </ttc-segmented-control>`,
+      <trakki-segmented-control label="Show">
+        <trakki-segment><input type="radio" trakkiSegment name="show" checked /> Now</trakki-segment>
+        <trakki-segment><input type="radio" trakkiSegment name="show" /> Today</trakki-segment>
+        <trakki-segment><input type="radio" trakkiSegment name="show" /> This week</trakki-segment>
+        <trakki-segment><input type="radio" trakkiSegment name="show" /> Planned</trakki-segment>
+      </trakki-segmented-control>`,
   }),
 };
 
 /** Hover and focus, forced with the pseudo-states addon; and disabled. */
 export const States: Story = {
-  parameters: { pseudo: { hover: ['#hover .ttc-segment__row'], focusVisible: ['#focus .ttc-segment__input'] } },
+  parameters: { pseudo: { hover: ['#hover .trakki-segment__row'], focusVisible: ['#focus .trakki-segment__input'] } },
   render: () => ({
     template: `
       <div style="display: grid; gap: 16px; justify-items: start;">
-        <ttc-segmented-control id="hover" label="Hover">
-          <ttc-segment><input type="radio" ttcSegment name="h" checked /> By type</ttc-segment>
-          <ttc-segment><input type="radio" ttcSegment name="h" /> By line</ttc-segment>
-        </ttc-segmented-control>
-        <ttc-segmented-control id="focus" label="Focus">
-          <ttc-segment><input type="radio" ttcSegment name="f" checked /> By type</ttc-segment>
-          <ttc-segment><input type="radio" ttcSegment name="f" /> By line</ttc-segment>
-        </ttc-segmented-control>
-        <ttc-segmented-control label="Disabled">
-          <ttc-segment><input type="radio" ttcSegment name="d" checked disabled /> By type</ttc-segment>
-          <ttc-segment><input type="radio" ttcSegment name="d" disabled /> By line</ttc-segment>
-        </ttc-segmented-control>
+        <trakki-segmented-control id="hover" label="Hover">
+          <trakki-segment><input type="radio" trakkiSegment name="h" checked /> By type</trakki-segment>
+          <trakki-segment><input type="radio" trakkiSegment name="h" /> By line</trakki-segment>
+        </trakki-segmented-control>
+        <trakki-segmented-control id="focus" label="Focus">
+          <trakki-segment><input type="radio" trakkiSegment name="f" checked /> By type</trakki-segment>
+          <trakki-segment><input type="radio" trakkiSegment name="f" /> By line</trakki-segment>
+        </trakki-segmented-control>
+        <trakki-segmented-control label="Disabled">
+          <trakki-segment><input type="radio" trakkiSegment name="d" checked disabled /> By type</trakki-segment>
+          <trakki-segment><input type="radio" trakkiSegment name="d" disabled /> By line</trakki-segment>
+        </trakki-segmented-control>
       </div>`,
   }),
 };

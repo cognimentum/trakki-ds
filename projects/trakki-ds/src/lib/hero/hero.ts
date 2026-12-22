@@ -9,14 +9,14 @@ export type LineTheme = 'base' | '1' | '2' | '3' | '4' | '5';
  *
  * `line` sets `data-line` on the host, so every colour comes from the Theme
  * tokens in `themes.css` (TTC base, Line 1–5). Project actions with the
- * `actions` attribute, using `<ttc-button tone="on-colour" size="large">`.
+ * `actions` attribute, using `<trakki-button tone="on-colour" size="large">`.
  */
 @Component({
-  selector: 'ttc-hero',
+  selector: 'trakki-hero',
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
   host: {
-    class: 'ttc-hero-host',
+    class: 'trakki-hero-host',
     '[attr.data-line]': 'line()',
   },
 })

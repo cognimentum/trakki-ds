@@ -5,7 +5,7 @@ import { CountBadge, CountBadgeTone } from './count-badge';
 
 @Component({
   imports: [CountBadge],
-  template: `<ttc-count-badge [count]="count()" label="alerts" [tone]="tone()" />`,
+  template: `<trakki-count-badge [count]="count()" label="alerts" [tone]="tone()" />`,
 })
 class Host {
   readonly count = signal(2);
@@ -14,7 +14,7 @@ class Host {
 
 describe('CountBadge', () => {
   let fixture: ComponentFixture<Host>;
-  const el = () => fixture.nativeElement.querySelector('ttc-count-badge') as HTMLElement;
+  const el = () => fixture.nativeElement.querySelector('trakki-count-badge') as HTMLElement;
   const set = async (fn: (h: Host) => void) => {
     fn(fixture.componentInstance);
     await fixture.whenStable();
@@ -43,9 +43,9 @@ describe('CountBadge', () => {
   });
 
   it('sets size and tone classes', async () => {
-    expect(el().classList).toContain('ttc-count-badge--default');
-    expect(el().classList).toContain('ttc-count-badge--neutral');
+    expect(el().classList).toContain('trakki-count-badge--default');
+    expect(el().classList).toContain('trakki-count-badge--neutral');
     await set((h) => h.tone.set('strong'));
-    expect(el().classList).toContain('ttc-count-badge--strong');
+    expect(el().classList).toContain('trakki-count-badge--strong');
   });
 });

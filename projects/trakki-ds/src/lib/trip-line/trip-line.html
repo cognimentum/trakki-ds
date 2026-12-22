@@ -1,42 +1,42 @@
-<ol class="ttc-trip-line__list" aria-label="Your trip">
+<ol class="trakki-trip-line__list" aria-label="Your trip">
   @for (row of rows(); track row.id) {
     @if (row.kind === 'station') {
-      <li class="ttc-trip-line__row"
+      <li class="trakki-trip-line__row"
           [attr.data-line]="row.line"
-          [class.ttc-trip-line__row--first]="row.end === 'first'"
-          [class.ttc-trip-line__row--last]="row.end === 'last'"
-          [class.ttc-trip-line__row--transfer]="row.transferTo"
-          [class.ttc-trip-line__row--alert]="row.station.status">
+          [class.trakki-trip-line__row--first]="row.end === 'first'"
+          [class.trakki-trip-line__row--last]="row.end === 'last'"
+          [class.trakki-trip-line__row--transfer]="row.transferTo"
+          [class.trakki-trip-line__row--alert]="row.station.status">
         <ng-container *ngTemplateOutlet="station; context: { $implicit: row.station, transferTo: row.transferTo }" />
       </li>
     } @else {
-      <li class="ttc-trip-line__row" [attr.data-line]="row.line"
-          [class.ttc-trip-line__row--fold]="row.between.length"
-          [class.ttc-trip-line__row--plain]="!row.between.length">
-        <span class="ttc-trip-line__track" aria-hidden="true"></span>
-        <div class="ttc-trip-line__ride">
+      <li class="trakki-trip-line__row" [attr.data-line]="row.line"
+          [class.trakki-trip-line__row--fold]="row.between.length"
+          [class.trakki-trip-line__row--plain]="!row.between.length">
+        <span class="trakki-trip-line__track" aria-hidden="true"></span>
+        <div class="trakki-trip-line__ride">
           @if (row.between.length) {
-            <button type="button" class="ttc-trip-line__fold" [attr.aria-expanded]="isOpen(row.id)" (click)="toggle(row.id)">
+            <button type="button" class="trakki-trip-line__fold" [attr.aria-expanded]="isOpen(row.id)" (click)="toggle(row.id)">
               <span>
-                <span class="ttc-trip-line__count">{{ row.stops }} stops</span>
-                <span class="ttc-trip-line__note">Line {{ row.line }} toward {{ row.toward }}</span>
+                <span class="trakki-trip-line__count">{{ row.stops }} stops</span>
+                <span class="trakki-trip-line__note">Line {{ row.line }} toward {{ row.toward }}</span>
               </span>
-              <ttc-icon name="caret-down" />
+              <trakki-icon name="caret-down" />
             </button>
           } @else {
-            <div class="ttc-trip-line__content">
-              <span class="ttc-trip-line__count">1 stop</span>
-              <span class="ttc-trip-line__note">Line {{ row.line }} toward {{ row.toward }}</span>
+            <div class="trakki-trip-line__content">
+              <span class="trakki-trip-line__count">1 stop</span>
+              <span class="trakki-trip-line__note">Line {{ row.line }} toward {{ row.toward }}</span>
             </div>
           }
           @for (alert of row.alerts; track $index) {
-            <ttc-status-pill [status]="alert.status">{{ alert.label }}</ttc-status-pill>
+            <trakki-status-pill [status]="alert.status">{{ alert.label }}</trakki-status-pill>
           }
         </div>
       </li>
       @if (isOpen(row.id)) {
         @for (s of row.between; track s.id) {
-          <li class="ttc-trip-line__row" [attr.data-line]="row.line">
+          <li class="trakki-trip-line__row" [attr.data-line]="row.line">
             <ng-container *ngTemplateOutlet="station; context: { $implicit: s }" />
           </li>
         }
@@ -46,32 +46,32 @@
 </ol>
 
 <ng-template #station let-s let-transferTo="transferTo">
-  <span class="ttc-trip-line__track" aria-hidden="true"></span>
-  <div class="ttc-trip-line__content">
-    <span class="ttc-trip-line__title">
-      <span class="ttc-trip-line__name">{{ s.name }}</span>
+  <span class="trakki-trip-line__track" aria-hidden="true"></span>
+  <div class="trakki-trip-line__content">
+    <span class="trakki-trip-line__title">
+      <span class="trakki-trip-line__name">{{ s.name }}</span>
       @if (s.hasElevator && !s.elevatorOut) {
-        <ttc-icon name="elevator" size="small" label="Step-free" />
+        <trakki-icon name="elevator" size="small" label="Step-free" />
       }
     </span>
     @if (transferTo) {
-      <span class="ttc-trip-line__note">Transfer to Line {{ transferTo }}</span>
+      <span class="trakki-trip-line__note">Transfer to Line {{ transferTo }}</span>
     }
     @if (!s.hasElevator) {
-      <span class="ttc-trip-line__note">No elevator</span>
+      <span class="trakki-trip-line__note">No elevator</span>
     }
     @if (s.elevatorOut) {
-      <ttc-status-pill status="no-service">Elevator out of service</ttc-status-pill>
+      <trakki-status-pill status="no-service">Elevator out of service</trakki-status-pill>
     }
     @if (s.status) {
       @if (s.label) {
-        <ttc-status-pill [status]="s.status">{{ s.label }}</ttc-status-pill>
+        <trakki-status-pill [status]="s.status">{{ s.label }}</trakki-status-pill>
       } @else {
-        <ttc-status-pill [status]="s.status" />
+        <trakki-status-pill [status]="s.status" />
       }
     }
     @if (s.note) {
-      <span class="ttc-trip-line__note">{{ s.note }}</span>
+      <span class="trakki-trip-line__note">{{ s.note }}</span>
     }
   </div>
 </ng-template>

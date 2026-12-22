@@ -1,4 +1,4 @@
-# TTC-Inspired Design System — Project Spec
+# Trakki — Project Spec
 
 This document is the living source of truth for architecture and design
 decisions on the TTC-inspired design system project. It describes the
@@ -134,7 +134,7 @@ stories in Storybook.
   line. A multi-line place (a station) gets one themed section per line.
 - **Line bullets always keep their line colour** in every theme — that's
   wayfinding, not theming. **Built 2026-10-05** as the `Line badge`
-  component / `<ttc-line-badge>`: each badge sets its own Theme mode
+  component / `<trakki-line-badge>`: each badge sets its own Theme mode
   (`data-line` in code), and turns on a `Ring` (2px `theme/on-block`)
   when it sits on a block of its own colour.
 - **Mechanism (built 2026-10-04):** the `Theme` variable collection,
@@ -157,8 +157,8 @@ stories in Storybook.
   section sets `data-line="1"` … `"5"` (`themes.css`), with TTC base on
   `:root`. Storybook has a **Theme** toolbar and a Foundations/Themes
   story. **Built on it (2026-10-04):** `Button / On colour` (Figma set,
-  20 variants) = `<ttc-button tone="on-colour">`, and the `Hero`
-  component = `<ttc-hero line="1">` (named by role; "line block" stays
+  20 variants) = `<trakki-button tone="on-colour">`, and the `Hero`
+  component = `<trakki-hero line="1">` (named by role; "line block" stays
   the name of the visual pattern and the `theme/block` tokens). Five more theme tokens support
   them: `theme/block-action(-secondary)-hover/-active` and
   `theme/station` (route-station centre: `{hue}-100`, white on TTC base —
@@ -180,7 +180,7 @@ visual direction.
 
 | Pattern | Rule | Design terms |
 |---|---|---|
-| **Line block** | A hero or key section as a full-bleed line-colour field (e.g. Line 1 yellow), with approved AA text colours. **Built** as the `Hero` component, `<ttc-hero>` | Full-bleed colour field, high chroma, theming by line, colour blocking |
+| **Line block** | A hero or key section as a full-bleed line-colour field (e.g. Line 1 yellow), with approved AA text colours. **Built** as the `Hero` component, `<trakki-hero>` | Full-bleed colour field, high chroma, theming by line, colour blocking |
 | **Display heading** | XXL (64px) Radio Canada Big **Bold** on line blocks | Display type, extreme scale contrast (~3.6:1 vs body), high visual weight |
 | **Route track** | A vertical line in the block's colour **one step darker** (e.g. `yellow-600` on `yellow-500`), bleeding off the top and bottom, one station near the top, on the opposite side from left-aligned content | Signature motif, tone-on-tone, bleed, asymmetric balance |
 | **Large hero buttons** | The Button's `Large` size — **56px** (Helsinki's height): `Label/L` (18/24 SemiBold), 16px vertical / 32px horizontal padding. **Built** in Figma, tokens and Angular | Matches the display-type scale; 48px touch target and more |
@@ -191,18 +191,13 @@ On-colour buttons rely on their label to identify them (white on
 boundary isn't needed to recognise the control); they must not be used
 on light surfaces, where a white borderless button would disappear.
 
-**Name: Trakki** (decided 2026-10-27). "Track" with a playful
-spelling; the double *k* keeps the "track-ee" sound. Free on npm (`trakki`
-and `trakki-ds`). It replaces `ttc-ds`, the `--ttc-` CSS prefix (§8), the
-`ttc-` selectors and the repo name together, in the rename (M0, before
-deploy). **Spelling decided (2026-11-20):** the full word as the prefix —
-package `trakki-ds`, CSS variables `--trakki-`, selectors `trakki-`, repo
-and library folder `trakki-ds`. The app keeps its `app-` prefix. Until the
-rename, `ttc` stays in code. **Figma already uses the
-name (2026-10-29):** the files are *Trakki DS* (the library) and *Trakki
-app*, the library cover says Trakki, and the App bar wordmark is
-"Trakki". Variable code syntax keeps `--ttc-` until the code rename. The
-other candidates and why they lost are in the decision log (2026-10-27).
+**Name: Trakki** (decided 2026-10-27, in the code since 2026-12-21).
+"Track" with a playful spelling; the double *k* keeps the "track-ee"
+sound. The full word is the prefix everywhere: package, library folder and
+repo `trakki-ds`, CSS variables `--trakki-`, selectors `trakki-`. The app
+keeps its `app-` prefix. "TTC" stays where it means the agency: its colours,
+the TTC base theme, the disclaimer. The other candidates and why they lost
+are in the decision log (2026-10-27).
 
 **Guiding principle — explore, don't just document.** This is a
 portfolio piece, so the goal is to show what's *possible*, not only to
@@ -236,7 +231,6 @@ declined, with the reason, and nothing gets built.
 |---|---|
 | Dark mode values (the mode exists, still a copy of Light) | §9 step 7 |
 | Live TTC data | M6, behind `TransitDataSource` |
-| The rename to Trakki in code and the repo (`ttc` → `trakki`, and Figma code syntax with it). Figma names done 2026-10-29 | On the route list (Notion *Now*) |
 | Line 6 Finch West: colour and Theme mode | An open follow-up (§9) |
 | Pages for bus and streetcar routes (Route 504 King and others) | After M6. The app covers the subway first. Route badges already exist for routes named in alerts |
 | Voice checks, release notes | After v1 |
@@ -792,24 +786,21 @@ None blocking. The two typography re-checks in §5 are tracked there.
   style* and *component* names stay Title Case (`Heading/XXL`,
   `Body/M/SemiBold`, `Button`), following Figma convention.
 - **CSS code names** — every variable carries a WEB code syntax, set by
-  script from one rule: `var(--ttc-{type}-{name})`, lowercase kebab-case.
+  script from one rule: `var(--trakki-{type}-{name})`, lowercase kebab-case.
   The same rule will be Style Dictionary's name transform (§9, step 10),
   so Figma Dev Mode and generated CSS always match.
 
   | Figma | CSS | Rule |
   |---|---|---|
-  | `colour/red/500` | `--ttc-color-red-500` | colour primitives → `color-` (US spelling in code) |
-  | `text/primary` | `--ttc-color-text-primary` | `Tokens` colour semantics → `color-` + name |
-  | `button/secondary/border` | `--ttc-button-secondary-border-color` | component colour tokens → name + `-color` |
-  | `typography/font-size/16` | `--ttc-font-size-16` | typography primitives drop `typography/` |
-  | `spacing/16` | `--ttc-space-16` | spacing primitives → `space-` |
-  | `gap/m`, `inset/m` | `--ttc-space-gap-m`, `--ttc-space-inset-m` | spacing roles → `space-` + name |
-  | `radius/control`, `radius/4` | `--ttc-radius-control`, `--ttc-radius-4` | everything else → name as-is |
-  | `button/padding-x/default` | `--ttc-button-padding-x-default` | |
+  | `colour/red/500` | `--trakki-color-red-500` | colour primitives → `color-` (US spelling in code) |
+  | `text/primary` | `--trakki-color-text-primary` | `Tokens` colour semantics → `color-` + name |
+  | `button/secondary/border` | `--trakki-button-secondary-border-color` | component colour tokens → name + `-color` |
+  | `typography/font-size/16` | `--trakki-font-size-16` | typography primitives drop `typography/` |
+  | `spacing/16` | `--trakki-space-16` | spacing primitives → `space-` |
+  | `gap/m`, `inset/m` | `--trakki-space-gap-m`, `--trakki-space-inset-m` | spacing roles → `space-` + name |
+  | `radius/control`, `radius/4` | `--trakki-radius-control`, `--trakki-radius-4` | everything else → name as-is |
+  | `button/padding-x/default` | `--trakki-button-padding-x-default` | |
 
-- **⚠️ The `--ttc-` prefix is temporary.** It's a placeholder until the
-  rename to Trakki (see §1 and the 2026-10-27 naming entry); then change the prefix in the code-syntax script and the
-  Style Dictionary config together and re-run both.
 - Naming should stay consistent and predictable across all layers.
 - When a value is computed rather than chosen directly (e.g. a
   line-height derived from a font-size × percentage), round it to a
@@ -897,7 +888,7 @@ US spelling in code). Agents load it automatically whenever they write.
    work · In service), what to do instead, until when. Plain on purpose.
    **Segmented Control** done (Figma + Angular): the grouping switch —
    2–4 options, exactly one chosen; selected is TTC black, like a checked
-   checkbox; a radio group of native radios (`ttcSegment`). Changes how
+   checkbox; a radio group of native radios (`trakkiSegment`). Changes how
    content is shown, never what — filters are Line chips.
    **All Alerts pattern** done (Figma + Storybook *Patterns/All Alerts*):
    By type, By line and All clear. Each group is a station on the route
@@ -905,7 +896,7 @@ US spelling in code). Agents load it automatically whenever they write.
    line page (a plain link until there's a Link component). **Line chip**
    gained `icon` for the one chip that isn't a line — Step-free (elevator
    icon, TTC base theme).
-   **Link** done (Figma + Angular): `<a ttcLink>` on a real anchor —
+   **Link** done (Figma + Angular): `<a trakkiLink>` on a real anchor —
    Inline or Standalone (SemiBold + arrow), Default or On colour; body
    text colour + underline; the arrow slides 4px on hover (off under
    reduced motion). Used in All alerts → By line.
@@ -926,7 +917,7 @@ US spelling in code). Agents load it automatically whenever they write.
    alerts, Union station). **Step 2 done (2026-10-06):** what the system
    was missing is in the Notion Component Roadmap (Step 2) — top gap: a
    section on the route track is rebuilt by hand on every screen.
-   **Track Section** done (Figma + Angular): `<ttc-track-section heading
+   **Track Section** done (Figma + Angular): `<trakki-track-section heading
    count countLabel>` — Heading/M with optional `[lead]` (a Line badge),
    Count badge and `[action]` (a Link), the content, a Route track
    station centred on the heading. With no heading the content is the
@@ -940,9 +931,9 @@ US spelling in code). Agents load it automatically whenever they write.
    status, Line status row and board, Track section heading); Line,
    All alerts and Union station checked at 375 and 320 with no sideways
    scroll, with phone frames in Figma and phone stories in Storybook.
-   **Step 4 — showcase app.** M0: name decided (Trakki, 2026-10-27); the rename waits until before deploy.
+   **Step 4 — showcase app.** **M0 — name (2026-12-21):** Trakki, in the code and the repo.
    **M1 built (2026-10-07):** `projects/transit-app` (Angular, zoneless,
-   standalone) imports `ttc-ds` from its build. Data: domain types →
+   standalone) imports `trakki-ds` from its build. Data: domain types →
    `TransitDataSource` → `FixtureDataSource` (typed fixtures, async with a
    short delay), chosen once by `provideTransitData()`; five demo
    scenarios in the URL (normal morning · Line 2 disruption · elevator out
@@ -954,7 +945,7 @@ US spelling in code). Agents load it automatically whenever they write.
    components: **App bar** (+ `Nav link`, and a bottom **Tab bar** on a
    phone), **Message** (Info · Error) and **Loading**; the Hero gained
    `headingLevel` (an app page's title is its `h1`). The breakpoint ships
-   as `ttc-ds/styles/_breakpoints.scss` for components and consumers.
+   as `trakki-ds/styles/_breakpoints.scss` for components and consumers.
    Figma: App Bar and Message & Loading pages; a separate **app file**
    (team Playground) holds the app's screens, built from the published
 library (phone and wide: All alerts, Line 2, Union). Deploy: a
@@ -1000,9 +991,9 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    **Form elements (2026-10-05):** **Text Field** done (Figma + Angular) —
    label, input, hint or error; sizes line up with the Button; focus = the
    two-layer ring plus `theme/focus-accent` on the border (the one
-   playful detail). Native `<input ttcInput>` projected, so Angular forms
+   playful detail). Native `<input trakkiInput>` projected, so Angular forms
    work unchanged. **Field group** done (Figma + Angular, 2026-12-16) —
-   `<ttc-field-group>`, a native fieldset and legend with one hint or error
+   `<trakki-field-group>`, a native fieldset and legend with one hint or error
    above the options; it arranges them Stacked, or in a Row that swipes on a
    phone and wraps from 768px. **Form layout** (same day) is a pattern, not a
    component: one column, one main button, errors next to what's wrong, and
@@ -1013,7 +1004,7 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    line's tint inside). Creativity for selection goes to **line filter
    chips**: **Line Chip** done (Figma + Angular) — a pill with the line
    badge and name; selected fills with the line's colour, rings the badge
-   and adds a check; checkbox or radio inside. **M3 — Route diagram (2026-12-09):** `<ttc-route-diagram>` and the Figma
+   and adds a check; checkbox or radio inside. **M3 — Route diagram (2026-12-09):** `<trakki-route-diagram>` and the Figma
    `Route Diagram` page — the whole line on a phone, quiet stretches folded,
    each affected stretch one neutral block, elevator outages on their own
    rows for step-free riders. On the app's Line page and in the Line Status
@@ -1021,10 +1012,10 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    `docs/superpowers/specs/2026-12-08-route-diagram-design.md`).
    **App file updated (2026-12-09):** the diagram on the Line 2 screens and
    the Dufferin elevator on the Home disruption screens; app audit clean.
-   **M3 done.** **Combobox (M4, 2026-12-09):** `<ttc-combobox>` and the
+   **M3 done.** **Combobox (M4, 2026-12-09):** `<trakki-combobox>` and the
    Figma `Combobox` page — Text Field with suggestions on Angular Aria; each
    shows its line and elevator state, and the count is announced.
-   **Trip Line (M4, 2026-12-10):** `<ttc-trip-line>` and the Figma
+   **Trip Line (M4, 2026-12-10):** `<trakki-trip-line>` and the Figma
    `Trip Line` page — one trip drawn as a line, built on the route diagram's
    rows.
    **M4 — Trip planner (2026-12-10):** `/plan` — pick two subway stations,
@@ -1038,7 +1029,7 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    [Now](https://app.notion.com/p/407ad8c9fe9f8122bdd4ced0a6f5eeae) page.
    Open follow-ups: Line 6 (Finch West)
    colour + Theme mode; the Hero eyebrow bullet could use
-   `<ttc-line-badge>`; an Anatomy section for Button and Hero; Dark mode
+   `<trakki-line-badge>`; an Anatomy section for Button and Hero; Dark mode
    values (step 7).
    **Doc page structure (2026-10-05)** — every component page, in this
    order: **Variants** (always) · Anatomy (optional, 3+ parts) · Themes
@@ -1102,7 +1093,7 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
     (+ Angular CDK), kept inside the library's own components. See the
     2026-10-04 and 2026-12-09 decision log entries. **Icons:** a curated [Phosphor](https://phosphoricons.com)
     set (MIT) — `icons/icons.json` lists the icons we use;
-    `npm run icons:build` generates `<ttc-icon>`'s data, so only those
+    `npm run icons:build` generates `<trakki-icon>`'s data, so only those
     ship. See the 2026-10-05 decision log entry.
 11. Storybook or docs site — Storybook covers every built component
     (Button, Hero, Line Badge, Status Pill, Line Status Board, Alert, Status

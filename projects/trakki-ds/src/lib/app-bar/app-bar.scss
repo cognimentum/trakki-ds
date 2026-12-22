@@ -6,61 +6,61 @@
 // Figma App Bar page.
 @use '../../../tokens/breakpoints' as layout;
 
-.ttc-app-bar {
+.trakki-app-bar {
   display: block;
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
 }
 
-.ttc-app-bar__bar {
+.trakki-app-bar__bar {
   display: flex;
   align-items: center;
-  gap: var(--ttc-space-gap-m);
-  padding: var(--ttc-space-inset-s) var(--ttc-layout-gutter);
-  min-height: var(--ttc-space-48);
-  background: var(--ttc-theme-block);
-  color: var(--ttc-theme-on-block);
+  gap: var(--trakki-space-gap-m);
+  padding: var(--trakki-space-inset-s) var(--trakki-layout-gutter);
+  min-height: var(--trakki-space-48);
+  background: var(--trakki-theme-block);
+  color: var(--trakki-theme-on-block);
 }
 
-.ttc-app-bar__brand {
+.trakki-app-bar__brand {
   display: flex;
   align-items: center;
-  gap: var(--ttc-space-gap-s);
+  gap: var(--trakki-space-gap-s);
   flex-shrink: 0;
 
   // Heading/S
   a {
     color: inherit;
-    font-family: var(--ttc-font-family-heading), system-ui, sans-serif;
-    font-size: var(--ttc-font-size-20);
-    line-height: var(--ttc-line-height-28);
-    font-weight: var(--ttc-font-weight-bold);
+    font-family: var(--trakki-font-family-heading), system-ui, sans-serif;
+    font-size: var(--trakki-font-size-20);
+    line-height: var(--trakki-line-height-28);
+    font-weight: var(--trakki-font-weight-bold);
     text-decoration: none;
-    border-radius: var(--ttc-radius-control);
+    border-radius: var(--trakki-radius-control);
 
     &:focus-visible {
       outline: none;
       box-shadow:
-        0 0 0 var(--ttc-focus-ring-gap) var(--ttc-theme-block),
-        0 0 0 var(--ttc-focus-ring-width) var(--ttc-theme-on-block);
+        0 0 0 var(--trakki-focus-ring-gap) var(--trakki-theme-block),
+        0 0 0 var(--trakki-focus-ring-width) var(--trakki-theme-on-block);
     }
   }
 }
 
 // The red station: the route track's stop, as the app's mark
-.ttc-app-bar__mark {
+.trakki-app-bar__mark {
   box-sizing: border-box;
-  width: var(--ttc-icon-size-default);
-  height: var(--ttc-icon-size-default);
-  border: var(--ttc-space-4) solid var(--ttc-theme-track);
-  border-radius: var(--ttc-radius-pill);
-  background: var(--ttc-theme-block);
+  width: var(--trakki-icon-size-default);
+  height: var(--trakki-icon-size-default);
+  border: var(--trakki-space-4) solid var(--trakki-theme-track);
+  border-radius: var(--trakki-radius-pill);
+  background: var(--trakki-theme-block);
 }
 
-.ttc-app-bar__actions {
+.trakki-app-bar__actions {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: var(--ttc-space-gap-s);
+  gap: var(--trakki-space-gap-s);
 
   &:empty {
     display: none;
@@ -68,7 +68,7 @@
 }
 
 // Phone: a tab bar at the bottom, on white
-.ttc-app-bar__nav {
+.trakki-app-bar__nav {
   position: fixed;
   z-index: 1;
   inset: auto 0 0;
@@ -76,50 +76,50 @@
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
   padding-bottom: env(safe-area-inset-bottom);
-  background: var(--ttc-color-surface-default);
-  border-top: var(--ttc-border-width-1) solid var(--ttc-color-border-default);
+  background: var(--trakki-color-surface-default);
+  border-top: var(--trakki-border-width-1) solid var(--trakki-color-border-default);
 }
 
-.ttc-nav-link {
+.trakki-nav-link {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--ttc-space-gap-xs);
-  padding: var(--ttc-space-inset-s) var(--ttc-space-inset-xs);
-  color: var(--ttc-color-text-secondary);
+  gap: var(--trakki-space-gap-xs);
+  padding: var(--trakki-space-inset-s) var(--trakki-space-inset-xs);
+  color: var(--trakki-color-text-secondary);
   text-decoration: none;
   // Body/XS/SemiBold
-  font-size: var(--ttc-font-size-12);
-  line-height: var(--ttc-line-height-16);
-  font-weight: var(--ttc-font-weight-semibold);
+  font-size: var(--trakki-font-size-12);
+  line-height: var(--trakki-line-height-16);
+  font-weight: var(--trakki-font-weight-semibold);
 
   &:hover {
-    color: var(--ttc-color-text-primary);
+    color: var(--trakki-color-text-primary);
   }
 
   &:focus-visible {
     outline: none;
     box-shadow:
-      inset 0 0 0 var(--ttc-focus-ring-gap) var(--ttc-color-surface-default),
-      inset 0 0 0 var(--ttc-focus-ring-width) var(--ttc-color-border-focus);
+      inset 0 0 0 var(--trakki-focus-ring-gap) var(--trakki-color-surface-default),
+      inset 0 0 0 var(--trakki-focus-ring-width) var(--trakki-color-border-focus);
   }
 
   &[aria-current='page'] {
-    color: var(--ttc-color-text-primary);
+    color: var(--trakki-color-text-primary);
   }
 }
 
 // The current page gets a station on the tab's top edge — the one playful
 // detail. Hidden from assistive tech; aria-current carries the meaning.
-.ttc-nav-link__station {
+.trakki-nav-link__station {
   position: absolute;
-  top: calc(var(--ttc-space-4) * -1);
+  top: calc(var(--trakki-space-4) * -1);
   box-sizing: border-box;
-  width: var(--ttc-space-8);
-  height: var(--ttc-space-8);
-  border-radius: var(--ttc-radius-pill);
-  background: var(--ttc-theme-track);
+  width: var(--trakki-space-8);
+  height: var(--trakki-space-8);
+  border-radius: var(--trakki-radius-pill);
+  background: var(--trakki-theme-track);
   visibility: hidden;
 
   [aria-current='page'] > & {
@@ -129,44 +129,44 @@
 
 // Wide: the links move into the top bar, on TTC black
 @media (min-width: layout.$wide-from) {
-  .ttc-app-bar__nav {
+  .trakki-app-bar__nav {
     position: static;
     display: flex;
-    gap: var(--ttc-space-gap-xs);
+    gap: var(--trakki-space-gap-xs);
     padding: 0;
     background: none;
     border: none;
   }
 
-  .ttc-nav-link {
+  .trakki-nav-link {
     flex-direction: row;
-    gap: var(--ttc-space-gap-s);
-    padding: var(--ttc-space-inset-s) var(--ttc-space-inset-m);
-    border-radius: var(--ttc-radius-control);
-    color: var(--ttc-theme-on-block);
+    gap: var(--trakki-space-gap-s);
+    padding: var(--trakki-space-inset-s) var(--trakki-space-inset-m);
+    border-radius: var(--trakki-radius-control);
+    color: var(--trakki-theme-on-block);
     // Body/M/SemiBold
-    font-size: var(--ttc-font-size-16);
-    line-height: var(--ttc-line-height-24);
+    font-size: var(--trakki-font-size-16);
+    line-height: var(--trakki-line-height-24);
 
     &:hover {
-      color: var(--ttc-theme-on-block);
-      background: var(--ttc-color-overlay-hover);
+      color: var(--trakki-theme-on-block);
+      background: var(--trakki-color-overlay-hover);
     }
 
     &:focus-visible {
       box-shadow:
-        0 0 0 var(--ttc-focus-ring-gap) var(--ttc-theme-block),
-        0 0 0 var(--ttc-focus-ring-width) var(--ttc-theme-on-block);
+        0 0 0 var(--trakki-focus-ring-gap) var(--trakki-theme-block),
+        0 0 0 var(--trakki-focus-ring-width) var(--trakki-theme-on-block);
     }
 
     &[aria-current='page'] {
-      color: var(--ttc-theme-on-block);
+      color: var(--trakki-theme-on-block);
     }
   }
 
   // Under the label, on the bar's bottom edge
-  .ttc-nav-link__station {
+  .trakki-nav-link__station {
     top: auto;
-    bottom: calc(var(--ttc-space-inset-s) * -1 - var(--ttc-space-4));
+    bottom: calc(var(--trakki-space-inset-s) * -1 - var(--trakki-space-4));
   }
 }

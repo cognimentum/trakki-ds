@@ -14,7 +14,7 @@ tokens/primitives.json · tokens.json · tokens.dark.json · sizing.json · them
    │  3. Build      npm run tokens:build  (Style Dictionary)
    ▼
 projects/trakki-ds/tokens/variables.css · theme-dark.css
-   │  4. Use        components reference var(--ttc-…)
+   │  4. Use        components reference var(--trakki-…)
    ▼
 Angular components · Storybook
 ```
@@ -24,7 +24,7 @@ Steps 2 and 3 run together with `npm run tokens:refresh`.
 ## Before you start
 
 - In Figma, every variable must have a **WEB code syntax**
-  (`var(--ttc-…)`). The sync step refuses variables without one. The
+  (`var(--trakki-…)`). The sync step refuses variables without one. The
   naming rule is in [`project-spec.md`](project-spec.md) §8.
 - Figma file: `ZxE90SVOH7BjWXhYCtJLG7` (link in the README).
 
@@ -121,7 +121,7 @@ Tests: `npm run tokens:test`.
   custom properties can't be used inside a media query
 - `_breakpoints.scss` — the same breakpoint as a Sass variable
   (`$wide-from`), for component styles and consumers' media queries;
-  shipped as `ttc-ds/styles/_breakpoints.scss`
+  shipped as `trakki-ds/styles/_breakpoints.scss`
 
 CSS variable names come straight from each variable's Figma code syntax,
 so Dev Mode and the CSS always match. Dimensions are emitted in px, and
@@ -130,7 +130,7 @@ semi-transparent colours as `rgba()`.
 Both files are build output inside the library
 (`projects/trakki-ds/tokens/`), because ng-packagr only ships files from
 within the library folder. They're published as
-`ttc-ds/styles/variables.css`, `theme-dark.css`, `themes.css` and
+`trakki-ds/styles/variables.css`, `theme-dark.css`, `themes.css` and
 `layout.css`.
 
 ## 4. Check and commit
@@ -138,7 +138,7 @@ within the library folder. They're published as
 ```bash
 npm run tokens:refresh
 git diff tokens/ projects/trakki-ds/tokens/   # review what changed
-npx ng test ttc-ds --watch=false
+npx ng test trakki-ds --watch=false
 npm run storybook                          # eyeball the components
 ```
 
@@ -150,10 +150,10 @@ together with any component changes.
 Import the stylesheets once, globally — components never import them:
 
 ```css
-@import 'ttc-ds/styles/variables.css';
-@import 'ttc-ds/styles/theme-dark.css'; /* optional: enables data-theme="dark" */
-@import 'ttc-ds/styles/themes.css';     /* line themes: data-line="1" … "5" */
-@import 'ttc-ds/styles/layout.css';     /* phone first, Wide from 768px */
+@import 'trakki-ds/styles/variables.css';
+@import 'trakki-ds/styles/theme-dark.css'; /* optional: enables data-theme="dark" */
+@import 'trakki-ds/styles/themes.css';     /* line themes: data-line="1" … "5" */
+@import 'trakki-ds/styles/layout.css';     /* phone first, Wide from 768px */
 ```
 
 Fonts are an optional peer dependency (`@fontsource/radio-canada`);

@@ -3,8 +3,8 @@
 .filters {
   display: flex;
   flex-direction: column;
-  gap: var(--ttc-space-gap-l);
-  padding: var(--ttc-space-gap-xl) 0 var(--ttc-space-gap-m);
+  gap: var(--trakki-space-gap-l);
+  padding: var(--trakki-space-gap-xl) 0 var(--trakki-space-gap-m);
 }
 
 // Phone: one row you swipe sideways (a strip of line colours), with a soft
@@ -13,27 +13,27 @@
 // Body/M/Regular
 .calm {
   margin: 0;
-  font-size: var(--ttc-font-size-16);
-  line-height: var(--ttc-line-height-24);
+  font-size: var(--trakki-font-size-16);
+  line-height: var(--trakki-line-height-24);
 }
 
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: var(--ttc-space-gap-l);
+  gap: var(--trakki-space-gap-l);
 }
 
 .board {
   display: block;
-  padding: var(--ttc-space-gap-xl) var(--ttc-layout-gutter);
+  padding: var(--trakki-space-gap-xl) var(--trakki-layout-gutter);
 }
 
 .line-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--ttc-space-gap-m);
-  margin: var(--ttc-space-gap-m) 0 0;
+  gap: var(--trakki-space-gap-m);
+  margin: var(--trakki-space-gap-m) 0 0;
 }
 
 // "Edit my lines": a tertiary Button, pushed to the end of the row
@@ -44,8 +44,8 @@
 
 // Body/S/Regular
 .demo-note {
-  margin: var(--ttc-space-gap-m) 0 0;
-  color: var(--ttc-color-text-secondary);
-  font-size: var(--ttc-font-size-14);
-  line-height: var(--ttc-line-height-20);
+  margin: var(--trakki-space-gap-m) 0 0;
+  color: var(--trakki-color-text-secondary);
+  font-size: var(--trakki-font-size-14);
+  line-height: var(--trakki-line-height-20);
 }

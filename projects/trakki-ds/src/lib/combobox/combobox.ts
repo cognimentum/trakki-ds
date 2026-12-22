@@ -26,11 +26,11 @@ export interface ComboboxNoun {
  * Keyboard, focus and ARIA come from Angular Aria; the look is ours.
  */
 @Component({
-  selector: 'ttc-combobox',
+  selector: 'trakki-combobox',
   imports: [AriaCombobox, ComboboxInput, ComboboxPopupContainer, Listbox, Option, Icon, LineBadge, TextField, TextFieldInput],
   templateUrl: './combobox.html',
   styleUrl: './combobox.scss',
-  host: { class: 'ttc-combobox' },
+  host: { class: 'trakki-combobox' },
 })
 export class Combobox {
   readonly label = input.required<string>();

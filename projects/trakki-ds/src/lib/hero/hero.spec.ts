@@ -6,9 +6,9 @@ import { Hero, LineTheme } from './hero';
 @Component({
   imports: [Hero],
   template: `
-    <ttc-hero [line]="line()" [eyebrow]="eyebrow()" [heading]="heading()" [description]="description()" [showTrack]="showTrack()">
+    <trakki-hero [line]="line()" [eyebrow]="eyebrow()" [heading]="heading()" [description]="description()" [showTrack]="showTrack()">
       <button actions>Plan trip</button>
-    </ttc-hero>`,
+    </trakki-hero>`,
 })
 class Host {
   readonly line = signal<LineTheme>('1');
@@ -20,7 +20,7 @@ class Host {
 
 describe('Hero', () => {
   let fixture: ComponentFixture<Host>;
-  const host = () => fixture.nativeElement.querySelector('ttc-hero') as HTMLElement;
+  const host = () => fixture.nativeElement.querySelector('trakki-hero') as HTMLElement;
   const q = (sel: string) => host().querySelector(sel);
 
   beforeEach(async () => {
@@ -38,31 +38,31 @@ describe('Hero', () => {
 
   it('renders the heading as an h2, with eyebrow and description', () => {
     expect(q('h2')?.textContent?.trim()).toBe('Yonge–University');
-    expect(q('.ttc-hero__eyebrow')?.textContent).toContain('Line 1');
-    expect(q('.ttc-hero__description')?.textContent).toContain('38 stations');
+    expect(q('.trakki-hero__eyebrow')?.textContent).toContain('Line 1');
+    expect(q('.trakki-hero__description')?.textContent).toContain('38 stations');
   });
 
   it('shows the line number in the bullet, and no number for TTC base', async () => {
-    expect(q('.ttc-hero__bullet')?.textContent?.trim()).toBe('1');
+    expect(q('.trakki-hero__bullet')?.textContent?.trim()).toBe('1');
     fixture.componentInstance.line.set('base');
     await fixture.whenStable();
-    expect(q('.ttc-hero__bullet')?.textContent?.trim()).toBe('');
+    expect(q('.trakki-hero__bullet')?.textContent?.trim()).toBe('');
   });
 
   it('omits optional parts when not provided', async () => {
     fixture.componentInstance.eyebrow.set(undefined);
     fixture.componentInstance.description.set(undefined);
     await fixture.whenStable();
-    expect(q('.ttc-hero__eyebrow')).toBeNull();
-    expect(q('.ttc-hero__description')).toBeNull();
+    expect(q('.trakki-hero__eyebrow')).toBeNull();
+    expect(q('.trakki-hero__description')).toBeNull();
   });
 
   it('projects actions and hides the decorative track from assistive tech', async () => {
-    expect(q('.ttc-hero__actions button')?.textContent).toBe('Plan trip');
-    expect(q('.ttc-hero__track')?.getAttribute('aria-hidden')).toBe('true');
+    expect(q('.trakki-hero__actions button')?.textContent).toBe('Plan trip');
+    expect(q('.trakki-hero__track')?.getAttribute('aria-hidden')).toBe('true');
     fixture.componentInstance.showTrack.set(false);
     await fixture.whenStable();
-    expect(q('.ttc-hero__track')).toBeNull();
+    expect(q('.trakki-hero__track')).toBeNull();
   });
   it('can be the page title, an h1', async () => {
     const page = TestBed.createComponent(Hero);

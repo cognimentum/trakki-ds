@@ -9,7 +9,7 @@ const meta: Meta = {
         component:
           'Contextual themes from the Figma **Theme** collection (project-spec §1). **TTC base** is the default; a ' +
           'section about a specific line sets `data-line="1"` … `"5"`. Every theme defines the same tokens — ' +
-          '`--ttc-theme-block`, `-on-block`, `-track`, `-accent`, `-subtle` and the on-colour button pair — so one ' +
+          '`--trakki-theme-block`, `-on-block`, `-track`, `-accent`, `-subtle` and the on-colour button pair — so one ' +
           'pattern renders in every line colour. Use the **Theme** toolbar to switch the Playground.',
       },
     },
@@ -20,18 +20,18 @@ type Story = StoryObj;
 
 const hero = (title: string, sub: string) => `
   <section style="position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 16px;
-                  padding: 48px 32px; background: var(--ttc-theme-block); color: var(--ttc-theme-on-block);
-                  font-family: var(--ttc-font-family-body), system-ui, sans-serif;">
-    <div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; right: 64px; width: 16px; background: var(--ttc-theme-track);"></div>
+                  padding: 48px 32px; background: var(--trakki-theme-block); color: var(--trakki-theme-on-block);
+                  font-family: var(--trakki-font-family-body), system-ui, sans-serif;">
+    <div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; right: 64px; width: 16px; background: var(--trakki-theme-track);"></div>
     <div aria-hidden="true" style="position: absolute; top: 48px; right: 48px; width: 48px; height: 48px; box-sizing: border-box;
-                                   border-radius: 50%; background: var(--ttc-color-white); border: 10px solid var(--ttc-theme-track);"></div>
-    <h2 style="margin: 0; font: 700 64px/72px var(--ttc-font-family-heading), sans-serif; max-width: calc(100% - 120px);">${title}</h2>
+                                   border-radius: 50%; background: var(--trakki-color-white); border: 10px solid var(--trakki-theme-track);"></div>
+    <h2 style="margin: 0; font: 700 64px/72px var(--trakki-font-family-heading), sans-serif; max-width: calc(100% - 120px);">${title}</h2>
     <p style="margin: 0; font-size: 18px; line-height: 28px;">${sub}</p>
     <div style="display: flex; gap: 8px; margin-top: 8px;">
-      <span style="padding: 16px 32px; font: 600 18px/24px var(--ttc-font-family-body), sans-serif;
-                   background: var(--ttc-theme-block-action); color: var(--ttc-theme-block-action-text);">Plan trip</span>
-      <span style="padding: 16px 32px; font: 600 18px/24px var(--ttc-font-family-body), sans-serif;
-                   background: var(--ttc-theme-block-action-secondary); color: var(--ttc-theme-block-action-secondary-text);">Service alerts</span>
+      <span style="padding: 16px 32px; font: 600 18px/24px var(--trakki-font-family-body), sans-serif;
+                   background: var(--trakki-theme-block-action); color: var(--trakki-theme-block-action-text);">Plan trip</span>
+      <span style="padding: 16px 32px; font: 600 18px/24px var(--trakki-font-family-body), sans-serif;
+                   background: var(--trakki-theme-block-action-secondary); color: var(--trakki-theme-block-action-secondary-text);">Service alerts</span>
     </div>
   </section>`;
 

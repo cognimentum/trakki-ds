@@ -6,43 +6,43 @@
 
 :host {
   display: flex;
-  gap: var(--ttc-layout-track-gap);
-  padding: 0 var(--ttc-layout-gutter);
-  background: var(--ttc-theme-subtle);
-  color: var(--ttc-color-text-primary);
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
-  font-size: var(--ttc-font-size-16);
-  line-height: var(--ttc-line-height-24);
+  gap: var(--trakki-layout-track-gap);
+  padding: 0 var(--trakki-layout-gutter);
+  background: var(--trakki-theme-subtle);
+  color: var(--trakki-color-text-primary);
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
+  font-size: var(--trakki-font-size-16);
+  line-height: var(--trakki-line-height-24);
 }
 
-.ttc-status-summary__content {
+.trakki-status-summary__content {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--ttc-space-gap-xs);
+  gap: var(--trakki-space-gap-xs);
   flex: 1;
   min-width: 0;
-  padding: var(--ttc-space-inset-m) 0;
+  padding: var(--trakki-space-inset-m) 0;
 
   @media (min-width: bp.$wide-from) {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--ttc-space-gap-s);
+    gap: var(--trakki-space-gap-s);
   }
 }
 
 // Body/M/Bold. Wide: fills the row, so "Updated" sits at the end.
-.ttc-status-summary__stretch {
-  font-weight: var(--ttc-font-weight-bold);
+.trakki-status-summary__stretch {
+  font-weight: var(--trakki-font-weight-bold);
 
   @media (min-width: bp.$wide-from) {
-    flex: 1 1 var(--ttc-layout-title-min);
+    flex: 1 1 var(--trakki-layout-title-min);
   }
 }
 
 // Body/M/Regular
-.ttc-status-summary__updated {
-  color: var(--ttc-color-text-secondary);
-  font-weight: var(--ttc-font-weight-regular);
+.trakki-status-summary__updated {
+  color: var(--trakki-color-text-secondary);
+  font-weight: var(--trakki-font-weight-regular);
 }

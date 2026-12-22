@@ -1,6 +1,6 @@
 // Domain types: the only shapes screens know. A data source (fixtures
 // now, a live feed later) translates whatever it reads into these.
-import type { AccessibilityDevice, AccessibilityState, LineNumber, ServiceStatus } from 'ttc-ds';
+import type { AccessibilityDevice, AccessibilityState, LineNumber, ServiceStatus } from 'trakki-ds';
 
 export type { LineNumber, ServiceStatus };
 

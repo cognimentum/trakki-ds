@@ -38,7 +38,7 @@ a Layout mode value → a `Width` variant (structure only).
 | Colour | Contrast **calculated** (never typed) for every state, Light and Dark, each line theme; colour never the only signal |
 | Layout / spacing | 320, 375 and 1280 with no sideways scroll; stations still meet their first line; Figma variant and mode match the code |
 | Type | Hierarchy holds on a phone; text styles, not loose values |
-| Component | `npx ng test ttc-ds --watch=false`; Storybook story per state; `scripts/figma-doc-audit.js` on its page, fixed until clean; the checks in `docs/accessibility.md` |
+| Component | `npx ng test trakki-ds --watch=false`; Storybook story per state; `scripts/figma-doc-audit.js` on its page, fixed until clean; the checks in `docs/accessibility.md` |
 | Token | `npm run tokens:refresh` then `npm run tokens:test`; every consumer in the system map still right |
 | App screens | `npm run app:test`; screenshots at 375 and 1280; `scripts/figma-app-audit.js` on the app file |
 

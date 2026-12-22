@@ -12,7 +12,7 @@ const OPTIONS: ComboboxOption[] = [
 
 @Component({
   imports: [Combobox],
-  template: `<ttc-combobox label="From" [options]="options" [(value)]="value" [noun]="{ one: 'station', other: 'stations' }" />`,
+  template: `<trakki-combobox label="From" [options]="options" [(value)]="value" [noun]="{ one: 'station', other: 'stations' }" />`,
 })
 class Host {
   readonly options = OPTIONS;

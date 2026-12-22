@@ -2,44 +2,44 @@
 // sits invisibly on top of its pill (so it keeps focus, arrow keys and form
 // behaviour); the pill is styled from the radio's state. Unscoped
 // (ViewEncapsulation.None) so the projected input can be styled; every
-// selector is prefixed .ttc-segment*. See the Figma Segmented Control page.
+// selector is prefixed .trakki-segment*. See the Figma Segmented Control page.
 
-.ttc-segmented-control {
+.trakki-segmented-control {
   display: inline-flex;
   align-items: center;
-  gap: var(--ttc-space-gap-s);
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
-  color: var(--ttc-color-text-primary);
+  gap: var(--trakki-space-gap-s);
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
+  color: var(--trakki-color-text-primary);
 }
 
 // Body/S/SemiBold
-.ttc-segmented-control__label {
-  font-size: var(--ttc-font-size-14);
-  line-height: var(--ttc-line-height-20);
-  font-weight: var(--ttc-font-weight-semibold);
+.trakki-segmented-control__label {
+  font-size: var(--trakki-font-size-14);
+  line-height: var(--trakki-line-height-20);
+  font-weight: var(--trakki-font-weight-semibold);
 }
 
 // 40px: 4px inset around 32px segments
-.ttc-segmented-control__track {
+.trakki-segmented-control__track {
   display: inline-flex;
-  gap: var(--ttc-space-4);
-  padding: var(--ttc-space-4);
-  background: var(--ttc-color-surface-default);
-  border: var(--ttc-border-width-1) solid var(--ttc-color-border-default);
-  border-radius: var(--ttc-radius-control);
+  gap: var(--trakki-space-4);
+  padding: var(--trakki-space-4);
+  background: var(--trakki-color-surface-default);
+  border: var(--trakki-border-width-1) solid var(--trakki-color-border-default);
+  border-radius: var(--trakki-radius-control);
 }
 
-.ttc-segment__row {
+.trakki-segment__row {
   position: relative;
   display: inline-flex;
   cursor: pointer;
 
-  &:has(.ttc-segment__input:disabled) {
+  &:has(.trakki-segment__input:disabled) {
     cursor: not-allowed;
   }
 }
 
-.ttc-segment__input {
+.trakki-segment__input {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -50,39 +50,39 @@
 }
 
 // Body/M/SemiBold, 32px tall
-.ttc-segment__pill {
+.trakki-segment__pill {
   display: inline-flex;
   align-items: center;
-  padding: var(--ttc-space-4) var(--ttc-space-inset-m);
-  border-radius: var(--ttc-radius-control);
-  font-size: var(--ttc-font-size-16);
-  line-height: var(--ttc-line-height-24);
-  font-weight: var(--ttc-font-weight-semibold);
+  padding: var(--trakki-space-4) var(--trakki-space-inset-m);
+  border-radius: var(--trakki-radius-control);
+  font-size: var(--trakki-font-size-16);
+  line-height: var(--trakki-line-height-24);
+  font-weight: var(--trakki-font-weight-semibold);
   white-space: nowrap;
 }
 
-.ttc-segment__row:hover .ttc-segment__input:not(:checked):not(:disabled) + .ttc-segment__pill {
-  background: var(--ttc-color-overlay-hover);
+.trakki-segment__row:hover .trakki-segment__input:not(:checked):not(:disabled) + .trakki-segment__pill {
+  background: var(--trakki-color-overlay-hover);
 }
 
 // Selected: TTC black with white text, like a checked checkbox
-.ttc-segment__input:checked + .ttc-segment__pill {
-  background: var(--ttc-color-action-primary);
-  color: var(--ttc-color-text-on-color);
+.trakki-segment__input:checked + .trakki-segment__pill {
+  background: var(--trakki-color-action-primary);
+  color: var(--trakki-color-text-on-color);
 }
 
 // Focus: the two-layer ring, as on the Button
-.ttc-segment__input:focus-visible + .ttc-segment__pill {
+.trakki-segment__input:focus-visible + .trakki-segment__pill {
   box-shadow:
-    0 0 0 var(--ttc-focus-ring-gap) var(--ttc-color-surface-default),
-    0 0 0 var(--ttc-focus-ring-width) var(--ttc-color-border-focus);
+    0 0 0 var(--trakki-focus-ring-gap) var(--trakki-color-surface-default),
+    0 0 0 var(--trakki-focus-ring-width) var(--trakki-color-border-focus);
 }
 
-.ttc-segment .ttc-segment__input:disabled + .ttc-segment__pill {
-  color: var(--ttc-color-text-disabled);
+.trakki-segment .trakki-segment__input:disabled + .trakki-segment__pill {
+  color: var(--trakki-color-text-disabled);
 }
 
-.ttc-segment .ttc-segment__input:disabled:checked + .ttc-segment__pill {
-  background: var(--ttc-color-text-disabled);
-  color: var(--ttc-color-text-on-color);
+.trakki-segment .trakki-segment__input:disabled:checked + .trakki-segment__pill {
+  background: var(--trakki-color-text-disabled);
+  color: var(--trakki-color-text-on-color);
 }

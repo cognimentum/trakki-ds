@@ -7,42 +7,42 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--ttc-space-gap-m);
-  padding: var(--ttc-space-inset-m);
-  border-top: var(--ttc-border-width-1) solid var(--ttc-color-border-default);
+  gap: var(--trakki-space-gap-m);
+  padding: var(--trakki-space-inset-m);
+  border-top: var(--trakki-border-width-1) solid var(--trakki-color-border-default);
 }
 
 // Badge top-aligned with the name, so it stays level when a detail line is added.
-.ttc-line-status__lead {
+.trakki-line-status__lead {
   display: flex;
   align-items: flex-start;
-  gap: var(--ttc-space-gap-m);
-  flex: 1 1 var(--ttc-layout-title-min);
+  gap: var(--trakki-space-gap-m);
+  flex: 1 1 var(--trakki-layout-title-min);
   min-width: 0;
 }
 
-.ttc-line-status__text {
+.trakki-line-status__text {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
 // Body/M/Bold
-.ttc-line-status__name {
-  color: var(--ttc-color-text-primary);
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
-  font-size: var(--ttc-font-size-16);
-  line-height: var(--ttc-line-height-24);
-  font-weight: var(--ttc-font-weight-bold);
+.trakki-line-status__name {
+  color: var(--trakki-color-text-primary);
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
+  font-size: var(--trakki-font-size-16);
+  line-height: var(--trakki-line-height-24);
+  font-weight: var(--trakki-font-weight-bold);
 }
 
 // Body/S/Regular — hidden when nothing is projected.
-.ttc-line-status__detail {
-  color: var(--ttc-color-text-secondary);
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
-  font-size: var(--ttc-font-size-14);
-  line-height: var(--ttc-line-height-20);
-  font-weight: var(--ttc-font-weight-regular);
+.trakki-line-status__detail {
+  color: var(--trakki-color-text-secondary);
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
+  font-size: var(--trakki-font-size-14);
+  line-height: var(--trakki-line-height-20);
+  font-weight: var(--trakki-font-weight-regular);
 
   &:empty {
     display: none;

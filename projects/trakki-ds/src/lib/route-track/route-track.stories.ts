@@ -18,7 +18,7 @@ const meta: Meta<RouteTrack> = {
   args: { station: true },
   render: (args) => ({
     props: args,
-    template: `<div data-line="2" style="display: flex; height: 120px;"><ttc-route-track [station]="station" /></div>`,
+    template: `<div data-line="2" style="display: flex; height: 120px;"><trakki-route-track [station]="station" /></div>`,
   }),
 };
 export default meta;

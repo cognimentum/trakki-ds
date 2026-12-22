@@ -11,7 +11,7 @@ export type LinkTone = 'default' | 'on-colour';
  * signal. Matches the Figma `Link` set.
  *
  * Put it on a real anchor, so routing, middle-click and screen readers
- * work as for any link: `<a ttcLink href="/lines/1">Line 1 page</a>`.
+ * work as for any link: `<a trakkiLink href="/lines/1">Line 1 page</a>`.
  * `variant="standalone"` (SemiBold + arrow) is for "go somewhere" links on
  * their own; `tone="on-colour"` for a Hero or a line block. Hover thickens
  * the underline and slides the arrow; the slide is off under reduced motion.
@@ -19,20 +19,20 @@ export type LinkTone = 'default' | 'on-colour';
  * Use a Button to do something; a link to go somewhere.
  */
 @Component({
-  selector: 'a[ttcLink]',
+  selector: 'a[trakkiLink]',
   imports: [Icon],
   template: `
     <ng-content />
     @if (variant() === 'standalone') {
-      <ttc-icon class="ttc-link__arrow" name="arrow-right" weight="bold" />
+      <trakki-icon class="trakki-link__arrow" name="arrow-right" weight="bold" />
     }
   `,
   styleUrl: './link.scss',
   encapsulation: ViewEncapsulation.None,
   host: {
-    class: 'ttc-link',
-    '[class.ttc-link--standalone]': "variant() === 'standalone'",
-    '[class.ttc-link--on-colour]': "tone() === 'on-colour'",
+    class: 'trakki-link',
+    '[class.trakki-link--standalone]': "variant() === 'standalone'",
+    '[class.trakki-link--on-colour]': "tone() === 'on-colour'",
   },
 })
 export class Link {

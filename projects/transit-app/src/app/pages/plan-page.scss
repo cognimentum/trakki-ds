@@ -1,45 +1,45 @@
 // Every value is a token. Phone first; the form stays a readable width on wide screens.
 :host {
   display: block;
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
-  color: var(--ttc-color-text-primary);
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
+  color: var(--trakki-color-text-primary);
 }
 
 .plan {
   display: flex;
   flex-direction: column;
-  gap: var(--ttc-space-gap-m);
+  gap: var(--trakki-space-gap-m);
   max-width: 480px;
-  padding: var(--ttc-space-gap-xl) var(--ttc-layout-gutter);
+  padding: var(--trakki-space-gap-xl) var(--trakki-layout-gutter);
 }
 
 // Heading/L
 .plan__heading {
   margin: 0;
-  font-family: var(--ttc-font-family-heading), system-ui, sans-serif;
-  font-size: var(--ttc-font-size-32);
-  line-height: var(--ttc-line-height-40);
+  font-family: var(--trakki-font-family-heading), system-ui, sans-serif;
+  font-size: var(--trakki-font-size-32);
+  line-height: var(--trakki-line-height-40);
 }
 
 .plan__station {
-  --_dot: var(--ttc-space-12);
+  --_dot: var(--trakki-space-12);
   // The middle of the input: label, gap, then half the field
-  --_centre: calc(var(--ttc-line-height-20) + var(--ttc-space-gap-xs) + var(--ttc-input-padding-y-default) + var(--ttc-line-height-24) / 2);
+  --_centre: calc(var(--trakki-line-height-20) + var(--trakki-space-gap-xs) + var(--trakki-input-padding-y-default) + var(--trakki-line-height-24) / 2);
   position: relative;
-  padding-left: var(--ttc-space-32);
+  padding-left: var(--trakki-space-32);
 
   &::before,
   &::after {
     content: '';
     position: absolute;
-    left: var(--ttc-space-8);
+    left: var(--trakki-space-8);
     transform: translateX(-50%);
   }
 
   // The line
   &::before {
-    width: var(--ttc-border-width-2);
-    background: var(--ttc-color-border-strong);
+    width: var(--trakki-border-width-2);
+    background: var(--trakki-color-border-strong);
   }
 
   // The station
@@ -48,14 +48,14 @@
     top: calc(var(--_centre) - var(--_dot) / 2);
     width: var(--_dot);
     height: var(--_dot);
-    border: var(--ttc-border-width-2) solid var(--ttc-color-border-strong);
-    border-radius: var(--ttc-radius-pill);
-    background: var(--ttc-color-surface-default);
+    border: var(--trakki-border-width-2) solid var(--trakki-color-border-strong);
+    border-radius: var(--trakki-radius-pill);
+    background: var(--trakki-color-surface-default);
   }
 }
 
 .plan__station--from {
-  padding-bottom: var(--ttc-space-gap-m);
+  padding-bottom: var(--trakki-space-gap-m);
 
   &::before {
     top: var(--_centre);
@@ -70,7 +70,7 @@
   }
 
   &::after {
-    background: var(--ttc-color-border-strong);
+    background: var(--trakki-color-border-strong);
   }
 }
 
@@ -81,9 +81,9 @@
 // Body/S/Regular
 .demo-note {
   margin: 0;
-  color: var(--ttc-color-text-secondary);
-  font-size: var(--ttc-font-size-14);
-  line-height: var(--ttc-line-height-20);
+  color: var(--trakki-color-text-secondary);
+  font-size: var(--trakki-font-size-14);
+  line-height: var(--trakki-line-height-20);
 }
 
 .trip-bar {
@@ -91,29 +91,29 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--ttc-space-gap-m);
-  padding: var(--ttc-space-inset-s) var(--ttc-layout-gutter);
-  background: var(--ttc-color-surface-subtle);
+  gap: var(--trakki-space-gap-m);
+  padding: var(--trakki-space-inset-s) var(--trakki-layout-gutter);
+  background: var(--trakki-color-surface-subtle);
 }
 
 // Body/M/SemiBold
 .trip-bar__title {
-  font-weight: var(--ttc-font-weight-semibold);
+  font-weight: var(--trakki-font-weight-semibold);
 }
 
 // Body/S/Regular
 .trip-bar__meta {
-  font-size: var(--ttc-font-size-14);
-  line-height: var(--ttc-line-height-20);
+  font-size: var(--trakki-font-size-14);
+  line-height: var(--trakki-line-height-20);
 }
 
 .answer {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--ttc-space-gap-m);
+  gap: var(--trakki-space-gap-m);
   max-width: 480px;
-  padding: var(--ttc-space-gap-xl) var(--ttc-layout-gutter);
+  padding: var(--trakki-space-gap-xl) var(--trakki-layout-gutter);
 }
 
 .answer__reason {

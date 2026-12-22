@@ -2,24 +2,24 @@
 // native input sits invisibly over the pill (clicks, focus, keyboard and
 // forms are the browser's); the pill after it is styled from its state.
 // Unscoped (ViewEncapsulation.None) so the projected input can be styled;
-// every selector is prefixed .ttc-line-chip. See the Figma Line Chip page.
+// every selector is prefixed .trakki-line-chip. See the Figma Line Chip page.
 
-.ttc-line-chip {
+.trakki-line-chip {
   display: inline-block;
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
 }
 
-.ttc-line-chip__row {
+.trakki-line-chip__row {
   position: relative;
   display: inline-flex;
   cursor: pointer;
 
-  &:has(.ttc-line-chip__input:disabled) {
+  &:has(.trakki-line-chip__input:disabled) {
     cursor: not-allowed;
   }
 }
 
-.ttc-line-chip__input {
+.trakki-line-chip__input {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -30,75 +30,75 @@
 }
 
 // 40px tall: 8 + the 24px badge + 8
-.ttc-line-chip__pill {
+.trakki-line-chip__pill {
   display: inline-flex;
   align-items: center;
-  gap: var(--ttc-space-gap-s);
-  padding: calc(var(--ttc-space-inset-s) - var(--ttc-border-width-1)) calc(var(--ttc-space-inset-m) - var(--ttc-border-width-1))
-    calc(var(--ttc-space-inset-s) - var(--ttc-border-width-1)) calc(var(--ttc-space-inset-s) - var(--ttc-border-width-1));
-  background: var(--ttc-color-surface-default);
-  border: var(--ttc-border-width-1) solid var(--ttc-color-border-default);
-  border-radius: var(--ttc-radius-pill);
-  color: var(--ttc-color-text-primary);
+  gap: var(--trakki-space-gap-s);
+  padding: calc(var(--trakki-space-inset-s) - var(--trakki-border-width-1)) calc(var(--trakki-space-inset-m) - var(--trakki-border-width-1))
+    calc(var(--trakki-space-inset-s) - var(--trakki-border-width-1)) calc(var(--trakki-space-inset-s) - var(--trakki-border-width-1));
+  background: var(--trakki-color-surface-default);
+  border: var(--trakki-border-width-1) solid var(--trakki-color-border-default);
+  border-radius: var(--trakki-radius-pill);
+  color: var(--trakki-color-text-primary);
   // Body/M/SemiBold
-  font-size: var(--ttc-font-size-16);
-  line-height: var(--ttc-line-height-24);
-  font-weight: var(--ttc-font-weight-semibold);
+  font-size: var(--trakki-font-size-16);
+  line-height: var(--trakki-line-height-24);
+  font-weight: var(--trakki-font-weight-semibold);
   white-space: nowrap;
 }
 
-// Specific enough to beat ttc-icon's own display rule
-.ttc-line-chip .ttc-line-chip__pill .ttc-line-chip__check {
+// Specific enough to beat trakki-icon's own display rule
+.trakki-line-chip .trakki-line-chip__pill .trakki-line-chip__check {
   display: none;
 }
 
-.ttc-line-chip__row:hover .ttc-line-chip__input:not(:checked):not(:disabled) + .ttc-line-chip__pill {
-  border-color: var(--ttc-color-border-strong);
+.trakki-line-chip__row:hover .trakki-line-chip__input:not(:checked):not(:disabled) + .trakki-line-chip__pill {
+  border-color: var(--trakki-color-border-strong);
 }
 
 // Selected: the line's colour, a ringed badge and a check
-.ttc-line-chip__input:checked + .ttc-line-chip__pill {
-  background: var(--ttc-theme-block);
-  border-color: var(--ttc-theme-block);
-  color: var(--ttc-theme-on-block);
+.trakki-line-chip__input:checked + .trakki-line-chip__pill {
+  background: var(--trakki-theme-block);
+  border-color: var(--trakki-theme-block);
+  color: var(--trakki-theme-on-block);
 
-  .ttc-line-chip__badge {
-    box-shadow: inset 0 0 0 var(--ttc-border-width-2) var(--ttc-theme-on-block);
+  .trakki-line-chip__badge {
+    box-shadow: inset 0 0 0 var(--trakki-border-width-2) var(--trakki-theme-on-block);
   }
 
-  .ttc-line-chip__check.ttc-line-chip__check {
+  .trakki-line-chip__check.trakki-line-chip__check {
     display: inline-flex;
   }
 }
 
-.ttc-line-chip__input:focus-visible + .ttc-line-chip__pill {
+.trakki-line-chip__input:focus-visible + .trakki-line-chip__pill {
   box-shadow:
-    0 0 0 var(--ttc-focus-ring-gap) var(--ttc-color-surface-default),
-    0 0 0 var(--ttc-focus-ring-width) var(--ttc-color-border-focus);
+    0 0 0 var(--trakki-focus-ring-gap) var(--trakki-color-surface-default),
+    0 0 0 var(--trakki-focus-ring-width) var(--trakki-color-border-focus);
 }
 
 // Compact: 32px tall (min-height; the 20px small badge centred), Body/S —
 // the same tokens as the Figma Size=Compact variants.
-.ttc-line-chip--compact .ttc-line-chip__pill {
+.trakki-line-chip--compact .trakki-line-chip__pill {
   box-sizing: border-box;
-  min-height: var(--ttc-space-32);
-  gap: var(--ttc-space-gap-xs);
-  padding: calc(var(--ttc-space-inset-xs) - var(--ttc-border-width-1)) calc(var(--ttc-space-12) - var(--ttc-border-width-1))
-    calc(var(--ttc-space-inset-xs) - var(--ttc-border-width-1)) calc(var(--ttc-space-inset-xs) - var(--ttc-border-width-1));
-  font-size: var(--ttc-font-size-14);
-  line-height: var(--ttc-line-height-20);
+  min-height: var(--trakki-space-32);
+  gap: var(--trakki-space-gap-xs);
+  padding: calc(var(--trakki-space-inset-xs) - var(--trakki-border-width-1)) calc(var(--trakki-space-12) - var(--trakki-border-width-1))
+    calc(var(--trakki-space-inset-xs) - var(--trakki-border-width-1)) calc(var(--trakki-space-inset-xs) - var(--trakki-border-width-1));
+  font-size: var(--trakki-font-size-14);
+  line-height: var(--trakki-line-height-20);
 
-  .ttc-line-chip__check {
-    --_icon-size: var(--ttc-icon-size-small);
+  .trakki-line-chip__check {
+    --_icon-size: var(--trakki-icon-size-small);
   }
 }
 
-.ttc-line-chip .ttc-line-chip__input:disabled + .ttc-line-chip__pill {
-  background: var(--ttc-color-action-disabled);
-  border-color: var(--ttc-color-border-default);
-  color: var(--ttc-color-text-disabled);
+.trakki-line-chip .trakki-line-chip__input:disabled + .trakki-line-chip__pill {
+  background: var(--trakki-color-action-disabled);
+  border-color: var(--trakki-color-border-default);
+  color: var(--trakki-color-text-disabled);
 
-  .ttc-line-chip__badge {
+  .trakki-line-chip__badge {
     box-shadow: none;
   }
 }

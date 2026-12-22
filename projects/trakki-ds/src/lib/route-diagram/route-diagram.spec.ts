@@ -8,7 +8,7 @@ const s = (id: string, name: string, more: Partial<RouteStation> = {}): RouteSta
 
 @Component({
   imports: [RouteDiagram],
-  template: `<ttc-route-diagram line="2" heading="Line 2 stations" [stations]="stations" [stretches]="stretches" [stepFree]="stepFree()" />`,
+  template: `<trakki-route-diagram line="2" heading="Line 2 stations" [stations]="stations" [stretches]="stretches" [stepFree]="stepFree()" />`,
 })
 class Host {
   readonly stepFree = signal(false);
@@ -32,7 +32,7 @@ describe('RouteDiagram', () => {
   });
 
   it('themes itself for the line', () => {
-    expect(el().querySelector('ttc-route-diagram')?.getAttribute('data-line')).toBe('2');
+    expect(el().querySelector('trakki-route-diagram')?.getAttribute('data-line')).toBe('2');
   });
 
   it('names the affected stretch in a heading', () => {
@@ -63,7 +63,7 @@ describe('RouteDiagram', () => {
 
   it('writes out transfers and step-free', () => {
     expect(text()).toContain('Transfer to Line 1');
-    expect(el().querySelector('ttc-icon[aria-label="Step-free"]')).not.toBeNull();
+    expect(el().querySelector('trakki-icon[aria-label="Step-free"]')).not.toBeNull();
   });
 
   it('gives an outage its own row when the rider needs step-free', async () => {

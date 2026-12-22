@@ -1,16 +1,16 @@
-<div class="ttc-track-section__content">
+<div class="trakki-track-section__content">
   @if (heading()) {
-    <div class="ttc-track-section__head">
-      <span class="ttc-track-section__title">
+    <div class="trakki-track-section__head">
+      <span class="trakki-track-section__title">
         <ng-content select="[lead]" />
-        <span class="ttc-track-section__heading" role="heading" [attr.aria-level]="headingLevel()">{{ heading() }}</span>
+        <span class="trakki-track-section__heading" role="heading" [attr.aria-level]="headingLevel()">{{ heading() }}</span>
         @if (count() !== undefined) {
-          <ttc-count-badge [count]="count()!" [label]="countLabel()" />
+          <trakki-count-badge [count]="count()!" [label]="countLabel()" />
         }
       </span>
-      <div class="ttc-track-section__action"><ng-content select="[action]" /></div>
+      <div class="trakki-track-section__action"><ng-content select="[action]" /></div>
     </div>
   }
   <ng-content />
 </div>
-<ttc-route-track [station]="station()" />
+<trakki-route-track [station]="station()" />

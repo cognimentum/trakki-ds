@@ -12,7 +12,7 @@ const meta: Meta = {
       description: {
         component:
           'Checkbox for any number of choices, radio for exactly one (Figma: **Checkbox & Radio** page). Conventional on purpose — people must ' +
-          'recognise them instantly. Project a native input (`ttcCheckbox` / `ttcRadio`) and the label as content; the whole row is clickable. ' +
+          'recognise them instantly. Project a native input (`trakkiCheckbox` / `trakkiRadio`) and the label as content; the whole row is clickable. ' +
           'The playful detail: a selected radio is a station, in the line’s tint — try the Theme toolbar. Focus adds the line colour, as on the Text field.',
       },
     },
@@ -21,8 +21,8 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
-const LEGEND = 'font: var(--ttc-font-weight-semibold) var(--ttc-font-size-14) / var(--ttc-line-height-20) var(--ttc-font-family-body), system-ui, sans-serif; margin-bottom: var(--ttc-space-gap-s); padding: 0;';
-const FIELDSET = 'display: grid; gap: var(--ttc-space-gap-s); border: none; margin: 0; padding: 0;';
+const LEGEND = 'font: var(--trakki-font-weight-semibold) var(--trakki-font-size-14) / var(--trakki-line-height-20) var(--trakki-font-family-body), system-ui, sans-serif; margin-bottom: var(--trakki-space-gap-s); padding: 0;';
+const FIELDSET = 'display: grid; gap: var(--trakki-space-gap-s); border: none; margin: 0; padding: 0;';
 
 /** Filter All alerts by line. */
 export const Checkboxes: Story = {
@@ -30,10 +30,10 @@ export const Checkboxes: Story = {
     template: `
       <fieldset style="${FIELDSET}">
         <legend style="${LEGEND}">Lines</legend>
-        <ttc-checkbox><input type="checkbox" ttcCheckbox checked /> Line 1 Yonge-University</ttc-checkbox>
-        <ttc-checkbox><input type="checkbox" ttcCheckbox checked /> Line 2 Bloor-Danforth</ttc-checkbox>
-        <ttc-checkbox><input type="checkbox" ttcCheckbox /> Line 4 Sheppard</ttc-checkbox>
-        <ttc-checkbox><input type="checkbox" ttcCheckbox disabled /> Line 5 Eglinton (opening soon)</ttc-checkbox>
+        <trakki-checkbox><input type="checkbox" trakkiCheckbox checked /> Line 1 Yonge-University</trakki-checkbox>
+        <trakki-checkbox><input type="checkbox" trakkiCheckbox checked /> Line 2 Bloor-Danforth</trakki-checkbox>
+        <trakki-checkbox><input type="checkbox" trakkiCheckbox /> Line 4 Sheppard</trakki-checkbox>
+        <trakki-checkbox><input type="checkbox" trakkiCheckbox disabled /> Line 5 Eglinton (opening soon)</trakki-checkbox>
       </fieldset>`,
   }),
 };
@@ -44,10 +44,10 @@ export const Radios: Story = {
     template: `
       <fieldset style="${FIELDSET}">
         <legend style="${LEGEND}">Sort alerts by</legend>
-        <ttc-radio><input type="radio" ttcRadio name="sort" checked /> Newest first</ttc-radio>
-        <ttc-radio><input type="radio" ttcRadio name="sort" /> Most severe first</ttc-radio>
-        <ttc-radio><input type="radio" ttcRadio name="sort" /> Line order</ttc-radio>
-        <ttc-radio><input type="radio" ttcRadio name="sort" disabled /> Distance (needs your location)</ttc-radio>
+        <trakki-radio><input type="radio" trakkiRadio name="sort" checked /> Newest first</trakki-radio>
+        <trakki-radio><input type="radio" trakkiRadio name="sort" /> Most severe first</trakki-radio>
+        <trakki-radio><input type="radio" trakkiRadio name="sort" /> Line order</trakki-radio>
+        <trakki-radio><input type="radio" trakkiRadio name="sort" disabled /> Distance (needs your location)</trakki-radio>
       </fieldset>`,
   }),
 };
@@ -61,8 +61,8 @@ export const Themes: Story = {
           .map(
             (l) => `
           <div data-line="${l}" style="display: grid; gap: 8px;">
-            <ttc-radio><input type="radio" ttcRadio name="t${l}" checked /> ${l === 'base' ? 'TTC base' : 'Line ' + l}</ttc-radio>
-            <ttc-checkbox><input type="checkbox" ttcCheckbox checked /> Checked</ttc-checkbox>
+            <trakki-radio><input type="radio" trakkiRadio name="t${l}" checked /> ${l === 'base' ? 'TTC base' : 'Line ' + l}</trakki-radio>
+            <trakki-checkbox><input type="checkbox" trakkiCheckbox checked /> Checked</trakki-checkbox>
           </div>`,
           )
           .join('')}

@@ -1,11 +1,11 @@
 // The app's global styles. The design system's token CSS (variables,
 // themes, layout) and fonts are loaded once in angular.json — exactly what
-// any consumer of the library does. Components only use var(--ttc-…).
+// any consumer of the library does. Components only use var(--trakki-…).
 
 html {
-  background: var(--ttc-color-surface-default);
-  color: var(--ttc-color-text-primary);
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  background: var(--trakki-color-surface-default);
+  color: var(--trakki-color-text-primary);
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
 }
 
 body {

@@ -1,13 +1,13 @@
 <a class="skip-link" href="#main" (click)="skipToContent($event)">Skip to content</a>
 
-<ttc-app-bar>
-  <a brand routerLink="/" queryParamsHandling="preserve">Transit</a>
-  <a ttcNavLink icon="subway" routerLink="/" queryParamsHandling="preserve" routerLinkActive [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' }" ariaCurrentWhenActive="page">My lines</a>
-  <a ttcNavLink icon="warning" routerLink="/alerts" queryParamsHandling="preserve" routerLinkActive ariaCurrentWhenActive="page">Alerts</a>
-  <a ttcNavLink icon="map-pin" routerLink="/stations" queryParamsHandling="preserve" routerLinkActive ariaCurrentWhenActive="page">Stations</a>
-  <a ttcNavLink icon="path" routerLink="/plan" queryParamsHandling="preserve" routerLinkActive ariaCurrentWhenActive="page">Plan</a>
-  <ttc-button actions tone="on-colour" variant="secondary" (click)="openDemo()">Demo</ttc-button>
-</ttc-app-bar>
+<trakki-app-bar>
+  <a brand routerLink="/" queryParamsHandling="preserve">Trakki</a>
+  <a trakkiNavLink icon="subway" routerLink="/" queryParamsHandling="preserve" routerLinkActive [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' }" ariaCurrentWhenActive="page">My lines</a>
+  <a trakkiNavLink icon="warning" routerLink="/alerts" queryParamsHandling="preserve" routerLinkActive ariaCurrentWhenActive="page">Alerts</a>
+  <a trakkiNavLink icon="map-pin" routerLink="/stations" queryParamsHandling="preserve" routerLinkActive ariaCurrentWhenActive="page">Stations</a>
+  <a trakkiNavLink icon="path" routerLink="/plan" queryParamsHandling="preserve" routerLinkActive ariaCurrentWhenActive="page">Plan</a>
+  <trakki-button actions tone="on-colour" variant="secondary" (click)="openDemo()">Demo</trakki-button>
+</trakki-app-bar>
 
 <main id="main" #main tabindex="-1">
   <router-outlet />
@@ -22,13 +22,13 @@
 <dialog #demo class="demo" aria-labelledby="demo-title">
   <h2 id="demo-title" class="demo__title">Demo scenarios</h2>
   <p class="demo__intro">This app runs on made-up data. Pick a moment to see how the screens respond.</p>
-  <ttc-field-group label="Scenario">
+  <trakki-field-group label="Scenario">
     @for (s of scenario.all; track s.id) {
-      <ttc-radio>
-        <input type="radio" ttcRadio name="scenario" [value]="s.id" [checked]="scenario.current() === s.id" (change)="choose(s.id)" />
+      <trakki-radio>
+        <input type="radio" trakkiRadio name="scenario" [value]="s.id" [checked]="scenario.current() === s.id" (change)="choose(s.id)" />
         <span class="demo__option"><strong>{{ s.label }}</strong> {{ s.description }}</span>
-      </ttc-radio>
+      </trakki-radio>
     }
-  </ttc-field-group>
-  <ttc-button (click)="closeDemo()">Done</ttc-button>
+  </trakki-field-group>
+  <trakki-button (click)="closeDemo()">Done</trakki-button>
 </dialog>

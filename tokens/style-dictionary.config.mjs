@@ -11,7 +11,7 @@
 // match Figma 1:1.
 const buildPath = 'projects/trakki-ds/tokens/';
 
-const cssTransforms = ['attribute/cti', 'name/figma-code-syntax', 'color/ttc-css', 'fontFamily/css'];
+const cssTransforms = ['attribute/cti', 'name/figma-code-syntax', 'color/trakki-css', 'fontFamily/css'];
 
 // Opaque colours stay hex; colours with alpha become rgba() with the alpha
 // rounded to 2 decimals — Figma stores alpha as one byte, so 6% arrives as
@@ -36,7 +36,7 @@ const nameTransform = {
   },
 };
 
-const hooks = { transforms: { 'name/figma-code-syntax': nameTransform, 'color/ttc-css': colorTransform } };
+const hooks = { transforms: { 'name/figma-code-syntax': nameTransform, 'color/trakki-css': colorTransform } };
 
 export default {
   source: ['tokens/primitives.json', 'tokens/tokens.json', 'tokens/sizing.json'],

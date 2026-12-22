@@ -11,10 +11,10 @@ let nextId = 0;
  * Figma `Text field` component set (Size × State). Sizes line up with the
  * Button: 28 / 40 / 56.
  *
- * Project a native input marked `ttcInput`, so forms work as usual
+ * Project a native input marked `trakkiInput`, so forms work as usual
  * (`formControl`, `ngModel`, `value`, `type`…):
- * `<ttc-text-field label="Station" hint="Station name or stop number">
- *   <input ttcInput placeholder="Search stations" /></ttc-text-field>`.
+ * `<trakki-text-field label="Station" hint="Station name or stop number">
+ *   <input trakkiInput placeholder="Search stations" /></trakki-text-field>`.
  * The field wires the label, hint and error to the input for screen
  * readers, and sets `aria-invalid` when there's an error.
  *
@@ -22,14 +22,14 @@ let nextId = 0;
  * line's colour (`theme/focus-accent`) — the one playful detail.
  */
 @Component({
-  selector: 'ttc-text-field',
+  selector: 'trakki-text-field',
   imports: [Icon],
   templateUrl: './text-field.html',
   styleUrl: './text-field.scss',
   encapsulation: ViewEncapsulation.None,
   host: {
-    '[class]': "'ttc-text-field ttc-text-field--' + size()",
-    '[class.ttc-text-field--error]': '!!error()',
+    '[class]': "'trakki-text-field trakki-text-field--' + size()",
+    '[class.trakki-text-field--error]': '!!error()',
   },
 })
 export class TextField {
@@ -47,7 +47,7 @@ export class TextField {
   /** Optional leading icon, e.g. `magnifying-glass` for search. */
   readonly icon = input<IconName>();
 
-  readonly inputId = `ttc-text-field-${nextId++}`;
+  readonly inputId = `trakki-text-field-${nextId++}`;
   protected readonly messageId = `${this.inputId}-message`;
 
   /** The id the input points at for its description, if there's a message. */
@@ -55,13 +55,13 @@ export class TextField {
 }
 
 /**
- * Marks the native input inside a `<ttc-text-field>` and wires it to the
+ * Marks the native input inside a `<trakki-text-field>` and wires it to the
  * field's label, hint and error.
  */
 @Directive({
-  selector: 'input[ttcInput], textarea[ttcInput]',
+  selector: 'input[trakkiInput], textarea[trakkiInput]',
   host: {
-    class: 'ttc-text-field__input',
+    class: 'trakki-text-field__input',
     '[id]': 'field.inputId',
     '[attr.aria-describedby]': 'field.describedBy()',
     '[attr.aria-invalid]': "field.error() ? 'true' : null",

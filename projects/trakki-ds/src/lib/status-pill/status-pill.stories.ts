@@ -35,7 +35,7 @@ export const AllStatuses: Story = {
   render: () => ({
     template: `
       <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px;">
-        ${['normal', 'delays', 'major-delays', 'no-service', 'planned'].map((s) => `<ttc-status-pill status="${s}" />`).join('')}
+        ${['normal', 'delays', 'major-delays', 'no-service', 'planned'].map((s) => `<trakki-status-pill status="${s}" />`).join('')}
       </div>`,
   }),
 };
@@ -45,11 +45,11 @@ export const InContext: Story = {
   parameters: { controls: { disable: true } },
   render: () => ({
     template: `
-      <ttc-line-status-board heading="Subway status" updated="Updated 2:14 pm" style="max-width: 560px;">
-        <ttc-line-status line="1" name="Yonge-University" />
-        <ttc-line-status line="2" name="Bloor-Danforth" status="delays" label="Delays up to 10 min" />
-        <ttc-line-status line="4" name="Sheppard" status="no-service" />
-        <ttc-line-status line="5" name="Eglinton" status="planned" label="Closed this weekend" />
-      </ttc-line-status-board>`,
+      <trakki-line-status-board heading="Subway status" updated="Updated 2:14 pm" style="max-width: 560px;">
+        <trakki-line-status line="1" name="Yonge-University" />
+        <trakki-line-status line="2" name="Bloor-Danforth" status="delays" label="Delays up to 10 min" />
+        <trakki-line-status line="4" name="Sheppard" status="no-service" />
+        <trakki-line-status line="5" name="Eglinton" status="planned" label="Closed this weekend" />
+      </trakki-line-status-board>`,
   }),
 };

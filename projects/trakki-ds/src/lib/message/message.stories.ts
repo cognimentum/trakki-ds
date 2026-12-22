@@ -28,10 +28,10 @@ export const Error: Story = {
   render: () => ({
     template: `
       <div style="max-width: 560px;">
-        <ttc-message tone="error" heading="We can't load live times right now.">
+        <trakki-message tone="error" heading="We can't load live times right now.">
           Try again in a minute. Planned closures and station information still work.
-          <ttc-button actions variant="secondary">Try again</ttc-button>
-        </ttc-message>
+          <trakki-button actions variant="secondary">Try again</trakki-button>
+        </trakki-message>
       </div>`,
   }),
 };
@@ -41,7 +41,7 @@ export const ComingSoon: Story = {
   render: () => ({
     template: `
       <div style="max-width: 560px;">
-        <ttc-message heading="My lines is coming soon.">Pick the lines you ride, and see only what affects you.</ttc-message>
+        <trakki-message heading="My lines is coming soon.">Pick the lines you ride, and see only what affects you.</trakki-message>
       </div>`,
   }),
 };
@@ -49,5 +49,5 @@ export const ComingSoon: Story = {
 /** Loading: a station travelling along a short track. */
 export const LoadingState: Story = {
   name: 'Loading',
-  render: () => ({ template: `<ttc-loading label="Loading live times" />` }),
+  render: () => ({ template: `<trakki-loading label="Loading live times" />` }),
 };

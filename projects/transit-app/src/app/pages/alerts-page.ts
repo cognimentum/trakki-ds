@@ -17,7 +17,7 @@ import {
   StatusSummary,
   TrackSection,
   FieldGroup,
-} from 'ttc-ds';
+} from 'trakki-ds';
 
 import { LINES } from '../data/fixtures';
 import type { Alert, Elevator, LineNumber } from '../data/model';

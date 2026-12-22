@@ -8,7 +8,7 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "web": "--ttc-badge-padding-x-default"
+              "web": "--trakki-badge-padding-x-default"
             }
           }
         }
@@ -20,7 +20,7 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "web": "--ttc-badge-padding-x-large"
+              "web": "--trakki-badge-padding-x-large"
             }
           }
         }
@@ -32,7 +32,7 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "web": "--ttc-badge-padding-x-small"
+              "web": "--trakki-badge-padding-x-small"
             }
           }
         }
@@ -46,7 +46,7 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "web": "--ttc-badge-size-default"
+              "web": "--trakki-badge-size-default"
             }
           }
         }
@@ -58,7 +58,7 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "web": "--ttc-badge-size-large"
+              "web": "--trakki-badge-size-large"
             }
           }
         }
@@ -70,7 +70,7 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "web": "--ttc-badge-size-small"
+              "web": "--trakki-badge-size-small"
             }
           }
         }
@@ -85,7 +85,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-button-gap"
+            "web": "--trakki-button-gap"
           }
         }
       }
@@ -98,7 +98,7 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "web": "--ttc-button-padding-x-default"
+              "web": "--trakki-button-padding-x-default"
             }
           }
         }
@@ -110,7 +110,7 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "web": "--ttc-button-padding-x-large"
+              "web": "--trakki-button-padding-x-large"
             }
           }
         }
@@ -122,7 +122,7 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "web": "--ttc-button-padding-x-small"
+              "web": "--trakki-button-padding-x-small"
             }
           }
         }
@@ -136,7 +136,7 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "web": "--ttc-button-padding-y-default"
+              "web": "--trakki-button-padding-y-default"
             }
           }
         }
@@ -148,7 +148,7 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "web": "--ttc-button-padding-y-large"
+              "web": "--trakki-button-padding-y-large"
             }
           }
         }
@@ -160,7 +160,7 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "web": "--ttc-button-padding-y-small"
+              "web": "--trakki-button-padding-y-small"
             }
           }
         }
@@ -175,7 +175,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-focus-ring-gap"
+            "web": "--trakki-focus-ring-gap"
           }
         }
       }
@@ -187,7 +187,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-focus-ring-width"
+            "web": "--trakki-focus-ring-width"
           }
         }
       }
@@ -201,7 +201,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-space-gap-2xl"
+            "web": "--trakki-space-gap-2xl"
           }
         }
       }
@@ -213,7 +213,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-space-gap-l"
+            "web": "--trakki-space-gap-l"
           }
         }
       }
@@ -225,7 +225,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-space-gap-m"
+            "web": "--trakki-space-gap-m"
           }
         }
       }
@@ -237,7 +237,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-space-gap-s"
+            "web": "--trakki-space-gap-s"
           }
         }
       }
@@ -249,7 +249,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-space-gap-xl"
+            "web": "--trakki-space-gap-xl"
           }
         }
       }
@@ -261,7 +261,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-space-gap-xs"
+            "web": "--trakki-space-gap-xs"
           }
         }
       }
@@ -276,7 +276,7 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "web": "--ttc-icon-size-default"
+              "web": "--trakki-icon-size-default"
             }
           }
         }
@@ -288,7 +288,7 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "web": "--ttc-icon-size-large"
+              "web": "--trakki-icon-size-large"
             }
           }
         }
@@ -300,7 +300,7 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "web": "--ttc-icon-size-small"
+              "web": "--trakki-icon-size-small"
             }
           }
         }
@@ -316,7 +316,7 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "web": "--ttc-input-padding-x-default"
+              "web": "--trakki-input-padding-x-default"
             }
           }
         }
@@ -328,7 +328,7 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "web": "--ttc-input-padding-x-large"
+              "web": "--trakki-input-padding-x-large"
             }
           }
         }
@@ -340,7 +340,7 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "web": "--ttc-input-padding-x-small"
+              "web": "--trakki-input-padding-x-small"
             }
           }
         }
@@ -354,7 +354,7 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "web": "--ttc-input-padding-y-default"
+              "web": "--trakki-input-padding-y-default"
             }
           }
         }
@@ -366,7 +366,7 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "web": "--ttc-input-padding-y-large"
+              "web": "--trakki-input-padding-y-large"
             }
           }
         }
@@ -378,7 +378,7 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "web": "--ttc-input-padding-y-small"
+              "web": "--trakki-input-padding-y-small"
             }
           }
         }
@@ -393,7 +393,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-space-inset-l"
+            "web": "--trakki-space-inset-l"
           }
         }
       }
@@ -405,7 +405,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-space-inset-m"
+            "web": "--trakki-space-inset-m"
           }
         }
       }
@@ -417,7 +417,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-space-inset-s"
+            "web": "--trakki-space-inset-s"
           }
         }
       }
@@ -429,7 +429,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-space-inset-xl"
+            "web": "--trakki-space-inset-xl"
           }
         }
       }
@@ -441,7 +441,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-space-inset-xs"
+            "web": "--trakki-space-inset-xs"
           }
         }
       }
@@ -455,7 +455,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-radius-container"
+            "web": "--trakki-radius-container"
           }
         }
       }
@@ -467,7 +467,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-radius-control"
+            "web": "--trakki-radius-control"
           }
         }
       }
@@ -479,7 +479,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-radius-pill"
+            "web": "--trakki-radius-pill"
           }
         }
       }
@@ -493,7 +493,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-status-pill-gap"
+            "web": "--trakki-status-pill-gap"
           }
         }
       }
@@ -505,7 +505,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-status-pill-padding-x"
+            "web": "--trakki-status-pill-padding-x"
           }
         }
       }
@@ -517,7 +517,7 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "web": "--ttc-status-pill-padding-y"
+            "web": "--trakki-status-pill-padding-y"
           }
         }
       }

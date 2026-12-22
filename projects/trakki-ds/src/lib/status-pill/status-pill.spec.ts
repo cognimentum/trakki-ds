@@ -7,8 +7,8 @@ import { ServiceStatus, StatusPill } from './status-pill';
 @Component({
   imports: [StatusPill],
   template: `
-    <ttc-status-pill id="default" [status]="status()" />
-    <ttc-status-pill id="custom" status="delays">Delays up to 10 min</ttc-status-pill>`,
+    <trakki-status-pill id="default" [status]="status()" />
+    <trakki-status-pill id="custom" status="delays">Delays up to 10 min</trakki-status-pill>`,
 })
 class Host {
   readonly status = signal<ServiceStatus>('normal');
@@ -26,12 +26,12 @@ describe('StatusPill', () => {
 
   it('defaults to normal service', () => {
     expect(pill('default').textContent?.trim()).toBe('Normal service');
-    expect(pill('default').classList).toContain('ttc-status-pill');
-    expect(pill('default').classList).toContain('ttc-status-pill--normal');
+    expect(pill('default').classList).toContain('trakki-status-pill');
+    expect(pill('default').classList).toContain('trakki-status-pill--normal');
   });
 
   const d = (markup: string) => /d="([^"]+)"/.exec(markup)?.[1];
-  const iconPath = (id: string) => pill(id).querySelector('ttc-icon path')?.getAttribute('d');
+  const iconPath = (id: string) => pill(id).querySelector('trakki-icon path')?.getAttribute('d');
 
   it('shows the check-circle icon, bold, for normal service', () => {
     expect(iconPath('default')).toBe(d(ICONS['check-circle'].bold));
@@ -45,8 +45,8 @@ describe('StatusPill', () => {
   ])('shows the %s class, default label and icon', async (status, label, icon) => {
     fixture.componentInstance.status.set(status);
     await fixture.whenStable();
-    expect(pill('default').classList).toContain(`ttc-status-pill--${status}`);
-    expect(pill('default').classList).not.toContain('ttc-status-pill--normal');
+    expect(pill('default').classList).toContain(`trakki-status-pill--${status}`);
+    expect(pill('default').classList).not.toContain('trakki-status-pill--normal');
     expect(pill('default').textContent?.trim()).toBe(label);
     expect(iconPath('default')).toBe(d(ICONS[icon].bold));
   });
@@ -56,6 +56,6 @@ describe('StatusPill', () => {
   });
 
   it('hides the icon from assistive tech', () => {
-    expect(pill('default').querySelector('ttc-icon')?.getAttribute('aria-hidden')).toBe('true');
+    expect(pill('default').querySelector('trakki-icon')?.getAttribute('aria-hidden')).toBe('true');
   });
 });

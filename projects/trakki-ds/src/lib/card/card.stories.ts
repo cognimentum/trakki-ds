@@ -26,21 +26,21 @@ export const UnionEntrances: Story = {
   render: () => ({
     template: `
       <div data-line="1" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; max-width: 1152px;">
-        <ttc-card heading="Front Street">
-          <ttc-card-detail icon="elevator">Step-free</ttc-card-detail>
-          <ttc-card-detail icon="clock">6 am – 1:30 am</ttc-card-detail>
-          <ttc-card-detail icon="map-pin">Front Street West, by the GO concourse</ttc-card-detail>
-        </ttc-card>
-        <ttc-card heading="York Street">
-          <ttc-card-detail icon="elevator">Step-free</ttc-card-detail>
-          <ttc-card-detail icon="clock">6 am – 1:30 am</ttc-card-detail>
-          <ttc-card-detail icon="map-pin">York and Front</ttc-card-detail>
-        </ttc-card>
-        <ttc-card heading="Bay Street">
-          <ttc-card-detail icon="stairs">Stairs only</ttc-card-detail>
-          <ttc-card-detail icon="clock">6 am – 10 pm</ttc-card-detail>
-          <ttc-card-detail icon="map-pin">Bay and Front</ttc-card-detail>
-        </ttc-card>
+        <trakki-card heading="Front Street">
+          <trakki-card-detail icon="elevator">Step-free</trakki-card-detail>
+          <trakki-card-detail icon="clock">6 am – 1:30 am</trakki-card-detail>
+          <trakki-card-detail icon="map-pin">Front Street West, by the GO concourse</trakki-card-detail>
+        </trakki-card>
+        <trakki-card heading="York Street">
+          <trakki-card-detail icon="elevator">Step-free</trakki-card-detail>
+          <trakki-card-detail icon="clock">6 am – 1:30 am</trakki-card-detail>
+          <trakki-card-detail icon="map-pin">York and Front</trakki-card-detail>
+        </trakki-card>
+        <trakki-card heading="Bay Street">
+          <trakki-card-detail icon="stairs">Stairs only</trakki-card-detail>
+          <trakki-card-detail icon="clock">6 am – 10 pm</trakki-card-detail>
+          <trakki-card-detail icon="map-pin">Bay and Front</trakki-card-detail>
+        </trakki-card>
       </div>`,
   }),
 };
@@ -50,10 +50,10 @@ export const WithBody: Story = {
   render: () => ({
     template: `
       <div data-line="1" style="max-width: 360px;">
-        <ttc-card heading="Bay Street">
-          <ttc-card-detail icon="stairs">Stairs only</ttc-card-detail>
+        <trakki-card heading="Bay Street">
+          <trakki-card-detail icon="stairs">Stairs only</trakki-card-detail>
           <p>Use Front Street or York Street for step-free access.</p>
-        </ttc-card>
+        </trakki-card>
       </div>`,
   }),
 };
@@ -65,10 +65,10 @@ export const Themes: Story = {
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; max-width: 1152px;">
         @for (line of ['', '1', '2']; track line) {
           <div [attr.data-line]="line || null">
-            <ttc-card [heading]="line ? 'Line ' + line : 'TTC base'">
-              <ttc-card-detail icon="elevator">Step-free</ttc-card-detail>
-              <ttc-card-detail icon="clock">6 am – 1:30 am</ttc-card-detail>
-            </ttc-card>
+            <trakki-card [heading]="line ? 'Line ' + line : 'TTC base'">
+              <trakki-card-detail icon="elevator">Step-free</trakki-card-detail>
+              <trakki-card-detail icon="clock">6 am – 1:30 am</trakki-card-detail>
+            </trakki-card>
           </div>
         }
       </div>`,

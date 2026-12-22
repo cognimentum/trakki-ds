@@ -4,44 +4,44 @@
 
 :host {
   display: block;
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
-  color: var(--ttc-color-text-primary);
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
+  color: var(--trakki-color-text-primary);
 }
 
-@include route-row.rows('ttc-route-diagram');
+@include route-row.rows('trakki-route-diagram');
 
 // Heading/M
-.ttc-route-diagram__heading {
-  font-family: var(--ttc-font-family-heading), system-ui, sans-serif;
-  font-size: var(--ttc-font-size-24);
-  line-height: var(--ttc-line-height-32);
-  font-weight: var(--ttc-font-weight-bold);
+.trakki-route-diagram__heading {
+  font-family: var(--trakki-font-family-heading), system-ui, sans-serif;
+  font-size: var(--trakki-font-size-24);
+  line-height: var(--trakki-line-height-32);
+  font-weight: var(--trakki-font-weight-bold);
 }
 
 // Body/S/Regular
-.ttc-route-diagram__legend {
+.trakki-route-diagram__legend {
   display: flex;
   align-items: center;
-  gap: var(--ttc-space-gap-xs);
-  margin: var(--ttc-space-gap-xs) 0 var(--ttc-space-gap-m);
-  color: var(--ttc-color-text-secondary);
-  font-size: var(--ttc-font-size-14);
-  line-height: var(--ttc-line-height-20);
+  gap: var(--trakki-space-gap-xs);
+  margin: var(--trakki-space-gap-xs) 0 var(--trakki-space-gap-m);
+  color: var(--trakki-color-text-secondary);
+  font-size: var(--trakki-font-size-14);
+  line-height: var(--trakki-line-height-20);
 }
 
-.ttc-route-diagram__block--stretch {
-  background: var(--ttc-color-surface-subtle);
-  border-radius: var(--ttc-radius-container);
+.trakki-route-diagram__block--stretch {
+  background: var(--trakki-color-surface-subtle);
+  border-radius: var(--trakki-radius-container);
 }
 
 // Body/S/SemiBold
-.ttc-route-diagram__stretch {
+.trakki-route-diagram__stretch {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--ttc-space-gap-xs);
-  padding: var(--ttc-space-inset-s) var(--ttc-space-inset-s) 0 calc(var(--ttc-track-size) + var(--ttc-layout-track-gap));
-  font-size: var(--ttc-font-size-14);
-  line-height: var(--ttc-line-height-20);
-  font-weight: var(--ttc-font-weight-semibold);
+  gap: var(--trakki-space-gap-xs);
+  padding: var(--trakki-space-inset-s) var(--trakki-space-inset-s) 0 calc(var(--trakki-track-size) + var(--trakki-layout-track-gap));
+  font-size: var(--trakki-font-size-14);
+  line-height: var(--trakki-line-height-20);
+  font-weight: var(--trakki-font-weight-semibold);
 }

@@ -1,5 +1,5 @@
 // The shell. Every value is a token; the one breakpoint comes from the
-// library's generated _breakpoints.scss (shipped in ttc-ds/styles).
+// library's generated _breakpoints.scss (shipped in trakki-ds/styles).
 @use 'breakpoints' as bp;
 
 :host {
@@ -11,21 +11,21 @@
 .skip-link {
   position: absolute;
   z-index: 2;
-  top: var(--ttc-space-inset-s);
-  left: var(--ttc-space-inset-s);
-  padding: var(--ttc-space-inset-s) var(--ttc-space-inset-m);
-  border-radius: var(--ttc-radius-control);
-  background: var(--ttc-color-surface-default);
-  color: var(--ttc-color-text-primary);
-  font-weight: var(--ttc-font-weight-semibold);
+  top: var(--trakki-space-inset-s);
+  left: var(--trakki-space-inset-s);
+  padding: var(--trakki-space-inset-s) var(--trakki-space-inset-m);
+  border-radius: var(--trakki-radius-control);
+  background: var(--trakki-color-surface-default);
+  color: var(--trakki-color-text-primary);
+  font-weight: var(--trakki-font-weight-semibold);
   transform: translateY(-200%);
 
   &:focus {
     transform: none;
     outline: none;
     box-shadow:
-      0 0 0 var(--ttc-focus-ring-gap) var(--ttc-color-surface-default),
-      0 0 0 var(--ttc-focus-ring-width) var(--ttc-color-border-focus);
+      0 0 0 var(--trakki-focus-ring-gap) var(--trakki-color-surface-default),
+      0 0 0 var(--trakki-focus-ring-width) var(--trakki-color-border-focus);
   }
 }
 
@@ -35,13 +35,13 @@ main {
 }
 
 .footer {
-  padding: var(--ttc-space-gap-xl) var(--ttc-layout-gutter);
+  padding: var(--trakki-space-gap-xl) var(--trakki-layout-gutter);
   // Room for the phone tab bar, which sits over the bottom of the page
-  padding-bottom: calc(var(--ttc-space-80) + env(safe-area-inset-bottom));
-  color: var(--ttc-color-text-secondary);
+  padding-bottom: calc(var(--trakki-space-80) + env(safe-area-inset-bottom));
+  color: var(--trakki-color-text-secondary);
   // Body/S/Regular
-  font-size: var(--ttc-font-size-14);
-  line-height: var(--ttc-line-height-20);
+  font-size: var(--trakki-font-size-14);
+  line-height: var(--trakki-line-height-20);
 
   p {
     margin: 0;
@@ -49,40 +49,40 @@ main {
   }
 
   @media (min-width: bp.$wide-from) {
-    padding-bottom: var(--ttc-space-gap-xl);
+    padding-bottom: var(--trakki-space-gap-xl);
   }
 }
 
 // Demo dialog: native <dialog>, so focus is trapped and Esc closes it
 .demo {
   box-sizing: border-box;
-  width: min(100% - var(--ttc-space-32), var(--ttc-space-80) * 6);
-  padding: var(--ttc-space-inset-l);
+  width: min(100% - var(--trakki-space-32), var(--trakki-space-80) * 6);
+  padding: var(--trakki-space-inset-l);
   border: none;
-  border-radius: var(--ttc-radius-container);
-  background: var(--ttc-color-surface-default);
-  color: var(--ttc-color-text-primary);
+  border-radius: var(--trakki-radius-container);
+  background: var(--trakki-color-surface-default);
+  color: var(--trakki-color-text-primary);
 
   &::backdrop {
-    background: var(--ttc-color-overlay-scrim);
+    background: var(--trakki-color-overlay-scrim);
   }
 }
 
 // Heading/M
 .demo__title {
-  margin: 0 0 var(--ttc-space-gap-s);
-  font-family: var(--ttc-font-family-heading), system-ui, sans-serif;
-  font-size: var(--ttc-font-size-24);
-  line-height: var(--ttc-line-height-32);
+  margin: 0 0 var(--trakki-space-gap-s);
+  font-family: var(--trakki-font-family-heading), system-ui, sans-serif;
+  font-size: var(--trakki-font-size-24);
+  line-height: var(--trakki-line-height-32);
 }
 
 .demo__intro {
-  margin: 0 0 var(--ttc-space-gap-m);
-  color: var(--ttc-color-text-secondary);
+  margin: 0 0 var(--trakki-space-gap-m);
+  color: var(--trakki-color-text-secondary);
 }
 
-.demo ttc-field-group {
-  margin-bottom: var(--ttc-space-gap-l);
+.demo trakki-field-group {
+  margin-bottom: var(--trakki-space-gap-l);
 }
 
 .demo__option strong {

@@ -5,95 +5,95 @@
 :host {
   display: flex;
   align-items: flex-start;
-  gap: var(--ttc-space-gap-m);
-  padding: var(--ttc-space-inset-m);
-  background: var(--ttc-color-surface-default);
-  border: var(--ttc-border-width-1) solid var(--_edge);
-  border-left-width: var(--ttc-border-width-4);
-  border-radius: var(--ttc-radius-container);
-  color: var(--ttc-color-text-primary);
+  gap: var(--trakki-space-gap-m);
+  padding: var(--trakki-space-inset-m);
+  background: var(--trakki-color-surface-default);
+  border: var(--trakki-border-width-1) solid var(--_edge);
+  border-left-width: var(--trakki-border-width-4);
+  border-radius: var(--trakki-radius-container);
+  color: var(--trakki-color-text-primary);
 }
 
-:host(.ttc-alert--normal) {
-  --_edge: var(--ttc-color-feedback-success);
+:host(.trakki-alert--normal) {
+  --_edge: var(--trakki-color-feedback-success);
 }
 
-:host(.ttc-alert--delays) {
-  --_edge: var(--ttc-color-feedback-warning);
+:host(.trakki-alert--delays) {
+  --_edge: var(--trakki-color-feedback-warning);
 }
 
-:host(.ttc-alert--major-delays),
-:host(.ttc-alert--no-service) {
-  --_edge: var(--ttc-color-feedback-error);
+:host(.trakki-alert--major-delays),
+:host(.trakki-alert--no-service) {
+  --_edge: var(--trakki-color-feedback-error);
 }
 
-:host(.ttc-alert--planned) {
-  --_edge: var(--ttc-color-feedback-info);
+:host(.trakki-alert--planned) {
+  --_edge: var(--trakki-color-feedback-info);
 }
 
 // Bold — the line block: no edge, no radius, roomier.
-:host(.ttc-alert--bold) {
-  padding: var(--ttc-space-inset-l) var(--ttc-space-inset-xl);
-  background: var(--ttc-theme-block);
+:host(.trakki-alert--bold) {
+  padding: var(--trakki-space-inset-l) var(--trakki-space-inset-xl);
+  background: var(--trakki-theme-block);
   border: none;
   border-radius: 0;
-  color: var(--ttc-theme-on-block);
+  color: var(--trakki-theme-on-block);
 }
 
 // Plain — text on the page; the row around it brings the gutters and the
 // route track (Line status pattern).
-:host(.ttc-alert--plain) {
-  padding: var(--ttc-space-inset-m) 0;
+:host(.trakki-alert--plain) {
+  padding: var(--trakki-space-inset-m) 0;
   background: none;
   border: none;
   border-radius: 0;
 }
 
-.ttc-alert__content {
+.trakki-alert__content {
   display: flex;
   flex-direction: column;
-  gap: var(--ttc-space-gap-xs);
+  gap: var(--trakki-space-gap-xs);
   flex: 1;
   min-width: 0;
 }
 
 // The pill wraps below the title when the title would get narrower than
 // layout/title-min (a phone, a narrow column) — the title never gets squeezed.
-.ttc-alert__header {
+.trakki-alert__header {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: var(--ttc-space-gap-s);
+  gap: var(--trakki-space-gap-s);
 }
 
 // The line badge sits in the title row (not its own column), so on a phone
 // the body and meta use the card's full width.
-.ttc-alert__title {
+.trakki-alert__title {
   display: flex;
   align-items: flex-start;
-  gap: var(--ttc-space-gap-s);
-  flex: 1 1 var(--ttc-layout-title-min);
+  gap: var(--trakki-space-gap-s);
+  flex: 1 1 var(--trakki-layout-title-min);
 }
 
-.ttc-alert__badge {
+.trakki-alert__badge {
   flex-shrink: 0;
 }
 
 // Body/M/Bold
-.ttc-alert__heading {
+.trakki-alert__heading {
   flex: 1;
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
-  font-size: var(--ttc-font-size-16);
-  line-height: var(--ttc-line-height-24);
-  font-weight: var(--ttc-font-weight-bold);
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
+  font-size: var(--trakki-font-size-16);
+  line-height: var(--trakki-line-height-24);
+  font-weight: var(--trakki-font-weight-bold);
 }
 
 // Body/M/Regular — hidden when nothing is projected.
-.ttc-alert__body {
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
-  font-size: var(--ttc-font-size-16);
-  line-height: var(--ttc-line-height-24);
-  font-weight: var(--ttc-font-weight-regular);
+.trakki-alert__body {
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
+  font-size: var(--trakki-font-size-16);
+  line-height: var(--trakki-line-height-24);
+  font-weight: var(--trakki-font-weight-regular);
 
   &:empty {
     display: none;
@@ -101,14 +101,14 @@
 }
 
 // Body/S/Regular — secondary grey on the card, the block's text colour in Bold.
-.ttc-alert__meta {
-  color: var(--ttc-color-text-secondary);
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
-  font-size: var(--ttc-font-size-14);
-  line-height: var(--ttc-line-height-20);
-  font-weight: var(--ttc-font-weight-regular);
+.trakki-alert__meta {
+  color: var(--trakki-color-text-secondary);
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
+  font-size: var(--trakki-font-size-14);
+  line-height: var(--trakki-line-height-20);
+  font-weight: var(--trakki-font-weight-regular);
 }
 
-:host(.ttc-alert--bold) .ttc-alert__meta {
-  color: var(--ttc-theme-on-block);
+:host(.trakki-alert--bold) .trakki-alert__meta {
+  color: var(--trakki-theme-on-block);
 }

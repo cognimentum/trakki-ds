@@ -149,8 +149,8 @@ npm run tokens:refresh   # tokens:sync (Figma dump → tokens/*.json) + tokens:b
 npm run tokens:test      # node --test for scripts/ (the sync transform)
 npm run icons:build      # icons/icons.json → projects/trakki-ds/src/lib/icon/icons.generated.ts
 
-npx ng test ttc-ds --watch=false   # component unit tests (Vitest)
-npx ng build ttc-ds                # build the library to dist/ttc-ds
+npx ng test trakki-ds --watch=false   # component unit tests (Vitest)
+npx ng build trakki-ds                # build the library to dist/trakki-ds
 npm run storybook                  # Storybook dev server, port 6006
 npm run build-storybook            # static Storybook → storybook-static/
 
@@ -162,10 +162,10 @@ npm run app:share                  # production build, served on :4400 — then 
 
 ## Repo layout
 
-Angular 21 CLI workspace: one library, `ttc-ds`, its Storybook, and the
+Angular 21 CLI workspace: one library, `trakki-ds`, its Storybook, and the
 showcase app `transit-app` (Step 4), which imports the library from its
-build (`dist/ttc-ds`) like any consumer. `ttc-ds` and the `--ttc-` CSS prefix are **placeholders**
-until the project has a real name (`project-spec.md` §8).
+build (`dist/trakki-ds`) like any consumer. "TTC" in the code means the
+agency (the TTC base theme, TTC black), never the library.
 
 - `tokens/` — token **sources**, generated, never hand-edited:
   `primitives.json`, `tokens.json` (Light), `tokens.dark.json` (Dark),
@@ -197,7 +197,7 @@ until the project has a real name (`project-spec.md` §8).
 - `projects/trakki-ds/.storybook/` — Storybook 10 (`@storybook/angular-vite`),
   with the a11y and pseudo-states addons.
 
-**Components only use `var(--ttc-…)`** — never a hardcoded value — and
+**Components only use `var(--trakki-…)`** — never a hardcoded value — and
 the token CSS is loaded once globally, never imported by a component.
 
 ## Token pipeline

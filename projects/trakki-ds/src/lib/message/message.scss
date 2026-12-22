@@ -6,56 +6,56 @@
 :host {
   display: flex;
   align-items: flex-start;
-  gap: var(--ttc-space-gap-m);
-  padding: var(--ttc-space-inset-l);
-  border-radius: var(--ttc-radius-container);
-  background: var(--ttc-color-surface-subtle);
-  color: var(--ttc-color-text-primary);
-  font-family: var(--ttc-font-family-body), system-ui, sans-serif;
+  gap: var(--trakki-space-gap-m);
+  padding: var(--trakki-space-inset-l);
+  border-radius: var(--trakki-radius-container);
+  background: var(--trakki-color-surface-subtle);
+  color: var(--trakki-color-text-primary);
+  font-family: var(--trakki-font-family-body), system-ui, sans-serif;
 }
 
-.ttc-message__icon {
+.trakki-message__icon {
   flex-shrink: 0;
 }
 
-:host(.ttc-message--error) .ttc-message__icon {
-  color: var(--ttc-color-feedback-error);
+:host(.trakki-message--error) .trakki-message__icon {
+  color: var(--trakki-color-feedback-error);
 }
 
-:host(.ttc-message--success) .ttc-message__icon {
-  color: var(--ttc-color-feedback-success);
+:host(.trakki-message--success) .trakki-message__icon {
+  color: var(--trakki-color-feedback-success);
 }
 
-.ttc-message__content {
+.trakki-message__content {
   display: flex;
   flex-direction: column;
-  gap: var(--ttc-space-gap-s);
+  gap: var(--trakki-space-gap-s);
   min-width: 0;
 }
 
 // Heading/S
-.ttc-message__heading {
-  font-family: var(--ttc-font-family-heading), system-ui, sans-serif;
-  font-size: var(--ttc-font-size-20);
-  line-height: var(--ttc-line-height-28);
-  font-weight: var(--ttc-font-weight-bold);
+.trakki-message__heading {
+  font-family: var(--trakki-font-family-heading), system-ui, sans-serif;
+  font-size: var(--trakki-font-size-20);
+  line-height: var(--trakki-line-height-28);
+  font-weight: var(--trakki-font-weight-bold);
 }
 
 // Body/M/Regular
-.ttc-message__body {
-  font-size: var(--ttc-font-size-16);
-  line-height: var(--ttc-line-height-24);
+.trakki-message__body {
+  font-size: var(--trakki-font-size-16);
+  line-height: var(--trakki-line-height-24);
 
   &:empty {
     display: none;
   }
 }
 
-.ttc-message__actions {
+.trakki-message__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--ttc-space-gap-s);
-  padding-top: var(--ttc-space-gap-xs);
+  gap: var(--trakki-space-gap-s);
+  padding-top: var(--trakki-space-gap-xs);
 
   &:empty {
     display: none;
