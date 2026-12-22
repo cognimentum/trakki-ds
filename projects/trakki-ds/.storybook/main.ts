@@ -10,6 +10,8 @@ const workspaceRoot = path.resolve(dirname, '../../../');
 
 const config: StorybookConfig = {
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|mdx)'],
+  // The logo and the browser tab icon
+  staticDirs: ['./public'],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y', 'storybook-addon-pseudo-states'],
   framework: {
     name: '@storybook/angular-vite',
