@@ -30,20 +30,14 @@ points to.
   sync with `project-spec.md` (see that file's own "Keeping this file
   in sync" section — the same obligation applies here).
 
-## Shorthand: always link it
+## Where files go
 
-When a reply names one of these, link it the first time: a file path with
-the current line (`docs/project-spec.md:776`, found with grep at that
-moment, since lines move) or the Notion page. Never a bare "§9" or "M2".
-
-| Term | Where it lives |
-|---|---|
-| Spec §1–§10 | `docs/project-spec.md`, its `## N.` headings |
-| Spec §9 step N (e.g. step 7, Dark mode) | the numbered list in spec §9 |
-| M0–M6 (app milestones) | spec §9, Step 4; Component Roadmap → *Step 4 — Showcase app* |
-| Step 0–4 (audit → reimagine → invent → app) | Component Roadmap |
-| Phase 1–4, readiness tests | AI-Readiness Roadmap (Notion *Archive*); tests in the AI Readiness Report |
-| AC-2b, LP-A, US-1, AA-1… | Figma exploration frames (named on the Component Roadmap Log) |
+- `docs/` — how the system works today, and why.
+- `docs/designs/` — finished designs, one per feature. Write new ones here.
+- `docs/audits/` — dated snapshots, never updated.
+- `docs/superpowers/plans/` — working plans, local only (gitignored).
+- Session workflow, Notion pages and private links go in `CLAUDE.local.md`
+  (gitignored), never in a tracked file.
 
 ## Voice and tone
 
@@ -78,39 +72,8 @@ https://www.figma.com/design/2oz9sKbl4Iz2BeTEaTJjM8 (fileKey
 `2oz9sKbl4Iz2BeTEaTJjM8`, team Playground) — the showcase app's screens,
 built only from the *published* design system library, never local copies.
 
-## Notion
+## Changing the design system
 
-Research and inspiration live in Notion, readable through the Notion
-MCP connection: [Transit](https://app.notion.com/p/2b2ad8c9fe9f80ab89daff35ee054f8f)
-(project page) and its
-[🔖 Reference Links](https://app.notion.com/p/3b3ad8c9fe9f804cac0ac738eb47939f)
-database. Check it when looking for inspiration or prior research.
-Case-study ideas for the portfolio are parked in
-[Case Study — Ideas & Story Beats](https://app.notion.com/p/3f0ad8c9fe9f8185b29dea5d207a3066)
-(also under Transit) — add new story beats or assets to capture there,
-not in this repo.
-The component plan (audit → reimagine → invent, build order, findings)
-lives in [Component Roadmap](https://app.notion.com/p/3f0ad8c9fe9f81fda3a6f874ded4340f) —
-tick items and add findings there as work progresses.
-Every new idea, "good enough for now" item or stray thought goes to the
-[Ideas](https://app.notion.com/p/41ead8c9fe9f81138106e5d1eb1f7824) database
-(under Transit) — status Inbox, a title and where it came from; the owner
-triages it later (Track, Size, Energy, Trigger). You may propose values for
-a small batch and write only what they confirm; never set them unprompted.
-If Notion isn't connected in a session, say so and ask where to hold the
-idea; never drop it silently.
-
-**The order of work lives on one page:** the
-[📍 Now](https://app.notion.com/p/407ad8c9fe9f8122bdd4ced0a6f5eeae) page. No
-other page or doc lists what's next; link to it. Starting a session? Run the
-project skill `.claude/skills/pickup`. Refresh it with `track-state`, from
-evidence, never from memory. The Notion *Transit* page is the one entry
-point: put new thoughts in Ideas, not on new pages. At the end of a session, update Now and offer to save state, triage
-5 Inbox items and commit.
-Stopping with work unfinished, or asked whether the session is safe to
-close? Run the project skill `.claude/skills/save-state` (also when the owner
-says "handoff" here); it writes `docs/state/`. When citing a repo doc,
-quote the 2–3 lines that matter in chat.
 [`docs/figma-build-notes.md`](docs/figma-build-notes.md) opens with a
 quick reference of Figma node IDs and the recipe for a new component
 doc page.
@@ -119,7 +82,8 @@ doc page.
 once led to a design that missed existing work):
 1. Read `project-spec.md` §1 (principles, expression × theme) and §9
    (doc page template) in full, not just the *Next up* line.
-2. Read the Component Roadmap's **Ground rules** in Notion.
+2. Read the Component Roadmap's **Ground rules** (the owner's private
+   Notion; say so if you can't open it).
 3. Search the Figma file for an existing preview of the component (by
    name, across pages) — patterns often appear in other pages' Examples
    first.

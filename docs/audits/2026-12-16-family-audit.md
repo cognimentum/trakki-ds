@@ -1,7 +1,7 @@
 # Family audit
 
 Run on 2026-12-16. This is a dated snapshot: it isn't updated as components
-change. For what's connected to what now, see [system-map.md](system-map.md).
+change. For what's connected to what now, see [system-map.md](../system-map.md).
 
 ## Result
 

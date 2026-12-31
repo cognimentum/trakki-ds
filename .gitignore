@@ -54,3 +54,11 @@ projects/trakki-ds/documentation.json
 icons/.figma-icons.json
 # Session state written by the save-state skill (local only)
 docs/state/
+# Local only: the owner's session workflow, and a third-party skill
+CLAUDE.local.md
+.claude/skills/pickup/
+.claude/skills/save-state/
+.claude/skills/track-state/
+.claude/skills/angular-developer/
+# Working plans; finished designs go to docs/designs/
+docs/superpowers/plans/

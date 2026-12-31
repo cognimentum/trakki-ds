@@ -10,12 +10,9 @@ notes (Plugin API gotchas, layout fixes) live in
 decision log entry" references below point into `decision-log.md`.
 
 Research links, inspiration, and general project-management notes stay in
-Notion — this doc covers architecture and design decisions only. Notion:
-[**Transit**](https://app.notion.com/p/2b2ad8c9fe9f80ab89daff35ee054f8f)
-(project page), including the
-[**🔖 Reference Links**](https://app.notion.com/p/3b3ad8c9fe9f804cac0ac738eb47939f)
-database of design systems, Figma libraries and articles used as
-inspiration. These are private to the owner's Notion workspace.
+the owner's private Notion workspace. This doc covers architecture and
+design decisions only. Where it names a Notion page or database (*Ideas*,
+*Now*, *Finish line*), that page is private.
 
 **`README.md` (repo root) is a derived summary of this doc's current
 state** — whenever a change here moves a roadmap step to done, changes
@@ -288,8 +285,7 @@ something about the system that nothing else does, or fixes something that
 would mislead a rider. The current area is **design system**: a reviewer
 can follow **any** component from Figma to code. The sentences
 and the process are on the Notion
-[Finish line](https://app.notion.com/p/432ad8c9fe9f81279fcec001cf84dd2f)
-page; the score is on *Now*.
+*Finish line* page; the score is on *Now*.
 
 **Design system in v1:** the foundations, every current component and
 pattern, plus **Field group** (a legend and one error for the group) and a
@@ -297,7 +293,7 @@ pattern, plus **Field group** (a legend and one error for the group) and a
 finished with all four parts in the table above. Add a component only if a
 realistic rider task can't be built well with what exists. One family
 audit, two new components at most (Field group is one), then the list is
-closed and new gaps go to *Ideas*. The [family audit](family-audit.md)
+closed and new gaps go to *Ideas*. The [family audit](audits/2026-12-16-family-audit.md)
 (2026-12-16) added only Field group, so **the list is closed**. Select, Switch, error summary, Tabs and
 overlays stay out.
 
@@ -1002,7 +998,7 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    phone and wraps from 768px. **Form layout** (same day) is a pattern, not a
    component: one column, one main button, errors next to what's wrong, and
    focus on the first field with a problem (design in
-   `docs/superpowers/specs/2026-12-16-field-group-form-layout-design.md`).
+   `docs/designs/2026-12-16-field-group-form-layout-design.md`).
    **Checkbox & Radio** done (Figma + Angular) — conventional
    on purpose; the selected radio is a station (4px TTC-black ring, the
    line's tint inside). Creativity for selection goes to **line filter
@@ -1013,7 +1009,7 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    each affected stretch one neutral block, elevator outages on their own
    rows for step-free riders. On the app's Line page and in the Line Status
    pattern (design in
-   `docs/superpowers/specs/2026-12-08-route-diagram-design.md`).
+   `docs/designs/2026-12-08-route-diagram-design.md`).
    **App file updated (2026-12-09):** the diagram on the Line 2 screens and
    the Dufferin elevator on the Home disruption screens; app audit clean.
    **M3 done.** **Combobox (M4, 2026-12-09):** `<trakki-combobox>` and the
@@ -1026,11 +1022,11 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    learn first whether the trip is step-free today, then read it as a line;
    a broken elevator comes with a way around and an Undo. The trip is in the
    address. Stations only: no place search or travel minutes (design in
-   `docs/superpowers/specs/2026-12-09-trip-planner-design.md`). App file:
+   `docs/designs/2026-12-09-trip-planner-design.md`). App file:
    four Plan screens, phone and wide; app audit clean. Tried on a phone by
    the owner. **M4 done.**
    **Current area:** design system (§1). The order of work is on the Notion
-   [Now](https://app.notion.com/p/407ad8c9fe9f8122bdd4ced0a6f5eeae) page.
+   *Now* page.
    Open follow-ups: Line 6 (Finch West)
    colour + Theme mode; the Hero eyebrow bullet could use
    `<trakki-line-badge>`; an Anatomy section for Button and Hero; Dark mode

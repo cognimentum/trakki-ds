@@ -15,6 +15,26 @@ originally logged.
 
 ---
 
+### 2026-12-31 — What the public repo holds
+
+**Decided:** the repo keeps what helps someone use or inspect the system.
+The owner's session workflow stays on their computer.
+
+- Local only: the `pickup`, `save-state` and `track-state` skills, and
+  `CLAUDE.local.md`, which takes the Notion and session rules out of
+  `CLAUDE.md`.
+- `ds-change` and `voice-and-tone` stay: they show how an agent works with
+  the system.
+- Removed from the repo: the third-party `angular-developer` skill, a
+  finished plan, and two notes about organising Notion (moved to Notion).
+- Finished designs are in `docs/designs/`. The family audit joins
+  `docs/audits/`.
+- `projects/`, `tokens/`, `icons/` and `scripts/` don't move.
+
+**Why:** the repo is about to be public, and half of `.claude/` was about how
+the owner works, not about Trakki. The code folders already follow the
+Angular workspace layout, so moving them adds risk and no clarity.
+
 ### 2026-12-31 — Segmented control wraps on a phone
 
 **Decided:** when a Segmented control runs out of room, its label moves above
@@ -179,7 +199,7 @@ the message below the options, as Text field has it; an error summary.
 **Decided:** v1 adds one component, Field group, and one pattern, Form
 layout. The second component slot stays unused and the list is closed.
 
-- The audit is in [family-audit.md](family-audit.md), one table per family.
+- The audit is in [the family audit](audits/2026-12-16-family-audit.md), one table per family.
 - New gaps go to the Notion *Ideas* database.
 
 **Why:** the app builds a group with a legend by hand in three places (Home,
@@ -343,7 +363,7 @@ at…). The trip redraws, with **Undo**.
 - With step-free off, the top shows stops and transfers; a broken elevator
   still shows on its station.
 - The rider word is **transfer**, not "change" (voice-and-tone word list).
-- Design: `docs/superpowers/specs/2026-12-09-trip-planner-design.md`.
+- Design: `docs/designs/2026-12-09-trip-planner-design.md`.
 
 **Why:** one pattern for every case is easy to learn, and a way around is
 what the journey promises. "Transfer" is TTC usage and what the code says.

@@ -107,6 +107,8 @@ npm run icons:build                # regenerate icons after editing icons/icons.
 | How the system works today | [`docs/project-spec.md`](docs/project-spec.md) |
 | What the system promises on accessibility | [`docs/accessibility.md`](docs/accessibility.md) |
 | Why each decision was made | [`docs/decision-log.md`](docs/decision-log.md) |
+| The design behind a feature | [`docs/designs/`](docs/designs/) |
+| Dated audits of the system | [`docs/audits/`](docs/audits/) |
 | Getting tokens from Figma into CSS | [`docs/token-pipeline.md`](docs/token-pipeline.md) |
 | How the Figma file was built | [`docs/figma-build-notes.md`](docs/figma-build-notes.md) |
 | Angular library | [`projects/trakki-ds/`](projects/trakki-ds/) |

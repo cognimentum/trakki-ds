@@ -1,7 +1,7 @@
 # Field group and Form layout: design
 
 Agreed on 2026-12-16. Step 5 of v1. The need comes from the
-[family audit](../../family-audit.md): the app builds a group with a title by
+[family audit](../audits/2026-12-16-family-audit.md): the app builds a group with a title by
 hand on My lines, All alerts and the Demo panel.
 
 ## Brief
@@ -106,7 +106,7 @@ The hand-built styles these replace are removed.
 - App tests: focus after a failed submit.
 - 320, 375 and 1280px with no sideways page scroll.
 - Contrast calculated, doc audit clean, `npm run system-map`.
-- The three checks in [accessibility.md](../../accessibility.md). The
+- The three checks in [accessibility.md](../accessibility.md). The
   VoiceOver one needs a phone and a person.
 
 ## Order of work
