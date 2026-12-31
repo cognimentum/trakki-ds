@@ -48,7 +48,7 @@ export const AllStatuses: Story = {
   parameters: { controls: { disable: true } },
   render: () => ({
     template: `
-      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 480px)); gap: 24px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 480px)); gap: 24px; max-width: 984px;">
         ${STATUSES.map((s) =>
           ['default', 'bold']
             .map(
@@ -68,7 +68,7 @@ export const Themes: Story = {
   parameters: { controls: { disable: true } },
   render: () => ({
     template: `
-      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 560px)); gap: 24px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 560px)); gap: 24px; max-width: 1144px;">
         <trakki-alert expression="bold" status="planned" heading="Service changes this weekend" meta="Posted 9:00 am · Sat–Sun">Lines 1 and 5 have planned closures. Check your line before you travel.</trakki-alert>
         <trakki-alert expression="bold" line="1" status="delays" heading="Delays at St Clair" meta="Posted 8:12 am">A train is held at St Clair for a medical emergency. Allow an extra 10 minutes.</trakki-alert>
         <trakki-alert expression="bold" line="2" status="delays" heading="Signal problem at Kipling" meta="Posted 1:52 pm · until 3 pm">Trains are moving slowly between Kipling and Jane.</trakki-alert>

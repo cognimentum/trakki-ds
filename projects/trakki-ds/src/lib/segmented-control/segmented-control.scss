@@ -4,9 +4,13 @@
 // (ViewEncapsulation.None) so the projected input can be styled; every
 // selector is prefixed .trakki-segment*. See the Figma Segmented Control page.
 
+// Out of room (a phone, a narrow column): the label moves above the track,
+// then the options wrap onto a second row and fill the width.
 .trakki-segmented-control {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
+  max-width: 100%;
   gap: var(--trakki-space-gap-s);
   font-family: var(--trakki-font-family-body), system-ui, sans-serif;
   color: var(--trakki-color-text-primary);
@@ -19,9 +23,12 @@
   font-weight: var(--trakki-font-weight-semibold);
 }
 
-// 40px: 4px inset around 32px segments
+// 40px on one row: 4px inset around 32px segments
 .trakki-segmented-control__track {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  box-sizing: border-box;
   gap: var(--trakki-space-4);
   padding: var(--trakki-space-4);
   background: var(--trakki-color-surface-default);
@@ -29,9 +36,15 @@
   border-radius: var(--trakki-radius-control);
 }
 
+.trakki-segment {
+  display: flex;
+  flex: 1 0 auto;
+}
+
 .trakki-segment__row {
   position: relative;
-  display: inline-flex;
+  display: flex;
+  flex: 1;
   cursor: pointer;
 
   &:has(.trakki-segment__input:disabled) {
@@ -51,8 +64,10 @@
 
 // Body/M/SemiBold, 32px tall
 .trakki-segment__pill {
-  display: inline-flex;
+  display: flex;
+  flex: 1;
   align-items: center;
+  justify-content: center;
   padding: var(--trakki-space-4) var(--trakki-space-inset-m);
   border-radius: var(--trakki-radius-control);
   font-size: var(--trakki-font-size-16);

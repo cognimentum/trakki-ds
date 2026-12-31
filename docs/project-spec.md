@@ -351,7 +351,8 @@ owner's site.
   documentation page with Themes & tones) and `Count Badge` (component set
   + documentation page) and `Accessibility Status` (component set +
   documentation page) and `Segmented Control` (`Segment` set +
-  `Segmented control` component + documentation page) and `Link`
+  `Segmented control` component + documentation page; in code it wraps on
+  a phone, label first, then the options) and `Link`
   (component set + documentation page) and `Accordion` (`Accordion item`
   set + documentation page) and `Card` (`Card` + `Card detail`
   components + documentation page with Themes & tones) and `Track

@@ -15,6 +15,20 @@ originally logged.
 
 ---
 
+### 2026-12-31 — Segmented control wraps on a phone
+
+**Decided:** when a Segmented control runs out of room, its label moves above
+the track, then the options wrap onto a second row and fill the width. With
+enough room it looks the same as before.
+
+- Checked at 320, 375 and 1280 with two and four options.
+- In the app, "Group by" on All alerts sits above the switch at 320.
+- Alert didn't need a change. Two of its stories forced two columns on a
+  phone; they now use one.
+
+**Why:** the control promises two to four options, but four were 412px wide in
+a 288px space, so the page scrolled sideways (WCAG 1.4.10).
+
 ### 2026-12-31 — An accessibility failure stops the build
 
 **Decided:** `npm run a11y:test` opens every story in Chrome and runs axe on
