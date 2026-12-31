@@ -1027,8 +1027,9 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    the owner. **M4 done.**
    **Public site (2026-12-31):** one GitHub Pages site with three addresses:
    the home page (`projects/home-page`), the app at `/app/` and Storybook at
-   `/storybook/`. `npm run site` serves it locally the same way. Not deployed
-   yet.
+   `/storybook/`. `npm run site` serves it locally the same way. Live at
+   https://cognimentum.github.io/trakki-ds/. The `Deploy site` workflow
+   publishes it, by hand.
    **Current area:** design system (§1). The order of work is on the Notion
    *Now* page.
    Open follow-ups: Line 6 (Finch West)

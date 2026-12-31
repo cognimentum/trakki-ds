@@ -16,6 +16,10 @@ more than one step away. And riders check on a phone, often on a
 platform, so every component and screen is designed for the phone
 first.
 
+**See it live:** [home page](https://cognimentum.github.io/trakki-ds/) ·
+[components in Storybook](https://cognimentum.github.io/trakki-ds/storybook/?path=/docs/components-hero--docs) ·
+[companion app](https://cognimentum.github.io/trakki-ds/app/)
+
 *Not an official TTC product.*
 
 I built it with AI assistance: Claude Code, connected to Figma and
@@ -76,7 +80,7 @@ The full reasoning is in the [decision log](docs/decision-log.md).
 
 The library, its Figma file and the showcase app are built, in Light mode
 with the TTC base theme and Lines 1–5. Now: finishing the design system for
-version 1 (Storybook online, every component documented and checked). Nothing is deployed yet.
+version 1, with every component documented and checked.
 
 The detailed roadmap is in [`docs/project-spec.md`](docs/project-spec.md) §9.
 
