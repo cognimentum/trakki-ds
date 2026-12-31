@@ -15,6 +15,20 @@ originally logged.
 
 ---
 
+### 2026-12-31 — Pressed tertiary Button on colour uses the line's colour
+
+**Decided:** on colour, the pressed tertiary Button uses
+`theme/block-action-secondary-active` as its background, the same token as
+the pressed secondary Button.
+
+- Label contrast when pressed, calculated on all six blocks: 9.45:1 on the
+  TTC base, 13.09:1 on Line 4, and 7.62–14.47:1 on Lines 1, 2, 3 and 5.
+- No new token. Code only: the Figma `Button / On colour` set has no
+  tertiary variants yet.
+
+**Why:** the button inherited `action/secondary-active`, a light grey. Under
+the white label of the TTC base and Line 4 blocks, that gave 1.25:1.
+
 ### 2026-12-21 — The code is renamed to Trakki
 
 **Decided:** `ttc` becomes `trakki` in the code, in one scripted change: the

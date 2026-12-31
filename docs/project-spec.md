@@ -970,7 +970,8 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    and 1280. **Button `tertiary` built (2026-10-27):** an underlined
    label (1px, 2px on hover, 4px offset), no fill or border, the full
    button padding; pressed uses `action/secondary-active`; on colour the
-   label is `theme/on-block` (code only for now). Figma: 15 Tertiary
+   label is `theme/on-block` and pressed uses
+   `theme/block-action-secondary-active` (code only for now). Figma: 15 Tertiary
    variants in `Button`, documented. "Edit my lines" uses it. **App file
    Home screens built (2026-10-28):** first visit, normal (Line 2, with
    Coming up) and step-free first (Lines 1 and 2), phone and wide, from

@@ -169,6 +169,10 @@
 
   &.trakki-button--tertiary {
     color: var(--trakki-theme-on-block);
+
+    &:active:not(:disabled) {
+      background: var(--trakki-theme-block-action-secondary-active);
+    }
   }
 
   &:disabled {
