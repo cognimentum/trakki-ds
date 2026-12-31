@@ -1,10 +1,10 @@
-# Deploys the showcase app to GitHub Pages.
+# Deploys the public site to GitHub Pages: the home page, the app at /app/
+# and Storybook at /storybook/.
 #
-# Manual only for now (workflow_dispatch): publishing waits for the project
-# name and a GitHub repo (Notion: Parked Refinements → Name). When both
-# exist, add `push: branches: [main]` under `on:` and enable Pages
-# (Settings → Pages → Source: GitHub Actions).
-name: Deploy app
+# Manual only (Actions → Deploy site → Run workflow). To publish on every
+# push, add `push: branches: [main]` under `on:`. Pages must be on:
+# Settings → Pages → Source: GitHub Actions.
+name: Deploy site
 
 on:
   workflow_dispatch:
@@ -34,12 +34,12 @@ jobs:
       # axe on every story, in the runner's own Chrome: a violation stops the deploy
       - run: npm run a11y:test
       # Pages serves the repo under /<repo-name>/
-      - run: npx ng build transit-app --base-href "/${{ github.event.repository.name }}/"
-      # Client-side routes: unknown paths load the app, which shows its own page
-      - run: cp dist/transit-app/browser/index.html dist/transit-app/browser/404.html
+      - run: npm run site:build
+        env:
+          SITE_BASE: /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/transit-app/browser
+          path: dist/site
 
   deploy:
     needs: build

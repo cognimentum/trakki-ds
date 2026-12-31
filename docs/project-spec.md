@@ -1025,6 +1025,10 @@ library (phone and wide: All alerts, Line 2, Union). Deploy: a
    `docs/designs/2026-12-09-trip-planner-design.md`). App file:
    four Plan screens, phone and wide; app audit clean. Tried on a phone by
    the owner. **M4 done.**
+   **Public site (2026-12-31):** one GitHub Pages site with three addresses:
+   the home page (`projects/home-page`), the app at `/app/` and Storybook at
+   `/storybook/`. `npm run site` serves it locally the same way. Not deployed
+   yet.
    **Current area:** design system (§1). The order of work is on the Notion
    *Now* page.
    Open follow-ups: Line 6 (Finch West)

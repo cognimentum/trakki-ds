@@ -15,6 +15,36 @@ originally logged.
 
 ---
 
+### 2026-12-31 — The design system's home page is the main address
+
+**Decided:** the public site opens on a short home page for Trakki. The app
+is at `/app/` and Storybook is at `/storybook/`.
+
+- The page is static HTML on the library's token CSS, in
+  `projects/home-page/`, drawn as a route line with five stops: headline and
+  app, six looks, proof, try the app, components.
+- "See the components" is the primary action, because the headline promises a
+  design system. It opens Storybook on the Hero, which shows the six looks.
+  "Try the app" is secondary.
+- The colour picker changes `data-line` on the page and nothing else, so the
+  page shows the theme tokens at work.
+- Each pillar links to something real. The page says "documented for AI
+  agents", not "AI-ready", and "passes automated checks", not "AA compliant",
+  until those are proven.
+- `scripts/build-site.mjs` builds all three into `dist/site`, and the deploy
+  workflow uses it.
+- GitHub Pages has no fallback for client-side routes, so `404.html` is the
+  app. A direct link such as `/app/plan` opens the right page, with a 404
+  status code behind it.
+
+**Why:** Trakki is a design system, and the app is there to prove it. Opening
+on the app hid that. The addresses are set before anything is shared, because
+moving the app later would break links.
+
+**Explored and rejected:** the app at the main address, as the workflow first
+had it. Storybook at the main address: it opens on a component, with no
+introduction.
+
 ### 2026-12-31 — What the public repo holds
 
 **Decided:** the repo keeps what helps someone use or inspect the system.

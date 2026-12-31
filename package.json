@@ -18,7 +18,9 @@
     "system-map": "node scripts/system-map.mjs",
     "app": "ng build trakki-ds && (ng build trakki-ds --watch & ng serve transit-app)",
     "app:test": "ng build trakki-ds && ng test transit-app --watch=false",
-    "app:share": "ng build trakki-ds && ng build transit-app && node scripts/serve-app.mjs"
+    "app:share": "ng build trakki-ds && ng build transit-app && node scripts/serve-app.mjs",
+    "site:build": "node scripts/build-site.mjs",
+    "site": "npm run site:build && node scripts/serve-site.mjs"
   },
   "private": true,
   "packageManager": "npm@11.19.0",

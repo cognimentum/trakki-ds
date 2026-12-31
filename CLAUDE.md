@@ -124,6 +124,8 @@ npm run app                        # build the library (watching) and serve the 
 npm run app:test                   # build the library, then the app's tests
 npm run app:share                  # production build, served on :4400 — then `ngrok http 4400`
                                    # for a temporary public link (owner's say-so first; no deploy)
+npm run site                       # the public site as Pages serves it: home, /app/, /storybook/
+                                   # on :4500/trakki-ds/ (site:build builds dist/site only)
 ```
 
 ## Repo layout
@@ -158,6 +160,9 @@ agency (the TTC base theme, TTC black), never the library.
   `TransitDataSource` (`src/app/data/`) and never see where data comes
   from: typed fixtures + demo scenarios (`?scenario=…`) today, a live TTC
   feed at M6. `provideTransitData()` in `app.config.ts` is the one switch.
+- `projects/home-page/` — the static page at the site's main address. Plain
+  HTML and CSS on the library's token CSS; `scripts/build-site.mjs` puts it
+  together with the app and Storybook in `dist/site`.
 - `projects/trakki-ds/src/lib/<component>/` — `.ts` (standalone, signal
   `input()`s), `.html`, `.scss`, `.spec.ts`, `.stories.ts`.
 - `projects/trakki-ds/.storybook/` — Storybook 10 (`@storybook/angular-vite`),

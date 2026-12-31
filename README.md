@@ -94,6 +94,7 @@ Other useful commands:
 ```bash
 npx ng test trakki-ds --watch=false   # run the component tests
 npx ng build trakki-ds                # build the library into dist/trakki-ds
+npm run site                          # build and serve the home page, app and Storybook together
 npm run tokens:refresh             # rebuild the CSS tokens from the Figma data
 npm run tokens:test                # test the token pipeline
 npm run icons:build                # regenerate icons after editing icons/icons.json
@@ -113,6 +114,7 @@ npm run icons:build                # regenerate icons after editing icons/icons.
 | How the Figma file was built | [`docs/figma-build-notes.md`](docs/figma-build-notes.md) |
 | Angular library | [`projects/trakki-ds/`](projects/trakki-ds/) |
 | The showcase app | [`projects/transit-app/`](projects/transit-app/) |
+| The home page of the public site | [`projects/home-page/`](projects/home-page/) |
 | Token source files | [`tokens/`](tokens/) |
 | The icon list | [`icons/icons.json`](icons/icons.json) |
 | Notes for AI coding agents | [`CLAUDE.md`](CLAUDE.md) |
