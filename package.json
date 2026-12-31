@@ -10,7 +10,7 @@
     "tokens:sync": "node scripts/sync-tokens.mjs",
     "tokens:build": "node scripts/build-tokens.mjs",
     "tokens:refresh": "npm run tokens:sync && npm run tokens:build",
-    "tokens:test": "node --test scripts/",
+    "tokens:test": "node --test scripts/*.test.mjs",
     "storybook": "ng run trakki-ds:storybook",
     "build-storybook": "ng run trakki-ds:build-storybook",
     "a11y:test": "vitest run --config projects/trakki-ds/vitest.storybook.config.mts",
