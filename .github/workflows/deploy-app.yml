@@ -31,6 +31,8 @@ jobs:
       - run: npm run tokens:test
       - run: npx ng test trakki-ds --watch=false
       - run: npm run app:test
+      # axe on every story, in the runner's own Chrome: a violation stops the deploy
+      - run: npm run a11y:test
       # Pages serves the repo under /<repo-name>/
       - run: npx ng build transit-app --base-href "/${{ github.event.repository.name }}/"
       # Client-side routes: unknown paths load the app, which shows its own page

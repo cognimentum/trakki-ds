@@ -153,6 +153,7 @@ npm run icons:build      # icons/icons.json → projects/trakki-ds/src/lib/icon/
 npx ng test trakki-ds --watch=false   # component unit tests (Vitest)
 npx ng build trakki-ds                # build the library to dist/trakki-ds
 npm run storybook                  # Storybook dev server, port 6006
+npm run a11y:test                  # axe on every story in Chrome; a violation fails it
 npm run build-storybook            # static Storybook → storybook-static/
 
 npm run app                        # build the library (watching) and serve the showcase app

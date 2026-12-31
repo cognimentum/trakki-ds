@@ -1,4 +1,5 @@
 import { componentWrapperDecorator, type Preview } from '@storybook/angular-vite';
+import { applyForcedStates, nameRoot } from './forced-states';
 import { storySource } from './story-source';
 // What a consuming app's root styles would import too (from
 // trakki-ds/styles/*.css). Storybook reads the library's own source tree.
@@ -14,6 +15,8 @@ import '@fontsource/radio-canada/700.css';
 import '@fontsource/radio-canada-big/700.css';
 
 const preview: Preview = {
+  beforeEach: nameRoot,
+  afterEach: applyForcedStates,
   // Contextual line themes (project-spec §1): the toolbar sets data-line on
   // a wrapper, exactly how an app would theme a section.
   globalTypes: {
@@ -53,7 +56,8 @@ const preview: Preview = {
         wide: { name: 'Wide — 1280', styles: { width: '1280px', height: '900px' }, type: 'desktop' },
       },
     },
-    a11y: { test: 'todo' },
+    // A violation fails `npm run a11y:test`.
+    a11y: { test: 'error' },
   },
 };
 

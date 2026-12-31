@@ -15,6 +15,27 @@ originally logged.
 
 ---
 
+### 2026-12-31 — An accessibility failure stops the build
+
+**Decided:** `npm run a11y:test` opens every story in Chrome and runs axe on
+it. A violation fails the command, and the deploy workflow runs it before
+building.
+
+- New dev dependencies: `@storybook/addon-vitest`,
+  `@vitest/browser-playwright` and `playwright`. They use the installed
+  Chrome, so no browser is downloaded.
+- `.storybook/forced-states.ts` makes the forced hover, active and focus
+  states apply in the test run. If they stop applying, the run fails.
+- It covers the TTC base theme at one screen size.
+
+**Why:** Storybook only reported violations, so nothing stopped one from
+shipping. Two old bugs were put back to test it. Without the helper it missed
+the pressed tertiary Button at 1.24:1, because axe saw every button at rest;
+with the helper it fails on both.
+
+**Supersedes:** the automated check as "reports only", in
+`docs/accessibility.md`.
+
 ### 2026-12-31 — Lines read "Closed" at night
 
 **Decided:** after 1:30 am, each line on Home's "Your lines" board and on the

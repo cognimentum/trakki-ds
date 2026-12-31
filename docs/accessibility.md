@@ -37,7 +37,7 @@ pass.
 
 | Check | How | Status on 2026-12-16 |
 |---|---|---|
-| Automated | axe, and a violation fails the build | Storybook reports only (`a11y: { test: 'todo' }`) |
+| Automated | axe, and a violation fails the build | Since 2026-12-31: `npm run a11y:test` checks every story, and runs in the deploy workflow. 97 of 97 pass |
 | Keyboard, zoom and 320px | Short checklist | No checklist yet |
 | Screen reader | VoiceOver on a phone, with the result and date | No results recorded here yet |
 
@@ -46,6 +46,8 @@ Automated checks find only some problems, so all three are needed.
 ## Known limits
 
 - Tested with one screen reader (VoiceOver), not NVDA, JAWS or TalkBack.
+- The automated check runs in the TTC base theme at one screen size, so the
+  line themes and phone width aren't covered by it.
 - Dark mode has no colour values yet, so the claim covers Light mode.
 - Some decorative graphics are under 3:1. Nothing depends on seeing them;
   the list is in [`project-spec.md`](project-spec.md) §1.
