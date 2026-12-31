@@ -57,7 +57,7 @@ export const VariantsAndStates: Story = {
   render: () => ({
     template: `
       <table style="border-spacing: 32px 16px; font: 14px/20px var(--trakki-font-family-body), sans-serif; color: var(--trakki-color-text-secondary);">
-        <tr><th></th>${states.map((s) => `<th style="font-weight: 400; text-align: left;">State=${s[0].toUpperCase() + s.slice(1)}</th>`).join('')}</tr>
+        <tr><td></td>${states.map((s) => `<th style="font-weight: 400; text-align: left;">State=${s[0].toUpperCase() + s.slice(1)}</th>`).join('')}</tr>
         ${variants
           .flatMap((v) =>
             sizes.map(
