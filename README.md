@@ -4,9 +4,9 @@ A design system inspired by Toronto's transit system, built end to end:
 from tokens in Figma, through an automated pipeline, to an Angular
 component library documented in Storybook.
 
-A portfolio piece by **Carlos Jovel**: a personal exploration of what
-it takes to build a design system end to end, from first token to
-working component, with every decision documented along the way.
+A personal exploration of what it takes to build a design system end to
+end, from first token to working component, with every decision
+documented along the way.
 
 Three drivers shape every decision: a **modern, playful** look — colour
 blocks, big type and the route map as a signature shape —
@@ -143,7 +143,6 @@ workspace.
 ## About
 
 Made by **Carlos Jovel**, Design Engineer ·
-[carlosjovel.com](https://carlosjovel.com) ·
 [LinkedIn](https://www.linkedin.com/in/carlosjovel/)
 
 ---
