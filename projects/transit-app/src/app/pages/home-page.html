@@ -64,7 +64,7 @@
     <div class="board">
       <trakki-line-status-board heading="Your lines" [updated]="snap.updated">
         @for (l of board(); track l.id) {
-          <trakki-line-status [line]="l.id" [name]="l.name" [status]="l.status">{{ l.detail }}</trakki-line-status>
+          <trakki-line-status [line]="l.id" [name]="l.name" [status]="l.status" [label]="l.label">{{ l.detail }}</trakki-line-status>
         }
       </trakki-line-status-board>
       <p class="line-links">

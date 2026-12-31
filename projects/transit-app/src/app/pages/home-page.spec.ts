@@ -96,6 +96,14 @@ describe('Home / My lines', () => {
     expect(headings.indexOf('Elevators')).toBeGreaterThan(headings.indexOf('Now on your lines'));
   });
 
+  it('shows every line as closed at night', async () => {
+    await start({ lines: ['1', '2'], stepFree: false });
+    const el = await go('/?scenario=night');
+    const pills = [...el.querySelectorAll('trakki-line-status trakki-status-pill')];
+    expect(pills.map((p) => p.textContent?.trim())).toEqual(['Closed', 'Closed']);
+    expect(pills.every((p) => p.classList.contains('trakki-status-pill--no-service'))).toBe(true);
+  });
+
   it('adds a line from its page with a toggle button', async () => {
     await start();
     const el = await go('/lines/2');

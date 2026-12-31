@@ -22,7 +22,7 @@ import {
 import { LINES } from '../data/fixtures';
 import type { LineNumber } from '../data/model';
 import { ScenarioService } from '../data/scenario.service';
-import { count, worstNow } from '../data/status';
+import { boardStatus, count, worstNow } from '../data/status';
 import { TransitDataSource } from '../data/transit-data-source';
 import { Preferences } from '../preferences/preferences';
 
@@ -95,7 +95,7 @@ export class HomePage {
   protected readonly board = computed(() =>
     LINES.filter((l) => this.mine().has(l.id)).map((l) => {
       const now = this.now().filter((a) => a.line === l.id);
-      return { id: l.id, name: l.name, status: worstNow(now), detail: now[0]?.heading ?? '' };
+      return { id: l.id, name: l.name, ...boardStatus(now, !!this.snapshot.value()?.closed), detail: now[0]?.heading ?? '' };
     }),
   );
 

@@ -20,7 +20,7 @@ import {
 import { LINES } from '../data/fixtures';
 import type { LineNumber } from '../data/model';
 import { ScenarioService } from '../data/scenario.service';
-import { count, worstNow } from '../data/status';
+import { boardStatus, count } from '../data/status';
 import { TransitDataSource } from '../data/transit-data-source';
 
 /**
@@ -77,7 +77,7 @@ export class StationPage {
     return (this.station.value()?.lines ?? []).map((id) => {
       const line = LINES.find((l) => l.id === id)!;
       const now = alerts.filter((a) => a.line === id && a.status !== 'planned');
-      return { id, name: line.name, status: worstNow(now), detail: now[0] ? `${now[0].heading} · ${now[0].meta.split(' · ').at(-1)}` : '' };
+      return { id, name: line.name, ...boardStatus(now, !!this.snapshot.value()?.closed), detail: now[0] ? `${now[0].heading} · ${now[0].meta.split(' · ').at(-1)}` : '' };
     });
   });
 

@@ -35,7 +35,7 @@
       }
       <div role="list">
         @for (l of lines(); track l.id) {
-          <trakki-line-status [line]="l.id" [name]="l.name" [status]="l.status">{{ l.detail }}</trakki-line-status>
+          <trakki-line-status [line]="l.id" [name]="l.name" [status]="l.status" [label]="l.label">{{ l.detail }}</trakki-line-status>
         }
       </div>
     </trakki-track-section>

@@ -15,6 +15,21 @@ originally logged.
 
 ---
 
+### 2026-12-31 — Lines read "Closed" at night
+
+**Decided:** after 1:30 am, each line on Home's "Your lines" board and on the
+station page shows the `no-service` status with the label "Closed".
+
+- One rule in the app (`boardStatus` in `data/status.ts`) serves both pages.
+- The library doesn't change: Line status already takes a `label`.
+
+**Why:** the boards read only the alerts, and there are none at night, so they
+said "Normal service" while the subway was closed.
+
+**Explored and rejected:** the standard "No service" label, because it reads
+like a problem, and the summaries on Home, All alerts and the Line page
+already say "Closed".
+
 ### 2026-12-31 — Pressed tertiary Button on colour uses the line's colour
 
 **Decided:** on colour, the pressed tertiary Button uses

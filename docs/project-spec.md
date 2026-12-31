@@ -937,7 +937,9 @@ US spelling in code). Agents load it automatically whenever they write.
    `TransitDataSource` → `FixtureDataSource` (typed fixtures, async with a
    short delay), chosen once by `provideTransitData()`; five demo
    scenarios in the URL (normal morning · Line 2 disruption · elevator out
-   at Union · after 1:30 am · connection problem). Routes `/alerts`,
+   at Union · after 1:30 am · connection problem). At night every line on
+   Home's and the station page's board reads "Closed", as the summaries do.
+   Routes `/alerts`,
    `/lines/:id`, `/stations/:id` (data-driven versions of the three
    patterns), `/my-lines` and `/plan` (Coming soon until M2 / M4). Shell:
    skip link, focus to the page `h1` and an announcement on navigation,
